@@ -25,6 +25,7 @@ import { Route as CategorySlugRouteImport } from './routes/category.$slug'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as MakeModelYearAccessoriesRouteImport } from './routes/$make.$model.$year.accessories'
 
 const IndexRoute = IndexRouteImport.update({
@@ -106,6 +107,11 @@ const ProductSlugRoute = ProductSlugRouteImport.update({
   path: '/product/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
 const MakeModelYearAccessoriesRoute =
   MakeModelYearAccessoriesRouteImport.update({
     id: '/$make/$model/$year/accessories',
@@ -124,11 +130,12 @@ export interface FileRoutesByFullPath {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vehicles': typeof VehiclesRoute
-  '/admin': typeof AuthenticatedAdminRouteRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/collections/': typeof CollectionsIndexRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
   '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
 }
 export interface FileRoutesByTo {
@@ -142,11 +149,11 @@ export interface FileRoutesByTo {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vehicles': typeof VehiclesRoute
-  '/admin': typeof AuthenticatedAdminRouteRoute
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/collections': typeof CollectionsIndexRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
   '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
 }
 export interface FileRoutesById {
@@ -162,11 +169,12 @@ export interface FileRoutesById {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vehicles': typeof VehiclesRoute
-  '/_authenticated/admin': typeof AuthenticatedAdminRouteRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/collections/': typeof CollectionsIndexRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
 }
 export interface FileRouteTypes {
@@ -187,6 +195,7 @@ export interface FileRouteTypes {
     | '/collections/$slug'
     | '/product/$slug'
     | '/collections/'
+    | '/admin/'
     | '/$make/$model/$year/accessories'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -200,11 +209,11 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/vehicles'
-    | '/admin'
     | '/category/$slug'
     | '/collections/$slug'
     | '/product/$slug'
     | '/collections'
+    | '/admin'
     | '/$make/$model/$year/accessories'
   id:
     | '__root__'
@@ -224,6 +233,7 @@ export interface FileRouteTypes {
     | '/collections/$slug'
     | '/product/$slug'
     | '/collections/'
+    | '/_authenticated/admin/'
     | '/$make/$model/$year/accessories'
   fileRoutesById: FileRoutesById
 }
@@ -360,6 +370,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/$make/$model/$year/accessories': {
       id: '/$make/$model/$year/accessories'
       path: '/$make/$model/$year/accessories'
@@ -370,12 +387,26 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
+  {
+    AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  }
+
+const AuthenticatedAdminRouteRouteWithChildren =
+  AuthenticatedAdminRouteRoute._addFileChildren(
+    AuthenticatedAdminRouteRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRoute
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRoute,
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
 }
 
 const AuthenticatedRouteRouteWithChildren =
