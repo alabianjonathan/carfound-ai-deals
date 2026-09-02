@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/_authenticated/admin/products/")({
 
 function ProductsAdmin() {
   const search = Route.useSearch();
-  const navigate = useNavigate({ from: "/admin/products" });
+  const navigate = Route.useNavigate();
   const qc = useQueryClient();
   const list = useServerFn(listAdminProducts);
   const meta = useServerFn(getAdminMeta);
