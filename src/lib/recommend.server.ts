@@ -170,7 +170,19 @@ const SINGLE_CATEGORIES = new Set([
   "exterior-accessories",
 ]);
 
+/**
+ * FRSC-required kit for a new car, in the order it should appear. These are pinned to the
+ * top of every "I just bought a car" starter pack, ahead of anything the scorer prefers.
+ */
+export const FRSC_STARTER_SLUGS = [
+  "car-emergency-kit",
+  "big-red-10-ton-hydraulic-jack",
+  "1kg-fire-extinguisher-usable-in",
+  "c-caution-warning-triangle-sign",
+];
+
 export function groupFor(p: Product): RecommendationGroup {
+  if (FRSC_STARTER_SLUGS.includes(p.slug)) return "Must Have";
   const mh = p.tags.find((t) => t.slug === "must-have");
   if (mh && mh.priority <= 20) return "Must Have";
   return GROUP_BY_CATEGORY[p.category_slug ?? ""] ?? "Interior";
@@ -257,7 +269,7 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
  * Greedy budget bundle: highest-scoring item per category first (so the bundle is
  * balanced), then fill remaining budget with next-best items. Never exceeds budget.
  */
-export function buildBundle(scored: Scored[], budget: number | null, limit: number): Scored[] {
+export function buildBundle(scored: Scored[], budget: number | null, limit: number, pinnedSlugs: string[] = []): Scored[] {
   const picked: Scored[] = [];
   const usedCategories = new Map<string, number>();
   const usedNames = new Set<string>();
@@ -276,18 +288,36 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     if (usedNames.has(base)) return false;
     return true;
   };
-  const add = (s: Scored) => {
+  const add = (s: Scored, countCategory = true) => {
     picked.push(s);
     spent += effectivePrice(s.product);
-    const cat = s.product.category_slug ?? "other";
-    usedCategories.set(cat, (usedCategories.get(cat) ?? 0) + 1);
+    if (countCategory) {
+      const cat = s.product.category_slug ?? "other";
+      usedCategories.set(cat, (usedCategories.get(cat) ?? 0) + 1);
+    }
     usedNames.add(s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase());
+  };
+
+  // Pinned items (e.g. FRSC kit) go first, in the given order, exempt from the
+  // per-category cap so the emergency kit AND the jack can both appear.
+  for (const slug of pinnedSlugs) {
+    const s = scored.find((x) => x.product.slug === slug);
+    if (!s || picked.length >= limit) continue;
+    if (budget != null && spent + effectivePrice(s.product) > budget) continue;
+    add(s, false);
+  }
+  // Pinned items already cover jacks/extinguishers; don't add a pricier duplicate of the same kind.
+  const pinnedKinds = picked.map((s) => s.product.name.toLowerCase());
+  const duplicatesPinned = (s: Scored) => {
+    const n = s.product.name.toLowerCase();
+    return pinnedKinds.some((k) => (/jack/.test(k) && /jack/.test(n)) || (/extinguisher/.test(k) && /extinguisher/.test(n)) || (/emergency kit/.test(k) && /emergency kit/.test(n)));
   };
 
   for (const pass of [1, 2]) {
     for (const s of scored) {
       if (picked.length >= limit) break;
       if (picked.includes(s)) continue;
+      if (pinnedSlugs.length && duplicatesPinned(s)) continue;
       if (canAdd(s, pass)) add(s);
     }
   }
@@ -371,7 +401,9 @@ export async function recommend(input: RecommendInput): Promise<RecommendationRe
   }
   const limit = input.limit ?? (mode === "options" ? 12 : input.budget != null ? 8 : 9);
   const wantedColors = input.prompt ? extractColors(input.prompt) : new Set<string>();
-  const picked = mode === "options" ? pickOptions(scored, limit, wantedColors) : buildBundle(scored, input.budget, limit);
+  const newCar = !!input.starterPack || input.useCase === "new-car" || input.goals.includes("new-car");
+  const picked =
+    mode === "options" ? pickOptions(scored, limit, wantedColors) : buildBundle(scored, input.budget, limit, newCar ? FRSC_STARTER_SLUGS : []);
 
   let items: RecommendedItem[] = picked.map((s) => ({
     product: s.product,
