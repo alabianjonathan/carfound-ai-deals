@@ -29,7 +29,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { loc: "/terms", priority: "0.4", changefreq: "yearly" },
           { loc: "/privacy", priority: "0.4", changefreq: "yearly" },
         ];
-        for (const c of cat.categories) urls.push({ loc: `/category/${c.slug}`, priority: "0.8", changefreq: "weekly" });
+        for (const c of cat.categories) urls.push({ loc: `/${c.slug}`, priority: "0.8", changefreq: "weekly" });
         const { COLLECTIONS } = await import("@/lib/collections");
         urls.push({ loc: "/collections", priority: "0.8", changefreq: "weekly" });
         for (const c of COLLECTIONS) urls.push({ loc: `/collections/${c.slug}`, priority: "0.9", changefreq: "weekly" });

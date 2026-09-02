@@ -36,7 +36,7 @@ function VehiclesPage() {
             <ul className="mt-3 space-y-1.5">
               {make.models.map((m) => (
                 <li key={m.id}>
-                  <Link to="/$vehicleSlug" params={{ vehicleSlug: `${make.slug}-${m.slug}-accessories` }} className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold hover:bg-accent">
+                  <Link to="/$slug" params={{ slug: `${make.slug}-${m.slug}-accessories` }} className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold hover:bg-accent">
                     <span>
                       {make.name} {m.name} accessories
                     </span>
