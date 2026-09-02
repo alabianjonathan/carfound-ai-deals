@@ -146,7 +146,7 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
   const featured = cat.products
     .filter((p) => p.tags.some((t) => t.slug === "must-have" && t.priority <= 40))
     .filter((p, i, arr) => arr.findIndex((q) => q.category_id === p.category_id) === i)
-    .slice(0, 8);
+    .slice(0, 10);
   const featuredModels = cat.models
     .filter((m) => m.is_featured)
     .map((m) => ({ ...m, makeName: cat.makes.find((x) => x.id === m.make_id)!.name, makeSlug: cat.makes.find((x) => x.id === m.make_id)!.slug }));
