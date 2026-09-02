@@ -157,12 +157,21 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
   const featuredModels = cat.models
     .filter((m) => m.is_featured)
     .map((m) => ({ ...m, makeName: cat.makes.find((x) => x.id === m.make_id)!.name, makeSlug: cat.makes.find((x) => x.id === m.make_id)!.slug }));
+  // Most-viewed seat covers: ranked by recommendation priority (lower = more
+  // recommended/popular). 7-seater sets are excluded from the generic list.
+  const { isSevenSeaterOnly } = await import("./fit");
+  const seatPriority = (p: (typeof cat.products)[number]) => (p.tags.length ? Math.min(...p.tags.map((t) => t.priority)) : 999);
+  const seatCovers = cat.products
+    .filter((p) => p.category_slug === "seat-covers" && !isSevenSeaterOnly(p))
+    .sort((a, b) => seatPriority(a) - seatPriority(b) || (a.sale_price != null ? -1 : 0) - (b.sale_price != null ? -1 : 0))
+    .slice(0, 10);
   return {
     makes: cat.makes,
     models: cat.models,
     categories: cat.categories,
     featured,
     featuredModels,
+    seatCovers,
     productCount: cat.products.length,
   };
 });
