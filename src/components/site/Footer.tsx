@@ -26,7 +26,7 @@ const CATEGORY_LINKS = [
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-border bg-secondary/50">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
@@ -81,6 +81,32 @@ export function Footer() {
             </li>
             <li>
               <Link to="/cart" className="text-foreground/80 hover:text-primary">Cart</Link>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Company</h3>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li>
+              <Link to="/about" className="text-foreground/80 hover:text-primary">About us</Link>
+            </li>
+            <li>
+              <Link to="/contact" className="text-foreground/80 hover:text-primary">Contact us</Link>
+            </li>
+            <li>
+              <Link to="/faq" className="text-foreground/80 hover:text-primary">FAQ</Link>
+            </li>
+            <li>
+              <Link to="/shipping" className="text-foreground/80 hover:text-primary">Shipping & delivery</Link>
+            </li>
+            <li>
+              <Link to="/return-policy" className="text-foreground/80 hover:text-primary">Return policy</Link>
+            </li>
+            <li>
+              <Link to="/terms" className="text-foreground/80 hover:text-primary">Terms of service</Link>
+            </li>
+            <li>
+              <Link to="/privacy" className="text-foreground/80 hover:text-primary">Privacy policy</Link>
             </li>
           </ul>
         </div>
