@@ -14,6 +14,7 @@ const NAV = [
   { to: "/vehicles", label: "By vehicle" },
   { to: "/budget", label: "Budget shopper" },
   { to: "/new-car", label: "I just bought a car" },
+  { to: "/blog", label: "Blog" },
 ] as const;
 
 export function VehicleDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
