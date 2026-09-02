@@ -77,10 +77,13 @@ export function Footer() {
               <Link to="/shop" className="text-foreground/80 hover:text-primary">All products</Link>
             </li>
             <li>
+              <Link to="/blog" className="text-foreground/80 hover:text-primary">Blog</Link>
+            </li>
+            <li>
               <Link to="/cart" className="text-foreground/80 hover:text-primary">Cart</Link>
-              </li>
-              <li>
-                <Link to="/admin" className="text-foreground/60 hover:text-primary">Admin</Link>
+            </li>
+            <li>
+              <Link to="/admin" className="text-foreground/60 hover:text-primary">Admin</Link>
             </li>
           </ul>
         </div>

@@ -38,6 +38,10 @@ export const Route = createFileRoute("/sitemap.xml")({
             }
           }
         }
+        const { listPublishedPosts } = await import("@/lib/blog.server");
+        const posts = await listPublishedPosts(500).catch(() => []);
+        if (posts.length) urls.push({ loc: "/blog", priority: "0.8", changefreq: "weekly" });
+        for (const b of posts) urls.push({ loc: `/blog/${b.slug}`, priority: "0.7", changefreq: "monthly" });
         for (const p of cat.products) urls.push({ loc: `/product/${p.slug}`, priority: "0.7", changefreq: "weekly" });
 
         const xml = `<?xml version="1.0" encoding="UTF-8"?>

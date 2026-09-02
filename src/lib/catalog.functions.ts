@@ -165,7 +165,10 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
     .filter((p) => p.category_slug === "seat-covers" && !isSevenSeaterOnly(p))
     .sort((a, b) => seatPriority(a) - seatPriority(b) || (a.sale_price != null ? -1 : 0) - (b.sale_price != null ? -1 : 0))
     .slice(0, 10);
+  const { getSettings } = await import("./blog.server");
+  const settings = await getSettings().catch(() => ({}) as Record<string, string>);
   return {
+    settings,
     makes: cat.makes,
     models: cat.models,
     categories: cat.categories,
