@@ -1,0 +1,159 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { ShieldAlert, Sparkles } from "lucide-react";
+import { getCollection, type CollectionData } from "@/lib/collections.functions";
+import { breadcrumbLd, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
+import { effectivePrice, formatNaira } from "@/lib/format";
+import { useVehicle } from "@/lib/session";
+import { clientFit } from "@/lib/fit";
+import { Button } from "@/components/ui/button";
+import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
+import { CollectionLinks } from "@/components/site/CollectionLinks";
+import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Shared";
+
+const colQuery = (slug: string) => queryOptions({ queryKey: ["collection", slug], queryFn: () => getCollection({ data: { slug } }), staleTime: 60_000 });
+
+export const Route = createFileRoute("/collections/$slug")({
+  loader: async ({ context, params }) => {
+    const data = await context.queryClient.ensureQueryData(colQuery(params.slug));
+    if (!data) throw notFound();
+    return { meta: data.meta, total: data.total, products: data.products.slice(0, 20), minPrice: data.minPrice, image: data.products[0]?.image ?? null };
+  },
+  head: ({ loaderData, params }) => {
+    if (!loaderData) return { meta: [{ title: "Collection not found" }, { name: "robots", content: "noindex" }] };
+    const { meta, total, products, minPrice, image } = loaderData;
+    const path = `/collections/${params.slug}`;
+    return {
+      ...pageMeta({
+        title: meta.seoTitle.length > 60 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
+        description: `${meta.description} ${total} products from ${formatNaira(minPrice)}.`.slice(0, 160),
+        path,
+        ...(image && image.startsWith("http") ? { image } : {}),
+      }),
+      scripts: [
+        jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Recommendations", path: "/collections" }, { name: meta.label, path }])),
+        jsonLd(itemListLd(products, meta.title)),
+      ],
+    };
+  },
+  notFoundComponent: () => (
+    <div className="container-page py-16">
+      <EmptyState title="Collection not found" description="This recommendation list doesn't exist." />
+    </div>
+  ),
+  component: CollectionPage,
+});
+
+function collectionFaqs(d: CollectionData) {
+  const { meta, products, total, categoryCounts, minPrice, maxPrice, specificCount } = d;
+  const cheapest = [...products].sort((a, b) => effectivePrice(a) - effectivePrice(b))[0];
+  const faqs: { q: string; a: string }[] = [
+    {
+      q: `How many products are in the ${meta.label} list?`,
+      a: `${total} real products across ${categoryCounts.length} categories (${categoryCounts.slice(0, 4).map((c) => c.category.name.toLowerCase()).join(", ")}), priced from ${formatNaira(minPrice)} to ${formatNaira(maxPrice)}.`,
+    },
+  ];
+  if (cheapest) faqs.push({ q: `What is the cheapest item in this list?`, a: `${cheapest.name} at ${formatNaira(effectivePrice(cheapest))}.` });
+  if (meta.spec.kind === "categories") faqs.push({ q: "Which safety items does the FRSC expect in a car?", a: "Commonly checked items include a fire extinguisher, C-caution warning triangle, spare tyre, jack and wheel spanner, plus a first-aid kit. Emergency kits and safety accessories are generally recommended for every car owner in Nigeria — carry them even when no one is checking." });
+  if (meta.spec.kind === "budget") faqs.push({ q: `Can I get a full bundle within ${formatNaira(meta.spec.max)}?`, a: `Yes. The budget shopper builds a prioritised bundle (safety first, then protection, comfort and tech) that stays within your figure using only these real prices.` });
+  if (meta.spec.kind === "make" || meta.spec.kind === "body") faqs.push({ q: "How do you know an accessory fits?", a: `${specificCount} items on this page are marked “Fits” because our compatibility database lists them for these vehicles. “Universal fit” items work across most cars but you should confirm sizing. We never claim compatibility we can't back with data.` });
+  faqs.push({ q: "Are these prices real?", a: "Yes. Every product and price on CarAccessories.ng comes from our live catalogue — nothing is estimated or invented. Availability may vary, so confirm before ordering." });
+  return faqs;
+}
+
+function CollectionPage() {
+  const { slug } = Route.useParams();
+  const { data } = useSuspenseQuery(colQuery(slug));
+  const { vehicle } = useVehicle();
+  if (!data) return null;
+  const { meta, products, total, categoryCounts, minPrice, maxPrice } = data;
+  const v = vehicle ? { makeId: vehicle.makeId, modelId: vehicle.modelId, year: vehicle.year } : null;
+  const visible = products
+    .map((p) => ({ ...p, fit: v ? clientFit(p, v) : p.fit }))
+    .filter((p) => p.fit !== "not_compatible");
+  const faqs = collectionFaqs(data);
+  const isFrsc = meta.spec.kind === "categories";
+
+  return (
+    <div className="container-page py-8">
+      <Breadcrumbs items={[{ name: "Recommendations", to: "/collections" }, { name: meta.label }]} />
+      <header className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+        <div>
+          <div className="eyebrow mb-2">Car accessories recommendation</div>
+          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">{meta.title}</h1>
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-foreground/85">{meta.intro}</p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Button asChild>
+              <Link to="/assistant" search={{}}>
+                <Sparkles className="size-4" /> Tailor this to my car
+              </Link>
+            </Button>
+            {meta.spec.kind === "budget" && (
+              <Button asChild variant="outline">
+                <Link to="/budget">Build a bundle within {formatNaira(meta.spec.max)}</Link>
+              </Button>
+            )}
+            {meta.spec.kind === "tag" && meta.spec.tag === "new-car" && (
+              <Button asChild variant="outline">
+                <Link to="/new-car">Build my starter pack</Link>
+              </Button>
+            )}
+          </div>
+        </div>
+        <aside className="surface-card p-4">
+          <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">At a glance</div>
+          <dl className="mt-2 grid grid-cols-2 gap-3 text-sm">
+            <div><dt className="text-muted-foreground">Products</dt><dd className="text-lg font-extrabold">{total}</dd></div>
+            <div><dt className="text-muted-foreground">Price range</dt><dd className="font-bold">{formatNaira(minPrice)} – {formatNaira(maxPrice)}</dd></div>
+          </dl>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {categoryCounts.map((c) => (
+              <Link key={c.category.id} to="/category/$slug" params={{ slug: c.category.slug }} className="rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold hover:bg-primary-soft hover:text-primary">
+                {c.category.name} · {c.count}
+              </Link>
+            ))}
+          </div>
+        </aside>
+      </header>
+
+      {isFrsc && (
+        <div className="mt-8 flex gap-3 rounded-xl border border-primary/25 bg-primary-soft/60 p-4 text-sm">
+          <ShieldAlert className="mt-0.5 size-5 shrink-0 text-primary" />
+          <p>
+            <b>Why this matters:</b> emergency kits and safety accessories are a must for every car owner and are generally recommended by the FRSC. A fire extinguisher, C-caution triangle, working jack and jump starter are the difference between a short stop and a long night on the expressway.
+          </p>
+        </div>
+      )}
+
+      <section className="mt-10">
+        <SectionHeading title={`${meta.label}: our picks`} description={vehicle ? `Filtered for your ${vehicle.makeName} ${vehicle.modelName}. Items that don't fit are hidden.` : "Select your car in the header to hide anything that doesn't fit."} />
+        {visible.length === 0 ? (
+          <EmptyState title="Nothing fits yet" description="None of these products match the selected car. Try clearing your vehicle." />
+        ) : (
+          <ProductGrid>
+            {visible.map((p, i) => (
+              <ProductCard key={p.id} product={p} fit={p.fit} priority={i < 4} />
+            ))}
+          </ProductGrid>
+        )}
+      </section>
+
+      <section className="mt-16 max-w-3xl">
+        <SectionHeading title="Frequently asked questions" />
+        <div className="divide-y divide-border rounded-2xl border border-border">
+          {faqs.map((f) => (
+            <details key={f.q} className="group p-4">
+              <summary className="cursor-pointer list-none text-sm font-bold">{f.q}</summary>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-16">
+        <SectionHeading eyebrow="More recommendations" title="Other curated lists" />
+        <CollectionLinks exclude={meta.slug} compact />
+      </section>
+    </div>
+  );
+}

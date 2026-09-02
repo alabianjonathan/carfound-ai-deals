@@ -19,6 +19,8 @@ import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as VehiclesRouteImport } from './routes/vehicles'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
+import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
+import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 import { Route as MakeModelYearAccessoriesRouteImport } from './routes/$make.$model.$year.accessories'
 
@@ -72,6 +74,16 @@ const CategorySlugRoute = CategorySlugRouteImport.update({
   path: '/category/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CollectionsIndexRoute = CollectionsIndexRouteImport.update({
+  id: '/collections/',
+  path: '/collections/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsSlugRoute = CollectionsSlugRouteImport.update({
+  id: '/collections/$slug',
+  path: '/collections/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductSlugRoute = ProductSlugRouteImport.update({
   id: '/product/$slug',
   path: '/product/$slug',
@@ -95,7 +107,9 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vehicles': typeof VehiclesRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
+  '/collections/': typeof CollectionsIndexRoute
   '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
 }
 export interface FileRoutesByTo {
@@ -109,7 +123,9 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vehicles': typeof VehiclesRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
+  '/collections': typeof CollectionsIndexRoute
   '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
 }
 export interface FileRoutesById {
@@ -124,7 +140,9 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vehicles': typeof VehiclesRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
+  '/collections/': typeof CollectionsIndexRoute
   '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
 }
 export interface FileRouteTypes {
@@ -140,7 +158,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/vehicles'
     | '/category/$slug'
+    | '/collections/$slug'
     | '/product/$slug'
+    | '/collections/'
     | '/$make/$model/$year/accessories'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -154,7 +174,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/vehicles'
     | '/category/$slug'
+    | '/collections/$slug'
     | '/product/$slug'
+    | '/collections'
     | '/$make/$model/$year/accessories'
   id:
     | '__root__'
@@ -168,7 +190,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/vehicles'
     | '/category/$slug'
+    | '/collections/$slug'
     | '/product/$slug'
+    | '/collections/'
     | '/$make/$model/$year/accessories'
   fileRoutesById: FileRoutesById
 }
@@ -183,7 +207,9 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VehiclesRoute: typeof VehiclesRoute
   CategorySlugRoute: typeof CategorySlugRoute
+  CollectionsSlugRoute: typeof CollectionsSlugRoute
   ProductSlugRoute: typeof ProductSlugRoute
+  CollectionsIndexRoute: typeof CollectionsIndexRoute
   MakeModelYearAccessoriesRoute: typeof MakeModelYearAccessoriesRoute
 }
 
@@ -259,6 +285,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategorySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/collections/': {
+      id: '/collections/'
+      path: '/collections'
+      fullPath: '/collections/'
+      preLoaderRoute: typeof CollectionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections/$slug': {
+      id: '/collections/$slug'
+      path: '/collections/$slug'
+      fullPath: '/collections/$slug'
+      preLoaderRoute: typeof CollectionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product/$slug': {
       id: '/product/$slug'
       path: '/product/$slug'
@@ -287,7 +327,9 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   VehiclesRoute: VehiclesRoute,
   CategorySlugRoute: CategorySlugRoute,
+  CollectionsSlugRoute: CollectionsSlugRoute,
   ProductSlugRoute: ProductSlugRoute,
+  CollectionsIndexRoute: CollectionsIndexRoute,
   MakeModelYearAccessoriesRoute: MakeModelYearAccessoriesRoute,
 }
 export const routeTree = rootRouteImport
