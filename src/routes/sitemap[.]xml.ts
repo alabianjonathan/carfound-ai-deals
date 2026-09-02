@@ -1,0 +1,52 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+/**
+ * Dynamic XML sitemap generated from real vehicle + product data.
+ * Base URL is taken from the request origin so it stays correct on any domain.
+ */
+export const Route = createFileRoute("/sitemap.xml")({
+  server: {
+    handlers: {
+      GET: async ({ request }) => {
+        const { getCatalog } = await import("@/lib/catalog.server");
+        const cat = await getCatalog();
+        const url = new URL(request.url);
+        const forwardedHost = request.headers.get("x-forwarded-host");
+        const forwardedProto = request.headers.get("x-forwarded-proto") ?? "https";
+        const base = forwardedHost ? `${forwardedProto}://${forwardedHost}` : url.origin;
+
+        const urls: { loc: string; priority: string; changefreq: string }[] = [
+          { loc: "/", priority: "1.0", changefreq: "daily" },
+          { loc: "/shop", priority: "0.9", changefreq: "daily" },
+          { loc: "/vehicles", priority: "0.8", changefreq: "weekly" },
+          { loc: "/assistant", priority: "0.7", changefreq: "monthly" },
+          { loc: "/budget", priority: "0.7", changefreq: "monthly" },
+          { loc: "/new-car", priority: "0.7", changefreq: "monthly" },
+        ];
+        for (const c of cat.categories) urls.push({ loc: `/category/${c.slug}`, priority: "0.8", changefreq: "weekly" });
+        for (const m of cat.models) {
+          const make = cat.makes.find((x) => x.id === m.make_id);
+          if (!make) continue;
+          urls.push({ loc: `/${make.slug}-${m.slug}-accessories`, priority: m.is_featured ? "0.9" : "0.7", changefreq: "weekly" });
+          // Year pages only for featured models, most recent 12 years, to keep the sitemap focused.
+          if (m.is_featured) {
+            for (let y = m.year_end; y >= Math.max(m.year_start, m.year_end - 11); y--) {
+              urls.push({ loc: `/${make.slug}/${m.slug}/${y}/accessories`, priority: "0.5", changefreq: "monthly" });
+            }
+          }
+        }
+        for (const p of cat.products) urls.push({ loc: `/product/${p.slug}`, priority: "0.7", changefreq: "weekly" });
+
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${base}${escapeXml(u.loc)}</loc><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`).join("\n")}
+</urlset>`;
+        return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+      },
+    },
+  },
+});
+
+function escapeXml(s: string) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}

@@ -159,3 +159,32 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
     productCount: cat.products.length,
   };
 });
+
+/** Resolve `/toyota-camry-accessories`-style slugs (make slugs may contain hyphens). */
+export const getVehiclePageBySlug = createServerFn({ method: "GET" })
+  .inputValidator((d: unknown) => z.object({ slug: z.string().max(120), year: z.number().int().nullable().optional() }).parse(d))
+  .handler(async ({ data }): Promise<VehiclePageData | null> => {
+    const { getCatalog } = await import("./catalog.server");
+    const cat = await getCatalog();
+    const m = data.slug.match(/^(.+)-accessories$/);
+    if (!m) return null;
+    const rest = m[1]!;
+    for (const make of cat.makes) {
+      if (rest.startsWith(make.slug + "-")) {
+        const modelSlug = rest.slice(make.slug.length + 1);
+        if (cat.models.some((x) => x.make_id === make.id && x.slug === modelSlug)) {
+          return getVehiclePage({ data: { makeSlug: make.slug, modelSlug, year: data.year ?? null } });
+        }
+      }
+    }
+    return null;
+  });
+
+export const getAllVehicles = createServerFn({ method: "GET" }).handler(async () => {
+  const { getCatalog } = await import("./catalog.server");
+  const cat = await getCatalog();
+  return cat.makes.map((make) => ({
+    ...make,
+    models: cat.models.filter((m) => m.make_id === make.id).map((m) => ({ ...m, productCount: cat.products.filter((p) => p.fitment_type !== "universal" && p.compatibility.some((c) => c.make_id === make.id && (c.model_id == null || c.model_id === m.id))).length })),
+  }));
+});

@@ -10,33 +10,181 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as VehicleSlugRouteImport } from './routes/$vehicleSlug'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as BudgetRouteImport } from './routes/budget'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as NewCarRouteImport } from './routes/new-car'
+import { Route as ShopRouteImport } from './routes/shop'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as VehiclesRouteImport } from './routes/vehicles'
+import { Route as CategorySlugRouteImport } from './routes/category.$slug'
+import { Route as ProductSlugRouteImport } from './routes/product.$slug'
+import { Route as MakeModelYearAccessoriesRouteImport } from './routes/$make.$model.$year.accessories'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VehicleSlugRoute = VehicleSlugRouteImport.update({
+  id: '/$vehicleSlug',
+  path: '/$vehicleSlug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BudgetRoute = BudgetRouteImport.update({
+  id: '/budget',
+  path: '/budget',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewCarRoute = NewCarRouteImport.update({
+  id: '/new-car',
+  path: '/new-car',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VehiclesRoute = VehiclesRouteImport.update({
+  id: '/vehicles',
+  path: '/vehicles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategorySlugRoute = CategorySlugRouteImport.update({
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductSlugRoute = ProductSlugRouteImport.update({
+  id: '/product/$slug',
+  path: '/product/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MakeModelYearAccessoriesRoute =
+  MakeModelYearAccessoriesRouteImport.update({
+    id: '/$make/$model/$year/accessories',
+    path: '/$make/$model/$year/accessories',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$vehicleSlug': typeof VehicleSlugRoute
+  '/assistant': typeof AssistantRoute
+  '/budget': typeof BudgetRoute
+  '/cart': typeof CartRoute
+  '/new-car': typeof NewCarRoute
+  '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/vehicles': typeof VehiclesRoute
+  '/category/$slug': typeof CategorySlugRoute
+  '/product/$slug': typeof ProductSlugRoute
+  '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$vehicleSlug': typeof VehicleSlugRoute
+  '/assistant': typeof AssistantRoute
+  '/budget': typeof BudgetRoute
+  '/cart': typeof CartRoute
+  '/new-car': typeof NewCarRoute
+  '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/vehicles': typeof VehiclesRoute
+  '/category/$slug': typeof CategorySlugRoute
+  '/product/$slug': typeof ProductSlugRoute
+  '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$vehicleSlug': typeof VehicleSlugRoute
+  '/assistant': typeof AssistantRoute
+  '/budget': typeof BudgetRoute
+  '/cart': typeof CartRoute
+  '/new-car': typeof NewCarRoute
+  '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/vehicles': typeof VehiclesRoute
+  '/category/$slug': typeof CategorySlugRoute
+  '/product/$slug': typeof ProductSlugRoute
+  '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/$vehicleSlug'
+    | '/assistant'
+    | '/budget'
+    | '/cart'
+    | '/new-car'
+    | '/shop'
+    | '/sitemap.xml'
+    | '/vehicles'
+    | '/category/$slug'
+    | '/product/$slug'
+    | '/$make/$model/$year/accessories'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/$vehicleSlug'
+    | '/assistant'
+    | '/budget'
+    | '/cart'
+    | '/new-car'
+    | '/shop'
+    | '/sitemap.xml'
+    | '/vehicles'
+    | '/category/$slug'
+    | '/product/$slug'
+    | '/$make/$model/$year/accessories'
+  id:
+    | '__root__'
+    | '/'
+    | '/$vehicleSlug'
+    | '/assistant'
+    | '/budget'
+    | '/cart'
+    | '/new-car'
+    | '/shop'
+    | '/sitemap.xml'
+    | '/vehicles'
+    | '/category/$slug'
+    | '/product/$slug'
+    | '/$make/$model/$year/accessories'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  VehicleSlugRoute: typeof VehicleSlugRoute
+  AssistantRoute: typeof AssistantRoute
+  BudgetRoute: typeof BudgetRoute
+  CartRoute: typeof CartRoute
+  NewCarRoute: typeof NewCarRoute
+  ShopRoute: typeof ShopRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  VehiclesRoute: typeof VehiclesRoute
+  CategorySlugRoute: typeof CategorySlugRoute
+  ProductSlugRoute: typeof ProductSlugRoute
+  MakeModelYearAccessoriesRoute: typeof MakeModelYearAccessoriesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +196,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$vehicleSlug': {
+      id: '/$vehicleSlug'
+      path: '/$vehicleSlug'
+      fullPath: '/$vehicleSlug'
+      preLoaderRoute: typeof VehicleSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/budget': {
+      id: '/budget'
+      path: '/budget'
+      fullPath: '/budget'
+      preLoaderRoute: typeof BudgetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/new-car': {
+      id: '/new-car'
+      path: '/new-car'
+      fullPath: '/new-car'
+      preLoaderRoute: typeof NewCarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vehicles': {
+      id: '/vehicles'
+      path: '/vehicles'
+      fullPath: '/vehicles'
+      preLoaderRoute: typeof VehiclesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/category/$slug': {
+      id: '/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/category/$slug'
+      preLoaderRoute: typeof CategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/$slug': {
+      id: '/product/$slug'
+      path: '/product/$slug'
+      fullPath: '/product/$slug'
+      preLoaderRoute: typeof ProductSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$make/$model/$year/accessories': {
+      id: '/$make/$model/$year/accessories'
+      path: '/$make/$model/$year/accessories'
+      fullPath: '/$make/$model/$year/accessories'
+      preLoaderRoute: typeof MakeModelYearAccessoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  VehicleSlugRoute: VehicleSlugRoute,
+  AssistantRoute: AssistantRoute,
+  BudgetRoute: BudgetRoute,
+  CartRoute: CartRoute,
+  NewCarRoute: NewCarRoute,
+  ShopRoute: ShopRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  VehiclesRoute: VehiclesRoute,
+  CategorySlugRoute: CategorySlugRoute,
+  ProductSlugRoute: ProductSlugRoute,
+  MakeModelYearAccessoriesRoute: MakeModelYearAccessoriesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

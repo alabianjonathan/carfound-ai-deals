@@ -12,3 +12,8 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /cart
+Disallow: /assistant?
+Disallow: /shop?q=
+
+Sitemap: /sitemap.xml
