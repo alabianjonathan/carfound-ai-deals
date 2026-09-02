@@ -143,9 +143,11 @@ export const getVehiclePage = createServerFn({ method: "GET" })
 export const getHomeData = createServerFn({ method: "GET" }).handler(async () => {
   const { getCatalog } = await import("./catalog.server");
   const cat = await getCatalog();
-  const featured = cat.products
-    .filter((p) => p.tags.some((t) => t.slug === "must-have" && t.priority <= 40))
+  const mustHaves = cat.products
+    .filter((p) => p.tags.some((t) => t.slug === "must-have" && t.priority <= 40));
+  const featured = mustHaves
     .filter((p, i, arr) => arr.findIndex((q) => q.category_id === p.category_id) === i)
+    .concat(mustHaves.filter((p, i, arr) => arr.findIndex((q) => q.category_id === p.category_id) !== i))
     .slice(0, 10);
   const featuredModels = cat.models
     .filter((m) => m.is_featured)
