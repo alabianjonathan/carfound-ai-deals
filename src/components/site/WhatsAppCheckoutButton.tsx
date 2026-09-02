@@ -13,7 +13,7 @@ export function WhatsAppCheckoutButton({ href, children, className }: WhatsAppCh
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "group relative inline-flex flex-1 items-center justify-center gap-3 rounded-2xl border-b-4 border-[#128C7E] bg-[#25D366] px-6 py-4 text-white shadow-[0_10px_20px_-5px_rgba(37,211,102,0.4)] transition-all duration-300 hover:bg-[#20bd5a] hover:shadow-[0_15px_25px_-5px_rgba(37,211,102,0.5)] active:scale-[0.98]",
+        "group relative inline-flex min-h-14 flex-1 items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl border-b-4 border-[#128C7E] bg-[#25D366] px-5 py-3 text-white shadow-[0_10px_20px_-5px_rgba(37,211,102,0.4)] transition-all duration-300 hover:bg-[#20bd5a] hover:shadow-[0_15px_25px_-5px_rgba(37,211,102,0.5)] active:scale-[0.98]",
         className,
       )}
     >
