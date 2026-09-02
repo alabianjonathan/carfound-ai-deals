@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
+import { Minus, Plus, Trash2 } from "lucide-react";
 import { pageMeta } from "@/lib/seo";
 import { effectivePrice, formatNaira } from "@/lib/format";
 import { useCart } from "@/lib/session";
