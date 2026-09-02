@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { Check, ExternalLink, ShoppingBag, Sparkles, Zap } from "lucide-react";
+import { Check, ExternalLink, ShieldAlert, ShoppingBag, Sparkles, Zap } from "lucide-react";
 import { getProduct } from "@/lib/catalog.functions";
 import { breadcrumbLd, jsonLd, pageMeta, productLd } from "@/lib/seo";
 import { effectivePrice, formatNaira, stockLabel, vehicleLabel } from "@/lib/format";
@@ -17,8 +17,17 @@ import { cn } from "@/lib/utils";
 
 const productQuery = (slug: string) => queryOptions({ queryKey: ["product", slug], queryFn: () => getProduct({ data: { slug } }), staleTime: 60_000 });
 
+/** Old slugs that were replaced — permanently redirect so links/rankings carry over. */
+const SLUG_REDIRECTS: Record<string, string> = {
+  "scissor-jack-3-ton-heavy-duty-steel-lifting-jack": "big-red-10-ton-hydraulic-jack",
+};
+
+const SAFETY_CATEGORIES = new Set(["emergency-kits", "safety-accessories"]);
+
 export const Route = createFileRoute("/product/$slug")({
   loader: async ({ context, params }) => {
+    const target = SLUG_REDIRECTS[params.slug];
+    if (target) throw redirect({ to: "/product/$slug", params: { slug: target }, statusCode: 301 });
     const data = await context.queryClient.ensureQueryData(productQuery(params.slug));
     if (!data) throw notFound();
     return { product: data.product };
@@ -136,6 +145,18 @@ function ProductPage() {
           </div>
 
           {p.description && <p className="mt-6 text-[15px] leading-relaxed text-foreground/85">{p.description}</p>}
+
+          {p.category_slug && SAFETY_CATEGORIES.has(p.category_slug) && (
+            <div className="mt-5 flex gap-3 rounded-xl border border-primary/25 bg-primary-soft/60 p-4 text-sm">
+              <ShieldAlert className="mt-0.5 size-5 shrink-0 text-primary" />
+              <p>
+                <b>Note:</b> emergency kits and safety accessories are a must for every car owner and are generally recommended by the FRSC.{" "}
+                <Link to="/collections/$slug" params={{ slug: "frsc-must-have-car-accessories" }} className="font-semibold text-primary hover:underline">
+                  See the full FRSC must-have list →
+                </Link>
+              </p>
+            </div>
+          )}
 
           {p.features.length > 0 && (
             <ul className="mt-5 grid gap-2 sm:grid-cols-2">

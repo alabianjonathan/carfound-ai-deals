@@ -24,6 +24,9 @@ export const Route = createFileRoute("/sitemap.xml")({
           { loc: "/new-car", priority: "0.7", changefreq: "monthly" },
         ];
         for (const c of cat.categories) urls.push({ loc: `/category/${c.slug}`, priority: "0.8", changefreq: "weekly" });
+        const { COLLECTIONS } = await import("@/lib/collections");
+        urls.push({ loc: "/collections", priority: "0.8", changefreq: "weekly" });
+        for (const c of COLLECTIONS) urls.push({ loc: `/collections/${c.slug}`, priority: "0.9", changefreq: "weekly" });
         for (const m of cat.models) {
           const make = cat.makes.find((x) => x.id === m.make_id);
           if (!make) continue;

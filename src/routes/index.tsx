@@ -5,6 +5,7 @@ import { getHomeData } from "@/lib/catalog.functions";
 import { pageMeta, jsonLd, SITE_NAME } from "@/lib/seo";
 import { AiPromptBox } from "@/components/site/AiPromptBox";
 import { QuickOptions } from "@/components/site/QuickOptions";
+import { CollectionLinks } from "@/components/site/CollectionLinks";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
 import { SectionHeading } from "@/components/site/Shared";
 import { useVehicle } from "@/lib/session";
@@ -157,6 +158,21 @@ function HomePage() {
             <Link to="/new-car">I Just Bought a Car <ArrowRight className="size-4" /></Link>
           </Button>
         </div>
+      </section>
+
+      {/* Curated recommendation collections */}
+      <section className="container-page pb-16">
+        <SectionHeading
+          eyebrow="Car accessories recommendations"
+          title="Curated lists for how you drive"
+          description="FRSC must-haves, budget picks, brand and body-type guides — all built from real products and prices."
+          action={
+            <Button asChild variant="outline">
+              <Link to="/collections">All lists <ArrowRight className="size-4" /></Link>
+            </Button>
+          }
+        />
+        <CollectionLinks />
       </section>
     </div>
   );
