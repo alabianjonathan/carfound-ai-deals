@@ -67,17 +67,6 @@ function HomePage() {
                   </Link>
                 </div>
               )}
-              <VehicleSelector
-                initial={{ makes: data.makes, models: data.models }}
-                onSelect={(v) =>
-                  navigate({ to: "/$vehicleSlug", params: { vehicleSlug: `${v.makeSlug}-${v.modelSlug}-accessories` }, search: v.year ? { year: v.year } : {} })
-                }
-              />
-              <div className="my-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                <span className="h-px flex-1 bg-border" />
-                or ask the AI shopper
-                <span className="h-px flex-1 bg-border" />
-              </div>
               <AiPromptBox />
             </div>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
