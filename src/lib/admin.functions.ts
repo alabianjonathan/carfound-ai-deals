@@ -176,6 +176,13 @@ const compatSchema = z.object({
   note: z.string().max(200).nullable(),
 });
 
+const imageRef = z
+  .string()
+  .trim()
+  .min(1)
+  .max(1000)
+  .refine((v) => /^(https?:\/\/|data:image\/|\/)/i.test(v), { message: "Must be an http(s) URL, data URL or a path starting with /" });
+
 export const productInputSchema = z.object({
   id: z.string().uuid().optional(),
   name: z.string().trim().min(3).max(200),
@@ -183,8 +190,8 @@ export const productInputSchema = z.object({
   description: z.string().max(5000).nullable(),
   price: z.number().min(0).max(100_000_000),
   sale_price: z.number().min(0).max(100_000_000).nullable(),
-  image: z.string().url().max(1000).nullable(),
-  images: z.array(z.string().url().max(1000)).max(12),
+  image: imageRef.nullable(),
+  images: z.array(imageRef).max(12),
   category_id: z.string().uuid().nullable(),
   brand: z.string().trim().max(80).nullable(),
   sku: z.string().trim().max(80).nullable(),
