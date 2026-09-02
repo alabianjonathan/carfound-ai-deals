@@ -49,7 +49,7 @@ export function VehicleChip({ className }: { className?: string }) {
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "inline-flex h-9 items-center gap-2 rounded-full border px-3 text-xs font-semibold transition-colors",
+          "inline-flex h-11 items-center gap-2 rounded-full border px-4 text-xs font-semibold transition-colors sm:h-9 sm:px-3",
           vehicle ? "border-primary/30 bg-primary-soft text-foreground hover:border-primary" : "border-border bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground",
           className,
         )}
@@ -124,17 +124,17 @@ export function Header() {
         </div>
       </div>
       {menu && (
-        <div className="border-t border-border bg-background lg:hidden">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background lg:hidden">
           <div className="container-page flex flex-col gap-1 py-3">
             <div className="flex items-center gap-2 pb-2 md:hidden">
               <VehicleChip />
             </div>
             {NAV.map((n) => (
-              <Link key={n.to} to={n.to} onClick={() => setMenu(false)} className="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-accent">
+              <Link key={n.to} to={n.to} onClick={() => setMenu(false)} className="flex min-h-12 items-center rounded-lg px-3 text-base font-semibold hover:bg-accent">
                 {n.label}
               </Link>
             ))}
-            <Link to="/assistant" onClick={() => setMenu(false)} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-primary hover:bg-accent">
+            <Link to="/assistant" onClick={() => setMenu(false)} className="flex min-h-12 items-center rounded-lg px-3 text-base font-semibold text-primary hover:bg-accent">
               AI shopping assistant
             </Link>
           </div>
