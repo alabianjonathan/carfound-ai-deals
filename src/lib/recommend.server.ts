@@ -1,0 +1,426 @@
+import { effectivePrice } from "./format";
+import { fitVerdict, getCatalog, resolveVehicle, type CatalogSnapshot } from "./catalog.server";
+import type {
+  FitVerdict,
+  Product,
+  RecommendationGroup,
+  RecommendationResult,
+  RecommendedItem,
+  UseCase,
+  VehicleSelection,
+} from "./types";
+
+export type Goal =
+  | "interior"
+  | "safety"
+  | "comfort"
+  | "cleaning"
+  | "technology"
+  | "new-car"
+  | "premium"
+  | "budget";
+
+export interface RecommendInput {
+  vehicle: VehicleSelection | null;
+  budget: number | null;
+  useCase: UseCase | null;
+  goals: Goal[];
+  prompt?: string | null | undefined;
+  limit?: number | undefined;
+  /** For "new car" starter pack: force essentials-first ordering */
+  starterPack?: boolean | undefined;
+}
+
+const USE_CASE_WEIGHTS: Record<UseCase, Record<string, number>> = {
+  personal: { "must-have": 1.0, interior: 0.7, comfort: 0.6, technology: 0.4, style: 0.3 },
+  family: { family: 1.0, safety: 0.9, cleaning: 0.6, comfort: 0.6, "must-have": 0.6 },
+  "ride-hailing": { "ride-hailing": 1.0, cleaning: 0.6, comfort: 0.6, technology: 0.5, "must-have": 0.5 },
+  business: { business: 1.0, safety: 0.7, style: 0.5, "must-have": 0.5, interior: 0.3 },
+  "new-car": { "new-car": 1.0, "must-have": 0.9, safety: 0.7, interior: 0.6, cleaning: 0.3 },
+  "long-distance": { "long-distance": 1.0, safety: 0.9, comfort: 0.6, technology: 0.5, "must-have": 0.4 },
+  luxury: { luxury: 1.0, style: 0.8, interior: 0.7, comfort: 0.3 },
+  safety: { safety: 1.2, "must-have": 0.6, "long-distance": 0.3 },
+};
+
+const GOAL_WEIGHTS: Record<Goal, Record<string, number>> = {
+  interior: { interior: 1.2, style: 0.4, comfort: 0.3 },
+  safety: { safety: 1.3, "must-have": 0.4 },
+  comfort: { comfort: 1.2, interior: 0.3 },
+  cleaning: { cleaning: 1.3 },
+  technology: { technology: 1.3 },
+  "new-car": { "new-car": 1.2, "must-have": 0.8, safety: 0.5 },
+  premium: { luxury: 1.2, style: 0.8, interior: 0.4 },
+  budget: { budget: 1.0, "must-have": 0.8, safety: 0.4 },
+};
+
+const GROUP_BY_CATEGORY: Record<string, RecommendationGroup> = {
+  "seat-covers": "Interior",
+  "car-mats": "Interior",
+  "steering-covers": "Interior",
+  "interior-accessories": "Interior",
+  "car-organizers": "Interior",
+  "safety-accessories": "Safety",
+  "emergency-kits": "Safety",
+  "comfort-accessories": "Comfort",
+  "air-fresheners": "Comfort",
+  "car-electronics": "Technology",
+  "phone-holders": "Technology",
+  "cleaning-products": "Cleaning",
+  "car-care": "Cleaning",
+  "exterior-accessories": "Style",
+};
+
+export const GROUP_ORDER: RecommendationGroup[] = [
+  "Must Have",
+  "Safety",
+  "Interior",
+  "Comfort",
+  "Technology",
+  "Cleaning",
+  "Style",
+];
+
+/** Only one of each of these "single-purchase" categories should appear in a bundle. */
+const SINGLE_CATEGORIES = new Set([
+  "seat-covers",
+  "car-mats",
+  "steering-covers",
+  "air-fresheners",
+  "phone-holders",
+  "car-organizers",
+  "comfort-accessories",
+  "exterior-accessories",
+]);
+
+export function groupFor(p: Product): RecommendationGroup {
+  const mh = p.tags.find((t) => t.slug === "must-have");
+  if (mh && mh.priority <= 20) return "Must Have";
+  return GROUP_BY_CATEGORY[p.category_slug ?? ""] ?? "Interior";
+}
+
+interface Scored {
+  product: Product;
+  score: number;
+  fit: FitVerdict;
+}
+
+export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scored[] {
+  const weights: Record<string, number> = { "must-have": 0.5 };
+  if (input.useCase) for (const [k, v] of Object.entries(USE_CASE_WEIGHTS[input.useCase])) weights[k] = (weights[k] ?? 0) + v;
+  for (const g of input.goals) for (const [k, v] of Object.entries(GOAL_WEIGHTS[g])) weights[k] = (weights[k] ?? 0) + v;
+  if (input.starterPack) {
+    weights["new-car"] = (weights["new-car"] ?? 0) + 1.2;
+    weights["must-have"] = (weights["must-have"] ?? 0) + 1.0;
+    weights["safety"] = (weights["safety"] ?? 0) + 0.6;
+  }
+  const v = input.vehicle ? { makeId: input.vehicle.makeId, modelId: input.vehicle.modelId, year: input.vehicle.year } : null;
+
+  const out: Scored[] = [];
+  for (const p of cat.products) {
+    const fit = fitVerdict(p, v);
+    if (fit === "not_compatible") continue;
+    if (p.stock_status === "out_of_stock") continue;
+    let score = 0;
+    for (const t of p.tags) {
+      const w = weights[t.slug];
+      if (!w) continue;
+      score += w * ((110 - t.priority) / 100);
+    }
+    if (score <= 0) continue;
+    if (fit === "fits") score += 0.8;
+    if (input.budget != null) {
+      const price = effectivePrice(p);
+      if (price > input.budget) continue;
+      // mild preference for items that leave room for others
+      if (price > input.budget * 0.6) score -= 0.3;
+    }
+    if (input.goals.includes("budget") && effectivePrice(p) <= 30000) score += 0.4;
+    out.push({ product: p, score, fit });
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+
+/**
+ * Greedy budget bundle: highest-scoring item per category first (so the bundle is
+ * balanced), then fill remaining budget with next-best items. Never exceeds budget.
+ */
+export function buildBundle(scored: Scored[], budget: number | null, limit: number): Scored[] {
+  const picked: Scored[] = [];
+  const usedCategories = new Map<string, number>();
+  const usedNames = new Set<string>();
+  let spent = 0;
+
+  const canAdd = (s: Scored, pass: number) => {
+    const price = effectivePrice(s.product);
+    if (budget != null && spent + price > budget) return false;
+    const cat = s.product.category_slug ?? "other";
+    const count = usedCategories.get(cat) ?? 0;
+    if (pass === 1 && count >= 1) return false;
+    if (SINGLE_CATEGORIES.has(cat) && count >= 1) return false;
+    if (count >= 2) return false;
+    // avoid colour variants of the same product
+    const base = s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase();
+    if (usedNames.has(base)) return false;
+    return true;
+  };
+  const add = (s: Scored) => {
+    picked.push(s);
+    spent += effectivePrice(s.product);
+    const cat = s.product.category_slug ?? "other";
+    usedCategories.set(cat, (usedCategories.get(cat) ?? 0) + 1);
+    usedNames.add(s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase());
+  };
+
+  for (const pass of [1, 2]) {
+    for (const s of scored) {
+      if (picked.length >= limit) break;
+      if (picked.includes(s)) continue;
+      if (canAdd(s, pass)) add(s);
+    }
+  }
+  return picked;
+}
+
+function templateReason(p: Product, input: RecommendInput, fit: FitVerdict): string {
+  const bits: string[] = [];
+  const vehicle = input.vehicle;
+  if (fit === "fits" && vehicle) {
+    bits.push(`Made to fit the ${vehicle.makeName} ${vehicle.modelName}`);
+  } else if (p.fitment_type === "universal") {
+    bits.push("Universal fit — works with virtually any car");
+  }
+  const slugs = new Set(p.tags.map((t) => t.slug));
+  const uc = input.useCase;
+  if (uc === "ride-hailing" && slugs.has("ride-hailing")) bits.push("popular with Uber/Bolt drivers for durability and passenger comfort");
+  else if (uc === "family" && slugs.has("family")) bits.push("a practical pick for family cars");
+  else if (uc === "long-distance" && slugs.has("long-distance")) bits.push("worth having before any long trip");
+  else if (uc === "luxury" && slugs.has("luxury")) bits.push("gives the cabin a premium finish");
+  else if ((uc === "safety" || input.goals.includes("safety")) && slugs.has("safety")) bits.push("an important safety item for Nigerian roads");
+  else if ((uc === "new-car" || input.starterPack) && slugs.has("new-car")) bits.push("a new-car essential most owners buy first");
+  else if (slugs.has("must-have")) bits.push("one of the most useful everyday accessories");
+  else if (p.category_name) bits.push(`a solid ${p.category_name.toLowerCase()} pick`);
+  if (p.sale_price != null && p.sale_price < p.price) bits.push("currently on sale");
+  const s = bits.join(", ");
+  return s.charAt(0).toUpperCase() + s.slice(1) + ".";
+}
+
+export async function recommend(input: RecommendInput): Promise<RecommendationResult> {
+  const cat = await getCatalog();
+  const scored = scoreProducts(cat, input);
+  const limit = input.limit ?? (input.budget != null ? 8 : 9);
+  const picked = buildBundle(scored, input.budget, limit);
+
+  let items: RecommendedItem[] = picked.map((s) => ({
+    product: s.product,
+    fit: s.fit,
+    reason: templateReason(s.product, input, s.fit),
+    group: groupFor(s.product),
+  }));
+
+  let intro = "";
+  if (items.length > 0) {
+    try {
+      const ai = await aiExplain(items, input);
+      if (ai) {
+        intro = ai.intro;
+        items = items.map((it) => ({ ...it, reason: ai.reasons[it.product.id] ?? it.reason }));
+      }
+    } catch (e) {
+      console.error("AI explain failed, using template reasons", e);
+    }
+  }
+  if (!intro) intro = defaultIntro(items, input);
+
+  const total = items.reduce((s, it) => s + effectivePrice(it.product), 0);
+  const groups = GROUP_ORDER.map((name) => ({ name, items: items.filter((i) => i.group === name) })).filter(
+    (g) => g.items.length > 0,
+  );
+  return {
+    intro,
+    items,
+    groups,
+    total,
+    budget: input.budget,
+    remaining: input.budget != null ? input.budget - total : null,
+    vehicle: input.vehicle,
+    useCase: input.useCase,
+    noMatch: items.length === 0,
+  };
+}
+
+function defaultIntro(items: RecommendedItem[], input: RecommendInput): string {
+  if (items.length === 0) {
+    return "We couldn't find products in our catalogue that match this request yet. Try widening your budget or changing the goal — we only recommend items we actually stock.";
+  }
+  const v = input.vehicle ? `your ${[input.vehicle.year, input.vehicle.makeName, input.vehicle.modelName].filter(Boolean).join(" ")}` : "your car";
+  const b = input.budget != null ? ` within ₦${input.budget.toLocaleString("en-NG")}` : "";
+  return `Here are ${items.length} accessories from our catalogue that suit ${v}${b}, prioritised by usefulness and fit.`;
+}
+
+/* ---------------------------- AI layer ---------------------------- */
+
+const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
+
+async function callAI(messages: { role: string; content: string }[], maxTokens = 900): Promise<string | null> {
+  const key = process.env["LOVABLE_API_KEY"];
+  if (!key) return null;
+  const res = await fetch(GATEWAY, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "google/gemini-3.1-flash-lite",
+      messages,
+      temperature: 0.3,
+      max_tokens: maxTokens,
+      response_format: { type: "json_object" },
+    }),
+  });
+  if (!res.ok) {
+    console.error("AI gateway error", res.status, await res.text());
+    return null;
+  }
+  const json = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+  return json.choices?.[0]?.message?.content ?? null;
+}
+
+function parseJson<T>(text: string | null): T | null {
+  if (!text) return null;
+  const m = text.match(/\{[\s\S]*\}/);
+  if (!m) return null;
+  try {
+    return JSON.parse(m[0]) as T;
+  } catch {
+    return null;
+  }
+}
+
+async function aiExplain(
+  items: RecommendedItem[],
+  input: RecommendInput,
+): Promise<{ intro: string; reasons: Record<string, string> } | null> {
+  const vehicle = input.vehicle
+    ? [input.vehicle.year, input.vehicle.makeName, input.vehicle.modelName].filter(Boolean).join(" ")
+    : "unspecified car";
+  const list = items
+    .map(
+      (it, i) =>
+        `${i + 1}. id=${it.product.id} | ${it.product.name} | ₦${effectivePrice(it.product).toLocaleString()} | ${it.product.category_name} | fit=${it.fit}`,
+    )
+    .join("\n");
+  const text = await callAI(
+    [
+      {
+        role: "system",
+        content:
+          "You are the shopping assistant for CarAccessories.ng, a Nigerian car accessories store. You write short, honest, specific reasons. You must ONLY talk about the listed products. Never invent products, prices, stock or compatibility. Never claim a product fits a specific car unless fit=fits; for fit=universal say it is universal fit. Return JSON only: {\"intro\": string (max 2 sentences), \"reasons\": {\"<id>\": string (max 25 words)}}.",
+      },
+      {
+        role: "user",
+        content: `Shopper: ${vehicle}. Budget: ${input.budget != null ? "₦" + input.budget.toLocaleString() : "not set"}. Use case: ${input.useCase ?? "not set"}. Goals: ${input.goals.join(", ") || "none"}. Request: ${input.prompt ?? "none"}.\n\nSelected products:\n${list}\n\nWrite the intro and one reason per product id.`,
+      },
+    ],
+    1200,
+  );
+  const parsed = parseJson<{ intro?: string; reasons?: Record<string, string> }>(text);
+  if (!parsed?.reasons) return null;
+  const allowed = new Set(items.map((i) => i.product.id));
+  const reasons: Record<string, string> = {};
+  for (const [k, v] of Object.entries(parsed.reasons)) if (allowed.has(k) && typeof v === "string") reasons[k] = v.trim();
+  return { intro: (parsed.intro ?? "").trim(), reasons };
+}
+
+export interface ParsedPrompt {
+  vehicle: VehicleSelection | null;
+  budget: number | null;
+  useCase: UseCase | null;
+  goals: Goal[];
+}
+
+/** Turn free text into structured shopping intent. AI first, regex fallback; vehicles must resolve to DB rows. */
+export async function parsePrompt(prompt: string, hinted: { vehicle?: VehicleSelection | null | undefined; budget?: number | null | undefined; useCase?: UseCase | null | undefined; goals?: Goal[] | undefined } = {}): Promise<ParsedPrompt> {
+  const cat = await getCatalog();
+  const fallback = regexParse(prompt, cat);
+  let ai: Partial<{ make: string; model: string; year: number; budget: number; useCase: UseCase; goals: Goal[] }> | null = null;
+  try {
+    const makesList = cat.makes.map((m) => `${m.name}: ${cat.models.filter((x) => x.make_id === m.id).map((x) => x.name).join(", ")}`).join("\n");
+    const text = await callAI(
+      [
+        {
+          role: "system",
+          content: `Extract car-shopping intent from a Nigerian shopper's message. Known vehicles:\n${makesList}\n\nReturn JSON only with keys: make (exact name from list or null), model (exact name from list or null), year (int or null), budget (naira integer or null), useCase (one of personal,family,ride-hailing,business,new-car,long-distance,luxury,safety or null; "Bolt"/"Uber" => ride-hailing; "just bought" => new-car), goals (array from interior,safety,comfort,cleaning,technology,new-car,premium,budget).`,
+        },
+        { role: "user", content: prompt },
+      ],
+      300,
+    );
+    ai = parseJson(text);
+  } catch (e) {
+    console.error("AI parse failed", e);
+  }
+  const makeName = ai?.make ?? null;
+  const modelName = ai?.model ?? null;
+  let vehicle: VehicleSelection | null = null;
+  if (makeName && modelName) {
+    const make = cat.makes.find((m) => m.name.toLowerCase() === makeName.toLowerCase());
+    const model = make && cat.models.find((m) => m.make_id === make.id && m.name.toLowerCase() === modelName.toLowerCase());
+    if (make && model) vehicle = resolveVehicle(cat, { makeId: make.id, modelId: model.id, year: ai?.year ?? fallback.year ?? null });
+  }
+  if (!vehicle) vehicle = fallback.vehicle;
+  const validUse = new Set<UseCase>(["personal", "family", "ride-hailing", "business", "new-car", "long-distance", "luxury", "safety"]);
+  const validGoals = new Set<Goal>(["interior", "safety", "comfort", "cleaning", "technology", "new-car", "premium", "budget"]);
+  const aiGoals = (ai?.goals ?? []).filter((g) => validGoals.has(g));
+  return {
+    vehicle: hinted.vehicle ?? vehicle,
+    budget: hinted.budget ?? (typeof ai?.budget === "number" && ai.budget > 0 ? Math.round(ai.budget) : fallback.budget),
+    useCase: hinted.useCase ?? (ai?.useCase && validUse.has(ai.useCase) ? ai.useCase : fallback.useCase),
+    goals: hinted.goals && hinted.goals.length ? hinted.goals : aiGoals.length ? aiGoals : fallback.goals,
+  };
+}
+
+function regexParse(prompt: string, cat: CatalogSnapshot): ParsedPrompt & { year: number | null } {
+  const p = prompt.toLowerCase();
+  const yearM = p.match(/\b(19[89]\d|20[0-2]\d)\b/);
+  const year = yearM ? Number(yearM[1]) : null;
+  const budgetM = p.match(/(?:₦|n|ngn)?\s?(\d{1,3}(?:,\d{3})+|\d{4,})(\s?k)?/);
+  let budget: number | null = null;
+  if (budgetM) {
+    budget = Number(budgetM[1]!.replace(/,/g, ""));
+    if (budgetM[2]) budget *= 1000;
+    if (year && budget === year) budget = null;
+  }
+  const kM = p.match(/\b(\d{2,3})\s?k\b/);
+  if (!budget && kM) budget = Number(kM[1]) * 1000;
+
+  let vehicle: VehicleSelection | null = null;
+  for (const make of cat.makes) {
+    const makeHit = p.includes(make.name.toLowerCase()) || (make.slug === "mercedes-benz" && /\b(benz|mercedes)\b/.test(p));
+    for (const model of cat.models.filter((m) => m.make_id === make.id)) {
+      const variants = [model.name.toLowerCase(), model.name.toLowerCase().replace(/-/g, " "), model.name.toLowerCase().replace(/(\D)(\d)/, "$1 $2")];
+      if (variants.some((v) => new RegExp(`(?<![a-z0-9])${v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z0-9])`).test(p))) {
+        vehicle = resolveVehicle(cat, { makeId: make.id, modelId: model.id, year });
+        break;
+      }
+    }
+    if (vehicle) break;
+    if (makeHit && !vehicle) {
+      // make only: leave vehicle null (needs a model) but we still keep going
+    }
+  }
+  let useCase: UseCase | null = null;
+  if (/\b(uber|bolt|indrive|ride[- ]?hail)/.test(p)) useCase = "ride-hailing";
+  else if (/just (bought|got)|new car/.test(p)) useCase = "new-car";
+  else if (/\bfamily|kids|children/.test(p)) useCase = "family";
+  else if (/long[- ]?distance|travel|trip|road/.test(p)) useCase = "long-distance";
+  else if (/luxury|premium|classy|vip/.test(p)) useCase = "luxury";
+  else if (/safety|safe/.test(p)) useCase = "safety";
+  else if (/business|company|office/.test(p)) useCase = "business";
+  const goals: Goal[] = [];
+  if (/interior|inside|cabin|seat|mat/.test(p)) goals.push("interior");
+  if (/safety|safe|emergency/.test(p)) goals.push("safety");
+  if (/comfort/.test(p)) goals.push("comfort");
+  if (/clean|wash|detail/.test(p)) goals.push("cleaning");
+  if (/tech|charger|phone|led|light/.test(p)) goals.push("technology");
+  if (/premium|luxury|look|style/.test(p)) goals.push("premium");
+  if (/cheap|budget|affordable/.test(p)) goals.push("budget");
+  return { vehicle, budget, useCase, goals, year };
+}
