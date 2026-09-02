@@ -39,3 +39,22 @@ export function sevenSeaterVisible(p: Pick<Product, "name">, hasVehicle: boolean
 export function isSafetyEssential(p: Pick<Product, "category_slug">): boolean {
   return p.category_slug === "emergency-kits" || p.category_slug === "safety-accessories";
 }
+
+/** Purpose label shown instead of a vague "select your car" badge when no vehicle is chosen. */
+export function purposeBadge(p: Pick<Product, "category_slug">): { label: string; tone: "safety" | "interior" | "exterior" | "tech" | "care" } {
+  switch (p.category_slug) {
+    case "emergency-kits":
+    case "safety-accessories":
+      return { label: "FRSC essential", tone: "safety" };
+    case "exterior-accessories":
+      return { label: "Exterior upgrade", tone: "exterior" };
+    case "car-electronics":
+    case "phone-holders":
+      return { label: "Tech upgrade", tone: "tech" };
+    case "cleaning-products":
+    case "car-care":
+      return { label: "Car care", tone: "care" };
+    default:
+      return { label: "Interior upgrade", tone: "interior" };
+  }
+}
