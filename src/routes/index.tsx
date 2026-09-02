@@ -84,6 +84,25 @@ function HomePage() {
         <QuickOptions />
       </section>
 
+      {/* Essentials */}
+      <section className="container-page py-14">
+        <SectionHeading
+          eyebrow="Essentials"
+          title="Every car owner's must-haves"
+          description="The accessories our assistant recommends most often — real products, real prices."
+          action={
+            <Button asChild variant="outline">
+              <Link to="/shop">Browse all <ArrowRight className="size-4" /></Link>
+            </Button>
+          }
+        />
+        <ProductGrid className="md:grid-cols-5 lg:grid-cols-5">
+          {data.featured.map((p, i) => (
+            <ProductCard key={p.id} product={p} priority={i < 5} />
+          ))}
+        </ProductGrid>
+      </section>
+
       {/* Popular vehicles */}
       <section className="border-y border-border bg-secondary/40">
         <div className="container-page py-14">
@@ -112,25 +131,6 @@ function HomePage() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* Essentials */}
-      <section className="container-page py-14">
-        <SectionHeading
-          eyebrow="Essentials"
-          title="Every car owner's must-haves"
-          description="The accessories our assistant recommends most often — real products, real prices."
-          action={
-            <Button asChild variant="outline">
-              <Link to="/shop">Browse all <ArrowRight className="size-4" /></Link>
-            </Button>
-          }
-        />
-        <ProductGrid>
-          {data.featured.map((p, i) => (
-            <ProductCard key={p.id} product={p} priority={i < 4} />
-          ))}
-        </ProductGrid>
       </section>
 
       {/* Categories */}
