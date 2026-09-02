@@ -61,7 +61,7 @@ function Categories() {
           <div>
             <Label htmlFor="cslug">Slug</Label>
             <Input id="cslug" value={form.slug ?? ""} onChange={(e) => setForm({ ...form, slug: e.target.value })} className="mt-1" placeholder="auto from name" />
-            <p className="mt-1 text-xs text-muted-foreground">URL: /category/{form.slug || "…"}</p>
+            <p className="mt-1 text-xs text-muted-foreground">URL: /{form.slug || "…"}</p>
           </div>
           <div>
             <Label htmlFor="cdesc">Description</Label>

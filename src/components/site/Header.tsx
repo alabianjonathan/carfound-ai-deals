@@ -31,7 +31,7 @@ export function VehicleDialog({ open, onOpenChange }: { open: boolean; onOpenCha
           submitLabel="Save my car"
           onSelect={(v) => {
             onOpenChange(false);
-            void navigate({ to: "/$vehicleSlug", params: { vehicleSlug: `${v.makeSlug}-${v.modelSlug}-accessories` }, search: v.year ? { year: v.year } : {} });
+            void navigate({ to: "/$slug", params: { slug: `${v.makeSlug}-${v.modelSlug}-accessories` }, search: v.year ? { year: v.year } : {} });
           }}
         />
       </DialogContent>

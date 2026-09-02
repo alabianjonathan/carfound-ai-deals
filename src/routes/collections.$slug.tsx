@@ -115,7 +115,7 @@ function CollectionPage() {
           </dl>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {categoryCounts.map((c) => (
-              <Link key={c.category.id} to="/category/$slug" params={{ slug: c.category.slug }} className="rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold hover:bg-primary-soft hover:text-primary">
+              <Link key={c.category.id} to="/$slug" params={{ slug: c.category.slug }} className="rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold hover:bg-primary-soft hover:text-primary">
                 {c.category.name} · {c.count}
               </Link>
             ))}

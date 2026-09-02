@@ -51,7 +51,7 @@ export const Route = createFileRoute("/product/$slug")({
           breadcrumbLd([
             { name: "Home", path: "/" },
             { name: "Shop", path: "/shop" },
-            ...(p.category_slug && p.category_name ? [{ name: p.category_name, path: `/category/${p.category_slug}` }] : []),
+            ...(p.category_slug && p.category_name ? [{ name: p.category_name, path: `/${p.category_slug}` }] : []),
             { name: p.name, path },
           ]),
         ),
@@ -80,7 +80,7 @@ function ProductPage() {
 
   return (
     <div className="container-page py-8">
-      <Breadcrumbs items={[{ name: "Shop", to: "/shop" }, ...(p.category_name ? [{ name: p.category_name, to: `/category/${p.category_slug}` }] : []), { name: p.name }]} />
+      <Breadcrumbs items={[{ name: "Shop", to: "/shop" }, ...(p.category_name ? [{ name: p.category_name, to: `/${p.category_slug}` }] : []), { name: p.name }]} />
       <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
         {/* Gallery */}
         <div>
@@ -102,7 +102,7 @@ function ProductPage() {
         <div>
           <div className="mb-2 flex flex-wrap items-center gap-2">
             {p.category_slug && (
-              <Link to="/category/$slug" params={{ slug: p.category_slug }} className="text-xs font-bold uppercase tracking-wider text-primary hover:underline">
+              <Link to="/$slug" params={{ slug: p.category_slug }} className="text-xs font-bold uppercase tracking-wider text-primary hover:underline">
                 {p.category_name}
               </Link>
             )}

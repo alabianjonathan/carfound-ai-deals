@@ -10,7 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as VehicleSlugRouteImport } from './routes/$vehicleSlug'
+import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AssistantRouteImport } from './routes/assistant'
@@ -52,9 +52,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VehicleSlugRoute = VehicleSlugRouteImport.update({
-  id: '/$vehicleSlug',
-  path: '/$vehicleSlug',
+const SlugRoute = SlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -244,7 +244,7 @@ const AuthenticatedAdminProductsNewRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/$vehicleSlug': typeof VehicleSlugRoute
+  '/$slug': typeof SlugRoute
   '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
@@ -282,7 +282,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/$vehicleSlug': typeof VehicleSlugRoute
+  '/$slug': typeof SlugRoute
   '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
@@ -321,7 +321,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/$vehicleSlug': typeof VehicleSlugRoute
+  '/$slug': typeof SlugRoute
   '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
@@ -361,7 +361,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/$vehicleSlug'
+    | '/$slug'
     | '/about'
     | '/assistant'
     | '/auth'
@@ -399,7 +399,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/$vehicleSlug'
+    | '/$slug'
     | '/about'
     | '/assistant'
     | '/auth'
@@ -437,7 +437,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
-    | '/$vehicleSlug'
+    | '/$slug'
     | '/about'
     | '/assistant'
     | '/auth'
@@ -477,7 +477,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  VehicleSlugRoute: typeof VehicleSlugRoute
+  SlugRoute: typeof SlugRoute
   AboutRoute: typeof AboutRoute
   AssistantRoute: typeof AssistantRoute
   AuthRoute: typeof AuthRoute
@@ -511,11 +511,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$vehicleSlug': {
-      id: '/$vehicleSlug'
-      path: '/$vehicleSlug'
-      fullPath: '/$vehicleSlug'
-      preLoaderRoute: typeof VehicleSlugRouteImport
+    '/$slug': {
+      id: '/$slug'
+      path: '/$slug'
+      fullPath: '/$slug'
+      preLoaderRoute: typeof SlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -814,7 +814,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  VehicleSlugRoute: VehicleSlugRoute,
+  SlugRoute: SlugRoute,
   AboutRoute: AboutRoute,
   AssistantRoute: AssistantRoute,
   AuthRoute: AuthRoute,

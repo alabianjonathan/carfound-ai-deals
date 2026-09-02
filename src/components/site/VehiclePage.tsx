@@ -135,7 +135,7 @@ export function VehiclePageView({ data }: { data: VehiclePageData; path: string 
         />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {categoryCounts.map(({ category, count }) => (
-            <Link key={category.id} to="/category/$slug" params={{ slug: category.slug }} className="surface-card surface-card-hover flex items-center justify-between p-4">
+            <Link key={category.id} to="/$slug" params={{ slug: category.slug }} className="surface-card surface-card-hover flex items-center justify-between p-4">
               <span className="text-sm font-bold">{category.name}</span>
               <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-bold text-muted-foreground">{count}</span>
             </Link>
@@ -160,7 +160,7 @@ export function VehiclePageView({ data }: { data: VehiclePageData; path: string 
           <ul className="mt-4 space-y-2">
             {relatedModels.map((m) => (
               <li key={m.id}>
-                <Link to="/$vehicleSlug" params={{ vehicleSlug: `${m.makeSlug}-${m.slug}-accessories` }} className="flex items-center justify-between rounded-xl border border-border px-4 py-3 text-sm font-semibold hover:border-primary hover:text-primary">
+                <Link to="/$slug" params={{ slug: `${m.makeSlug}-${m.slug}-accessories` }} className="flex items-center justify-between rounded-xl border border-border px-4 py-3 text-sm font-semibold hover:border-primary hover:text-primary">
                   {m.makeName} {m.name} accessories <ArrowRight className="size-4" />
                 </Link>
               </li>

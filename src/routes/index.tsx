@@ -81,7 +81,7 @@ function HomePage() {
                   <span>
                     Shopping for: <b>{vehicleLabel(vehicle)}</b>
                   </span>
-                  <Link to="/$vehicleSlug" params={{ vehicleSlug: `${vehicle.makeSlug}-${vehicle.modelSlug}-accessories` }} search={vehicle.year ? { year: vehicle.year } : {}} className="font-semibold text-primary hover:underline">
+                  <Link to="/$slug" params={{ slug: `${vehicle.makeSlug}-${vehicle.modelSlug}-accessories` }} search={vehicle.year ? { year: vehicle.year } : {}} className="font-semibold text-primary hover:underline">
                     See what fits →
                   </Link>
                 </div>
@@ -131,7 +131,7 @@ function HomePage() {
             description="The leather seat covers Nigerian drivers look at most — universal fit for sedans and SUVs."
             action={
               <Button asChild variant="outline">
-                <Link to="/category/$slug" params={{ slug: "seat-covers" }}>All seat covers <ArrowRight className="size-4" /></Link>
+                <Link to="/$slug" params={{ slug: "seat-covers" }}>All seat covers <ArrowRight className="size-4" /></Link>
               </Button>
             }
           />
@@ -181,8 +181,8 @@ function HomePage() {
             {data.featuredModels.slice(0, 12).map((m) => (
               <Link
                 key={m.id}
-                to="/$vehicleSlug"
-                params={{ vehicleSlug: `${m.makeSlug}-${m.slug}-accessories` }}
+                to="/$slug"
+                params={{ slug: `${m.makeSlug}-${m.slug}-accessories` }}
                 className="surface-card surface-card-hover flex flex-col gap-1 p-4"
               >
                 <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{m.makeName}</span>
@@ -199,7 +199,7 @@ function HomePage() {
         <SectionHeading eyebrow="Categories" title="Browse by category" />
         <div className="flex flex-wrap gap-2">
           {data.categories.map((c) => (
-            <Link key={c.id} to="/category/$slug" params={{ slug: c.slug }} className="rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold transition-colors hover:border-primary hover:text-primary">
+            <Link key={c.id} to="/$slug" params={{ slug: c.slug }} className="rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold transition-colors hover:border-primary hover:text-primary">
               {c.name}
             </Link>
           ))}
