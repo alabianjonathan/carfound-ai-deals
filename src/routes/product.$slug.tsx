@@ -11,7 +11,6 @@ import type { Product } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { FitBadge } from "@/components/site/FitBadge";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
-import { VehicleSelector } from "@/components/site/VehicleSelector";
 import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Shared";
 import { cn } from "@/lib/utils";
 
@@ -169,7 +168,6 @@ function ProductPage() {
           )}
 
           {/* Fit checker */}
-          <FitChecker product={p} />
 
           {/* Fitment data */}
           <div className="mt-6 rounded-xl border border-border p-4">
@@ -219,38 +217,6 @@ function ProductPage() {
           </ProductGrid>
         </section>
       )}
-    </div>
-  );
-}
-
-function FitChecker({ product }: { product: Product }) {
-  const { vehicle } = useVehicle();
-  const [checked, setChecked] = useState<{ label: string; fit: ReturnType<typeof clientFit> } | null>(null);
-  const [open, setOpen] = useState(!vehicle);
-  return (
-    <div className="mt-6 rounded-xl border border-border bg-secondary/40 p-4">
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="text-sm font-bold">Will this fit my car?</h3>
-        <button type="button" className="text-xs font-semibold text-primary hover:underline" onClick={() => setOpen((o) => !o)}>
-          {open ? "Hide" : vehicle ? "Check another car" : "Check"}
-        </button>
-      </div>
-      {open && (
-        <div className="mt-3">
-          <VehicleSelector
-            layout="stack"
-            submitLabel="Check fit"
-            onSelect={(v) => setChecked({ label: vehicleLabel(v), fit: clientFit(product, { makeId: v.makeId, modelId: v.modelId, year: v.year }) })}
-          />
-        </div>
-      )}
-      {checked && (
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-          <FitBadge fit={checked.fit} size="md" longLabel />
-          <span className="text-muted-foreground">{checked.label}</span>
-        </div>
-      )}
-      {checked?.fit === "not_compatible" && <p className="mt-2 text-xs text-muted-foreground">Our fitment data doesn't list this vehicle for this product. Try a universal alternative instead.</p>}
     </div>
   );
 }
