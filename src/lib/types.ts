@@ -35,8 +35,8 @@ export interface Compatibility {
   year_start: number | null;
   year_end: number | null;
   note: string | null;
-  make_name?: string;
-  model_name?: string;
+  make_name?: string | undefined;
+  model_name?: string | undefined;
 }
 
 export interface Product {
