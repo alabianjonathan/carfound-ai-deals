@@ -59,7 +59,7 @@ export function Breadcrumbs({ items }: { items: { name: string; to?: string }[] 
     <nav aria-label="Breadcrumb" className="mb-4 flex flex-nowrap items-center gap-1 overflow-x-auto whitespace-nowrap pb-1 text-xs text-muted-foreground [scrollbar-width:none] sm:flex-wrap sm:whitespace-normal">
       <Link to="/" className="hover:text-foreground">Home</Link>
       {items.map((it, i) => (
-        <span key={i} className="flex items-center gap-1">
+        <span key={i} className="flex shrink-0 items-center gap-1">
           <ChevronRight className="size-3" />
           {it.to ? (
             <a href={it.to} className="hover:text-foreground">{it.name}</a>
