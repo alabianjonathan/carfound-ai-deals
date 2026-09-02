@@ -17,7 +17,11 @@ export function ProductCard({ product, fit, reason, className, priority }: { pro
           <img
             src={product.image}
             alt={product.name}
+            width={400}
+            height={400}
+            sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw"
             loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
             decoding="async"
             className="size-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]"
           />

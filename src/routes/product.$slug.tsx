@@ -84,13 +84,13 @@ function ProductPage() {
         {/* Gallery */}
         <div>
           <div className="surface-card aspect-square overflow-hidden bg-secondary">
-            {images[img] ? <img src={images[img]} alt={p.name} className="size-full object-cover" fetchPriority="high" /> : <div className="flex size-full items-center justify-center text-sm text-muted-foreground">No image available</div>}
+            {images[img] ? <img src={images[img]} alt={p.name} width={800} height={800} className="size-full object-cover" fetchPriority="high" decoding="async" /> : <div className="flex size-full items-center justify-center text-sm text-muted-foreground">No image available</div>}
           </div>
           {images.length > 1 && (
             <div className="mt-3 flex gap-2">
               {images.map((src, i) => (
                 <button key={src} type="button" aria-label={`View image ${i + 1} of ${p.name}`} aria-pressed={i === img} onClick={() => setImg(i)} className={cn("size-16 overflow-hidden rounded-lg border-2", i === img ? "border-primary" : "border-transparent")}>
-                  <img src={src} alt="" className="size-full object-cover" loading="lazy" />
+                  <img src={src} alt="" width={96} height={96} className="size-full object-cover" loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>
