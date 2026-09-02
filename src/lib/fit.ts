@@ -34,3 +34,8 @@ export function sevenSeaterVisible(p: Pick<Product, "name">, hasVehicle: boolean
   if (!isSevenSeaterOnly(p)) return true;
   return hasVehicle || mentionsSevenSeater(query);
 }
+
+/** Emergency / safety gear is legally recommended (FRSC) for every car — it is never just "universal". */
+export function isSafetyEssential(p: Pick<Product, "category_slug">): boolean {
+  return p.category_slug === "emergency-kits" || p.category_slug === "safety-accessories";
+}
