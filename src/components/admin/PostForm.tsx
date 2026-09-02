@@ -68,7 +68,10 @@ export function PostForm({ initial, onSaved }: { initial: PostInput; onSaved: (r
 
   const onFile = async (f: File | undefined) => {
     if (!f) return;
-    if (f.size > 5 * 1024 * 1024) return toast.error("Image is over 5MB");
+    if (f.size > 5 * 1024 * 1024) {
+      toast.error("Image is over 5MB");
+      return;
+    }
     setUploading(true);
     try {
       const base64 = await fileToBase64(f);
