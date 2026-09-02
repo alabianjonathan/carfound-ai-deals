@@ -78,6 +78,9 @@ export function Footer() {
             </li>
             <li>
               <Link to="/cart" className="text-foreground/80 hover:text-primary">Cart</Link>
+              </li>
+              <li>
+                <Link to="/admin" className="text-foreground/60 hover:text-primary">Admin</Link>
             </li>
           </ul>
         </div>

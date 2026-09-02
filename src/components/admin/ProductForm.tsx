@@ -107,8 +107,14 @@ export function ProductForm({ initial, onSaved }: { initial: ProductInput; onSav
       className="grid gap-6 lg:grid-cols-[1fr_320px]"
       onSubmit={(e) => {
         e.preventDefault();
-        if (!p.name.trim()) return toast.error("Name is required");
-        if (!(p.price > 0)) return toast.error("Price must be greater than 0");
+        if (!p.name.trim()) {
+          toast.error("Name is required");
+          return;
+        }
+        if (!(p.price > 0)) {
+          toast.error("Price must be greater than 0");
+          return;
+        }
         save.mutate();
       }}
     >
@@ -211,7 +217,10 @@ export function ProductForm({ initial, onSaved }: { initial: ProductInput; onSav
                 if (e.key !== "Enter") return;
                 e.preventDefault();
                 const v = (e.target as HTMLInputElement).value.trim();
-                if (!/^https?:\/\//.test(v)) return toast.error("Enter a full https:// URL");
+                if (!/^https?:\/\//.test(v)) {
+                  toast.error("Enter a full https:// URL");
+                  return;
+                }
                 setP((prev) => ({ ...prev, images: [...prev.images, v], image: prev.image ?? v }));
                 (e.target as HTMLInputElement).value = "";
               }} />
