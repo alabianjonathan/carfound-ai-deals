@@ -161,8 +161,6 @@ function ProductPage() {
             </ul>
           )}
 
-          {/* Fit checker */}
-
           {/* Fitment data */}
           <div className="mt-6 rounded-xl border border-border p-4">
             <h3 className="text-sm font-bold">Vehicle fitment</h3>
