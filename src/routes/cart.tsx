@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import { effectivePrice, formatNaira } from "@/lib/format";
 import { useCart } from "@/lib/session";
 import { Button } from "@/components/ui/button";
+import { WhatsAppCheckoutButton } from "@/components/site/WhatsAppCheckoutButton";
 import { Breadcrumbs, EmptyState, SectionHeading, Skeleton } from "@/components/site/Shared";
 
 export const Route = createFileRoute("/cart")({
