@@ -66,11 +66,11 @@ export const getCollection = createServerFn({ method: "GET" })
       picked = [...specific, ...universal];
     } else if (spec.kind === "body") {
       const modelIds = new Set(cat.models.filter((m) => spec.bodyTypes.includes(m.body_type)).map((m) => m.id));
+      const bodyKw = spec.bodyTypes.includes("sedan") ? ["five-seater", "5 seater", "universal", "full coverage"] : ["7 seater", "suv", "jeep", "land cruiser", "range rover", "full coverage", "cars and suvs"];
       const specific = cat.products
         .filter((p) => p.fitment_type !== "universal" && p.compatibility.some((c) => c.model_id && modelIds.has(c.model_id)))
-        .sort((a, b) => mustHave(a) - mustHave(b) || effectivePrice(a) - effectivePrice(b))
+        .sort((a, b) => nameHas(a, bodyKw) - nameHas(b, bodyKw) || mustHave(a) - mustHave(b) || effectivePrice(a) - effectivePrice(b))
         .map((p) => ({ ...p, fit: "fits" as FitVerdict }));
-      const bodyKw = spec.bodyTypes.includes("sedan") ? ["five-seater", "5 seater", "universal", "full coverage"] : ["7 seater", "suv", "jeep", "full coverage", "cars and suvs"];
       const universal = cat.products
         .filter((p) => p.fitment_type === "universal" && (mustHave(p) <= 60 || nameHas(p, bodyKw) < 999))
         .sort((a, b) => mustHave(a) - mustHave(b) || nameHas(a, bodyKw) - nameHas(b, bodyKw))
