@@ -1,0 +1,195 @@
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
+import type {
+  Category,
+  Compatibility,
+  FitVerdict,
+  Product,
+  VehicleMake,
+  VehicleModel,
+  VehicleSelection,
+} from "./types";
+
+let _client: SupabaseClient<Database> | undefined;
+
+/** Publishable-key client: respects the public read-only RLS policies. */
+export function publicClient(): SupabaseClient<Database> {
+  if (_client) return _client;
+  const url = process.env["SUPABASE_URL"]!;
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
+  _client = createClient<Database>(url, key, {
+    auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
+    global: {
+      fetch: (input, init) => {
+        const h = new Headers(init?.headers);
+        if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization");
+        h.set("apikey", key);
+        return fetch(input, { ...init, headers: h });
+      },
+    },
+  });
+  return _client;
+}
+
+export interface CatalogSnapshot {
+  categories: Category[];
+  makes: VehicleMake[];
+  models: VehicleModel[];
+  products: Product[];
+  loadedAt: number;
+}
+
+let snapshot: CatalogSnapshot | null = null;
+let inflight: Promise<CatalogSnapshot> | null = null;
+const TTL_MS = 60_000;
+
+export async function getCatalog(): Promise<CatalogSnapshot> {
+  if (snapshot && Date.now() - snapshot.loadedAt < TTL_MS) return snapshot;
+  if (inflight) return inflight;
+  inflight = loadCatalog().finally(() => (inflight = null));
+  return inflight;
+}
+
+async function loadCatalog(): Promise<CatalogSnapshot> {
+  const sb = publicClient();
+  const [cats, makes, models, prods, compat, ptags, tags] = await Promise.all([
+    sb.from("categories").select("id,name,slug,description,icon,sort_order").order("sort_order"),
+    sb.from("vehicle_makes").select("id,name,slug").order("sort_order"),
+    sb
+      .from("vehicle_models")
+      .select("id,make_id,name,slug,body_type,seats,year_start,year_end,is_featured")
+      .order("sort_order"),
+    sb
+      .from("products")
+      .select(
+        "id,name,slug,description,price,sale_price,image,images,category_id,brand,sku,source_url,stock_status,fitment_type,features",
+      )
+      .eq("is_active", true)
+      .order("name"),
+    sb.from("product_vehicle_compatibility").select("product_id,make_id,model_id,year_start,year_end,note"),
+    sb.from("product_recommendation_tags").select("product_id,tag_id,priority"),
+    sb.from("recommendation_tags").select("id,slug"),
+  ]);
+  const firstError = [cats, makes, models, prods, compat, ptags, tags].find((r) => r.error)?.error;
+  if (firstError) throw new Error(`Catalog load failed: ${firstError.message}`);
+
+  const catById = new Map((cats.data ?? []).map((c) => [c.id, c]));
+  const makeById = new Map((makes.data ?? []).map((m) => [m.id, m]));
+  const modelById = new Map((models.data ?? []).map((m) => [m.id, m]));
+  const tagById = new Map((tags.data ?? []).map((t) => [t.id, t.slug]));
+
+  const compatByProduct = new Map<string, Compatibility[]>();
+  for (const c of compat.data ?? []) {
+    const arr = compatByProduct.get(c.product_id) ?? [];
+    arr.push({
+      make_id: c.make_id,
+      model_id: c.model_id,
+      year_start: c.year_start,
+      year_end: c.year_end,
+      note: c.note,
+      make_name: makeById.get(c.make_id)?.name,
+      model_name: c.model_id ? modelById.get(c.model_id)?.name : undefined,
+    });
+    compatByProduct.set(c.product_id, arr);
+  }
+  const tagsByProduct = new Map<string, { slug: string; priority: number }[]>();
+  for (const t of ptags.data ?? []) {
+    const slug = tagById.get(t.tag_id);
+    if (!slug) continue;
+    const arr = tagsByProduct.get(t.product_id) ?? [];
+    arr.push({ slug, priority: t.priority });
+    tagsByProduct.set(t.product_id, arr);
+  }
+
+  const products: Product[] = (prods.data ?? []).map((p) => {
+    const cat = p.category_id ? catById.get(p.category_id) : undefined;
+    return {
+      id: p.id,
+      name: p.name,
+      slug: p.slug,
+      description: p.description,
+      price: Number(p.price),
+      sale_price: p.sale_price == null ? null : Number(p.sale_price),
+      image: p.image,
+      images: Array.isArray(p.images) ? (p.images as string[]) : [],
+      category_id: p.category_id,
+      category_name: cat?.name ?? null,
+      category_slug: cat?.slug ?? null,
+      brand: p.brand,
+      sku: p.sku,
+      source_url: p.source_url,
+      stock_status: p.stock_status as Product["stock_status"],
+      fitment_type: p.fitment_type as Product["fitment_type"],
+      features: p.features ?? [],
+      compatibility: compatByProduct.get(p.id) ?? [],
+      tags: tagsByProduct.get(p.id) ?? [],
+    };
+  });
+
+  snapshot = {
+    categories: cats.data ?? [],
+    makes: makes.data ?? [],
+    models: models.data ?? [],
+    products,
+    loadedAt: Date.now(),
+  };
+  return snapshot;
+}
+
+/** Deterministic fit verdict — only ever derived from stored compatibility rows. */
+export function fitVerdict(
+  product: Product,
+  vehicle: { makeId: string; modelId: string | null; year: number | null } | null,
+): FitVerdict {
+  if (!vehicle) return "unknown";
+  if (product.fitment_type === "universal") return "universal";
+  const rows = product.compatibility;
+  if (rows.length === 0) return "unknown";
+  const makeRows = rows.filter((r) => r.make_id === vehicle.makeId);
+  if (makeRows.length === 0) return "not_compatible";
+  if (product.fitment_type === "make_specific") return "fits";
+  // vehicle_specific
+  if (!vehicle.modelId) {
+    // Same make but model unknown; make-level rows count as fit, model rows need a model.
+    return makeRows.some((r) => r.model_id == null) ? "fits" : "unknown";
+  }
+  const modelRows = makeRows.filter((r) => r.model_id == null || r.model_id === vehicle.modelId);
+  if (modelRows.length === 0) return "not_compatible";
+  if (vehicle.year == null) return "fits";
+  const yearOk = modelRows.some(
+    (r) =>
+      (r.year_start == null || vehicle.year! >= r.year_start) &&
+      (r.year_end == null || vehicle.year! <= r.year_end),
+  );
+  return yearOk ? "fits" : "not_compatible";
+}
+
+export function resolveVehicle(
+  cat: CatalogSnapshot,
+  input: { makeSlug?: string | null; modelSlug?: string | null; makeId?: string | null; modelId?: string | null; year?: number | null },
+): VehicleSelection | null {
+  const make = cat.makes.find((m) => m.id === input.makeId || m.slug === input.makeSlug);
+  if (!make) return null;
+  const model = cat.models.find(
+    (m) => m.make_id === make.id && (m.id === input.modelId || m.slug === input.modelSlug),
+  );
+  if (!model) return null;
+  return {
+    makeId: make.id,
+    makeName: make.name,
+    makeSlug: make.slug,
+    modelId: model.id,
+    modelName: model.name,
+    modelSlug: model.slug,
+    year: input.year ?? null,
+  };
+}
+
+/** Products that fit (or are universal for) a vehicle, sorted: specific fits first. */
+export function productsForVehicle(cat: CatalogSnapshot, vehicle: VehicleSelection) {
+  const v = { makeId: vehicle.makeId, modelId: vehicle.modelId, year: vehicle.year };
+  return cat.products
+    .map((p) => ({ product: p, fit: fitVerdict(p, v) }))
+    .filter((x) => x.fit === "fits" || x.fit === "universal")
+    .sort((a, b) => (a.fit === b.fit ? 0 : a.fit === "fits" ? -1 : 1));
+}
