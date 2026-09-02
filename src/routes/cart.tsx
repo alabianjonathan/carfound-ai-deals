@@ -106,8 +106,18 @@ function CartPage() {
                 <dd className="font-extrabold">{formatNaira(cart.subtotal)}</dd>
               </div>
             </dl>
-            <Button size="xl" className="mt-5 w-full">
-              <ShoppingBag className="size-5" /> Proceed to Checkout
+            <Button asChild size="xl" className="mt-5 w-full">
+              <a
+                href={`https://wa.me/2348167386753?text=${encodeURIComponent(
+                  `Hello CarAccessories.ng, I'd like to order:\n${cart.items
+                    .map((i) => `• ${i.product.name} x${i.quantity} — ${formatNaira(effectivePrice(i.product) * i.quantity)}`)
+                    .join("\n")}\nTotal: ${formatNaira(cart.subtotal)}`,
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <ShoppingBag className="size-5" /> WhatsApp Check out
+              </a>
             </Button>
             <button type="button" onClick={() => clear()} className="mt-3 w-full text-center text-xs text-muted-foreground underline-offset-2 hover:underline">
               Clear cart

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link, notFound, redirect, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Check, ExternalLink, ShieldAlert, ShoppingBag, Sparkles, Zap } from "lucide-react";
 import { getProduct } from "@/lib/catalog.functions";
@@ -67,7 +67,6 @@ export const Route = createFileRoute("/product/$slug")({
 function ProductPage() {
   const { slug } = Route.useParams();
   const { data } = useSuspenseQuery(productQuery(slug));
-  const navigate = useNavigate();
   const { vehicle } = useVehicle();
   const { addOne, adding } = useCart();
   const [img, setImg] = useState(0);
@@ -123,17 +122,14 @@ function ProductPage() {
             <Button size="xl" className="flex-1" disabled={adding || p.stock_status === "out_of_stock"} onClick={() => addOne(p.id)}>
               <ShoppingBag className="size-5" /> Add to Cart
             </Button>
-            <Button
-              size="xl"
-              variant="ink"
-              className="flex-1"
-              disabled={adding || p.stock_status === "out_of_stock"}
-              onClick={() => {
-                addOne(p.id);
-                void navigate({ to: "/cart" });
-              }}
-            >
-              <Zap className="size-5" /> Buy Now
+            <Button asChild size="xl" variant="ink" className="flex-1">
+              <a
+                href={`https://wa.me/2348167386753?text=${encodeURIComponent(`Hello CarAccessories.ng, I'd like to order: ${p.name} (${formatNaira(effectivePrice(p))}).`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Zap className="size-5" /> WhatsApp Check out
+              </a>
             </Button>
           </div>
 
