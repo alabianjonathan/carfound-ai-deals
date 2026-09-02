@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as VehicleSlugRouteImport } from './routes/$vehicleSlug'
 import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BudgetRouteImport } from './routes/budget'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as NewCarRouteImport } from './routes/new-car'
@@ -37,6 +38,11 @@ const VehicleSlugRoute = VehicleSlugRouteImport.update({
 const AssistantRoute = AssistantRouteImport.update({
   id: '/assistant',
   path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BudgetRoute = BudgetRouteImport.update({
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$vehicleSlug': typeof VehicleSlugRoute
   '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
   '/budget': typeof BudgetRoute
   '/cart': typeof CartRoute
   '/new-car': typeof NewCarRoute
@@ -116,6 +123,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$vehicleSlug': typeof VehicleSlugRoute
   '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
   '/budget': typeof BudgetRoute
   '/cart': typeof CartRoute
   '/new-car': typeof NewCarRoute
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$vehicleSlug': typeof VehicleSlugRoute
   '/assistant': typeof AssistantRoute
+  '/auth': typeof AuthRoute
   '/budget': typeof BudgetRoute
   '/cart': typeof CartRoute
   '/new-car': typeof NewCarRoute
@@ -151,6 +160,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$vehicleSlug'
     | '/assistant'
+    | '/auth'
     | '/budget'
     | '/cart'
     | '/new-car'
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$vehicleSlug'
     | '/assistant'
+    | '/auth'
     | '/budget'
     | '/cart'
     | '/new-car'
@@ -183,6 +194,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$vehicleSlug'
     | '/assistant'
+    | '/auth'
     | '/budget'
     | '/cart'
     | '/new-car'
@@ -200,6 +212,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   VehicleSlugRoute: typeof VehicleSlugRoute
   AssistantRoute: typeof AssistantRoute
+  AuthRoute: typeof AuthRoute
   BudgetRoute: typeof BudgetRoute
   CartRoute: typeof CartRoute
   NewCarRoute: typeof NewCarRoute
@@ -234,6 +247,13 @@ declare module '@tanstack/react-router' {
       path: '/assistant'
       fullPath: '/assistant'
       preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/budget': {
@@ -320,6 +340,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   VehicleSlugRoute: VehicleSlugRoute,
   AssistantRoute: AssistantRoute,
+  AuthRoute: AuthRoute,
   BudgetRoute: BudgetRoute,
   CartRoute: CartRoute,
   NewCarRoute: NewCarRoute,
