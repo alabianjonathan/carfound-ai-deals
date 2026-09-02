@@ -401,7 +401,9 @@ export async function recommend(input: RecommendInput): Promise<RecommendationRe
   }
   const limit = input.limit ?? (mode === "options" ? 12 : input.budget != null ? 8 : 9);
   const wantedColors = input.prompt ? extractColors(input.prompt) : new Set<string>();
-  const picked = mode === "options" ? pickOptions(scored, limit, wantedColors) : buildBundle(scored, input.budget, limit);
+  const newCar = !!input.starterPack || input.useCase === "new-car" || input.goals.includes("new-car");
+  const picked =
+    mode === "options" ? pickOptions(scored, limit, wantedColors) : buildBundle(scored, input.budget, limit, newCar ? FRSC_STARTER_SLUGS : []);
 
   let items: RecommendedItem[] = picked.map((s) => ({
     product: s.product,
