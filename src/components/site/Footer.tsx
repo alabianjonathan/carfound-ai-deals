@@ -51,7 +51,7 @@ export function Footer() {
           <ul className="mt-4 space-y-2 text-sm">
             {CATEGORY_LINKS.map(([slug, label]) => (
               <li key={slug}>
-                <Link to="/category/$slug" params={{ slug }} className="text-foreground/80 hover:text-primary">
+                <Link to="/$slug" params={{ slug }} className="text-foreground/80 hover:text-primary">
                   {label}
                 </Link>
               </li>

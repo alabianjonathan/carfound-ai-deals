@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/site/Shared";
 
 const q = (slug: string, year: number | null) => queryOptions({ queryKey: ["vehicle-page", slug, year], queryFn: () => getVehiclePageBySlug({ data: { slug, year } }), staleTime: 60_000 });
 
-export const Route = createFileRoute("/$vehicleSlug")({
+export const Route = createFileRoute("/$slug")({
   validateSearch: z.object({ year: z.coerce.number().int().optional() }),
   loaderDeps: ({ search }) => ({ year: search.year ?? null }),
   loader: async ({ context, params, deps }) => {
