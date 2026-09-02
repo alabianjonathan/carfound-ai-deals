@@ -176,14 +176,6 @@ function ProductPage() {
 
           <AiWhy product={p} fit={fit} />
 
-          {p.source_url && (
-            <p className="mt-6 text-xs text-muted-foreground">
-              Product data sourced from our supplier catalogue.{" "}
-              <a href={p.source_url} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 underline-offset-2 hover:underline">
-                View source <ExternalLink className="size-3" />
-              </a>
-            </p>
-          )}
         </div>
       </div>
 
