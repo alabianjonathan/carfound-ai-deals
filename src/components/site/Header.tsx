@@ -96,7 +96,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-2">
           <div className="hidden items-center gap-2 md:flex">
             <VehicleChip />
           </div>
