@@ -25,7 +25,7 @@ function BlogIndex() {
   const [first, ...rest] = posts;
   return (
     <div className="container-page py-12">
-      <SectionHeading eyebrow="Blog" title="Car accessory guides for Nigerian drivers" description="Buying advice, FRSC requirements and care tips — written around the real products in our catalogue." />
+      <SectionHeading as="h1" eyebrow="Blog" title="Car accessory guides for Nigerian drivers" description="Buying advice, FRSC requirements and care tips — written around the real products in our catalogue." />
       {!posts.length && <p className="py-20 text-center text-muted-foreground">No articles published yet — check back soon.</p>}
       {first && (
         <Link to="/blog/$slug" params={{ slug: first.slug }} className="surface-panel group grid overflow-hidden md:grid-cols-2">
