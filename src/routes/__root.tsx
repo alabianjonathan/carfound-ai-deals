@@ -128,12 +128,13 @@ function RootComponent() {
           /* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */
           <Outlet />
         ) : (
-          <div className="flex min-h-screen flex-col">
+          <div className="flex min-h-dvh flex-col pb-16 md:pb-0">
             <Header />
             <main className="flex-1">
               <Outlet />
             </main>
             <Footer />
+            <MobileTabBar />
           </div>
         )}
         <Toaster position="bottom-center" richColors />
