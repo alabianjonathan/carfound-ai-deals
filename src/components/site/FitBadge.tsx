@@ -1,19 +1,44 @@
-import { AlertTriangle, Check, HelpCircle, ShieldCheck, X } from "lucide-react";
-import type { FitVerdict } from "@/lib/types";
+import { AlertTriangle, Check, Sparkles, ShieldCheck, X } from "lucide-react";
+import type { FitVerdict, Product } from "@/lib/types";
+import { isSafetyEssential, purposeBadge } from "@/lib/fit";
 import { cn } from "@/lib/utils";
 
 const CONFIG: Record<FitVerdict, { label: string; className: string; Icon: typeof Check }> = {
   fits: { label: "Fits your car", className: "fit-yes", Icon: Check },
   universal: { label: "Universal fit", className: "fit-maybe", Icon: AlertTriangle },
   not_compatible: { label: "Not compatible", className: "fit-no", Icon: X },
-  unknown: { label: "Select your car to check fit", className: "bg-muted text-muted-foreground", Icon: HelpCircle },
+  unknown: { label: "Universal fit", className: "fit-maybe", Icon: AlertTriangle },
 };
 
 const MUST_HAVE = { label: "Must have", className: "bg-primary/10 text-primary", Icon: ShieldCheck };
 
-export function FitBadge({ fit, size = "sm", className, longLabel, mustHave }: { fit: FitVerdict; size?: "sm" | "md"; className?: string; longLabel?: boolean; mustHave?: boolean }) {
-  const c = mustHave && fit !== "not_compatible" ? MUST_HAVE : CONFIG[fit];
-  const label = !mustHave && longLabel && fit === "universal" ? "Universal fit — please confirm specifications" : c.label;
+export function FitBadge({
+  fit,
+  size = "sm",
+  className,
+  longLabel,
+  mustHave,
+  product,
+}: {
+  fit: FitVerdict;
+  size?: "sm" | "md";
+  className?: string;
+  longLabel?: boolean;
+  mustHave?: boolean;
+  product?: Pick<Product, "category_slug"> | undefined;
+}) {
+  const safety = mustHave || (product ? isSafetyEssential(product) : false);
+  let c = safety && fit !== "not_compatible" ? MUST_HAVE : CONFIG[fit];
+  let label = !safety && longLabel && fit === "universal" ? "Universal fit — please confirm specifications" : c.label;
+
+  // No vehicle selected: show what the product is for instead of a vague prompt.
+  if (!safety && product && (fit === "unknown" || fit === "universal")) {
+    const p = purposeBadge(product);
+    c = { label: p.label, className: "bg-secondary text-foreground/70", Icon: Sparkles };
+    label = p.label;
+  } else if (safety && fit !== "not_compatible" && product) {
+    label = "FRSC required";
+  }
 
   return (
     <span
