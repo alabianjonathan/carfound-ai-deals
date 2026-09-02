@@ -118,6 +118,8 @@ export interface RecommendationResult {
   vehicle: VehicleSelection | null;
   useCase: UseCase | null;
   noMatch: boolean;
+  /** "bundle" = mixed set that fits the budget together; "options" = alternatives of one requested type. */
+  mode: "bundle" | "options";
   parsed?: { budget: number | null; goal: string | null } | undefined;
 }
 

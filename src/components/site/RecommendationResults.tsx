@@ -62,27 +62,43 @@ export function RecommendationResults({
             </div>
           </div>
         </div>
-        <div className="shrink-0 rounded-xl bg-secondary p-4 sm:min-w-56">
-          <div className="flex items-baseline justify-between gap-4 text-sm">
-            <span className="text-muted-foreground">Total</span>
-            <span className="text-lg font-extrabold">{formatNaira(result.total)}</span>
-          </div>
-          {result.budget != null && (
-            <>
+        {result.mode === "options" ? (
+          <div className="shrink-0 rounded-xl bg-secondary p-4 sm:min-w-56">
+            <div className="flex items-baseline justify-between gap-4 text-sm">
+              <span className="text-muted-foreground">From</span>
+              <span className="text-lg font-extrabold">{formatNaira(Math.min(...result.items.map((i) => effectivePrice(i.product))))}</span>
+            </div>
+            {result.budget != null && (
               <div className="mt-1 flex items-baseline justify-between gap-4 text-xs text-muted-foreground">
-                <span>Budget</span>
+                <span>Your budget</span>
                 <span>{formatNaira(result.budget)}</span>
               </div>
-              <div className="flex items-baseline justify-between gap-4 text-xs">
-                <span className="text-muted-foreground">Remaining</span>
-                <span className="font-bold text-success">{formatNaira(result.remaining ?? 0)}</span>
-              </div>
-            </>
-          )}
-          <Button className="mt-3 w-full" disabled={adding} onClick={() => addItems(result.items.map((i) => ({ productId: i.product.id, quantity: 1 })))}>
-            <ShoppingBag className="size-4" /> {addAllLabel}
-          </Button>
-        </div>
+            )}
+            <p className="mt-2 text-xs text-muted-foreground">These are alternatives — pick the one you like and add it to your cart.</p>
+          </div>
+        ) : (
+          <div className="shrink-0 rounded-xl bg-secondary p-4 sm:min-w-56">
+            <div className="flex items-baseline justify-between gap-4 text-sm">
+              <span className="text-muted-foreground">Total</span>
+              <span className="text-lg font-extrabold">{formatNaira(result.total)}</span>
+            </div>
+            {result.budget != null && (
+              <>
+                <div className="mt-1 flex items-baseline justify-between gap-4 text-xs text-muted-foreground">
+                  <span>Budget</span>
+                  <span>{formatNaira(result.budget)}</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-4 text-xs">
+                  <span className="text-muted-foreground">Remaining</span>
+                  <span className="font-bold text-success">{formatNaira(result.remaining ?? 0)}</span>
+                </div>
+              </>
+            )}
+            <Button className="mt-3 w-full" disabled={adding} onClick={() => addItems(result.items.map((i) => ({ productId: i.product.id, quantity: 1 })))}>
+              <ShoppingBag className="size-4" /> {addAllLabel}
+            </Button>
+          </div>
+        )}
       </div>
 
       {result.groups.map((g) => (

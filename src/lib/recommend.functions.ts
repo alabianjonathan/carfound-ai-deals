@@ -30,6 +30,7 @@ export const getRecommendations = createServerFn({ method: "POST" })
     let useCase = data.useCase ?? null;
     let goals = data.goals ?? [];
     let parsed: RecommendationResult["parsed"];
+    let focus: string[] | undefined;
     if (data.prompt && data.prompt.length > 2) {
       const p = await parsePrompt(data.prompt, {
         vehicle: vehicle ?? undefined,
@@ -41,6 +42,7 @@ export const getRecommendations = createServerFn({ method: "POST" })
       budget = p.budget;
       useCase = p.useCase;
       goals = p.goals;
+      focus = p.focus.length ? p.focus : undefined;
       parsed = { budget: p.budget, goal: p.goals[0] ?? null };
     }
     const result = await recommend({
@@ -51,6 +53,7 @@ export const getRecommendations = createServerFn({ method: "POST" })
       prompt: data.prompt ?? null,
       starterPack: data.starterPack ?? false,
       limit: data.limit,
+      focus,
     });
     return parsed ? { ...result, parsed } : result;
   });
