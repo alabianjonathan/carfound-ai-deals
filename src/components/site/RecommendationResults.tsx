@@ -115,7 +115,7 @@ export function RecommendationResults({
                   {it.product.image && <img src={it.product.image} alt={it.product.name} loading="lazy" className="size-full object-cover" />}
                 </Link>
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <FitBadge fit={it.fit} mustHave={isSafetyEssential(it.product)} className="mb-1.5 self-start" />
+                  <FitBadge fit={it.fit} product={it.product} className="mb-1.5 self-start" />
                   <Link to="/product/$slug" params={{ slug: it.product.slug }} className="line-clamp-2 text-sm font-bold leading-snug hover:text-primary">
                     {it.product.name}
                   </Link>
