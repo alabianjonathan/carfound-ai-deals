@@ -72,6 +72,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "CarAccessories.ng" },
+      { name: "google-site-verification", content: "o_M_dwA-WcFNEV6MxWllityCnt2BWoudfRQ4Qin6kyo" },
       { name: "theme-color", content: "#ff5a00" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "CarAccessories.ng" },
