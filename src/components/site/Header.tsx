@@ -80,8 +80,8 @@ export function Header() {
   const [menu, setMenu] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
-      <div className="container-page flex h-16 items-center gap-4">
-        <Link to="/" className="shrink-0" aria-label="CarAccessories.ng home">
+      <div className="container-page flex h-16 items-center gap-2 overflow-hidden sm:gap-4">
+        <Link to="/" className="min-w-0 shrink overflow-hidden" aria-label="CarAccessories.ng home">
           <Logo />
         </Link>
         <nav className="hidden items-center gap-1 lg:flex">
