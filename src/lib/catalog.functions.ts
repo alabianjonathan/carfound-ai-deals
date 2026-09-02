@@ -195,6 +195,7 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
     featured,
     featuredModels,
     seatCovers,
+    roadSafety,
     productCount: cat.products.length,
   };
 });
