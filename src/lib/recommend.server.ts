@@ -271,6 +271,12 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     if (focus) score += 3;
     // New-car shoppers: FRSC safety gear ranks above comfort/style items.
     if (newCar && !focus) score += NEW_CAR_CATEGORY_BONUS[p.category_slug ?? ""] ?? 0;
+    // General requests ("I want car accessories"): rank by what Nigerian owners buy first.
+    if (!focus) {
+      score += NG_CATEGORY_BASELINE[p.category_slug ?? ""] ?? 0.3;
+      if (PREFERRED_BRAND.test(p.name)) score += 1.5;
+    }
+
 
     if (score <= 0) continue;
     // Colour intent: "black seat covers" → all-black first, black mixes next, other colours last
