@@ -177,6 +177,13 @@ const compatSchema = z.object({
 });
 
 export const productInputSchema = z.object({
+const imageRef = z
+  .string()
+  .trim()
+  .min(1)
+  .max(1000)
+  .refine((v) => /^(https?:\/\/|data:image\/|\/)/i.test(v), { message: "Must be an http(s) URL, data URL or a path starting with /" });
+
   id: z.string().uuid().optional(),
   name: z.string().trim().min(3).max(200),
   slug: z.string().trim().max(120).optional(),
