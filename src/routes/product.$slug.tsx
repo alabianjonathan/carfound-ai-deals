@@ -4,12 +4,11 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Check, ExternalLink, ShieldAlert, ShoppingBag, Sparkles, Zap } from "lucide-react";
 import { getProduct } from "@/lib/catalog.functions";
 import { breadcrumbLd, jsonLd, pageMeta, productLd } from "@/lib/seo";
-import { effectivePrice, formatNaira, stockLabel, vehicleLabel } from "@/lib/format";
+import { effectivePrice, formatNaira, stockLabel } from "@/lib/format";
 import { useCart, useVehicle } from "@/lib/session";
 import { clientFit } from "@/lib/fit";
 import type { Product } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { FitBadge } from "@/components/site/FitBadge";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
 import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Shared";
 import { cn } from "@/lib/utils";
@@ -120,11 +119,6 @@ function ProductPage() {
           </div>
           <p className={cn("mt-1 text-xs font-semibold", p.stock_status === "in_stock" ? "text-success" : "text-muted-foreground")}>{stockLabel(p.stock_status)}</p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-2">
-            <FitBadge fit={fit} size="md" longLabel />
-            {vehicle && <span className="text-xs text-muted-foreground">for your {vehicleLabel(vehicle)}</span>}
-          </div>
-
           <div className="mt-6 flex flex-col gap-2 sm:flex-row">
             <Button size="xl" className="flex-1" disabled={adding || p.stock_status === "out_of_stock"} onClick={() => addOne(p.id)}>
               <ShoppingBag className="size-5" /> Add to Cart
@@ -166,8 +160,6 @@ function ProductPage() {
               ))}
             </ul>
           )}
-
-          {/* Fit checker */}
 
           {/* Fitment data */}
           <div className="mt-6 rounded-xl border border-border p-4">
