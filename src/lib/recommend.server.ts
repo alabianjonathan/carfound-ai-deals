@@ -197,6 +197,7 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
   // (or they explicitly asked for a 7-seater / SUV without selecting a car).
   const model = input.vehicle ? cat.models.find((m) => m.id === input.vehicle!.modelId) : null;
   const sevenSeaterOk = model ? model.seats >= 7 : !!(input.prompt && SEVEN_SEATER_PROMPT.test(input.prompt));
+  const wantedColors = input.prompt ? extractColors(input.prompt) : new Set<string>();
 
   const out: Scored[] = [];
   for (const p of cat.products) {
@@ -214,6 +215,11 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     // In focus mode every product of the requested type is a candidate, even if untagged.
     if (focus) score += 3;
     if (score <= 0) continue;
+    // Colour intent: "black seat covers" → all-black first, black mixes next, other colours last
+    // (dropped entirely when the shopper asked for a specific product type).
+    const cm = colorMatch(p, wantedColors);
+    if (cm === "mismatch" && focus) continue;
+    score += COLOR_BOOST[cm];
     if (fit === "fits") score += 0.8;
     if (input.budget != null) {
       const price = effectivePrice(p);
@@ -273,20 +279,28 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
  * Return the best options of that type — each individually within budget — rather than
  * a mixed bundle. Colour variants are allowed since they are real alternatives.
  */
-export function pickOptions(scored: Scored[], limit: number): Scored[] {
+export function pickOptions(scored: Scored[], limit: number, wantedColors: Set<string> = new Set()): Scored[] {
   // Prefer spreading across distinct base products first, then fill with variants.
+  // When a colour was requested, every exact-colour product is shown before any mixed one.
   const picked: Scored[] = [];
   const bases = new Set<string>();
   const base = (s: Scored) => s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase();
-  for (const s of scored) {
-    if (picked.length >= limit) break;
-    if (bases.has(base(s))) continue;
-    bases.add(base(s));
-    picked.push(s);
-  }
-  for (const s of scored) {
-    if (picked.length >= limit) break;
-    if (!picked.includes(s)) picked.push(s);
+  const tiers: ColorMatch[][] = wantedColors.size ? [["exact"], ["partial", "neutral"], ["mismatch"]] : [["exact", "partial", "neutral", "mismatch"]];
+  for (const tier of tiers) {
+    const pool = scored.filter((s) => tier.includes(colorMatch(s.product, wantedColors)));
+    const tierBases = new Set<string>();
+    for (const s of pool) {
+      if (picked.length >= limit) break;
+      const b = base(s);
+      if (tierBases.has(b) || bases.has(b)) continue;
+      tierBases.add(b);
+      picked.push(s);
+    }
+    for (const s of pool) {
+      if (picked.length >= limit) break;
+      if (!picked.includes(s)) picked.push(s);
+    }
+    for (const b of tierBases) bases.add(b);
   }
   return picked;
 }
@@ -336,7 +350,8 @@ export async function recommend(input: RecommendInput): Promise<RecommendationRe
     scored = scoreProducts(cat, { ...input, focus: undefined });
   }
   const limit = input.limit ?? (mode === "options" ? 9 : input.budget != null ? 8 : 9);
-  const picked = mode === "options" ? pickOptions(scored, limit) : buildBundle(scored, input.budget, limit);
+  const wantedColors = input.prompt ? extractColors(input.prompt) : new Set<string>();
+  const picked = mode === "options" ? pickOptions(scored, limit, wantedColors) : buildBundle(scored, input.budget, limit);
 
   let items: RecommendedItem[] = picked.map((s) => ({
     product: s.product,
@@ -387,7 +402,10 @@ function defaultIntro(items: RecommendedItem[], input: RecommendInput, mode: Rec
   const b = input.budget != null ? ` within ₦${input.budget.toLocaleString("en-NG")}` : "";
   if (mode === "options") {
     const type = items[0]?.product.category_name?.toLowerCase() ?? "options";
-    return `Here are ${items.length} ${type} from our catalogue${b} that suit ${v} — pick the one you like.`;
+    const colors = input.prompt ? [...extractColors(input.prompt)] : [];
+    const exact = colors.length ? items.filter((i) => colorMatch(i.product, new Set(colors)) === "exact").length : 0;
+    const c = colors.length ? (exact > 0 ? ` — the first ${exact} are ${colors.join(" and ")} only, followed by ${colors.join("/")} mixes` : ` in ${colors.join(" and ")}`) : "";
+    return `Here are ${items.length} ${type} from our catalogue${b} that suit ${v}${c}. Pick the one you like.`;
   }
   return `Here are ${items.length} accessories from our catalogue that suit ${v}${b}, prioritised by usefulness and fit.`;
 }
