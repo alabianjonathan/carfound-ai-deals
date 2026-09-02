@@ -169,6 +169,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   body {
@@ -177,6 +178,16 @@
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+  }
+
+  h1, h2, h3, p, a, span, li {
+    overflow-wrap: anywhere;
+  }
+
+  img, video, svg, table {
+    max-width: 100%;
   }
 
   h1, h2, h3, h4 {
