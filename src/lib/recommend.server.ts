@@ -269,7 +269,7 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
  * Greedy budget bundle: highest-scoring item per category first (so the bundle is
  * balanced), then fill remaining budget with next-best items. Never exceeds budget.
  */
-export function buildBundle(scored: Scored[], budget: number | null, limit: number): Scored[] {
+export function buildBundle(scored: Scored[], budget: number | null, limit: number, pinnedSlugs: string[] = []): Scored[] {
   const picked: Scored[] = [];
   const usedCategories = new Map<string, number>();
   const usedNames = new Set<string>();
@@ -288,18 +288,36 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     if (usedNames.has(base)) return false;
     return true;
   };
-  const add = (s: Scored) => {
+  const add = (s: Scored, countCategory = true) => {
     picked.push(s);
     spent += effectivePrice(s.product);
-    const cat = s.product.category_slug ?? "other";
-    usedCategories.set(cat, (usedCategories.get(cat) ?? 0) + 1);
+    if (countCategory) {
+      const cat = s.product.category_slug ?? "other";
+      usedCategories.set(cat, (usedCategories.get(cat) ?? 0) + 1);
+    }
     usedNames.add(s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase());
+  };
+
+  // Pinned items (e.g. FRSC kit) go first, in the given order, exempt from the
+  // per-category cap so the emergency kit AND the jack can both appear.
+  for (const slug of pinnedSlugs) {
+    const s = scored.find((x) => x.product.slug === slug);
+    if (!s || picked.length >= limit) continue;
+    if (budget != null && spent + effectivePrice(s.product) > budget) continue;
+    add(s, false);
+  }
+  // Pinned items already cover jacks/extinguishers; don't add a pricier duplicate of the same kind.
+  const pinnedKinds = picked.map((s) => s.product.name.toLowerCase());
+  const duplicatesPinned = (s: Scored) => {
+    const n = s.product.name.toLowerCase();
+    return pinnedKinds.some((k) => (/jack/.test(k) && /jack/.test(n)) || (/extinguisher/.test(k) && /extinguisher/.test(n)) || (/emergency kit/.test(k) && /emergency kit/.test(n)));
   };
 
   for (const pass of [1, 2]) {
     for (const s of scored) {
       if (picked.length >= limit) break;
       if (picked.includes(s)) continue;
+      if (pinnedSlugs.length && duplicatesPinned(s)) continue;
       if (canAdd(s, pass)) add(s);
     }
   }
