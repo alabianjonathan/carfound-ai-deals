@@ -159,7 +159,7 @@ function ProductPage() {
 
           {/* Fitment data */}
           <div className="mt-6 rounded-xl border border-border p-4">
-            <h3 className="text-sm font-bold">Vehicle fitment</h3>
+            <h2 className="text-sm font-bold">Vehicle fitment</h2>
             {p.fitment_type === "universal" ? (
               <p className="mt-1 text-sm text-muted-foreground">Universal fit. Designed to work with most cars — please confirm sizing/specifications for your vehicle before ordering.</p>
             ) : fitsVehicles.length ? (
@@ -224,9 +224,9 @@ function AiWhy({ product: p, fit }: { product: Product; fit: ReturnType<typeof c
   if (!points.length) return null;
   return (
     <div className="mt-6 rounded-xl border border-primary/20 bg-primary-soft/60 p-4">
-      <h3 className="flex items-center gap-2 text-sm font-bold">
+      <h2 className="flex items-center gap-2 text-sm font-bold">
         <Sparkles className="size-4 text-primary" /> Why our assistant recommends this
-      </h3>
+      </h2>
       <ul className="mt-2 space-y-1.5 text-sm text-foreground/85">
         {points.slice(0, 4).map((pt) => (
           <li key={pt}>• {pt}</li>
