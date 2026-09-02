@@ -231,6 +231,9 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     }
     // In focus mode every product of the requested type is a candidate, even if untagged.
     if (focus) score += 3;
+    // New-car shoppers: FRSC safety gear ranks above comfort/style items.
+    if (newCar && !focus) score += NEW_CAR_CATEGORY_BONUS[p.category_slug ?? ""] ?? 0;
+
     if (score <= 0) continue;
     // Colour intent: "black seat covers" → all-black first, black mixes next, other colours last
     // (dropped entirely when the shopper asked for a specific product type).
