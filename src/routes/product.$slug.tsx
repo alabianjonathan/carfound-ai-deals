@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link, notFound, redirect, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Check, ExternalLink, ShieldAlert, ShoppingBag, Sparkles, Zap } from "lucide-react";
 import { getProduct } from "@/lib/catalog.functions";
@@ -67,7 +67,6 @@ export const Route = createFileRoute("/product/$slug")({
 function ProductPage() {
   const { slug } = Route.useParams();
   const { data } = useSuspenseQuery(productQuery(slug));
-  const navigate = useNavigate();
   const { vehicle } = useVehicle();
   const { addOne, adding } = useCart();
   const [img, setImg] = useState(0);
