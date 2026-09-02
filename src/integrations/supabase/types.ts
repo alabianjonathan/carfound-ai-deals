@@ -14,7 +14,438 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      cart_items: {
+        Row: {
+          cart_id: string
+          created_at: string
+          id: string
+          product_id: string
+          quantity: number
+        }
+        Insert: {
+          cart_id: string
+          created_at?: string
+          id?: string
+          product_id: string
+          quantity?: number
+        }
+        Update: {
+          cart_id?: string
+          created_at?: string
+          id?: string
+          product_id?: string
+          quantity?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cart_items_cart_id_fkey"
+            columns: ["cart_id"]
+            isOneToOne: false
+            referencedRelation: "carts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cart_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      carts: {
+        Row: {
+          created_at: string
+          id: string
+          session_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          session_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          session_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "carts_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: true
+            referencedRelation: "shopping_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      categories: {
+        Row: {
+          created_at: string
+          description: string | null
+          icon: string | null
+          id: string
+          name: string
+          slug: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      product_recommendation_tags: {
+        Row: {
+          priority: number
+          product_id: string
+          tag_id: string
+        }
+        Insert: {
+          priority?: number
+          product_id: string
+          tag_id: string
+        }
+        Update: {
+          priority?: number
+          product_id?: string
+          tag_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_recommendation_tags_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_recommendation_tags_tag_id_fkey"
+            columns: ["tag_id"]
+            isOneToOne: false
+            referencedRelation: "recommendation_tags"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_vehicle_compatibility: {
+        Row: {
+          created_at: string
+          id: string
+          make_id: string
+          model_id: string | null
+          note: string | null
+          product_id: string
+          year_end: number | null
+          year_start: number | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          make_id: string
+          model_id?: string | null
+          note?: string | null
+          product_id: string
+          year_end?: number | null
+          year_start?: number | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          make_id?: string
+          model_id?: string | null
+          note?: string | null
+          product_id?: string
+          year_end?: number | null
+          year_start?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_vehicle_compatibility_make_id_fkey"
+            columns: ["make_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_makes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_vehicle_compatibility_model_id_fkey"
+            columns: ["model_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_models"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_vehicle_compatibility_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          brand: string | null
+          category_id: string | null
+          created_at: string
+          description: string | null
+          features: string[]
+          fitment_type: string
+          id: string
+          image: string | null
+          images: Json
+          is_active: boolean
+          name: string
+          price: number
+          sale_price: number | null
+          sku: string | null
+          slug: string
+          source_name: string
+          source_url: string | null
+          stock_status: string
+          updated_at: string
+        }
+        Insert: {
+          brand?: string | null
+          category_id?: string | null
+          created_at?: string
+          description?: string | null
+          features?: string[]
+          fitment_type?: string
+          id?: string
+          image?: string | null
+          images?: Json
+          is_active?: boolean
+          name: string
+          price: number
+          sale_price?: number | null
+          sku?: string | null
+          slug: string
+          source_name?: string
+          source_url?: string | null
+          stock_status?: string
+          updated_at?: string
+        }
+        Update: {
+          brand?: string | null
+          category_id?: string | null
+          created_at?: string
+          description?: string | null
+          features?: string[]
+          fitment_type?: string
+          id?: string
+          image?: string | null
+          images?: Json
+          is_active?: boolean
+          name?: string
+          price?: number
+          sale_price?: number | null
+          sku?: string | null
+          slug?: string
+          source_name?: string
+          source_url?: string | null
+          stock_status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recommendation_tags: {
+        Row: {
+          description: string | null
+          id: string
+          name: string
+          slug: string
+        }
+        Insert: {
+          description?: string | null
+          id?: string
+          name: string
+          slug: string
+        }
+        Update: {
+          description?: string | null
+          id?: string
+          name?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      shopping_sessions: {
+        Row: {
+          budget: number | null
+          created_at: string
+          id: string
+          make_id: string | null
+          model_id: string | null
+          session_token: string
+          updated_at: string
+          use_case: string | null
+          year: number | null
+        }
+        Insert: {
+          budget?: number | null
+          created_at?: string
+          id?: string
+          make_id?: string | null
+          model_id?: string | null
+          session_token?: string
+          updated_at?: string
+          use_case?: string | null
+          year?: number | null
+        }
+        Update: {
+          budget?: number | null
+          created_at?: string
+          id?: string
+          make_id?: string | null
+          model_id?: string | null
+          session_token?: string
+          updated_at?: string
+          use_case?: string | null
+          year?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shopping_sessions_make_id_fkey"
+            columns: ["make_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_makes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shopping_sessions_model_id_fkey"
+            columns: ["model_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_models"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vehicle_makes: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          slug: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      vehicle_models: {
+        Row: {
+          body_type: string
+          created_at: string
+          id: string
+          is_featured: boolean
+          make_id: string
+          name: string
+          seats: number
+          slug: string
+          sort_order: number
+          year_end: number
+          year_start: number
+        }
+        Insert: {
+          body_type?: string
+          created_at?: string
+          id?: string
+          is_featured?: boolean
+          make_id: string
+          name: string
+          seats?: number
+          slug: string
+          sort_order?: number
+          year_end?: number
+          year_start?: number
+        }
+        Update: {
+          body_type?: string
+          created_at?: string
+          id?: string
+          is_featured?: boolean
+          make_id?: string
+          name?: string
+          seats?: number
+          slug?: string
+          sort_order?: number
+          year_end?: number
+          year_start?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehicle_models_make_id_fkey"
+            columns: ["make_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_makes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vehicle_years: {
+        Row: {
+          id: string
+          model_id: string
+          year: number
+        }
+        Insert: {
+          id?: string
+          model_id: string
+          year: number
+        }
+        Update: {
+          id?: string
+          model_id?: string
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehicle_years_model_id_fkey"
+            columns: ["model_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_models"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
