@@ -165,6 +165,26 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
     .filter((p) => p.category_slug === "seat-covers" && !isSevenSeaterOnly(p))
     .sort((a, b) => seatPriority(a) - seatPriority(b) || (a.sale_price != null ? -1 : 0) - (b.sale_price != null ? -1 : 0))
     .slice(0, 10);
+  // Road safety line-up, pinned in the order the assistant recommends them
+  // (FRSC essentials first, then breakdown/recovery gear, then visibility & security).
+  const SAFETY_ORDER = [
+    "car-emergency-kit",
+    "big-red-10-ton-hydraulic-jack",
+    "c-caution-warning-triangle-sign",
+    "1kg-fire-extinguisher-usable-in",
+    "c-tone-waterproof-car-first-aid-kit",
+    "high-power-jump-starter-kit-power-bank",
+    "heavy-duty-jumper-cables-4m-2500a",
+    "towing-belt-tow-rope-with-safety-hooks",
+    "rotating-led-work-light-magnetic-usb-c",
+    "blind-spot-mirrors-2pcs-convex",
+    "steering-wheel-seat-belt-lock",
+    "crest-31-piece-tool-kit-set",
+    "4-way-universal-cross-wheel-spanner",
+    "12v-portable-tyre-inflator",
+    "kashemano-70pc-tubeless-tyre-repair-kit",
+  ];
+  const roadSafety = SAFETY_ORDER.map((s) => cat.products.find((p) => p.slug === s)).filter((p): p is (typeof cat.products)[number] => Boolean(p));
   const { getSettings } = await import("./blog.server");
   const settings = await getSettings().catch(() => ({}) as Record<string, string>);
   return {
