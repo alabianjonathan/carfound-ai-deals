@@ -11,7 +11,6 @@ import type { Product } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { FitBadge } from "@/components/site/FitBadge";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
-import { VehicleSelector } from "@/components/site/VehicleSelector";
 import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Shared";
 import { cn } from "@/lib/utils";
 
