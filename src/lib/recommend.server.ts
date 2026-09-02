@@ -170,7 +170,19 @@ const SINGLE_CATEGORIES = new Set([
   "exterior-accessories",
 ]);
 
+/**
+ * FRSC-required kit for a new car, in the order it should appear. These are pinned to the
+ * top of every "I just bought a car" starter pack, ahead of anything the scorer prefers.
+ */
+export const FRSC_STARTER_SLUGS = [
+  "car-emergency-kit",
+  "big-red-10-ton-hydraulic-jack",
+  "1kg-fire-extinguisher-usable-in",
+  "c-caution-warning-triangle-sign",
+];
+
 export function groupFor(p: Product): RecommendationGroup {
+  if (FRSC_STARTER_SLUGS.includes(p.slug)) return "Must Have";
   const mh = p.tags.find((t) => t.slug === "must-have");
   if (mh && mh.priority <= 20) return "Must Have";
   return GROUP_BY_CATEGORY[p.category_slug ?? ""] ?? "Interior";
