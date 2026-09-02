@@ -55,7 +55,7 @@ export function AiPromptBox({ initial = "", autoFocus, className, compact }: { i
       {!compact && (
         <div className="mt-3 flex flex-wrap gap-2">
           {EXAMPLE_PROMPTS.map((p) => (
-            <button key={p} type="button" onClick={() => go(p)} className="rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground/75 transition-colors hover:border-primary hover:text-primary">
+            <button key={p} type="button" onClick={() => go(p)} className="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-4 py-2 text-xs font-medium text-foreground/75 transition-colors hover:border-primary hover:text-primary sm:min-h-9 sm:px-3 sm:py-1.5">
               {p}
             </button>
           ))}

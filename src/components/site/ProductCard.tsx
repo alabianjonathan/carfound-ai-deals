@@ -38,7 +38,7 @@ export function ProductCard({ product, fit, reason, className, priority }: { pro
             <div className="text-base font-extrabold tracking-tight">{formatNaira(effectivePrice(product))}</div>
             {onSale && <div className="text-xs text-muted-foreground line-through">{formatNaira(product.price)}</div>}
           </div>
-          <Button size="sm" variant="ink" className="h-8 rounded-lg px-2.5" disabled={adding} onClick={() => addOne(product.id)} aria-label={`Add ${product.name} to cart`}>
+          <Button size="sm" variant="ink" className="h-10 min-w-11 shrink-0 rounded-lg px-3 sm:h-9" disabled={adding} onClick={() => addOne(product.id)} aria-label={`Add ${product.name} to cart`}>
             <Plus className="size-3.5" /> Add
           </Button>
         </div>
