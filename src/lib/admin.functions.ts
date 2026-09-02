@@ -39,31 +39,24 @@ async function bustCache() {
 /* Access                                                              */
 /* ------------------------------------------------------------------ */
 
-/** Who am I? Includes whether a super admin exists yet (first sign-in can claim it). */
+/** Default super admin — automatically granted the admin role on sign-in. */
+export const DEFAULT_ADMIN = { name: "Ikwu Onyeka", email: "jonathanjude22@gmail.com" } as const;
+
+/** Who am I? The default admin account is auto-promoted the first time it signs in. */
 export const getAdminStatus = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const admin = await isAdmin(context);
-    let canClaim = false;
-    if (!admin) {
+    const claims = context.claims as { email?: string; user_metadata?: { full_name?: string } } | undefined;
+    const email = claims?.email ?? null;
+    let admin = await isAdmin(context);
+    if (!admin && email && email.toLowerCase() === DEFAULT_ADMIN.email) {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const { count } = await supabaseAdmin.from("user_roles").select("id", { count: "exact", head: true }).eq("role", "admin");
-      canClaim = (count ?? 0) === 0;
+      const { error } = await supabaseAdmin.from("user_roles").insert({ user_id: context.userId, role: "admin" });
+      if (error && !/duplicate/i.test(error.message)) console.error("auto-grant admin failed", error);
+      admin = await isAdmin(context);
     }
-    const email = (context.claims as { email?: string } | undefined)?.email ?? null;
-    return { isAdmin: admin, canClaim, email, userId: context.userId };
-  });
-
-/** Bootstrap: the very first signed-in user can become super admin while no admin exists. */
-export const claimSuperAdmin = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { count } = await supabaseAdmin.from("user_roles").select("id", { count: "exact", head: true }).eq("role", "admin");
-    if ((count ?? 0) > 0) throw new Error("A super admin already exists.");
-    const { error } = await supabaseAdmin.from("user_roles").insert({ user_id: context.userId, role: "admin" });
-    if (error) throw new Error(error.message);
-    return { ok: true };
+    const name = claims?.user_metadata?.full_name ?? (email?.toLowerCase() === DEFAULT_ADMIN.email ? DEFAULT_ADMIN.name : null);
+    return { isAdmin: admin, email, name, userId: context.userId };
   });
 
 /* ------------------------------------------------------------------ */

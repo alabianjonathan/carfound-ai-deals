@@ -3,8 +3,9 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 import { ShieldCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/site/Logo";
 
 const searchSchema = z.object({ next: z.string().optional() });
@@ -30,8 +31,13 @@ function safeNext(next: string | undefined): string {
 function AuthPage() {
   const { next } = Route.useSearch();
   const navigate = useNavigate();
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -47,14 +53,26 @@ function AuthPage() {
     };
   }, [navigate, next]);
 
-  const signIn = async () => {
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
     setBusy(true);
     setError(null);
+    setNotice(null);
     try {
-      const res = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/auth" });
-      if ("error" in res && res.error) setError(res.error.message);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Sign in failed");
+      if (mode === "signin") {
+        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+        if (error) throw error;
+      } else {
+        const { data, error } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: { data: { full_name: name.trim() }, emailRedirectTo: `${window.location.origin}/auth` },
+        });
+        if (error) throw error;
+        if (!data.session) setNotice("Account created. Check your email for a confirmation link, then sign in.");
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
       setBusy(false);
     }
@@ -63,16 +81,52 @@ function AuthPage() {
   return (
     <div className="container mx-auto flex min-h-[70vh] max-w-md flex-col items-center justify-center px-4 py-16 text-center">
       <Logo />
-      <div className="surface-panel mt-8 w-full p-8">
+      <div className="surface-panel mt-8 w-full p-8 text-left">
         <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
           <ShieldCheck className="size-6" />
         </div>
-        <h1 className="text-2xl font-extrabold tracking-tight">Admin sign in</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Only approved super admins can manage the catalogue.</p>
-        <Button className="mt-6 h-12 w-full rounded-xl text-base font-bold" onClick={signIn} disabled={busy}>
-          {busy ? "Opening Google…" : "Continue with Google"}
-        </Button>
+        <h1 className="text-center text-2xl font-extrabold tracking-tight">{mode === "signin" ? "Admin sign in" : "Create admin account"}</h1>
+        <p className="mt-2 text-center text-sm text-muted-foreground">Only approved super admins can manage the catalogue.</p>
+        <form onSubmit={submit} className="mt-6 space-y-4">
+          {mode === "signup" && (
+            <div className="space-y-1.5">
+              <Label htmlFor="name">Full name</Label>
+              <Input id="name" value={name} onChange={(e) => setName(e.target.value)} required autoComplete="name" />
+            </div>
+          )}
+          <div className="space-y-1.5">
+            <Label htmlFor="email">Email</Label>
+            <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="password">Password</Label>
+            <Input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              minLength={6}
+              autoComplete={mode === "signin" ? "current-password" : "new-password"}
+            />
+          </div>
+          <Button type="submit" className="h-12 w-full rounded-xl text-base font-bold" disabled={busy}>
+            {busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}
+          </Button>
+        </form>
         {error && <p className="mt-3 text-sm text-destructive">{error}</p>}
+        {notice && <p className="mt-3 text-sm text-primary">{notice}</p>}
+        <button
+          type="button"
+          className="mt-4 w-full text-center text-sm font-semibold text-muted-foreground hover:text-foreground"
+          onClick={() => {
+            setMode(mode === "signin" ? "signup" : "signin");
+            setError(null);
+            setNotice(null);
+          }}
+        >
+          {mode === "signin" ? "First time here? Create your account" : "Already have an account? Sign in"}
+        </button>
       </div>
     </div>
   );
