@@ -118,17 +118,17 @@ function ProductPage() {
           </div>
           <p className={cn("mt-1 text-xs font-semibold", p.stock_status === "in_stock" ? "text-success" : "text-muted-foreground")}>{stockLabel(p.stock_status)}</p>
 
-          <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-            <Button size="xl" className="flex-1" disabled={adding || p.stock_status === "out_of_stock"} onClick={() => addOne(p.id)}>
-              <ShoppingBag className="size-5" /> Add to Cart
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Button size="xl" className="h-14 flex-1 text-base font-extrabold sm:h-14" disabled={adding || p.stock_status === "out_of_stock"} onClick={() => addOne(p.id)}>
+              <ShoppingBag className="size-6" /> Add to Cart
             </Button>
-            <Button asChild size="xl" variant="ink" className="flex-1">
+            <Button asChild size="xl" variant="ink" className="h-14 flex-1 text-base font-extrabold sm:h-14">
               <a
                 href={`https://wa.me/2348167386753?text=${encodeURIComponent(`Hello CarAccessories.ng, I'd like to order: ${p.name} (${formatNaira(effectivePrice(p))}).`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Zap className="size-5" /> WhatsApp Check out
+                <Zap className="size-6" /> WhatsApp Check out
               </a>
             </Button>
           </div>
