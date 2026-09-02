@@ -58,7 +58,7 @@ function CategoryPage() {
   return (
     <div className="container-page py-8">
       <Breadcrumbs items={[{ name: "Shop", to: "/shop" }, { name: category.name }]} />
-      <SectionHeading title={category.name} description={`${category.description ?? ""}${paged.pages > 1 ? ` ${products.length} products · page ${paged.page} of ${paged.pages}.` : ""}`.trim() || undefined} action={<VehicleChip />} />
+      <SectionHeading as="h1" title={category.name} description={`${category.description ?? ""}${paged.pages > 1 ? ` ${products.length} products · page ${paged.page} of ${paged.pages}.` : ""}`.trim() || undefined} action={<VehicleChip />} />
       {products.length === 0 ? (
         <EmptyState title="Nothing here yet" description="No products in this category fit the selected car." />
       ) : (

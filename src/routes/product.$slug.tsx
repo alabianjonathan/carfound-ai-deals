@@ -88,7 +88,7 @@ function ProductPage() {
           {images.length > 1 && (
             <div className="mt-3 flex gap-2">
               {images.map((src, i) => (
-                <button key={src} type="button" onClick={() => setImg(i)} className={cn("size-16 overflow-hidden rounded-lg border-2", i === img ? "border-primary" : "border-transparent")}>
+                <button key={src} type="button" aria-label={`View image ${i + 1} of ${p.name}`} aria-pressed={i === img} onClick={() => setImg(i)} className={cn("size-16 overflow-hidden rounded-lg border-2", i === img ? "border-primary" : "border-transparent")}>
                   <img src={src} alt="" className="size-full object-cover" loading="lazy" />
                 </button>
               ))}

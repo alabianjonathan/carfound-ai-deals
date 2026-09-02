@@ -64,6 +64,7 @@ function ShopPage() {
     <div className="container-page py-8">
       <Breadcrumbs items={[{ name: "Shop" }]} />
       <SectionHeading
+        as="h1"
         title={search.q ? `Results for “${search.q}”` : "All accessories"}
         description={`${products.length} products${vehicle ? ` that fit or are universal for your ${vehicle.makeName} ${vehicle.modelName}` : ""}${paged.pages > 1 ? ` · page ${paged.page} of ${paged.pages}` : ""}.`}
         action={<VehicleChip />}

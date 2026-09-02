@@ -25,7 +25,7 @@ function VehiclesPage() {
   return (
     <div className="container-page py-8">
       <Breadcrumbs items={[{ name: "Vehicles" }]} />
-      <SectionHeading eyebrow="Shop by vehicle" title="Accessories for the cars Nigerians drive" description="Pick your make and model to see everything that fits — or use the selector." />
+      <SectionHeading as="h1" eyebrow="Shop by vehicle" title="Accessories for the cars Nigerians drive" description="Pick your make and model to see everything that fits — or use the selector." />
       <div className="surface-panel mb-12 p-4 sm:p-6">
         <VehicleSelector onSelect={(v) => (window.location.href = `/${v.makeSlug}-${v.modelSlug}-accessories${v.year ? `?year=${v.year}` : ""}`)} />
       </div>

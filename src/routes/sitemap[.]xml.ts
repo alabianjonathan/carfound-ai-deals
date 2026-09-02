@@ -2,18 +2,17 @@ import { createFileRoute } from "@tanstack/react-router";
 
 /**
  * Dynamic XML sitemap generated from real vehicle + product data.
- * Base URL is taken from the request origin so it stays correct on any domain.
+ * Always uses the canonical project domain so preview hosts never leak into search engines.
  */
+const BASE_URL = "https://caraccessories.ng";
+
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async ({ request }) => {
+      GET: async () => {
         const { getCatalog } = await import("@/lib/catalog.server");
         const cat = await getCatalog();
-        const url = new URL(request.url);
-        const forwardedHost = request.headers.get("x-forwarded-host");
-        const forwardedProto = request.headers.get("x-forwarded-proto") ?? "https";
-        const base = forwardedHost ? `${forwardedProto}://${forwardedHost}` : url.origin;
+        const base = BASE_URL;
 
         const urls: { loc: string; priority: string; changefreq: string }[] = [
           { loc: "/", priority: "1.0", changefreq: "daily" },
