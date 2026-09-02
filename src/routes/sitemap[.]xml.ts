@@ -21,6 +21,13 @@ export const Route = createFileRoute("/sitemap.xml")({
           { loc: "/assistant", priority: "0.7", changefreq: "monthly" },
           { loc: "/budget", priority: "0.7", changefreq: "monthly" },
           { loc: "/new-car", priority: "0.7", changefreq: "monthly" },
+          { loc: "/about", priority: "0.6", changefreq: "monthly" },
+          { loc: "/contact", priority: "0.6", changefreq: "monthly" },
+          { loc: "/faq", priority: "0.6", changefreq: "monthly" },
+          { loc: "/shipping", priority: "0.5", changefreq: "monthly" },
+          { loc: "/return-policy", priority: "0.5", changefreq: "monthly" },
+          { loc: "/terms", priority: "0.4", changefreq: "yearly" },
+          { loc: "/privacy", priority: "0.4", changefreq: "yearly" },
         ];
         for (const c of cat.categories) urls.push({ loc: `/category/${c.slug}`, priority: "0.8", changefreq: "weekly" });
         const { COLLECTIONS } = await import("@/lib/collections");
