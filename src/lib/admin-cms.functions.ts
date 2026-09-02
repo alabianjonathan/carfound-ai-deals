@@ -286,7 +286,7 @@ export const getAdminPost = createServerFn({ method: "POST" })
     const { data: r, error } = await context.supabase.from("blog_posts").select("*").eq("id", data.id).maybeSingle();
     if (error) throw new Error(error.message);
     if (!r) throw new Error("Post not found");
-    return { id: r.id, title: r.title, slug: r.slug, excerpt: r.excerpt, content: r.content, cover_image: r.cover_image, seo_title: r.seo_title, seo_description: r.seo_description, tags: r.tags ?? [], status: r.status, author_name: r.author_name };
+    return { id: r.id, title: r.title, slug: r.slug, excerpt: r.excerpt, content: r.content, cover_image: r.cover_image, seo_title: r.seo_title, seo_description: r.seo_description, tags: r.tags ?? [], status: r.status as PostInput["status"], author_name: r.author_name };
   });
 
 export const savePost = createServerFn({ method: "POST" })
@@ -381,7 +381,7 @@ export const getDashboard = createServerFn({ method: "POST" })
     await requireAdmin(context);
     const sb = context.supabase;
     const cnt = (t: string, f?: (q: any) => any) => {
-      let q = sb.from(t).select("id", { count: "exact", head: true });
+      let q = (sb as any).from(t).select("id", { count: "exact", head: true });
       if (f) q = f(q);
       return q.then((r: any) => r.count ?? 0);
     };
