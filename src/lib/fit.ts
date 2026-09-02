@@ -15,3 +15,22 @@ export function clientFit(product: Product, v: { makeId: string; modelId: string
   if (v.year == null) return "fits";
   return modelRows.some((r) => (r.year_start == null || v.year! >= r.year_start) && (r.year_end == null || v.year! <= r.year_end)) ? "fits" : "not_compatible";
 }
+
+/** Products only made for 7-seat SUVs / minivans (e.g. "7 Seater SUV/Jeep ... Seat Cover"). */
+export function isSevenSeaterOnly(p: Pick<Product, "name">): boolean {
+  return /\b(7|seven)[\s-]?seater\b/i.test(p.name);
+}
+
+/** True when a search / context explicitly asks for 7-seater or SUV gear. */
+export function mentionsSevenSeater(text: string | null | undefined): boolean {
+  return !!text && /\b(7|seven)[\s-]?seater|\bsuv\b|\bjeep\b|minivan|sienna|highlander|prado|land\s?cruiser|pilot|gx\s?460|lx\s?570|santa\s?fe/i.test(text);
+}
+
+/**
+ * Listing visibility rule for 7-seater-only products: hidden unless the shopper has a
+ * 7-seat vehicle selected (fit is then decided by compatibility rows) or explicitly asked.
+ */
+export function sevenSeaterVisible(p: Pick<Product, "name">, hasVehicle: boolean, query?: string | null): boolean {
+  if (!isSevenSeaterOnly(p)) return true;
+  return hasVehicle || mentionsSevenSeater(query);
+}

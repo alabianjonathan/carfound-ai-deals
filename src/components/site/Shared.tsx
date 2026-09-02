@@ -1,6 +1,45 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+export const PAGE_SIZE = 20;
+
+/** Slice a list for the given 1-based page. */
+export function paginate<T>(items: T[], page: number, size = PAGE_SIZE) {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  const current = Math.min(Math.max(1, page), pages);
+  return { items: items.slice((current - 1) * size, current * size), page: current, pages, total: items.length };
+}
+
+/** Page controls; `onPage` receives the target page (1-based). Renders nothing for a single page. */
+export function Pagination({ page, pages, onPage, className }: { page: number; pages: number; onPage: (p: number) => void; className?: string | undefined }) {
+  if (pages <= 1) return null;
+  const nums: (number | "…")[] = [];
+  for (let i = 1; i <= pages; i++) {
+    if (i === 1 || i === pages || Math.abs(i - page) <= 1) nums.push(i);
+    else if (nums[nums.length - 1] !== "…") nums.push("…");
+  }
+  const btn = "inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-2 text-sm font-semibold transition-colors disabled:opacity-40";
+  return (
+    <nav aria-label="Pagination" className={cn("mt-8 flex flex-wrap items-center justify-center gap-1.5", className)}>
+      <button type="button" className={cn(btn, "border-border hover:border-foreground/40")} disabled={page <= 1} onClick={() => onPage(page - 1)} aria-label="Previous page">
+        <ChevronLeft className="size-4" />
+      </button>
+      {nums.map((n, i) =>
+        n === "…" ? (
+          <span key={`e${i}`} className="px-1 text-sm text-muted-foreground">…</span>
+        ) : (
+          <button key={n} type="button" aria-current={n === page ? "page" : undefined} className={cn(btn, n === page ? "border-ink bg-ink text-ink-foreground" : "border-border hover:border-foreground/40")} onClick={() => onPage(n)}>
+            {n}
+          </button>
+        ),
+      )}
+      <button type="button" className={cn(btn, "border-border hover:border-foreground/40")} disabled={page >= pages} onClick={() => onPage(page + 1)} aria-label="Next page">
+        <ChevronRight className="size-4" />
+      </button>
+    </nav>
+  );
+}
 
 export function SectionHeading({ eyebrow, title, description, action, className }: { eyebrow?: string | undefined; title: string; description?: string | undefined; action?: React.ReactNode; className?: string | undefined }) {
   return (

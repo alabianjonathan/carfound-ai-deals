@@ -7,32 +7,34 @@ import { listProducts } from "@/lib/catalog.functions";
 import { pageMeta } from "@/lib/seo";
 import { useVehicle } from "@/lib/session";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
-import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Shared";
+import { Breadcrumbs, EmptyState, Pagination, paginate, SectionHeading } from "@/components/site/Shared";
 import { VehicleChip } from "@/components/site/Header";
 import { cn } from "@/lib/utils";
-import { clientFit } from "@/lib/fit";
+import { clientFit, sevenSeaterVisible } from "@/lib/fit";
 
 const searchSchema = z.object({
   q: z.string().max(120).optional(),
   category: z.string().max(80).optional(),
   sort: z.enum(["relevance", "price_asc", "price_desc", "name"]).optional(),
+  page: z.number().int().min(1).optional(),
 });
 
 const shopQuery = (s: z.infer<typeof searchSchema>) =>
   queryOptions({
-    queryKey: ["shop", s],
+    queryKey: ["shop", s.q, s.category, s.sort],
     queryFn: () => listProducts({ data: { ...(s.q ? { q: s.q } : {}), ...(s.category ? { category: s.category } : {}), ...(s.sort ? { sort: s.sort } : {}) } }),
     staleTime: 60_000,
   });
 
 export const Route = createFileRoute("/shop")({
   validateSearch: searchSchema,
-  loaderDeps: ({ search }) => search,
+  loaderDeps: ({ search }) => ({ q: search.q, category: search.category, sort: search.sort }),
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(shopQuery(deps)),
   head: ({ match }) => {
     const q = match.search.q;
+    const page = match.search.page ?? 1;
     return pageMeta({
-      title: q ? `Search: ${q} — CarAccessories.ng` : "Shop All Car Accessories in Nigeria — CarAccessories.ng",
+      title: q ? `Search: ${q} — CarAccessories.ng` : `Shop All Car Accessories in Nigeria${page > 1 ? ` — Page ${page}` : ""} — CarAccessories.ng`,
       description: "Browse every car accessory in our catalogue — seat covers, floor mats, safety kits, electronics and more. Filter by category and see what fits your car.",
       path: "/shop",
     });
@@ -50,15 +52,20 @@ function ShopPage() {
 
   // Client-side fit annotation uses the compat rows included on each product.
   const products = data.products
+    .filter((p) => sevenSeaterVisible(p, !!vehicleFilter, search.q))
     .map((p) => ({ ...p, fit: vehicleFilter ? clientFit(p, vehicleFilter) : ("unknown" as const) }))
     .filter((p) => p.fit !== "not_compatible");
+  const paged = paginate(products, search.page ?? 1);
+  const goPage = (page: number) => {
+    void navigate({ search: (prev) => ({ ...prev, page: page > 1 ? page : undefined }), resetScroll: true });
+  };
 
   return (
     <div className="container-page py-8">
       <Breadcrumbs items={[{ name: "Shop" }]} />
       <SectionHeading
         title={search.q ? `Results for “${search.q}”` : "All accessories"}
-        description={`${products.length} products${vehicle ? ` that fit or are universal for your ${vehicle.makeName} ${vehicle.modelName}` : ""}.`}
+        description={`${products.length} products${vehicle ? ` that fit or are universal for your ${vehicle.makeName} ${vehicle.modelName}` : ""}${paged.pages > 1 ? ` · page ${paged.page} of ${paged.pages}` : ""}.`}
         action={<VehicleChip />}
       />
       <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center">
@@ -66,7 +73,7 @@ function ShopPage() {
           className="flex h-11 flex-1 items-center gap-2 rounded-xl border border-input bg-background px-3 focus-within:border-primary"
           onSubmit={(e) => {
             e.preventDefault();
-            void navigate({ search: (prev) => ({ ...prev, q: q.trim() || undefined }) });
+            void navigate({ search: (prev) => ({ ...prev, q: q.trim() || undefined, page: undefined }) });
           }}
         >
           <Search className="size-4 text-muted-foreground" />
@@ -74,7 +81,7 @@ function ShopPage() {
         </form>
         <select
           value={search.sort ?? "relevance"}
-          onChange={(e) => void navigate({ search: (prev) => ({ ...prev, sort: e.target.value as NonNullable<typeof search.sort> }) })}
+          onChange={(e) => void navigate({ search: (prev) => ({ ...prev, sort: e.target.value as NonNullable<typeof search.sort>, page: undefined }) })}
           className="h-11 rounded-xl border border-input bg-background px-3 text-sm font-semibold outline-none"
           aria-label="Sort"
         >
@@ -85,11 +92,11 @@ function ShopPage() {
         </select>
       </div>
       <div className="mb-6 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <Link to="/shop" search={{ ...search, category: undefined }} className={cn("shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold", !search.category ? "border-ink bg-ink text-ink-foreground" : "border-border hover:border-foreground/40")}>
+        <Link to="/shop" search={{ ...search, category: undefined, page: undefined }} className={cn("shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold", !search.category ? "border-ink bg-ink text-ink-foreground" : "border-border hover:border-foreground/40")}>
           All
         </Link>
         {data.categories.map((c) => (
-          <Link key={c.id} to="/shop" search={{ ...search, category: c.slug }} className={cn("shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold", search.category === c.slug ? "border-ink bg-ink text-ink-foreground" : "border-border hover:border-foreground/40")}>
+          <Link key={c.id} to="/shop" search={{ ...search, category: c.slug, page: undefined }} className={cn("shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold", search.category === c.slug ? "border-ink bg-ink text-ink-foreground" : "border-border hover:border-foreground/40")}>
             {c.name}
           </Link>
         ))}
@@ -97,11 +104,14 @@ function ShopPage() {
       {products.length === 0 ? (
         <EmptyState title="No products found" description="Try a different search term or category." />
       ) : (
-        <ProductGrid>
-          {products.map((p, i) => (
-            <ProductCard key={p.id} product={p} fit={p.fit} priority={i < 4} />
-          ))}
-        </ProductGrid>
+        <>
+          <ProductGrid>
+            {paged.items.map((p, i) => (
+              <ProductCard key={p.id} product={p} fit={p.fit} priority={i < 4} />
+            ))}
+          </ProductGrid>
+          <Pagination page={paged.page} pages={paged.pages} onPage={goPage} />
+        </>
       )}
     </div>
   );

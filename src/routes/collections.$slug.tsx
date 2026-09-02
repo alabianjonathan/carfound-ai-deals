@@ -1,19 +1,21 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ShieldAlert, Sparkles } from "lucide-react";
+import { z } from "zod";
 import { getCollection, type CollectionData } from "@/lib/collections.functions";
 import { breadcrumbLd, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
 import { effectivePrice, formatNaira } from "@/lib/format";
 import { useVehicle } from "@/lib/session";
-import { clientFit } from "@/lib/fit";
+import { clientFit, sevenSeaterVisible } from "@/lib/fit";
 import { Button } from "@/components/ui/button";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
 import { CollectionLinks } from "@/components/site/CollectionLinks";
-import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Shared";
+import { Breadcrumbs, EmptyState, Pagination, paginate, SectionHeading } from "@/components/site/Shared";
 
 const colQuery = (slug: string) => queryOptions({ queryKey: ["collection", slug], queryFn: () => getCollection({ data: { slug } }), staleTime: 60_000 });
 
 export const Route = createFileRoute("/collections/$slug")({
+  validateSearch: z.object({ page: z.number().int().min(1).optional() }),
   loader: async ({ context, params }) => {
     const data = await context.queryClient.ensureQueryData(colQuery(params.slug));
     if (!data) throw notFound();
@@ -63,14 +65,19 @@ function collectionFaqs(d: CollectionData) {
 
 function CollectionPage() {
   const { slug } = Route.useParams();
+  const { page = 1 } = Route.useSearch();
+  const navigate = Route.useNavigate();
   const { data } = useSuspenseQuery(colQuery(slug));
   const { vehicle } = useVehicle();
   if (!data) return null;
   const { meta, products, total, categoryCounts, minPrice, maxPrice } = data;
   const v = vehicle ? { makeId: vehicle.makeId, modelId: vehicle.modelId, year: vehicle.year } : null;
+  // SUV collections explicitly ask for 7-seater gear; elsewhere it only shows with a vehicle selected.
   const visible = products
+    .filter((p) => sevenSeaterVisible(p, !!v, `${meta.label} ${slug}`))
     .map((p) => ({ ...p, fit: v ? clientFit(p, v) : p.fit }))
     .filter((p) => p.fit !== "not_compatible");
+  const paged = paginate(visible, page);
   const faqs = collectionFaqs(data);
   const isFrsc = meta.spec.kind === "categories";
 
@@ -130,11 +137,14 @@ function CollectionPage() {
         {visible.length === 0 ? (
           <EmptyState title="Nothing fits yet" description="None of these products match the selected car. Try clearing your vehicle." />
         ) : (
-          <ProductGrid>
-            {visible.map((p, i) => (
-              <ProductCard key={p.id} product={p} fit={p.fit} priority={i < 4} />
-            ))}
-          </ProductGrid>
+          <>
+            <ProductGrid>
+              {paged.items.map((p, i) => (
+                <ProductCard key={p.id} product={p} fit={p.fit} priority={i < 4} />
+              ))}
+            </ProductGrid>
+            <Pagination page={paged.page} pages={paged.pages} onPage={(n) => void navigate({ search: { page: n > 1 ? n : undefined }, resetScroll: true })} />
+          </>
         )}
       </section>
 
