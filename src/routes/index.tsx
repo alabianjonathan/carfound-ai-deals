@@ -135,6 +135,27 @@ function HomePage() {
         </section>
       )}
 
+      {/* Road safety */}
+      {data.roadSafety.length > 0 && (
+        <section className="container-page pb-14">
+          <SectionHeading
+            eyebrow="Road safety"
+            title="Recommended Road Safety Accessories"
+            description="Emergency, breakdown and security gear every Nigerian driver should carry — FRSC essentials first."
+            action={
+              <Button asChild variant="outline">
+                <Link to="/collections/$slug" params={{ slug: "frsc-must-have-car-accessories" }}>See the FRSC list <ArrowRight className="size-4" /></Link>
+              </Button>
+            }
+          />
+          <ProductGrid className="md:grid-cols-5 lg:grid-cols-5">
+            {data.roadSafety.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </ProductGrid>
+        </section>
+      )}
+
       {/* Popular vehicles */}
       <section className="border-y border-border bg-secondary/40">
         <div className="container-page py-14">
