@@ -25,10 +25,10 @@ export interface RecommendInput {
   budget: number | null;
   useCase: UseCase | null;
   goals: Goal[];
-  prompt?: string | null;
-  limit?: number;
+  prompt?: string | null | undefined;
+  limit?: number | undefined;
   /** For "new car" starter pack: force essentials-first ordering */
-  starterPack?: boolean;
+  starterPack?: boolean | undefined;
 }
 
 const USE_CASE_WEIGHTS: Record<UseCase, Record<string, number>> = {
@@ -337,7 +337,7 @@ export interface ParsedPrompt {
 }
 
 /** Turn free text into structured shopping intent. AI first, regex fallback; vehicles must resolve to DB rows. */
-export async function parsePrompt(prompt: string, hinted: Partial<ParsedPrompt> = {}): Promise<ParsedPrompt> {
+export async function parsePrompt(prompt: string, hinted: { vehicle?: VehicleSelection | null | undefined; budget?: number | null | undefined; useCase?: UseCase | null | undefined; goals?: Goal[] | undefined } = {}): Promise<ParsedPrompt> {
   const cat = await getCatalog();
   const fallback = regexParse(prompt, cat);
   let ai: Partial<{ make: string; model: string; year: number; budget: number; useCase: UseCase; goals: Goal[] }> | null = null;
@@ -368,13 +368,12 @@ export async function parsePrompt(prompt: string, hinted: Partial<ParsedPrompt> 
   if (!vehicle) vehicle = fallback.vehicle;
   const validUse = new Set<UseCase>(["personal", "family", "ride-hailing", "business", "new-car", "long-distance", "luxury", "safety"]);
   const validGoals = new Set<Goal>(["interior", "safety", "comfort", "cleaning", "technology", "new-car", "premium", "budget"]);
+  const aiGoals = (ai?.goals ?? []).filter((g) => validGoals.has(g));
   return {
     vehicle: hinted.vehicle ?? vehicle,
     budget: hinted.budget ?? (typeof ai?.budget === "number" && ai.budget > 0 ? Math.round(ai.budget) : fallback.budget),
     useCase: hinted.useCase ?? (ai?.useCase && validUse.has(ai.useCase) ? ai.useCase : fallback.useCase),
-    goals: (hinted.goals && hinted.goals.length ? hinted.goals : (ai?.goals ?? []).filter((g) => validGoals.has(g))).length
-      ? (hinted.goals && hinted.goals.length ? hinted.goals : (ai?.goals ?? []).filter((g) => validGoals.has(g)))
-      : fallback.goals,
+    goals: hinted.goals && hinted.goals.length ? hinted.goals : aiGoals.length ? aiGoals : fallback.goals,
   };
 }
 

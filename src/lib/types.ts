@@ -118,7 +118,7 @@ export interface RecommendationResult {
   vehicle: VehicleSelection | null;
   useCase: UseCase | null;
   noMatch: boolean;
-  parsed?: { budget: number | null; goal: string | null };
+  parsed?: { budget: number | null; goal: string | null } | undefined;
 }
 
 export interface CartItemDTO {
