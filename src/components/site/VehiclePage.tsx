@@ -30,7 +30,7 @@ export function vehicleFaqs(d: VehiclePageData) {
   return faqs;
 }
 
-export function VehiclePageView({ data, path }: { data: VehiclePageData; path: string }) {
+export function VehiclePageView({ data }: { data: VehiclePageData; path: string }) {
   const { vehicle, model, specific, universal, essentials, popular, relatedModels, categoryCounts } = data;
   const { setVehicle } = useVehicle();
   const name = `${vehicle.year ? vehicle.year + " " : ""}${vehicle.makeName} ${vehicle.modelName}`;
@@ -168,7 +168,6 @@ export function VehiclePageView({ data, path }: { data: VehiclePageData; path: s
           </ul>
         </div>
       </section>
-      <link rel="canonical" href={path} hidden />
     </div>
   );
 }
