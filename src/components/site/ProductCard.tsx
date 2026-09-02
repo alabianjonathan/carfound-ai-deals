@@ -12,14 +12,14 @@ export function ProductCard({ product, fit, reason, className, priority }: { pro
   const onSale = product.sale_price != null && product.sale_price < product.price;
   return (
     <article className={cn("surface-card surface-card-hover group flex flex-col overflow-hidden", className)}>
-      <Link to="/product/$slug" params={{ slug: product.slug }} className="relative block aspect-square overflow-hidden bg-secondary">
+      <Link to="/product/$slug" params={{ slug: product.slug }} className="relative block aspect-square overflow-hidden bg-white">
         {product.image ? (
           <img
             src={product.image}
             alt={product.name}
             loading={priority ? "eager" : "lazy"}
             decoding="async"
-            className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="size-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
           <div className="flex size-full items-center justify-center text-muted-foreground text-xs">No image</div>

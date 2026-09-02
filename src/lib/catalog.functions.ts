@@ -143,8 +143,13 @@ export const getVehiclePage = createServerFn({ method: "GET" })
 export const getHomeData = createServerFn({ method: "GET" }).handler(async () => {
   const { getCatalog } = await import("./catalog.server");
   const cat = await getCatalog();
+  const tagPriority = (p: (typeof cat.products)[number]) => Math.min(...p.tags.filter((t) => t.slug === "must-have").map((t) => t.priority));
+  // Rank by recommendation priority (most recommended first), then pick the top
+  // product per category so different categories are represented, filling any
+  // remaining slots with the next best products.
   const mustHaves = cat.products
-    .filter((p) => p.tags.some((t) => t.slug === "must-have" && t.priority <= 40));
+    .filter((p) => p.tags.some((t) => t.slug === "must-have" && t.priority <= 40))
+    .sort((a, b) => tagPriority(a) - tagPriority(b));
   const featured = mustHaves
     .filter((p, i, arr) => arr.findIndex((q) => q.category_id === p.category_id) === i)
     .concat(mustHaves.filter((p, i, arr) => arr.findIndex((q) => q.category_id === p.category_id) !== i))
