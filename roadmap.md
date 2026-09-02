@@ -7,5 +7,6 @@
 - [ ] Pagination on product listings (shop/category/collections)
 
 - [ ] Add 2 custom-fit Toyota Camry 2012–2017 seat covers (image-8.png black, image-9.png Yunzan YZ-2301) — compat: Camry 2012–2017, non-removable rear headrest note; price pending from user
-- [ ] Import 34 Hongtu 12D (₦120k) / 9D (₦110k) seat covers from ibb images
+- [x] Import 34 Hongtu 12D (₦120k) / 9D (₦110k) seat covers from ibb images
 - [ ] Remaining 40 unpriced seat cover images (1156 / HT623 / HT1158 / TM-21-8 / Yunzan YZ-2401 etc.) — awaiting prices
+- [x] Homepage "Most viewed car seat covers" section after must-haves
