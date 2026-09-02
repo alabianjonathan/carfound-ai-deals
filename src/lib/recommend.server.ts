@@ -182,15 +182,32 @@ interface Scored {
   fit: FitVerdict;
 }
 
+/**
+ * "I just bought a car" ordering: FRSC-required emergency/safety gear first
+ * (emergency kit, jack, fire extinguisher, C-caution sign), then the comfort basics.
+ */
+const NEW_CAR_CATEGORY_BONUS: Record<string, number> = {
+  "emergency-kits": 3.5,
+  "safety-accessories": 3.2,
+  "seat-covers": 2.2,
+  "car-mats": 2.0,
+  "air-fresheners": 1.8,
+  "phone-holders": 1.6,
+  "steering-covers": 1.2,
+  "car-organizers": 1.0,
+};
+
 export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scored[] {
   const weights: Record<string, number> = { "must-have": 0.5 };
   if (input.useCase) for (const [k, v] of Object.entries(USE_CASE_WEIGHTS[input.useCase])) weights[k] = (weights[k] ?? 0) + v;
   for (const g of input.goals) for (const [k, v] of Object.entries(GOAL_WEIGHTS[g])) weights[k] = (weights[k] ?? 0) + v;
+  const newCar = !!input.starterPack || input.useCase === "new-car" || input.goals.includes("new-car");
   if (input.starterPack) {
     weights["new-car"] = (weights["new-car"] ?? 0) + 1.2;
     weights["must-have"] = (weights["must-have"] ?? 0) + 1.0;
     weights["safety"] = (weights["safety"] ?? 0) + 0.6;
   }
+
   const v = input.vehicle ? { makeId: input.vehicle.makeId, modelId: input.vehicle.modelId, year: input.vehicle.year } : null;
   const focus = input.focus && input.focus.length ? new Set(input.focus) : null;
   // 7-seater-only products are shown only when the shopper's car is a 7-seat SUV/minivan
