@@ -1,0 +1,95 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { ArrowRight } from "lucide-react";
+import { getBlogPost } from "@/lib/blog.functions";
+import { breadcrumbLd, jsonLd, pageMeta, SITE_NAME } from "@/lib/seo";
+import { Markdown } from "@/components/site/Markdown";
+import { Button } from "@/components/ui/button";
+import { PostMeta } from "./blog.index";
+
+const postQuery = (slug: string) => queryOptions({ queryKey: ["blog-post", slug], queryFn: () => getBlogPost({ data: { slug } }), staleTime: 60_000 });
+
+export const Route = createFileRoute("/blog/$slug")({
+  loader: async ({ context, params }) => {
+    const data = await context.queryClient.ensureQueryData(postQuery(params.slug));
+    if (!data) throw notFound();
+    return data;
+  },
+  head: ({ loaderData }) => {
+    const p = loaderData?.post;
+    if (!p) return { meta: [{ title: `Article — ${SITE_NAME}` }] };
+    const title = p.seo_title || `${p.title} | ${SITE_NAME}`;
+    const description = p.seo_description || p.excerpt || `${p.title} — car accessory advice from ${SITE_NAME}.`;
+    const image = p.cover_image && /^https?:\/\//.test(p.cover_image) ? p.cover_image : undefined;
+    return {
+      ...pageMeta({ title, description, path: `/blog/${p.slug}`, type: "article", ...(image ? { image } : {}) }),
+      scripts: [
+        jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: p.title, path: `/blog/${p.slug}` }])),
+        jsonLd({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: p.title,
+          description,
+          image: image ? [image] : undefined,
+          datePublished: p.published_at ?? undefined,
+          dateModified: p.updated_at,
+          author: { "@type": "Organization", name: p.author_name || SITE_NAME },
+          publisher: { "@type": "Organization", name: SITE_NAME },
+          mainEntityOfPage: `/blog/${p.slug}`,
+          keywords: p.tags.join(", ") || undefined,
+        }),
+      ],
+    };
+  },
+  errorComponent: () => <div className="container-page py-20 text-center text-muted-foreground">Could not load this article.</div>,
+  notFoundComponent: () => (
+    <div className="container-page py-20 text-center">
+      <h1 className="text-2xl font-extrabold">Article not found</h1>
+      <Button asChild className="mt-4"><Link to="/blog">Back to blog</Link></Button>
+    </div>
+  ),
+  component: BlogPostPage,
+});
+
+function BlogPostPage() {
+  const { slug } = Route.useParams();
+  const { data } = useSuspenseQuery(postQuery(slug));
+  if (!data) return null;
+  const { post, related } = data;
+  return (
+    <article className="container-page py-10 sm:py-14">
+      <div className="mx-auto max-w-3xl">
+        <nav className="text-xs text-muted-foreground"><Link to="/" className="hover:text-primary">Home</Link> / <Link to="/blog" className="hover:text-primary">Blog</Link></nav>
+        <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{post.title}</h1>
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          <PostMeta date={post.published_at} tags={post.tags} />
+          {post.author_name && <span>· By {post.author_name}</span>}
+        </div>
+        {post.cover_image && <img src={post.cover_image} alt={post.title} className="mt-6 aspect-[16/9] w-full rounded-2xl object-cover" />}
+        <div className="prose-blog mt-8">
+          <Markdown>{post.content}</Markdown>
+        </div>
+        <div className="surface-panel mt-12 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="eyebrow mb-1">Ready to shop?</div>
+            <p className="font-extrabold">Tell the AI shopper your car and budget — it only recommends products that fit.</p>
+          </div>
+          <Button asChild className="shrink-0"><Link to="/assistant">Ask the AI shopper <ArrowRight className="size-4" /></Link></Button>
+        </div>
+      </div>
+      {related.length > 0 && (
+        <div className="mx-auto mt-14 max-w-5xl">
+          <h2 className="mb-4 text-lg font-extrabold">More articles</h2>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {related.map((r) => (
+              <Link key={r.id} to="/blog/$slug" params={{ slug: r.slug }} className="surface-card surface-card-hover flex flex-col overflow-hidden">
+                {r.cover_image && <img src={r.cover_image} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />}
+                <div className="p-4"><h3 className="font-bold leading-snug">{r.title}</h3></div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </article>
+  );
+}
