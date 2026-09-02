@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, HelpCircle, X } from "lucide-react";
+import { AlertTriangle, Check, HelpCircle, ShieldCheck, X } from "lucide-react";
 import type { FitVerdict } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -9,9 +9,12 @@ const CONFIG: Record<FitVerdict, { label: string; className: string; Icon: typeo
   unknown: { label: "Select your car to check fit", className: "bg-muted text-muted-foreground", Icon: HelpCircle },
 };
 
-export function FitBadge({ fit, size = "sm", className, longLabel }: { fit: FitVerdict; size?: "sm" | "md"; className?: string; longLabel?: boolean }) {
-  const c = CONFIG[fit];
-  const label = longLabel && fit === "universal" ? "Universal fit — please confirm specifications" : c.label;
+const MUST_HAVE = { label: "Must have", className: "bg-primary/10 text-primary", Icon: ShieldCheck };
+
+export function FitBadge({ fit, size = "sm", className, longLabel, mustHave }: { fit: FitVerdict; size?: "sm" | "md"; className?: string; longLabel?: boolean; mustHave?: boolean }) {
+  const c = mustHave && fit !== "not_compatible" ? MUST_HAVE : CONFIG[fit];
+  const label = !mustHave && longLabel && fit === "universal" ? "Universal fit — please confirm specifications" : c.label;
+
   return (
     <span
       className={cn(

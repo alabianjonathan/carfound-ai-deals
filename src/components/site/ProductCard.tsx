@@ -5,6 +5,7 @@ import { effectivePrice, formatNaira } from "@/lib/format";
 import { useCart } from "@/lib/session";
 import { Button } from "@/components/ui/button";
 import { FitBadge } from "./FitBadge";
+import { isSafetyEssential } from "@/lib/fit";
 import { cn } from "@/lib/utils";
 
 export function ProductCard({ product, fit, reason, className, priority }: { product: Product; fit?: FitVerdict | undefined; reason?: string | undefined; className?: string; priority?: boolean }) {
@@ -25,7 +26,9 @@ export function ProductCard({ product, fit, reason, className, priority }: { pro
           <div className="flex size-full items-center justify-center text-muted-foreground text-xs">No image</div>
         )}
         {onSale && <span className="absolute left-2 top-2 rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-primary-foreground">Sale</span>}
-        {fit && fit !== "unknown" && <FitBadge fit={fit} className="absolute right-2 top-2 backdrop-blur" />}
+        {(isSafetyEssential(product) || (fit && fit !== "unknown")) && (
+          <FitBadge fit={fit ?? "universal"} mustHave={isSafetyEssential(product)} className="absolute right-2 top-2 backdrop-blur" />
+        )}
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-3.5">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{product.category_name}</div>
