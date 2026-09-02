@@ -68,6 +68,47 @@ export function isSevenSeaterOnly(p: Pick<Product, "name">): boolean {
 
 const SEVEN_SEATER_PROMPT = /\b(7|seven)[\s-]?seater|\bsuv\b|\bjeep\b|minivan|sienna|highlander|prado|land\s?cruiser|pilot|gx\s?460|lx\s?570|santa\s?fe/i;
 
+/** Colour vocabulary → canonical colour. Synonyms collapse so "ash" == "grey", "coffee" == "brown". */
+const COLOR_ALIASES: [RegExp, string][] = [
+  [/\bblack\b/, "black"],
+  [/\b(grey|gray|ash)\b/, "grey"],
+  [/\b(beige|cream|ivory|tan)\b/, "beige"],
+  [/\b(brown|coffee|chocolate)\b/, "brown"],
+  [/\b(red|wine|maroon|burgundy)\b/, "red"],
+  [/\bwhite\b/, "white"],
+  [/\borange\b/, "orange"],
+  [/\bblue\b/, "blue"],
+  [/\bgreen\b/, "green"],
+  [/\b(yellow|gold)\b/, "yellow"],
+  [/\b(purple|pink)\b/, "purple"],
+];
+
+export function extractColors(text: string): Set<string> {
+  const t = text.toLowerCase();
+  const out = new Set<string>();
+  for (const [re, c] of COLOR_ALIASES) if (re.test(t)) out.add(c);
+  return out;
+}
+
+/**
+ * How well a product's colour matches what the shopper asked for.
+ *  exact   – product is *only* the requested colour(s) ("All Black", "Pure Black", "Red & Black" for "red and black")
+ *  partial – product includes the requested colour(s) mixed with others ("Black & Beige" for "black")
+ *  neutral – product name doesn't state a colour at all
+ *  mismatch – product states colours but none requested
+ */
+export type ColorMatch = "exact" | "partial" | "neutral" | "mismatch";
+export function colorMatch(p: Pick<Product, "name">, wanted: Set<string>): ColorMatch {
+  if (wanted.size === 0) return "neutral";
+  const have = extractColors(p.name);
+  if (have.size === 0) return "neutral";
+  const hasAll = [...wanted].every((c) => have.has(c));
+  if (hasAll && have.size === wanted.size) return "exact";
+  if (hasAll) return "partial";
+  return [...wanted].some((c) => have.has(c)) ? "partial" : "mismatch";
+}
+const COLOR_BOOST: Record<ColorMatch, number> = { exact: 6, partial: 2, neutral: 0, mismatch: -3 };
+
 const USE_CASE_WEIGHTS: Record<UseCase, Record<string, number>> = {
   personal: { "must-have": 1.0, interior: 0.7, comfort: 0.6, technology: 0.4, style: 0.3 },
   family: { family: 1.0, safety: 0.9, cleaning: 0.6, comfort: 0.6, "must-have": 0.6 },
