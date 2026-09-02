@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { Check, ExternalLink, ShieldAlert, ShoppingBag, Sparkles } from "lucide-react";
+import { Check, ShieldAlert, ShoppingBag, Sparkles } from "lucide-react";
 import { getProduct } from "@/lib/catalog.functions";
 import { breadcrumbLd, jsonLd, pageMeta, productLd } from "@/lib/seo";
 import { effectivePrice, formatNaira, stockLabel } from "@/lib/format";
