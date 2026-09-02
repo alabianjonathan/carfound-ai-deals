@@ -119,11 +119,6 @@ function ProductPage() {
           </div>
           <p className={cn("mt-1 text-xs font-semibold", p.stock_status === "in_stock" ? "text-success" : "text-muted-foreground")}>{stockLabel(p.stock_status)}</p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-2">
-            <FitBadge fit={fit} size="md" longLabel />
-            {vehicle && <span className="text-xs text-muted-foreground">for your {vehicleLabel(vehicle)}</span>}
-          </div>
-
           <div className="mt-6 flex flex-col gap-2 sm:flex-row">
             <Button size="xl" className="flex-1" disabled={adding || p.stock_status === "out_of_stock"} onClick={() => addOne(p.id)}>
               <ShoppingBag className="size-5" /> Add to Cart
