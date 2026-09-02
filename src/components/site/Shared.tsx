@@ -41,12 +41,12 @@ export function Pagination({ page, pages, onPage, className }: { page: number; p
   );
 }
 
-export function SectionHeading({ eyebrow, title, description, action, className }: { eyebrow?: string | undefined; title: string; description?: string | undefined; action?: React.ReactNode; className?: string | undefined }) {
+export function SectionHeading({ eyebrow, title, description, action, className, as: Tag = "h2" }: { eyebrow?: string | undefined; title: string; description?: string | undefined; action?: React.ReactNode; className?: string | undefined; as?: "h1" | "h2" }) {
   return (
     <div className={cn("mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between", className)}>
       <div>
         {eyebrow && <div className="eyebrow mb-2">{eyebrow}</div>}
-        <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{title}</h2>
+        <Tag className="text-2xl font-extrabold tracking-tight sm:text-3xl">{title}</Tag>
         {description && <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground sm:text-base">{description}</p>}
       </div>
       {action}
