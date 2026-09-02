@@ -86,7 +86,7 @@ function AdminLayout() {
     <div className="flex h-full flex-col bg-ink text-ink-foreground">
       <div className="flex h-14 items-center justify-between border-b border-white/10 px-4">
         <Link to="/admin" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <Logo variant="dark" compact />
+          <Logo compact /><span className="text-sm font-extrabold tracking-tight">Admin</span>
         </Link>
         <button className="rounded-md p-1 hover:bg-white/10 lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu">
           <X className="size-5" />
