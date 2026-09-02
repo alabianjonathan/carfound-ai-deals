@@ -12,7 +12,7 @@ import { useVehicle } from "@/lib/session";
 import { vehicleLabel } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 
-const homeQuery = queryOptions({ queryKey: ["home", "v3"], queryFn: () => getHomeData(), staleTime: 60_000 });
+const homeQuery = queryOptions({ queryKey: ["home", "v4"], queryFn: () => getHomeData(), staleTime: 60_000 });
 
 const TITLE = "CarAccessories.ng — Tell us your car. We'll find what fits.";
 const DESC = "AI-powered car accessories shopping for Nigeria. Select your make, model and year to get accessories that actually fit — seat covers, mats, safety kits and more, within your budget.";
