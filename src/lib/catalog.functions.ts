@@ -170,19 +170,14 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
   const SAFETY_ORDER = [
     "car-emergency-kit",
     "big-red-10-ton-hydraulic-jack",
+    "high-power-jump-starter-kit-power-bank",
     "c-caution-warning-triangle-sign",
     "1kg-fire-extinguisher-usable-in",
-    "c-tone-waterproof-car-first-aid-kit",
-    "high-power-jump-starter-kit-power-bank",
-    "heavy-duty-jumper-cables-4m-2500a",
     "towing-belt-tow-rope-with-safety-hooks",
-    "rotating-led-work-light-magnetic-usb-c",
-    "blind-spot-mirrors-2pcs-convex",
     "steering-wheel-seat-belt-lock",
-    "crest-31-piece-tool-kit-set",
     "4-way-universal-cross-wheel-spanner",
-    "12v-portable-tyre-inflator",
-    "kashemano-70pc-tubeless-tyre-repair-kit",
+    "crest-31-piece-tool-kit-set",
+    "c-tone-waterproof-car-first-aid-kit",
   ];
   const roadSafety = SAFETY_ORDER.map((s) => cat.products.find((p) => p.slug === s)).filter((p): p is (typeof cat.products)[number] => Boolean(p));
   const { getSettings } = await import("./blog.server");
