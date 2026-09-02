@@ -209,6 +209,32 @@ const NEW_CAR_CATEGORY_BONUS: Record<string, number> = {
   "car-organizers": 1.0,
 };
 
+/**
+ * What Nigerian car owners actually buy first, applied to every general (non-focus)
+ * recommendation. Most cars here are pre-owned, so seat covers + mats (interior revival)
+ * come before gadgets, and air fresheners are a near-universal purchase.
+ */
+const NG_CATEGORY_BASELINE: Record<string, number> = {
+  "seat-covers": 3.0,
+  "car-mats": 2.6,
+  "air-fresheners": 2.3,
+  "emergency-kits": 2.2,
+  "safety-accessories": 2.0,
+  "steering-covers": 1.6,
+  "phone-holders": 1.3,
+  "car-organizers": 1.0,
+  "car-care": 0.9,
+  "cleaning-products": 0.8,
+  "car-electronics": 0.7,
+  "interior-accessories": 0.7,
+  "comfort-accessories": 0.6,
+  "exterior-accessories": 0.4,
+};
+
+/** Brands Nigerian owners ask for by name — Ikeda is the default air freshener recommendation. */
+const PREFERRED_BRAND = /\bikeda\b/i;
+
+
 export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scored[] {
   const weights: Record<string, number> = { "must-have": 0.5 };
   if (input.useCase) for (const [k, v] of Object.entries(USE_CASE_WEIGHTS[input.useCase])) weights[k] = (weights[k] ?? 0) + v;
@@ -245,6 +271,12 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     if (focus) score += 3;
     // New-car shoppers: FRSC safety gear ranks above comfort/style items.
     if (newCar && !focus) score += NEW_CAR_CATEGORY_BONUS[p.category_slug ?? ""] ?? 0;
+    // General requests ("I want car accessories"): rank by what Nigerian owners buy first.
+    if (!focus) {
+      score += NG_CATEGORY_BASELINE[p.category_slug ?? ""] ?? 0.3;
+      if (PREFERRED_BRAND.test(p.name)) score += 1.5;
+    }
+
 
     if (score <= 0) continue;
     // Colour intent: "black seat covers" → all-black first, black mixes next, other colours last
