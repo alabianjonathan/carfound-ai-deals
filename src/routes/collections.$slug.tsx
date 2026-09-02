@@ -137,11 +137,14 @@ function CollectionPage() {
         {visible.length === 0 ? (
           <EmptyState title="Nothing fits yet" description="None of these products match the selected car. Try clearing your vehicle." />
         ) : (
-          <ProductGrid>
-            {visible.map((p, i) => (
-              <ProductCard key={p.id} product={p} fit={p.fit} priority={i < 4} />
-            ))}
-          </ProductGrid>
+          <>
+            <ProductGrid>
+              {paged.items.map((p, i) => (
+                <ProductCard key={p.id} product={p} fit={p.fit} priority={i < 4} />
+              ))}
+            </ProductGrid>
+            <Pagination page={paged.page} pages={paged.pages} onPage={(n) => void navigate({ search: { page: n > 1 ? n : undefined }, resetScroll: true })} />
+          </>
         )}
       </section>
 
