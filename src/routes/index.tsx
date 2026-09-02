@@ -144,7 +144,7 @@ function HomePage() {
             description="Emergency, breakdown and security gear every Nigerian driver should carry — FRSC essentials first."
             action={
               <Button asChild variant="outline">
-                <Link to="/collections/$slug" params={{ slug: "frsc-must-have-accessories" }}>See the FRSC list <ArrowRight className="size-4" /></Link>
+                <Link to="/collections/$slug" params={{ slug: "frsc-must-have-car-accessories" }}>See the FRSC list <ArrowRight className="size-4" /></Link>
               </Button>
             }
           />
