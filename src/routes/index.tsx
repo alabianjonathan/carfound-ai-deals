@@ -38,12 +38,13 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const { data } = useSuspenseQuery(homeQuery);
+  const settings: Record<string, string> = data.settings ?? {};
   const { vehicle, hydrated } = useVehicle();
 
   return (
     <div>
-      {data.settings["announcement"]?.trim() && (
-        <div className="bg-ink px-4 py-2 text-center text-sm font-semibold text-ink-foreground">{data.settings["announcement"]}</div>
+      {settings["announcement"]?.trim() && (
+        <div className="bg-ink px-4 py-2 text-center text-sm font-semibold text-ink-foreground">{settings["announcement"]}</div>
       )}
       {/* Hero: vehicle selector + AI shopper are the stars */}
       <section className="relative overflow-hidden border-b border-border">
@@ -52,8 +53,8 @@ function HomePage() {
           <div className="mx-auto max-w-3xl text-center">
             <div className="eyebrow fade-up mb-4">AI car accessories finder · Nigeria</div>
             <h1 className="fade-up fade-up-delay-1 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-              {data.settings["hero_title"]?.trim() ? (
-                data.settings["hero_title"]
+              {settings["hero_title"]?.trim() ? (
+                settings["hero_title"]
               ) : (
                 <>
                   Tell us your car. <span className="text-primary">We'll find what fits.</span>
@@ -61,7 +62,7 @@ function HomePage() {
               )}
             </h1>
             <p className="fade-up fade-up-delay-2 mx-auto mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
-              {data.settings["hero_subtitle"]?.trim() || "Get smarter car accessory recommendations based on your vehicle, budget and lifestyle."}
+              {settings["hero_subtitle"]?.trim() || "Get smarter car accessory recommendations based on your vehicle, budget and lifestyle."}
             </p>
           </div>
 
@@ -98,7 +99,7 @@ function HomePage() {
       <section className="container-page py-14">
         <SectionHeading
           eyebrow="Essentials"
-          title={data.settings["essentials_title"]?.trim() || "Every car owner's must-haves"}
+          title={settings["essentials_title"]?.trim() || "Every car owner's must-haves"}
           description="The accessories our assistant recommends most often — real products, real prices."
           action={
             <Button asChild variant="outline">
@@ -118,7 +119,7 @@ function HomePage() {
         <section className="container-page pb-14">
           <SectionHeading
             eyebrow="Seat covers"
-            title={data.settings["seat_covers_title"]?.trim() || "Most viewed car seat covers"}
+            title={settings["seat_covers_title"]?.trim() || "Most viewed car seat covers"}
             description="The leather seat covers Nigerian drivers look at most — universal fit for sedans and SUVs."
             action={
               <Button asChild variant="outline">
