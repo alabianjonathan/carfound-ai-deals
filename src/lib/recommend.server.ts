@@ -470,7 +470,11 @@ async function aiExplain(
       },
       {
         role: "user",
-        content: `Shopper: ${vehicle}. Budget: ${input.budget != null ? "₦" + input.budget.toLocaleString() : "not set"}. Use case: ${input.useCase ?? "not set"}. Goals: ${input.goals.join(", ") || "none"}. Request: ${input.prompt ?? "none"}.\n\n${mode === "options" ? "The shopper asked for one specific product type, so these are ALTERNATIVE options (each individually within budget) — they are choosing one, not buying all. Help them compare." : "These products form one bundle that together stays within budget."}\n\nSelected products:\n${list}\n\nWrite the intro and one reason per product id.`,
+        content: `Shopper: ${vehicle}. Budget: ${input.budget != null ? "₦" + input.budget.toLocaleString() : "not set"}. Use case: ${input.useCase ?? "not set"}. Goals: ${input.goals.join(", ") || "none"}. Request: ${input.prompt ?? "none"}.${
+          input.prompt && extractColors(input.prompt).size
+            ? ` Requested colour(s): ${[...extractColors(input.prompt)].join(", ")}. The list is ordered so products in ONLY that colour come first, then mixes that include it — say so in the intro and note the colour in each reason.`
+            : ""
+        }\n\n${mode === "options" ? "The shopper asked for one specific product type, so these are ALTERNATIVE options (each individually within budget) — they are choosing one, not buying all. Help them compare." : "These products form one bundle that together stays within budget."}\n\nSelected products:\n${list}\n\nWrite the intro and one reason per product id.`,
       },
     ],
     1200,
