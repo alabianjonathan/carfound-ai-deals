@@ -104,6 +104,27 @@ function HomePage() {
         </ProductGrid>
       </section>
 
+      {/* Seat covers */}
+      {data.seatCovers.length > 0 && (
+        <section className="container-page pb-14">
+          <SectionHeading
+            eyebrow="Seat covers"
+            title="Most viewed car seat covers"
+            description="The leather seat covers Nigerian drivers look at most — universal fit for sedans and SUVs."
+            action={
+              <Button asChild variant="outline">
+                <Link to="/category/$slug" params={{ slug: "seat-covers" }}>All seat covers <ArrowRight className="size-4" /></Link>
+              </Button>
+            }
+          />
+          <ProductGrid className="md:grid-cols-5 lg:grid-cols-5">
+            {data.seatCovers.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </ProductGrid>
+        </section>
+      )}
+
       {/* Popular vehicles */}
       <section className="border-y border-border bg-secondary/40">
         <div className="container-page py-14">
