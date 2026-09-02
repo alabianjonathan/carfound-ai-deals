@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function SectionHeading({ eyebrow, title, description, action, className }: { eyebrow?: string; title: string; description?: string; action?: React.ReactNode; className?: string }) {
+export function SectionHeading({ eyebrow, title, description, action, className }: { eyebrow?: string | undefined; title: string; description?: string | undefined; action?: React.ReactNode; className?: string | undefined }) {
   return (
     <div className={cn("mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between", className)}>
       <div>
@@ -33,7 +33,7 @@ export function Breadcrumbs({ items }: { items: { name: string; to?: string }[] 
   );
 }
 
-export function EmptyState({ title, description, action }: { title: string; description: string; action?: React.ReactNode }) {
+export function EmptyState({ title, description, action }: { title: string; description: string; action?: React.ReactNode | undefined }) {
   return (
     <div className="surface-card flex flex-col items-center gap-3 px-6 py-14 text-center">
       <h3 className="text-lg font-bold">{title}</h3>

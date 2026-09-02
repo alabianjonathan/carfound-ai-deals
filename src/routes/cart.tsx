@@ -7,10 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Breadcrumbs, EmptyState, SectionHeading, Skeleton } from "@/components/site/Shared";
 
 export const Route = createFileRoute("/cart")({
-  head: () => ({
-    ...pageMeta({ title: "Your Cart — CarAccessories.ng", description: "Review the car accessories in your cart before checkout.", path: "/cart" }),
-    meta: [...pageMeta({ title: "Your Cart — CarAccessories.ng", description: "Review the car accessories in your cart.", path: "/cart" }).meta, { name: "robots", content: "noindex" }],
-  }),
+  head: () => {
+    const m = pageMeta({ title: "Your Cart — CarAccessories.ng", description: "Review the car accessories in your cart before checkout.", path: "/cart" });
+    return { ...m, meta: [...m.meta, { name: "robots", content: "noindex" }] };
+  },
   component: CartPage,
 });
 
