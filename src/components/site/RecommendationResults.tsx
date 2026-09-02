@@ -5,7 +5,6 @@ import { effectivePrice, formatNaira, vehicleLabel } from "@/lib/format";
 import { useCart } from "@/lib/session";
 import { Button } from "@/components/ui/button";
 import { FitBadge } from "./FitBadge";
-import { isSafetyEssential } from "@/lib/fit";
 import { EmptyState, Skeleton } from "./Shared";
 
 export function RecommendationSkeleton() {
