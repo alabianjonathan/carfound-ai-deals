@@ -53,7 +53,6 @@ export interface Product {
   category_slug: string | null;
   brand: string | null;
   sku: string | null;
-  source_url: string | null;
   stock_status: StockStatus;
   fitment_type: FitmentType;
   features: string[];

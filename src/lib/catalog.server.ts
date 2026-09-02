@@ -67,7 +67,7 @@ async function loadCatalog(): Promise<CatalogSnapshot> {
     sb
       .from("products")
       .select(
-        "id,name,slug,description,price,sale_price,image,images,category_id,brand,sku,source_url,stock_status,fitment_type,features",
+        "id,name,slug,description,price,sale_price,image,images,category_id,brand,sku,stock_status,fitment_type,features",
       )
       .eq("is_active", true)
       .order("name"),
@@ -122,7 +122,6 @@ async function loadCatalog(): Promise<CatalogSnapshot> {
       category_slug: cat?.slug ?? null,
       brand: p.brand,
       sku: p.sku,
-      source_url: p.source_url,
       stock_status: p.stock_status as Product["stock_status"],
       fitment_type: p.fitment_type as Product["fitment_type"],
       features: p.features ?? [],
