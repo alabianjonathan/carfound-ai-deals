@@ -43,6 +43,11 @@ let snapshot: CatalogSnapshot | null = null;
 let inflight: Promise<CatalogSnapshot> | null = null;
 const TTL_MS = 60_000;
 
+/** Drop the cached snapshot so the next read reflects admin edits immediately. */
+export function invalidateCatalog(): void {
+  snapshot = null;
+}
+
 export async function getCatalog(): Promise<CatalogSnapshot> {
   if (snapshot && Date.now() - snapshot.loadedAt < TTL_MS) return snapshot;
   if (inflight) return inflight;
