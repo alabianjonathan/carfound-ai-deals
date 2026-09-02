@@ -1,9 +1,8 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, BadgeCheck, Database, ShieldCheck } from "lucide-react";
 import { getHomeData } from "@/lib/catalog.functions";
 import { pageMeta, jsonLd, SITE_NAME } from "@/lib/seo";
-import { VehicleSelector } from "@/components/site/VehicleSelector";
 import { AiPromptBox } from "@/components/site/AiPromptBox";
 import { QuickOptions } from "@/components/site/QuickOptions";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
@@ -38,7 +37,6 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const { data } = useSuspenseQuery(homeQuery);
-  const navigate = useNavigate();
   const { vehicle, hydrated } = useVehicle();
 
   return (
@@ -69,17 +67,6 @@ function HomePage() {
                   </Link>
                 </div>
               )}
-              <VehicleSelector
-                initial={{ makes: data.makes, models: data.models }}
-                onSelect={(v) =>
-                  navigate({ to: "/$vehicleSlug", params: { vehicleSlug: `${v.makeSlug}-${v.modelSlug}-accessories` }, search: v.year ? { year: v.year } : {} })
-                }
-              />
-              <div className="my-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                <span className="h-px flex-1 bg-border" />
-                or ask the AI shopper
-                <span className="h-px flex-1 bg-border" />
-              </div>
               <AiPromptBox />
             </div>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
@@ -95,6 +82,25 @@ function HomePage() {
       <section className="container-page py-14">
         <SectionHeading eyebrow="Quick shopping" title="What do you want to improve?" description="Pick a goal and we'll build recommendations from products that fit your car." />
         <QuickOptions />
+      </section>
+
+      {/* Essentials */}
+      <section className="container-page py-14">
+        <SectionHeading
+          eyebrow="Essentials"
+          title="Every car owner's must-haves"
+          description="The accessories our assistant recommends most often — real products, real prices."
+          action={
+            <Button asChild variant="outline">
+              <Link to="/shop">Browse all <ArrowRight className="size-4" /></Link>
+            </Button>
+          }
+        />
+        <ProductGrid className="md:grid-cols-5 lg:grid-cols-5">
+          {data.featured.map((p, i) => (
+            <ProductCard key={p.id} product={p} priority={i < 5} />
+          ))}
+        </ProductGrid>
       </section>
 
       {/* Popular vehicles */}
@@ -125,25 +131,6 @@ function HomePage() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* Essentials */}
-      <section className="container-page py-14">
-        <SectionHeading
-          eyebrow="Essentials"
-          title="Every car owner's must-haves"
-          description="The accessories our assistant recommends most often — real products, real prices."
-          action={
-            <Button asChild variant="outline">
-              <Link to="/shop">Browse all <ArrowRight className="size-4" /></Link>
-            </Button>
-          }
-        />
-        <ProductGrid>
-          {data.featured.map((p, i) => (
-            <ProductCard key={p.id} product={p} priority={i < 4} />
-          ))}
-        </ProductGrid>
       </section>
 
       {/* Categories */}
