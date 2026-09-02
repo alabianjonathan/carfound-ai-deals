@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
  * Dynamic XML sitemap generated from real vehicle + product data.
  * Base URL is taken from the request origin so it stays correct on any domain.
  */
-export const Route = createFileRoute("/sitemap/xml")({
+export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async ({ request }) => {
