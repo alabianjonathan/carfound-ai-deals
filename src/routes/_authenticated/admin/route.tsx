@@ -53,7 +53,7 @@ function AdminLayout() {
           <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Manage CarAccessories.ng</h1>
         </div>
         <div className="flex items-center gap-2">
-          <span className="hidden text-xs text-muted-foreground sm:inline">{data.email}</span>
+          <span className="hidden text-xs text-muted-foreground sm:inline">{data.name ? `${data.name} · ${data.email}` : data.email}</span>
           <Button variant="outline" size="sm" onClick={signOut}>
             <LogOut className="size-4" /> Sign out
           </Button>
