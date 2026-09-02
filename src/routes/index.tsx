@@ -1,9 +1,8 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, BadgeCheck, Database, ShieldCheck } from "lucide-react";
 import { getHomeData } from "@/lib/catalog.functions";
 import { pageMeta, jsonLd, SITE_NAME } from "@/lib/seo";
-import { VehicleSelector } from "@/components/site/VehicleSelector";
 import { AiPromptBox } from "@/components/site/AiPromptBox";
 import { QuickOptions } from "@/components/site/QuickOptions";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
@@ -38,7 +37,6 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const { data } = useSuspenseQuery(homeQuery);
-  const navigate = useNavigate();
   const { vehicle, hydrated } = useVehicle();
 
   return (
