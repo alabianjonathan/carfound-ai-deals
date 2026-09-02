@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { Check, ExternalLink, ShieldAlert, ShoppingBag, Sparkles, Zap } from "lucide-react";
+import { Check, ExternalLink, ShieldAlert, ShoppingBag, Sparkles } from "lucide-react";
 import { getProduct } from "@/lib/catalog.functions";
 import { breadcrumbLd, jsonLd, pageMeta, productLd } from "@/lib/seo";
 import { effectivePrice, formatNaira, stockLabel } from "@/lib/format";
@@ -10,6 +10,7 @@ import { clientFit } from "@/lib/fit";
 import type { Product } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
+import { WhatsAppCheckoutButton } from "@/components/site/WhatsAppCheckoutButton";
 import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Shared";
 import { cn } from "@/lib/utils";
 
@@ -122,15 +123,10 @@ function ProductPage() {
             <Button size="xl" className="h-14 flex-1 text-base font-extrabold sm:h-14" disabled={adding || p.stock_status === "out_of_stock"} onClick={() => addOne(p.id)}>
               <ShoppingBag className="size-6" /> Add to Cart
             </Button>
-            <Button asChild size="xl" variant="ink" className="h-14 flex-1 text-base font-extrabold sm:h-14">
-              <a
-                href={`https://wa.me/2348167386753?text=${encodeURIComponent(`Hello CarAccessories.ng, I'd like to order: ${p.name} (${formatNaira(effectivePrice(p))}).`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Zap className="size-6" /> WhatsApp Check out
-              </a>
-            </Button>
+            <WhatsAppCheckoutButton
+              href={`https://wa.me/2348167386753?text=${encodeURIComponent(`Hello CarAccessories.ng, I'd like to order: ${p.name} (${formatNaira(effectivePrice(p))}).`)}`}
+              className="h-14 flex-1"
+            />
           </div>
 
           {p.description && <p className="mt-6 text-[15px] leading-relaxed text-foreground/85">{p.description}</p>}
