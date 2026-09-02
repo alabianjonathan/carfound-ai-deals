@@ -169,7 +169,8 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
+    overflow-y: auto;
   }
 
   body {
@@ -178,8 +179,7 @@
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    overscroll-behavior-y: none;
+    overflow-x: clip;
   }
 
   h1, h2, h3, p, a, span, li {
