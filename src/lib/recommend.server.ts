@@ -68,6 +68,47 @@ export function isSevenSeaterOnly(p: Pick<Product, "name">): boolean {
 
 const SEVEN_SEATER_PROMPT = /\b(7|seven)[\s-]?seater|\bsuv\b|\bjeep\b|minivan|sienna|highlander|prado|land\s?cruiser|pilot|gx\s?460|lx\s?570|santa\s?fe/i;
 
+/** Colour vocabulary → canonical colour. Synonyms collapse so "ash" == "grey", "coffee" == "brown". */
+const COLOR_ALIASES: [RegExp, string][] = [
+  [/\bblack\b/, "black"],
+  [/\b(grey|gray|ash)\b/, "grey"],
+  [/\b(beige|cream|ivory|tan)\b/, "beige"],
+  [/\b(brown|coffee|chocolate)\b/, "brown"],
+  [/\b(red|wine|maroon|burgundy)\b/, "red"],
+  [/\bwhite\b/, "white"],
+  [/\borange\b/, "orange"],
+  [/\bblue\b/, "blue"],
+  [/\bgreen\b/, "green"],
+  [/\b(yellow|gold)\b/, "yellow"],
+  [/\b(purple|pink)\b/, "purple"],
+];
+
+export function extractColors(text: string): Set<string> {
+  const t = text.toLowerCase();
+  const out = new Set<string>();
+  for (const [re, c] of COLOR_ALIASES) if (re.test(t)) out.add(c);
+  return out;
+}
+
+/**
+ * How well a product's colour matches what the shopper asked for.
+ *  exact   – product is *only* the requested colour(s) ("All Black", "Pure Black", "Red & Black" for "red and black")
+ *  partial – product includes the requested colour(s) mixed with others ("Black & Beige" for "black")
+ *  neutral – product name doesn't state a colour at all
+ *  mismatch – product states colours but none requested
+ */
+export type ColorMatch = "exact" | "partial" | "neutral" | "mismatch";
+export function colorMatch(p: Pick<Product, "name">, wanted: Set<string>): ColorMatch {
+  if (wanted.size === 0) return "neutral";
+  const have = extractColors(p.name);
+  if (have.size === 0) return "neutral";
+  const hasAll = [...wanted].every((c) => have.has(c));
+  if (hasAll && have.size === wanted.size) return "exact";
+  if (hasAll) return "partial";
+  return [...wanted].some((c) => have.has(c)) ? "partial" : "mismatch";
+}
+const COLOR_BOOST: Record<ColorMatch, number> = { exact: 6, partial: 2, neutral: 0, mismatch: -3 };
+
 const USE_CASE_WEIGHTS: Record<UseCase, Record<string, number>> = {
   personal: { "must-have": 1.0, interior: 0.7, comfort: 0.6, technology: 0.4, style: 0.3 },
   family: { family: 1.0, safety: 0.9, cleaning: 0.6, comfort: 0.6, "must-have": 0.6 },
@@ -156,6 +197,7 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
   // (or they explicitly asked for a 7-seater / SUV without selecting a car).
   const model = input.vehicle ? cat.models.find((m) => m.id === input.vehicle!.modelId) : null;
   const sevenSeaterOk = model ? model.seats >= 7 : !!(input.prompt && SEVEN_SEATER_PROMPT.test(input.prompt));
+  const wantedColors = input.prompt ? extractColors(input.prompt) : new Set<string>();
 
   const out: Scored[] = [];
   for (const p of cat.products) {
@@ -173,6 +215,11 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     // In focus mode every product of the requested type is a candidate, even if untagged.
     if (focus) score += 3;
     if (score <= 0) continue;
+    // Colour intent: "black seat covers" → all-black first, black mixes next, other colours last
+    // (dropped entirely when the shopper asked for a specific product type).
+    const cm = colorMatch(p, wantedColors);
+    if (cm === "mismatch" && focus) continue;
+    score += COLOR_BOOST[cm];
     if (fit === "fits") score += 0.8;
     if (input.budget != null) {
       const price = effectivePrice(p);
@@ -232,20 +279,28 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
  * Return the best options of that type — each individually within budget — rather than
  * a mixed bundle. Colour variants are allowed since they are real alternatives.
  */
-export function pickOptions(scored: Scored[], limit: number): Scored[] {
+export function pickOptions(scored: Scored[], limit: number, wantedColors: Set<string> = new Set()): Scored[] {
   // Prefer spreading across distinct base products first, then fill with variants.
+  // When a colour was requested, every exact-colour product is shown before any mixed one.
   const picked: Scored[] = [];
   const bases = new Set<string>();
   const base = (s: Scored) => s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase();
-  for (const s of scored) {
-    if (picked.length >= limit) break;
-    if (bases.has(base(s))) continue;
-    bases.add(base(s));
-    picked.push(s);
-  }
-  for (const s of scored) {
-    if (picked.length >= limit) break;
-    if (!picked.includes(s)) picked.push(s);
+  const tiers: ColorMatch[][] = wantedColors.size ? [["exact"], ["partial", "neutral"], ["mismatch"]] : [["exact", "partial", "neutral", "mismatch"]];
+  for (const tier of tiers) {
+    const pool = scored.filter((s) => tier.includes(colorMatch(s.product, wantedColors)));
+    const tierBases = new Set<string>();
+    for (const s of pool) {
+      if (picked.length >= limit) break;
+      const b = base(s);
+      if (tierBases.has(b) || bases.has(b)) continue;
+      tierBases.add(b);
+      picked.push(s);
+    }
+    for (const s of pool) {
+      if (picked.length >= limit) break;
+      if (!picked.includes(s)) picked.push(s);
+    }
+    for (const b of tierBases) bases.add(b);
   }
   return picked;
 }
@@ -294,8 +349,9 @@ export async function recommend(input: RecommendInput): Promise<RecommendationRe
     mode = "bundle";
     scored = scoreProducts(cat, { ...input, focus: undefined });
   }
-  const limit = input.limit ?? (mode === "options" ? 9 : input.budget != null ? 8 : 9);
-  const picked = mode === "options" ? pickOptions(scored, limit) : buildBundle(scored, input.budget, limit);
+  const limit = input.limit ?? (mode === "options" ? 12 : input.budget != null ? 8 : 9);
+  const wantedColors = input.prompt ? extractColors(input.prompt) : new Set<string>();
+  const picked = mode === "options" ? pickOptions(scored, limit, wantedColors) : buildBundle(scored, input.budget, limit);
 
   let items: RecommendedItem[] = picked.map((s) => ({
     product: s.product,
@@ -346,7 +402,10 @@ function defaultIntro(items: RecommendedItem[], input: RecommendInput, mode: Rec
   const b = input.budget != null ? ` within ₦${input.budget.toLocaleString("en-NG")}` : "";
   if (mode === "options") {
     const type = items[0]?.product.category_name?.toLowerCase() ?? "options";
-    return `Here are ${items.length} ${type} from our catalogue${b} that suit ${v} — pick the one you like.`;
+    const colors = input.prompt ? [...extractColors(input.prompt)] : [];
+    const exact = colors.length ? items.filter((i) => colorMatch(i.product, new Set(colors)) === "exact").length : 0;
+    const c = colors.length ? (exact > 0 ? ` — the first ${exact} are ${colors.join(" and ")} only, followed by ${colors.join("/")} mixes` : ` in ${colors.join(" and ")}`) : "";
+    return `Here are ${items.length} ${type} from our catalogue${b} that suit ${v}${c}. Pick the one you like.`;
   }
   return `Here are ${items.length} accessories from our catalogue that suit ${v}${b}, prioritised by usefulness and fit.`;
 }
@@ -411,7 +470,11 @@ async function aiExplain(
       },
       {
         role: "user",
-        content: `Shopper: ${vehicle}. Budget: ${input.budget != null ? "₦" + input.budget.toLocaleString() : "not set"}. Use case: ${input.useCase ?? "not set"}. Goals: ${input.goals.join(", ") || "none"}. Request: ${input.prompt ?? "none"}.\n\n${mode === "options" ? "The shopper asked for one specific product type, so these are ALTERNATIVE options (each individually within budget) — they are choosing one, not buying all. Help them compare." : "These products form one bundle that together stays within budget."}\n\nSelected products:\n${list}\n\nWrite the intro and one reason per product id.`,
+        content: `Shopper: ${vehicle}. Budget: ${input.budget != null ? "₦" + input.budget.toLocaleString() : "not set"}. Use case: ${input.useCase ?? "not set"}. Goals: ${input.goals.join(", ") || "none"}. Request: ${input.prompt ?? "none"}.${
+          input.prompt && extractColors(input.prompt).size
+            ? ` Requested colour(s): ${[...extractColors(input.prompt)].join(", ")}. The list is ordered so products in ONLY that colour come first, then mixes that include it — say so in the intro and note the colour in each reason.`
+            : ""
+        }\n\n${mode === "options" ? "The shopper asked for one specific product type, so these are ALTERNATIVE options (each individually within budget) — they are choosing one, not buying all. Help them compare." : "These products form one bundle that together stays within budget."}\n\nSelected products:\n${list}\n\nWrite the intro and one reason per product id.`,
       },
     ],
     1200,
