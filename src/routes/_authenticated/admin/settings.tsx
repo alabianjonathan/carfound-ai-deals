@@ -3,9 +3,10 @@ import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { ImageUp, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ImageUp, Plus, Trash2 } from "lucide-react";
 import { getAdminSettings, saveSettings } from "@/lib/admin-cms.functions";
 import { uploadProductImage } from "@/lib/admin.functions";
+import { DEFAULT_MENU, parseMenu, type MenuItem } from "@/lib/menu";
 import { Panel } from "@/components/admin/AdminUi";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -103,6 +104,55 @@ function LogoUploader({
   );
 }
 
+function MenuEditor({ value, onChange }: { value: string; onChange: (json: string) => void }) {
+  const items = parseMenu(value);
+  const update = (next: MenuItem[]) => onChange(JSON.stringify(next));
+  const set = (i: number, patch: Partial<MenuItem>) => update(items.map((it, idx) => (idx === i ? { ...it, ...patch } : it)));
+  const move = (i: number, dir: -1 | 1) => {
+    const j = i + dir;
+    if (j < 0 || j >= items.length) return;
+    const next = [...items];
+    [next[i], next[j]] = [next[j]!, next[i]!];
+    update(next);
+  };
+  return (
+    <div className="space-y-3">
+      {items.length === 0 && <p className="text-sm text-muted-foreground">No menu links yet. Add one below.</p>}
+      {items.map((it, i) => (
+        <div key={i} className="grid gap-2 rounded-xl border border-border p-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+          <div>
+            <Label htmlFor={`menu-label-${i}`}>Label</Label>
+            <Input id={`menu-label-${i}`} value={it.label} onChange={(e) => set(i, { label: e.target.value })} className="mt-1 rounded-lg" placeholder="Shop" />
+          </div>
+          <div>
+            <Label htmlFor={`menu-to-${i}`}>Link (path)</Label>
+            <Input id={`menu-to-${i}`} value={it.to} onChange={(e) => set(i, { to: e.target.value })} className="mt-1 rounded-lg" placeholder="/seat-covers" />
+          </div>
+          <div className="flex gap-1">
+            <Button type="button" variant="ghost" size="icon" className="rounded-lg" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)}>
+              <ArrowUp className="size-4" />
+            </Button>
+            <Button type="button" variant="ghost" size="icon" className="rounded-lg" aria-label="Move down" disabled={i === items.length - 1} onClick={() => move(i, 1)}>
+              <ArrowDown className="size-4" />
+            </Button>
+            <Button type="button" variant="ghost" size="icon" className="rounded-lg text-destructive" aria-label="Remove" onClick={() => update(items.filter((_, idx) => idx !== i))}>
+              <Trash2 className="size-4" />
+            </Button>
+          </div>
+        </div>
+      ))}
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="outline" className="rounded-lg" onClick={() => update([...items, { label: "", to: "/" }])}>
+          <Plus className="size-4" /> Add menu link
+        </Button>
+        <Button type="button" variant="ghost" className="rounded-lg text-muted-foreground" onClick={() => update(DEFAULT_MENU)}>
+          Reset to default
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 function SettingsAdmin() {
   const qc = useQueryClient();
   const router = useRouter();
@@ -155,6 +205,9 @@ function SettingsAdmin() {
             previewClass="size-14 object-contain"
           />
         </div>
+      </Panel>
+      <Panel title="Navigation menu" description="Links shown in the website header (desktop and mobile menu). Use paths like /seat-covers, /blog or /about.">
+        <MenuEditor value={values["header_menu"] ?? ""} onChange={(json) => setKey("header_menu", json)} />
       </Panel>
       {GROUPS.map((g) => (
         <Panel key={g.title} title={g.title} description={g.description}>
