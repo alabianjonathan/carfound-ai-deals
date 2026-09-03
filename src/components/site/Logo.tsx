@@ -11,7 +11,7 @@ export function Logo({ className, compact = false }: { className?: string; compa
   if (compact) {
     return (
       <span className={cn("inline-flex items-center", className)}>
-        <img src={customIcon || logoIcon.url} alt="CarAccessories.ng" width={36} height={36} className="size-9 object-contain" />
+        <img src={customIcon || logoIcon.url} alt="CarAccessories.ng" width={48} height={48} className="size-11 object-contain" />
       </span>
     );
   }
@@ -22,7 +22,7 @@ export function Logo({ className, compact = false }: { className?: string; compa
         alt="CarAccessories.ng — Your car. Your style."
         width={1920}
         height={485}
-        className="h-9 w-auto max-w-full object-contain sm:h-10"
+        className="h-12 w-auto max-w-full object-contain sm:h-14"
       />
     </span>
   );
