@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ShoppingBag, Sparkles } from "lucide-react";
+import { ArrowRight, ShoppingBag, Sparkles } from "lucide-react";
 import type { RecommendationResult } from "@/lib/types";
 import { effectivePrice, formatNaira, vehicleLabel } from "@/lib/format";
 import { useCart } from "@/lib/session";
@@ -129,6 +129,25 @@ export function RecommendationResults({
               </article>
             ))}
           </div>
+          {(() => {
+            const cats = new Map<string, string>();
+            for (const it of g.items) if (it.product.category_slug && it.product.category_name) cats.set(it.product.category_slug, it.product.category_name);
+            if (!cats.size) return null;
+            return (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {[...cats].map(([slug, name]) => (
+                  <Link
+                    key={slug}
+                    to="/$slug"
+                    params={{ slug }}
+                    className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-bold text-foreground hover:border-primary hover:text-primary"
+                  >
+                    More {name.toLowerCase()} <ArrowRight className="size-3" />
+                  </Link>
+                ))}
+              </div>
+            );
+          })()}
         </section>
       ))}
     </div>

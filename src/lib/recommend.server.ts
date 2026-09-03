@@ -357,10 +357,18 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
  * Greedy budget bundle: highest-scoring item per category first (so the bundle is
  * balanced), then fill remaining budget with next-best items. Never exceeds budget.
  */
+/** "Crown ... Face Cream & Back Black" → "black+cream"; used to spread seat-cover colours. */
+function colourSignature(name: string): string {
+  // ignore accent colours ("with Orange Line", "Gold Stitching") so beige/black variants count as one
+  const c = [...extractColors(name.replace(/\b(with|and)\s+\w+\s+(line|lines|stitch\w*|piping|trim)\b/gi, ""))].sort();
+  return c.length ? c.join("+") : name.toLowerCase();
+}
+
 export function buildBundle(scored: Scored[], budget: number | null, limit: number, pinnedSlugs: string[] = []): Scored[] {
   const picked: Scored[] = [];
   const usedCategories = new Map<string, number>();
   const usedNames = new Set<string>();
+  const usedColours = new Set<string>();
   let spent = 0;
 
   const canAdd = (s: Scored, pass: number) => {
@@ -369,8 +377,14 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     const cat = s.product.category_slug ?? "other";
     const count = usedCategories.get(cat) ?? 0;
     if (pass === 1 && count >= 1) return false;
-    if (SINGLE_CATEGORIES.has(cat) && count >= 1) return false;
-    if (count >= 2) return false;
+    // Seat covers: show up to 3 in different colours so shoppers see real choice.
+    const cap = cat === "seat-covers" ? 3 : SINGLE_CATEGORIES.has(cat) ? 1 : 2;
+    if (count >= cap) return false;
+    if (cat === "seat-covers") {
+      const sig = colourSignature(s.product.name);
+      if (usedColours.has(sig)) return false;
+      return true;
+    }
     // avoid colour variants of the same product
     const base = s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase();
     if (usedNames.has(base)) return false;
@@ -384,6 +398,7 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
       usedCategories.set(cat, (usedCategories.get(cat) ?? 0) + 1);
     }
     usedNames.add(s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase());
+    if (s.product.category_slug === "seat-covers") usedColours.add(colourSignature(s.product.name));
   };
 
   // Pinned items (e.g. FRSC kit) go first, in the given order, exempt from the
@@ -401,10 +416,14 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     return pinnedKinds.some((k) => (/jack/.test(k) && /jack/.test(n)) || (/extinguisher/.test(k) && /extinguisher/.test(n)) || (/emergency kit/.test(k) && /emergency kit/.test(n)));
   };
 
-  for (const pass of [1, 2]) {
+  // Pass 1: one per category. Pass 1.5: extra seat-cover colours (seat covers matter most to
+  // Nigerian owners of used cars). Pass 2: fill remaining slots/budget.
+  for (const pass of [1, 1.5, 2]) {
     for (const s of scored) {
-      if (picked.length >= limit) break;
+      // keep two slots free for extra seat-cover colours during pass 1
+      if (picked.length >= (pass === 1 ? Math.max(1, limit - 2) : limit)) break;
       if (picked.includes(s)) continue;
+      if (pass === 1.5 && s.product.category_slug !== "seat-covers") continue;
       if (pinnedSlugs.length && duplicatesPinned(s)) continue;
       if (canAdd(s, pass)) add(s);
     }
@@ -495,7 +514,7 @@ export async function recommend(input: RecommendInput): Promise<RecommendationRe
     mode = "bundle";
     scored = scoreProducts(cat, { ...input, focus: undefined });
   }
-  const limit = input.limit ?? (mode === "options" ? 12 : input.budget != null ? 8 : 9);
+  const limit = input.limit ?? (mode === "options" ? 12 : input.budget != null ? 9 : 11);
   const wantedColors = input.prompt ? extractColors(input.prompt) : new Set<string>();
   const newCar = !!input.starterPack || input.useCase === "new-car" || input.goals.includes("new-car");
   const picked =
