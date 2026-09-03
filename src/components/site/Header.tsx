@@ -5,17 +5,11 @@ import { Logo } from "./Logo";
 import { VehicleSelector } from "./VehicleSelector";
 import { useCart, useVehicle } from "@/lib/session";
 import { vehicleLabel } from "@/lib/format";
+import { useSiteSettings } from "@/lib/site-settings";
+import { parseMenu } from "@/lib/menu";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-
-const NAV = [
-  { to: "/shop", label: "Shop" },
-  { to: "/vehicles", label: "By vehicle" },
-  { to: "/budget", label: "Budget shopper" },
-  { to: "/new-car", label: "I just bought a car" },
-  { to: "/blog", label: "Blog" },
-] as const;
 
 export function VehicleDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const navigate = useNavigate();
@@ -77,6 +71,8 @@ export function VehicleChip({ className }: { className?: string }) {
 
 export function Header() {
   const { cart } = useCart();
+  const settings = useSiteSettings();
+  const NAV = parseMenu(settings["header_menu"]);
   const [menu, setMenu] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
