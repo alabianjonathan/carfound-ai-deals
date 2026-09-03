@@ -419,7 +419,8 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
   // Nigerian owners of used cars). Pass 2: fill remaining slots/budget.
   for (const pass of [1, 1.5, 2]) {
     for (const s of scored) {
-      if (picked.length >= limit) break;
+      // keep two slots free for extra seat-cover colours during pass 1
+      if (picked.length >= (pass === 1 ? Math.max(1, limit - 2) : limit)) break;
       if (picked.includes(s)) continue;
       if (pass === 1.5 && s.product.category_slug !== "seat-covers") continue;
       if (pinnedSlugs.length && duplicatesPinned(s)) continue;
