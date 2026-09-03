@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
         name: SITE_NAME,
         url: SITE_URL,
         description: DESC,
-        potentialAction: { "@type": "SearchAction", target: "/shop?q={search_term_string}", "query-input": "required name=search_term_string" },
+        potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/shop?q={search_term_string}`, "query-input": "required name=search_term_string" },
       }),
       jsonLd({ "@context": "https://schema.org", "@type": "OnlineStore", name: SITE_NAME, url: SITE_URL, areaServed: "NG", currenciesAccepted: "NGN", slogan: "Your car. Your style." }),
     ],
