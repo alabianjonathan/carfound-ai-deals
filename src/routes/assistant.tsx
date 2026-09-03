@@ -81,6 +81,14 @@ function AssistantPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated, search.q, search.goal, search.use, search.budget, vehicle?.modelId, vehicle?.year]);
 
+  const resultsRef = useRef<HTMLDivElement>(null);
+  // Bring the user straight to the results as soon as a run starts / finishes.
+  useEffect(() => {
+    if (run.isPending || run.data) {
+      resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [run.isPending, run.data]);
+
   const refine = (next: { useCase?: UseCase | null; goals?: Goal[]; budget?: number | null }) => {
     const uc = next.useCase !== undefined ? next.useCase : useCase;
     const g = next.goals ?? goals;
@@ -151,7 +159,7 @@ function AssistantPage() {
         {showBudget && <BudgetPicker value={budget} onChange={(b) => refine({ budget: b })} />}
       </div>
 
-      <div className="mx-auto mt-10 max-w-5xl">
+      <div ref={resultsRef} className="mx-auto mt-10 max-w-5xl scroll-mt-20">
         {run.isPending && <RecommendationSkeleton />}
         {run.isError && <p className="text-center text-sm text-destructive">Something went wrong generating recommendations. Please try again.</p>}
         {run.data && !run.isPending && (
