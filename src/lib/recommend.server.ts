@@ -54,11 +54,63 @@ const FOCUS_KEYWORDS: [RegExp, string][] = [
   [/key\s?(fob|holder|cover)|sun\s?shade|steering\s?wheel\b(?!\s?cover)|formica/, "interior-accessories"],
 ];
 
+/** Normalise so "arm rest" / "arm-rest" / "armrest" all compare equal. */
+function squash(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
 export function detectFocus(prompt: string): string[] {
   const p = prompt.toLowerCase();
   const out: string[] = [];
-  for (const [re, slug] of FOCUS_KEYWORDS) if (re.test(p) && !out.includes(slug)) out.push(slug);
+  const both = `${p} ${squash(p)}`;
+  for (const [re, slug] of FOCUS_KEYWORDS) if (re.test(both) && !out.includes(slug)) out.push(slug);
   return out;
+}
+
+const STOP_WORDS = new Set([
+  "i", "me", "my", "a", "an", "the", "for", "to", "of", "in", "on", "and", "or", "with", "want", "need", "looking", "buy",
+  "get", "show", "find", "please", "pls", "abeg", "some", "any", "good", "best", "nice", "quality", "cheap", "car", "cars",
+  "accessory", "accessories", "under", "below", "budget", "naira", "ngn", "k", "set", "new", "black", "white", "red", "grey",
+  "gray", "brown", "beige", "cream", "blue", "pink", "green", "orange", "yellow", "purple", "gold", "silver",
+]);
+
+/**
+ * Exact-product intent: when the shopper's own words appear in product names
+ * ("arm rest", "tissue box", "ikeda", "jump starter") return only those products
+ * instead of a general recommendation bundle.
+ */
+export function matchProductsByName(prompt: string, cat: CatalogSnapshot): string[] {
+  const raw = prompt.toLowerCase().replace(/[₦,]/g, " ").replace(/\b\d+\s?k?\b/g, " ");
+  const words = raw.split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP_WORDS.has(w));
+  if (!words.length) return [];
+  // Ignore vehicle names so "camry arm rest" doesn't try to match "camry" as a product word.
+  const vehicleWords = new Set<string>();
+  for (const m of cat.makes) for (const w of m.name.toLowerCase().split(/\s+/)) vehicleWords.add(w);
+  for (const m of cat.models) for (const w of m.name.toLowerCase().split(/[\s-]+/)) vehicleWords.add(w);
+  const terms = words.filter((w) => !vehicleWords.has(w));
+  if (!terms.length) return [];
+
+  const singular = (w: string) => w.replace(/(ies)$/, "y").replace(/(s)$/, "");
+  const active = cat.products.filter((p) => p.stock_status !== "out_of_stock");
+  const nameOf = (p: Product) => ({ plain: p.name.toLowerCase(), squashed: squash(p.name) });
+  const has = (n: { plain: string; squashed: string }, t: string) => n.plain.includes(t) || n.squashed.includes(squash(t));
+
+  // Try the whole phrase (all terms adjacent, e.g. "arm rest" → "armrest") first, then all terms anywhere,
+  // then the longest single term as a last resort.
+  const phrase = terms.join("");
+  const attempts: ((n: { plain: string; squashed: string }) => boolean)[] = [
+    (n) => phrase.length > 4 && n.squashed.includes(singular(phrase)),
+    (n) => terms.every((t) => has(n, singular(t))),
+  ];
+  if (terms.length > 1) {
+    const longest = [...terms].sort((a, b) => b.length - a.length)[0]!;
+    if (longest.length >= 5) attempts.push((n) => has(n, singular(longest)));
+  }
+  for (const test of attempts) {
+    const ids = active.filter((p) => test(nameOf(p))).map((p) => p.id);
+    if (ids.length) return ids;
+  }
+  return [];
 }
 
 /** Products only made for 7-seat SUVs / minivans (e.g. "7 Seater SUV/Jeep ... Seat Cover"). */
