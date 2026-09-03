@@ -21,8 +21,6 @@ export const emptyProduct: ProductInput = {
   category_id: null,
   brand: null,
   sku: null,
-  source_url: null,
-  source_name: "caraccessories.ng",
   stock_status: "in_stock",
   fitment_type: "universal",
   features: [],
@@ -64,7 +62,6 @@ export function ProductForm({ initial, onSaved }: { initial: ProductInput; onSav
           image: p.image ?? p.images[0] ?? null,
           brand: p.brand?.trim() || null,
           sku: p.sku?.trim() || null,
-          source_url: p.source_url?.trim() || null,
           description: p.description?.trim() || null,
         },
       }),
@@ -170,14 +167,10 @@ export function ProductForm({ initial, onSaved }: { initial: ProductInput; onSav
             <Label htmlFor="features">Key features (one per line)</Label>
             <Textarea id="features" rows={4} value={featuresText} onChange={(e) => setFeaturesText(e.target.value)} className="mt-1 rounded-xl" placeholder={"Full coverage front and back\nBreathable perforated leather"} />
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4">
             <div>
               <Label htmlFor="slug">URL slug (optional)</Label>
               <Input id="slug" value={p.slug ?? ""} onChange={(e) => set("slug", e.target.value)} className="mt-1 rounded-xl" placeholder="auto-generated from name" />
-            </div>
-            <div>
-              <Label htmlFor="src">Source URL (optional)</Label>
-              <Input id="src" value={p.source_url ?? ""} onChange={(e) => set("source_url", e.target.value)} className="mt-1 rounded-xl" placeholder="https://" />
             </div>
           </div>
         </section>
