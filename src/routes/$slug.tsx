@@ -20,6 +20,22 @@ const catQuery = (slug: string) => queryOptions({ queryKey: ["category", slug], 
 
 const isVehicleSlug = (slug: string) => /-accessories$/.test(slug);
 
+/** Stable, count-free SEO titles per category (counts drift and go stale in the SERP). */
+const CATEGORY_TITLE_SUFFIX: Record<string, string> = {
+  "seat-covers": "Leather & Custom-Fit Covers",
+  "car-mats": "Floor Mats & Boot Liners",
+  "emergency-kits": "Roadside & Breakdown Kits",
+  "safety-accessories": "Road Safety Essentials",
+  "air-fresheners": "Ikeda & Long-Lasting Scents",
+  "car-electronics": "Dash Cams, Chargers & Gadgets",
+  "phone-holders": "Dashboard & Vent Mounts",
+  "steering-covers": "Leather & Grip Covers",
+};
+const categoryTitle = (c: { name: string; slug: string }) => {
+  const base = /\bcar\b/i.test(c.name) ? c.name : `Car ${c.name}`;
+  return `${base} in Nigeria | ${CATEGORY_TITLE_SUFFIX[c.slug] ?? "CarAccessories.ng"}`;
+};
+
 export const Route = createFileRoute("/$slug")({
   validateSearch: z.object({ year: z.coerce.number().int().optional(), page: z.number().int().min(1).optional() }),
   loaderDeps: ({ search }) => ({ year: search.year ?? null }),
@@ -38,12 +54,12 @@ export const Route = createFileRoute("/$slug")({
     if (!loaderData) return { meta: [{ title: "Page not found" }, { name: "robots", content: "noindex" }] };
     const path = `/${params.slug}`;
     if (loaderData.kind === "category") {
-      const { category, count, products } = loaderData;
+      const { category, products } = loaderData;
       const page = match.search.page ?? 1;
       return {
         ...pageMeta({
-          title: `${category.name} for Cars in Nigeria (${count})${page > 1 ? ` — Page ${page}` : ""} — CarAccessories.ng`,
-          description: `${category.description ?? `Shop ${category.name.toLowerCase()} in Nigeria.`} ${count} products with prices in Naira. Check fitment for your car before you buy.`,
+          title: `${categoryTitle(category)}${page > 1 ? ` — Page ${page}` : ""}`,
+          description: `${category.description ?? `Shop ${category.name.toLowerCase()} in Nigeria.`} Real prices in Naira, same-day delivery in Lagos. Check fitment for your car before you buy.`,
           path,
           ...(products[0]?.image ? { image: products[0].image } : {}),
         }),
@@ -52,12 +68,11 @@ export const Route = createFileRoute("/$slug")({
     }
     const d = loaderData.vehicle;
     const name = `${d.vehicle.makeName} ${d.vehicle.modelName}`;
-    const total = d.specific.length + d.universal.length;
     const hero = d.specific[0]?.image ?? d.essentials[0]?.image;
     return {
       ...pageMeta({
-        title: `${name} Accessories in Nigeria (${total} that fit) | CarAccessories.ng`,
-        description: `Shop ${total} accessories that fit the ${name}: ${d.specific.length} ${d.vehicle.makeName}-specific items plus universal seat covers, mats, safety kits & more. Real Naira prices, fitment checked.`,
+        title: `${name} Accessories in Nigeria | CarAccessories.ng`,
+        description: `Shop accessories that fit the ${name}: ${d.vehicle.makeName}-specific items plus universal seat covers, mats, safety kits & more. Real Naira prices, fitment checked.`,
         path,
         ...(hero ? { image: hero } : {}),
       }),

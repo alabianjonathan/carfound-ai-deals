@@ -1,6 +1,6 @@
 import { AlertTriangle, Check, Sparkles, ShieldCheck, X } from "lucide-react";
 import type { FitVerdict, Product } from "@/lib/types";
-import { isSafetyEssential, purposeBadge } from "@/lib/fit";
+import { isSafetyEssential, purposeBadge, SAFETY_BADGE_LABEL } from "@/lib/fit";
 import { cn } from "@/lib/utils";
 
 const CONFIG: Record<FitVerdict, { label: string; className: string; Icon: typeof Check }> = {
@@ -37,7 +37,7 @@ export function FitBadge({
     c = { label: p.label, className: "bg-secondary text-foreground/70", Icon: Sparkles };
     label = p.label;
   } else if (safety && fit !== "not_compatible" && product) {
-    label = "FRSC required";
+    label = SAFETY_BADGE_LABEL;
   }
 
   return (

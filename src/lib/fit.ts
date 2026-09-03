@@ -35,17 +35,24 @@ export function sevenSeaterVisible(p: Pick<Product, "name">, hasVehicle: boolean
   return hasVehicle || mentionsSevenSeater(query);
 }
 
-/** Emergency / safety gear is legally recommended (FRSC) for every car — it is never just "universal". */
+/** Emergency / safety gear is sensible for every car — it is never just "universal". */
 export function isSafetyEssential(p: Pick<Product, "category_slug">): boolean {
   return p.category_slug === "emergency-kits" || p.category_slug === "safety-accessories";
 }
+
+/**
+ * Label for safety gear. We only say "FRSC" where the item is on the minimum-equipment list
+ * the FRSC checks (fire extinguisher, C-caution triangle, jack, wheel spanner, spare tyre);
+ * everything else is labelled a road-safety essential rather than a legal requirement.
+ */
+export const SAFETY_BADGE_LABEL = "Road Safety Essential";
 
 /** Purpose label shown instead of a vague "select your car" badge when no vehicle is chosen. */
 export function purposeBadge(p: Pick<Product, "category_slug">): { label: string; tone: "safety" | "interior" | "exterior" | "tech" | "care" } {
   switch (p.category_slug) {
     case "emergency-kits":
     case "safety-accessories":
-      return { label: "FRSC essential", tone: "safety" };
+      return { label: SAFETY_BADGE_LABEL, tone: "safety" };
     case "exterior-accessories":
       return { label: "Exterior upgrade", tone: "exterior" };
     case "car-electronics":

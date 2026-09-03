@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Search } from "lucide-react";
@@ -28,16 +28,26 @@ const shopQuery = (s: z.infer<typeof searchSchema>) =>
 
 export const Route = createFileRoute("/shop")({
   validateSearch: searchSchema,
-  loaderDeps: ({ search }) => ({ q: search.q, category: search.category, sort: search.sort }),
-  loader: ({ context, deps }) => context.queryClient.ensureQueryData(shopQuery(deps)),
+  loaderDeps: ({ search }) => ({ q: search.q, category: search.category, sort: search.sort, page: search.page }),
+  loader: ({ context, deps }) => {
+    // Filtered listings duplicate the clean category pages (/seat-covers). Send crawlers and
+    // shoppers to the canonical URL instead of indexing /shop?category=... variants.
+    if (deps.category) {
+      throw redirect({ to: "/$slug", params: { slug: deps.category }, search: deps.page && deps.page > 1 ? { page: deps.page } : {}, statusCode: 301 });
+    }
+    return context.queryClient.ensureQueryData(shopQuery({ ...(deps.q ? { q: deps.q } : {}), ...(deps.sort ? { sort: deps.sort } : {}) }));
+  },
   head: ({ match }) => {
     const q = match.search.q;
     const page = match.search.page ?? 1;
-    return pageMeta({
-      title: q ? `Search: ${q} — CarAccessories.ng` : `Shop All Car Accessories in Nigeria${page > 1 ? ` — Page ${page}` : ""} — CarAccessories.ng`,
+    const filtered = !!q || !!match.search.sort;
+    const base = pageMeta({
+      title: q ? `Search: ${q} — CarAccessories.ng` : `Shop All Car Accessories in Nigeria${page > 1 ? ` — Page ${page}` : ""} | CarAccessories.ng`,
       description: "Browse every car accessory in our catalogue — seat covers, floor mats, safety kits, electronics and more. Filter by category and see what fits your car.",
       path: "/shop",
     });
+    // Search / sort variants: keep the links crawlable but out of the index (canonical stays /shop).
+    return filtered ? { ...base, meta: [...base.meta, { name: "robots", content: "noindex,follow" }] } : base;
   },
   component: ShopPage,
 });
@@ -93,11 +103,11 @@ function ShopPage() {
         </select>
       </div>
       <div className="mb-6 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <Link to="/shop" search={{ ...search, category: undefined, page: undefined }} className={cn("shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold", !search.category ? "border-ink bg-ink text-ink-foreground" : "border-border hover:border-foreground/40")}>
+        <Link to="/shop" className={cn("shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold", "border-ink bg-ink text-ink-foreground")}>
           All
         </Link>
         {data.categories.map((c) => (
-          <Link key={c.id} to="/shop" search={{ ...search, category: c.slug, page: undefined }} className={cn("shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold", search.category === c.slug ? "border-ink bg-ink text-ink-foreground" : "border-border hover:border-foreground/40")}>
+          <Link key={c.id} to="/$slug" params={{ slug: c.slug }} className="shrink-0 rounded-full border border-border px-3.5 py-1.5 text-xs font-semibold hover:border-foreground/40">
             {c.name}
           </Link>
         ))}

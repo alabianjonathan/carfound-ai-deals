@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { jsonLd, organizationLd } from "@/lib/seo";
 import { SessionProvider } from "@/lib/session";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -85,6 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
+    scripts: [jsonLd(organizationLd())],
   }),
   shellComponent: RootShell,
   component: RootComponent,
