@@ -49,7 +49,7 @@ const FOCUS_KEYWORDS: [RegExp, string][] = [
   [/armrest|cushion|lumbar|fan\b/, "comfort-accessories"],
   [/jack\b|jump\s?start|jumper|tow|inflator|compressor|tyre|tire|puncture|spanner|tool\s?kit|emergency|first\s?aid/, "emergency-kits"],
   [/first\s?aid|extinguisher|c-?caution|triangle|blind\s?spot|anti-?theft|steering\s?lock/, "safety-accessories"],
-  [/charger|dash\s?cam|camera|tracker|gps|stereo|headlight|led|obd/, "car-electronics"],
+  [/charger|dash\s?cam|camera|tracker|gps|stereo|headlight|headlamp|bulbs?|lamps?|fog\s?light|led|obd/, "car-electronics"],
   [/wash|clean|polish|wax|vacuum|shampoo/, "cleaning-products"],
   [/coolant/, "car-care"],
   [/car\s?cover|mud\s?flap|visor|chrome|bumper|door\s?edge|valve\s?cap|plate/, "exterior-accessories"],
@@ -89,7 +89,13 @@ export function matchProductsByName(prompt: string, cat: CatalogSnapshot): strin
   const vehicleWords = new Set<string>();
   for (const m of cat.makes) for (const w of m.name.toLowerCase().split(/\s+/)) vehicleWords.add(w);
   for (const m of cat.models) for (const w of m.name.toLowerCase().split(/[\s-]+/)) vehicleWords.add(w);
-  const terms = words.filter((w) => !vehicleWords.has(w));
+  // Everyday Nigerian names → the words used in product titles.
+  const SYNONYMS: Record<string, string> = {
+    bulb: "headlight", bulbs: "headlight", lamp: "headlight", lamps: "headlight", headlamp: "headlight", headlamps: "headlight",
+    light: "led", lights: "led", foglight: "headlight", freshener: "air freshener", perfume: "air freshener",
+    footmat: "mat", footmats: "mat", mats: "mat", jack: "jack", extinguisher: "extinguisher", triangle: "caution",
+  };
+  const terms = words.filter((w) => !vehicleWords.has(w)).map((w) => SYNONYMS[w] ?? w);
   if (!terms.length) return [];
 
   const singular = (w: string) => w.replace(/(ies)$/, "y").replace(/(s)$/, "");
