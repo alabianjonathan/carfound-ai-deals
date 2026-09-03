@@ -98,9 +98,15 @@ function checkImage(imageUrl: string): Promise<string | null> {
       (async () => {
         try {
           const target = imageUrl.startsWith(CANONICAL_ORIGIN) ? `${BASE_URL}${imageUrl.slice(CANONICAL_ORIGIN.length)}` : imageUrl;
-          let res = await fetch(target, { method: "HEAD", redirect: "follow" });
-          if (!res.ok || !res.headers.get("content-type")) res = await fetch(target, { redirect: "follow" });
-          if (!res.ok) return `image returned HTTP ${res.status}`;
+          let res: Response | null = null;
+          // Image hosts rate-limit bursts (429) — retry with backoff before calling it a failure.
+          for (let attempt = 0; attempt < 4; attempt++) {
+            if (attempt) await new Promise((r) => setTimeout(r, 1500 * 2 ** (attempt - 1)));
+            res = await fetch(target, { method: "HEAD", redirect: "follow" });
+            if (!res.ok || !res.headers.get("content-type")) res = await fetch(target, { redirect: "follow" });
+            if (res.status !== 429) break;
+          }
+          if (!res || !res.ok) return `image returned HTTP ${res?.status ?? "?"}`;
           const type = res.headers.get("content-type") ?? "";
           if (!type.startsWith("image/")) return `image content-type is "${type}"`;
           const len = Number(res.headers.get("content-length") ?? 0);
