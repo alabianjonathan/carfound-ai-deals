@@ -13,7 +13,7 @@ export const Route = createFileRoute("/blog/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(q),
   head: () => ({
     ...pageMeta({ title: TITLE, description: DESC, path: "/blog" }),
-    scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])), jsonLd({ "@context": "https://schema.org", "@type": "Blog", name: `${SITE_NAME} Blog`, url: "/blog", description: DESC })],
+    scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])), jsonLd({ "@context": "https://schema.org", "@type": "Blog", name: `${SITE_NAME} Blog`, url: `${SITE_URL}/blog`, description: DESC })],
   }),
   errorComponent: () => <div className="container-page py-20 text-center text-muted-foreground">Could not load the blog right now.</div>,
   notFoundComponent: () => <div className="container-page py-20 text-center text-muted-foreground">Nothing here.</div>,
