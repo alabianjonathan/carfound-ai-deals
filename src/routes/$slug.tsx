@@ -94,7 +94,8 @@ export const Route = createFileRoute("/$slug")({
 
 function SlugPage() {
   const { slug } = Route.useParams();
-  return isVehicleSlug(slug) ? <VehicleSlugPage slug={slug} /> : <CategoryPage slug={slug} />;
+  const data = Route.useLoaderData();
+  return data.kind === "vehicle" ? <VehicleSlugPage slug={slug} /> : <CategoryPage slug={slug} />;
 }
 
 function VehicleSlugPage({ slug }: { slug: string }) {
