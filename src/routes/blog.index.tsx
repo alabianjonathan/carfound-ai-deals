@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getBlogIndex } from "@/lib/blog.functions";
-import { breadcrumbLd, jsonLd, pageMeta, SITE_NAME } from "@/lib/seo";
+import { breadcrumbLd, jsonLd, pageMeta, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { SectionHeading } from "@/components/site/Shared";
 
 const q = queryOptions({ queryKey: ["blog-index"], queryFn: () => getBlogIndex(), staleTime: 60_000 });

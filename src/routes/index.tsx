@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, BadgeCheck, Database, ShieldCheck } from "lucide-react";
 import { getHomeData } from "@/lib/catalog.functions";
-import { pageMeta, jsonLd, SITE_NAME } from "@/lib/seo";
+import { pageMeta, jsonLd, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { AiPromptBox } from "@/components/site/AiPromptBox";
 import { QuickOptions } from "@/components/site/QuickOptions";
 import { CollectionLinks } from "@/components/site/CollectionLinks";
