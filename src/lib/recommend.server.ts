@@ -34,6 +34,8 @@ export interface RecommendInput {
    * When set, results are *options* from those categories (each within budget) rather than a bundle.
    */
   focus?: string[] | undefined;
+  /** Exact products whose names match the shopper's words ("arm rest" → armrest products). */
+  productIds?: string[] | undefined;
 }
 
 /** Keyword → category slug map used to detect an explicit product request in a prompt. */
@@ -299,7 +301,8 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
   }
 
   const v = input.vehicle ? { makeId: input.vehicle.makeId, modelId: input.vehicle.modelId, year: input.vehicle.year } : null;
-  const focus = input.focus && input.focus.length ? new Set(input.focus) : null;
+  const exact = input.productIds && input.productIds.length ? new Set(input.productIds) : null;
+  const focus = exact ? null : input.focus && input.focus.length ? new Set(input.focus) : null;
   // 7-seater-only products are shown only when the shopper's car is a 7-seat SUV/minivan
   // (or they explicitly asked for a 7-seater / SUV without selecting a car).
   const model = input.vehicle ? cat.models.find((m) => m.id === input.vehicle!.modelId) : null;
@@ -308,6 +311,7 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
 
   const out: Scored[] = [];
   for (const p of cat.products) {
+    if (exact && !exact.has(p.id)) continue;
     if (focus && !focus.has(p.category_slug ?? "")) continue;
     if (isSevenSeaterOnly(p) && !sevenSeaterOk) continue;
     const fit = fitVerdict(p, v);
@@ -320,7 +324,7 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
       score += w * ((110 - t.priority) / 100);
     }
     // In focus mode every product of the requested type is a candidate, even if untagged.
-    if (focus) score += 3;
+    if (focus || exact) score += 3;
     // New-car shoppers: FRSC safety gear ranks above comfort/style items.
     if (newCar && !focus) score += NEW_CAR_CATEGORY_BONUS[p.category_slug ?? ""] ?? 0;
     // General requests ("I want car accessories"): rank by what Nigerian owners buy first.
@@ -334,14 +338,14 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     // Colour intent: "black seat covers" → all-black first, black mixes next, other colours last
     // (dropped entirely when the shopper asked for a specific product type).
     const cm = colorMatch(p, wantedColors);
-    if (cm === "mismatch" && focus) continue;
+    if (cm === "mismatch" && (focus || exact)) continue;
     score += COLOR_BOOST[cm];
     if (fit === "fits") score += 0.8;
     if (input.budget != null) {
       const price = effectivePrice(p);
       if (price > input.budget) continue;
       // mild preference for items that leave room for others (bundle mode only)
-      if (!focus && price > input.budget * 0.6) score -= 0.3;
+      if (!focus && !exact && price > input.budget * 0.6) score -= 0.3;
     }
     if (input.goals.includes("budget") && effectivePrice(p) <= 30000) score += 0.4;
     out.push({ product: p, score, fit });
@@ -465,10 +469,18 @@ function templateReason(p: Product, input: RecommendInput, fit: FitVerdict): str
 export async function recommend(input: RecommendInput): Promise<RecommendationResult> {
   const cat = await getCatalog();
   const focus = input.focus && input.focus.length ? input.focus : null;
-  let mode: RecommendationResult["mode"] = focus ? "options" : "bundle";
+  let exactIds = input.productIds && input.productIds.length ? input.productIds : null;
+  let mode: RecommendationResult["mode"] = focus || exactIds ? "options" : "bundle";
   let scored = scoreProducts(cat, input);
   let focusMiss: string | null = null;
-  if (focus && scored.length === 0) {
+  if (exactIds && scored.length === 0) {
+    // Named products exist but none fit / within budget → fall back to the category, then bundle.
+    exactIds = null;
+    input = { ...input, productIds: undefined };
+    mode = focus ? "options" : "bundle";
+    scored = scoreProducts(cat, input);
+  }
+  if (focus && !exactIds && scored.length === 0) {
     // Asked for a specific type but nothing of that type is within budget / fits:
     // say so honestly and fall back to a normal bundle.
     const names = focus.map((s) => cat.categories.find((c) => c.slug === s)?.name.toLowerCase() ?? s).join(" / ");
@@ -630,6 +642,7 @@ export interface ParsedPrompt {
   goals: Goal[];
   /** Category slugs explicitly requested in the prompt (e.g. "seat cover"). */
   focus: string[];
+  productIds: string[];
 }
 
 /** Turn free text into structured shopping intent. AI first, regex fallback; vehicles must resolve to DB rows. */
@@ -672,6 +685,7 @@ export async function parsePrompt(prompt: string, hinted: { vehicle?: VehicleSel
     goals: hinted.goals && hinted.goals.length ? hinted.goals : aiGoals.length ? aiGoals : fallback.goals,
     // Explicit product-type requests are deterministic (keyword based) so they never hallucinate.
     focus: fallback.focus,
+    productIds: fallback.productIds,
   };
 }
 
@@ -720,5 +734,8 @@ function regexParse(prompt: string, cat: CatalogSnapshot): ParsedPrompt & { year
   if (/tech|charger|phone|led|light/.test(p)) goals.push("technology");
   if (/premium|luxury|look|style/.test(p)) goals.push("premium");
   if (/cheap|budget|affordable/.test(p)) goals.push("budget");
-  return { vehicle, budget, useCase, goals, year, focus: detectFocus(prompt) };
+  // Only treat it as an exact-product search when the prompt is a specific request, not a general one.
+  const general = /\b(accessories|everything|essentials|starter|must[- ]?haves?|recommend|suggest|upgrade|setup)\b/.test(p);
+  const productIds = general ? [] : matchProductsByName(prompt, cat);
+  return { vehicle, budget, useCase, goals, year, focus: detectFocus(prompt), productIds };
 }
