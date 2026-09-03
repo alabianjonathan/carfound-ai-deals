@@ -26,11 +26,10 @@ export function pageMeta(opts: { title: string; description: string; path: strin
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: opts.description },
   ];
-  if (opts.image) {
-    const img = absUrl(opts.image);
-    meta.push({ property: "og:image", content: img });
-    meta.push({ name: "twitter:image", content: img });
-  }
+  const img = absUrl(opts.image ?? DEFAULT_OG_IMAGE);
+  meta.push({ property: "og:image", content: img });
+  meta.push({ name: "twitter:image", content: img });
+
   return {
     meta,
     links: [{ rel: "canonical", href: url }],
