@@ -358,7 +358,7 @@ export const getAdminSettings = createServerFn({ method: "POST" })
 
 export const saveSettings = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ values: z.record(z.string().max(60), z.string().max(2000)) }).parse(d))
+  .inputValidator((d: unknown) => z.object({ values: z.record(z.string().max(60), z.string().max(4000)) }).parse(d))
   .handler(async ({ context, data }) => {
     await requireAdmin(context);
     const rows = Object.entries(data.values).map(([key, value]) => ({ key, value }));

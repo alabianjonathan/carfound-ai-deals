@@ -15,6 +15,8 @@ import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { jsonLd, organizationLd } from "@/lib/seo";
 import { SessionProvider } from "@/lib/session";
+import { SiteSettingsProvider, type SiteSettingsMap } from "@/lib/site-settings";
+import { getSiteSettings } from "@/lib/blog.functions";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { MobileTabBar } from "@/components/site/MobileTabBar";
@@ -88,6 +90,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [jsonLd(organizationLd())],
   }),
+  loader: async ({ context }): Promise<{ settings: SiteSettingsMap }> => {
+    const settings = await context.queryClient
+      .ensureQueryData({ queryKey: ["site-settings"], queryFn: () => getSiteSettings(), staleTime: 60_000 })
+      .catch(() => ({}) as SiteSettingsMap);
+    return { settings: settings ?? {} };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -110,6 +118,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { settings } = Route.useLoaderData();
   const router = useRouter();
   const isAdmin = useRouterState({ select: (s) => s.location.pathname.startsWith("/admin") });
 
@@ -134,6 +143,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <SiteSettingsProvider value={settings ?? {}}>
       <SessionProvider>
         {isAdmin ? (
           /* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */
@@ -150,6 +160,7 @@ function RootComponent() {
         )}
         <Toaster position="bottom-center" richColors />
       </SessionProvider>
+      </SiteSettingsProvider>
     </QueryClientProvider>
   );
 }

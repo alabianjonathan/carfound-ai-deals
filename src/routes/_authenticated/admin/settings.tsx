@@ -1,14 +1,18 @@
-import { useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
+import { ImageUp, Trash2 } from "lucide-react";
 import { getAdminSettings, saveSettings } from "@/lib/admin-cms.functions";
+import { uploadProductImage } from "@/lib/admin.functions";
 import { Panel } from "@/components/admin/AdminUi";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import logoLockup from "@/assets/logo-lockup.png.asset.json";
+import logoIcon from "@/assets/logo-icon.png.asset.json";
 
 export const Route = createFileRoute("/_authenticated/admin/settings")({ component: SettingsAdmin });
 
@@ -18,8 +22,90 @@ const GROUPS: { title: string; description: string; keys: string[] }[] = [
   { title: "Contact", description: "Used for the WhatsApp order button and footer.", keys: ["whatsapp_number", "contact_email", "footer_text"] },
 ];
 
+const ACCEPTED = ["image/png", "image/jpeg", "image/webp", "image/gif", "image/avif"];
+
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve((r.result as string).split(",")[1] ?? "");
+    r.onerror = () => reject(new Error("Could not read file"));
+    r.readAsDataURL(file);
+  });
+}
+
+function LogoUploader({
+  label,
+  hint,
+  value,
+  fallback,
+  onChange,
+  previewClass,
+}: {
+  label: string;
+  hint: string;
+  value: string;
+  fallback: string;
+  onChange: (url: string) => void;
+  previewClass: string;
+}) {
+  const uploadFn = useServerFn(uploadProductImage);
+  const [uploading, setUploading] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const onFile = async (f: File | undefined) => {
+    if (!f) return;
+    if (!ACCEPTED.includes(f.type)) {
+      toast.error("Use a PNG, JPG, WebP, GIF or AVIF image");
+      return;
+    }
+    if (f.size > 5 * 1024 * 1024) {
+      toast.error("Image is over 5MB");
+      return;
+    }
+    setUploading(true);
+    try {
+      const base64 = await fileToBase64(f);
+      const res = await uploadFn({ data: { filename: f.name, contentType: f.type as "image/png", base64 } });
+      onChange(res.url);
+      toast.success("Logo uploaded — remember to save settings");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Upload failed");
+    } finally {
+      setUploading(false);
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  };
+
+  return (
+    <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-start">
+      <div>
+        <Label>{label}</Label>
+        <p className="mt-0.5 text-xs text-muted-foreground">{hint}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button type="button" variant="outline" className="rounded-lg" disabled={uploading} onClick={() => fileRef.current?.click()}>
+            <ImageUp className="size-4" />
+            {uploading ? "Uploading…" : value ? "Replace image" : "Upload image"}
+          </Button>
+          {value && (
+            <Button type="button" variant="ghost" className="rounded-lg text-muted-foreground" onClick={() => onChange("")}>
+              <Trash2 className="size-4" />
+              Use default
+            </Button>
+          )}
+          <input ref={fileRef} type="file" accept={ACCEPTED.join(",")} className="hidden" onChange={(e) => void onFile(e.target.files?.[0])} />
+        </div>
+        {!value && <p className="mt-2 text-xs text-muted-foreground">Currently using the built-in logo.</p>}
+      </div>
+      <div className="flex items-center justify-center rounded-xl border border-dashed border-border bg-secondary/40 p-4">
+        <img src={value || fallback} alt={`${label} preview`} className={previewClass} />
+      </div>
+    </div>
+  );
+}
+
 function SettingsAdmin() {
   const qc = useQueryClient();
+  const router = useRouter();
   const get = useServerFn(getAdminSettings);
   const save = useServerFn(saveSettings);
   const { data } = useQuery({ queryKey: ["admin-settings"], queryFn: () => get() });
@@ -35,10 +121,12 @@ function SettingsAdmin() {
       void qc.invalidateQueries({ queryKey: ["admin-settings"] });
       void qc.invalidateQueries({ queryKey: ["site-settings"] });
       void qc.invalidateQueries({ queryKey: ["home"] });
+      void router.invalidate();
     },
     onError: (e) => toast.error((e as Error).message),
   });
   const long = (k: string) => /subtitle|announcement|footer_text/.test(k);
+  const setKey = (k: string, v: string) => setValues((prev) => ({ ...prev, [k]: v }));
 
   return (
     <form
@@ -48,6 +136,26 @@ function SettingsAdmin() {
         mut.mutate();
       }}
     >
+      <Panel title="Branding" description="Logos shown in the header, footer, admin sidebar and sign-in page. Transparent PNG recommended.">
+        <div className="space-y-6">
+          <LogoUploader
+            label="Site logo (full lockup)"
+            hint="Wide logo with the wordmark. Ideal size around 1920×485px."
+            value={values["logo_url"] ?? ""}
+            fallback={logoLockup.url}
+            onChange={(u) => setKey("logo_url", u)}
+            previewClass="h-10 w-auto max-w-[260px] object-contain"
+          />
+          <LogoUploader
+            label="Logo icon (square mark)"
+            hint="Square icon used in compact spaces. Ideal size 512×512px."
+            value={values["logo_icon_url"] ?? ""}
+            fallback={logoIcon.url}
+            onChange={(u) => setKey("logo_icon_url", u)}
+            previewClass="size-14 object-contain"
+          />
+        </div>
+      </Panel>
       {GROUPS.map((g) => (
         <Panel key={g.title} title={g.title} description={g.description}>
           <div className="space-y-4">
@@ -55,9 +163,9 @@ function SettingsAdmin() {
               <div key={k}>
                 <Label htmlFor={k}>{labels[k] ?? k}</Label>
                 {long(k) ? (
-                  <Textarea id={k} rows={2} value={values[k] ?? ""} onChange={(e) => setValues({ ...values, [k]: e.target.value })} className="mt-1 rounded-lg" />
+                  <Textarea id={k} rows={2} value={values[k] ?? ""} onChange={(e) => setKey(k, e.target.value)} className="mt-1 rounded-lg" />
                 ) : (
-                  <Input id={k} value={values[k] ?? ""} onChange={(e) => setValues({ ...values, [k]: e.target.value })} className="mt-1 rounded-lg" />
+                  <Input id={k} value={values[k] ?? ""} onChange={(e) => setKey(k, e.target.value)} className="mt-1 rounded-lg" />
                 )}
               </div>
             ))}
