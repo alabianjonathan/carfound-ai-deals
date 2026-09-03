@@ -735,7 +735,7 @@ function regexParse(prompt: string, cat: CatalogSnapshot): ParsedPrompt & { year
   if (/premium|luxury|look|style/.test(p)) goals.push("premium");
   if (/cheap|budget|affordable/.test(p)) goals.push("budget");
   // Only treat it as an exact-product search when the prompt is a specific request, not a general one.
-  const general = /\b(accessories|everything|essentials|starter|must[- ]?haves?|recommend|suggest|upgrade|setup)\b/.test(p);
+  const general = /\b(accessories|everything|essentials|starter\s?pack|must[- ]?haves?|recommend|suggest|upgrade|setup)\b/.test(p);
   const productIds = general ? [] : matchProductsByName(prompt, cat);
   return { vehicle, budget, useCase, goals, year, focus: detectFocus(prompt), productIds };
 }
