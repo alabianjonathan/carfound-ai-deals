@@ -71,14 +71,14 @@ export function productLd(p: Product, path: string) {
     "@type": "Product",
     name: p.name,
     description: p.description ?? undefined,
-    image: p.images.length ? p.images : p.image ? [p.image] : undefined,
+    image: (p.images.length ? p.images : p.image ? [p.image] : []).map(absUrl),
     sku: p.sku ?? undefined,
     brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
     category: p.category_name ?? undefined,
-    url: path,
+    url: absUrl(path),
     offers: {
       "@type": "Offer",
-      url: path,
+      url: absUrl(path),
       priceCurrency: "NGN",
       price: String(effectivePrice(p)),
       availability,
@@ -93,6 +93,6 @@ export function itemListLd(products: Product[], name: string) {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name,
-    itemListElement: products.slice(0, 20).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `/product/${p.slug}`, name: p.name })),
+    itemListElement: products.slice(0, 20).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absUrl(`/product/${p.slug}`), name: p.name })),
   };
 }
