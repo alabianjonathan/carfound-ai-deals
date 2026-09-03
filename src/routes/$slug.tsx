@@ -40,15 +40,16 @@ export const Route = createFileRoute("/$slug")({
   validateSearch: z.object({ year: z.coerce.number().int().optional(), page: z.number().int().min(1).optional() }),
   loaderDeps: ({ search }) => ({ year: search.year ?? null }),
   loader: async ({ context, params, deps }) => {
-    if (isVehicleSlug(params.slug)) {
-      const data = await context.queryClient.ensureQueryData(vehicleQuery(params.slug, deps.year));
-      if (!data) throw notFound();
-      return { kind: "vehicle" as const, vehicle: data };
-    }
+    // Categories win over the vehicle pattern: slugs like "safety-accessories" are categories, not "{make}-{model}-accessories".
     const data = await context.queryClient.ensureQueryData(catQuery(params.slug));
     const category = data.categories.find((c) => c.slug === params.slug);
-    if (!category) throw notFound();
-    return { kind: "category" as const, category, count: data.total, products: data.products.slice(0, 20) };
+    if (category) return { kind: "category" as const, category, count: data.total, products: data.products.slice(0, 20) };
+    if (isVehicleSlug(params.slug)) {
+      const vehicle = await context.queryClient.ensureQueryData(vehicleQuery(params.slug, deps.year));
+      if (!vehicle) throw notFound();
+      return { kind: "vehicle" as const, vehicle };
+    }
+    throw notFound();
   },
   head: ({ loaderData, params, match }) => {
     if (!loaderData) return { meta: [{ title: "Page not found" }, { name: "robots", content: "noindex" }] };
@@ -93,7 +94,8 @@ export const Route = createFileRoute("/$slug")({
 
 function SlugPage() {
   const { slug } = Route.useParams();
-  return isVehicleSlug(slug) ? <VehicleSlugPage slug={slug} /> : <CategoryPage slug={slug} />;
+  const data = Route.useLoaderData();
+  return data.kind === "vehicle" ? <VehicleSlugPage slug={slug} /> : <CategoryPage slug={slug} />;
 }
 
 function VehicleSlugPage({ slug }: { slug: string }) {
