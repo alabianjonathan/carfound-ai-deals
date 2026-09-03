@@ -359,7 +359,8 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
  */
 /** "Crown ... Face Cream & Back Black" → "black+cream"; used to spread seat-cover colours. */
 function colourSignature(name: string): string {
-  const c = [...extractColors(name)].sort();
+  // ignore accent colours ("with Orange Line", "Gold Stitching") so beige/black variants count as one
+  const c = [...extractColors(name.replace(/\b(with|and)\s+\w+\s+(line|lines|stitch\w*|piping|trim)\b/gi, ""))].sort();
   return c.length ? c.join("+") : name.toLowerCase();
 }
 
