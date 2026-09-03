@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getBlogIndex } from "@/lib/blog.functions";
-import { breadcrumbLd, jsonLd, pageMeta, SITE_NAME } from "@/lib/seo";
+import { breadcrumbLd, jsonLd, pageMeta, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { SectionHeading } from "@/components/site/Shared";
 
 const q = queryOptions({ queryKey: ["blog-index"], queryFn: () => getBlogIndex(), staleTime: 60_000 });
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/blog/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(q),
   head: () => ({
     ...pageMeta({ title: TITLE, description: DESC, path: "/blog" }),
-    scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])), jsonLd({ "@context": "https://schema.org", "@type": "Blog", name: `${SITE_NAME} Blog`, url: "/blog", description: DESC })],
+    scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])), jsonLd({ "@context": "https://schema.org", "@type": "Blog", name: `${SITE_NAME} Blog`, url: `${SITE_URL}/blog`, description: DESC })],
   }),
   errorComponent: () => <div className="container-page py-20 text-center text-muted-foreground">Could not load the blog right now.</div>,
   notFoundComponent: () => <div className="container-page py-20 text-center text-muted-foreground">Nothing here.</div>,
