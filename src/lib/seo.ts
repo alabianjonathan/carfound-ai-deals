@@ -4,6 +4,8 @@ import { effectivePrice } from "./format";
 export const SITE_NAME = "CarAccessories.ng";
 export const SITE_TAGLINE = "Your car. Your style.";
 export const SITE_URL = "https://caraccessories.ng";
+/** Default 1200x630 share image (public/og-image.jpg). */
+export const DEFAULT_OG_IMAGE = "/og-image.jpg";
 
 /** Turn a site-relative path into an absolute URL (Google requires absolute URLs in structured data). */
 export function absUrl(pathOrUrl: string) {
@@ -26,11 +28,10 @@ export function pageMeta(opts: { title: string; description: string; path: strin
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: opts.description },
   ];
-  if (opts.image) {
-    const img = absUrl(opts.image);
-    meta.push({ property: "og:image", content: img });
-    meta.push({ name: "twitter:image", content: img });
-  }
+  const img = absUrl(opts.image ?? DEFAULT_OG_IMAGE);
+  meta.push({ property: "og:image", content: img });
+  meta.push({ name: "twitter:image", content: img });
+
   return {
     meta,
     links: [{ rel: "canonical", href: url }],
