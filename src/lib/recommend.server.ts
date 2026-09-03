@@ -458,7 +458,7 @@ export function pickOptions(scored: Scored[], limit: number, wantedColors: Set<s
     for (const s of pool) {
       if (picked.length >= limit) break;
       const b = base(s);
-      if (tierBases.has(b) || bases.has(b)) continue;
+      if (s.fit !== "fits" && (tierBases.has(b) || bases.has(b))) continue;
       tierBases.add(b);
       picked.push(s);
     }
