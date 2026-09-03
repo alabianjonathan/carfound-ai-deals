@@ -415,10 +415,13 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     return pinnedKinds.some((k) => (/jack/.test(k) && /jack/.test(n)) || (/extinguisher/.test(k) && /extinguisher/.test(n)) || (/emergency kit/.test(k) && /emergency kit/.test(n)));
   };
 
-  for (const pass of [1, 2]) {
+  // Pass 1: one per category. Pass 1.5: extra seat-cover colours (seat covers matter most to
+  // Nigerian owners of used cars). Pass 2: fill remaining slots/budget.
+  for (const pass of [1, 1.5, 2]) {
     for (const s of scored) {
       if (picked.length >= limit) break;
       if (picked.includes(s)) continue;
+      if (pass === 1.5 && s.product.category_slug !== "seat-covers") continue;
       if (pinnedSlugs.length && duplicatesPinned(s)) continue;
       if (canAdd(s, pass)) add(s);
     }
@@ -509,7 +512,7 @@ export async function recommend(input: RecommendInput): Promise<RecommendationRe
     mode = "bundle";
     scored = scoreProducts(cat, { ...input, focus: undefined });
   }
-  const limit = input.limit ?? (mode === "options" ? 12 : input.budget != null ? 8 : 9);
+  const limit = input.limit ?? (mode === "options" ? 12 : input.budget != null ? 9 : 11);
   const wantedColors = input.prompt ? extractColors(input.prompt) : new Set<string>();
   const newCar = !!input.starterPack || input.useCase === "new-car" || input.goals.includes("new-car");
   const picked =
