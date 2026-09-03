@@ -15,8 +15,8 @@ export function Logo({ className, compact = false }: { className?: string; compa
       <img
         src={logoLockup.url}
         alt="CarAccessories.ng — Your car. Your style."
-        width={900}
-        height={156}
+        width={1400}
+        height={262}
         className="h-8 w-auto max-w-full object-contain sm:h-9"
       />
     </span>

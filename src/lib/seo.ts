@@ -83,7 +83,7 @@ export function organizationLd() {
     name: SITE_NAME,
     legalName: BUSINESS.legalName,
     url: SITE_URL,
-    logo: `${SITE_URL}/apple-touch-icon.png`,
+    logo: `${SITE_URL}/logo-social.png`,
     slogan: SITE_TAGLINE,
     telephone: BUSINESS.telephone,
     address: BUSINESS.address,
