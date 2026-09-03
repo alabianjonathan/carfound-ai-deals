@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ShoppingBag, Sparkles } from "lucide-react";
+import { ArrowRight, ShoppingBag, Sparkles } from "lucide-react";
 import type { RecommendationResult } from "@/lib/types";
 import { effectivePrice, formatNaira, vehicleLabel } from "@/lib/format";
 import { useCart } from "@/lib/session";
