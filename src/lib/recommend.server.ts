@@ -471,11 +471,24 @@ export function pickOptions(scored: Scored[], limit: number, wantedColors: Set<s
   return picked;
 }
 
+/** The fitment note (e.g. "9005 - High beam (halogen)") for the shopper's exact car, if any. */
+export function fitNote(p: Product, vehicle: VehicleSelection | null): string | null {
+  if (!vehicle) return null;
+  const rows = p.compatibility.filter(
+    (r) =>
+      r.make_id === vehicle.makeId &&
+      (r.model_id == null || r.model_id === vehicle.modelId) &&
+      (vehicle.year == null || ((r.year_start == null || vehicle.year >= r.year_start) && (r.year_end == null || vehicle.year <= r.year_end))),
+  );
+  return rows.find((r) => r.note)?.note ?? null;
+}
+
 function templateReason(p: Product, input: RecommendInput, fit: FitVerdict): string {
   const bits: string[] = [];
   const vehicle = input.vehicle;
   if (fit === "fits" && vehicle) {
-    bits.push(`Made to fit the ${vehicle.makeName} ${vehicle.modelName}`);
+    const note = fitNote(p, vehicle);
+    bits.push(`Made to fit the ${vehicle.makeName} ${vehicle.modelName}${note ? ` (${note})` : ""}`);
   } else if (p.fitment_type === "universal") {
     bits.push("Universal fit — works with virtually any car");
   }
@@ -634,7 +647,7 @@ async function aiExplain(
   const list = items
     .map(
       (it, i) =>
-        `${i + 1}. id=${it.product.id} | ${it.product.name} | ₦${effectivePrice(it.product).toLocaleString()} | ${it.product.category_name} | fit=${it.fit}`,
+        `${i + 1}. id=${it.product.id} | ${it.product.name} | ₦${effectivePrice(it.product).toLocaleString()} | ${it.product.category_name} | fit=${it.fit}${it.fit === "fits" ? ` | fit note: ${fitNote(it.product, input.vehicle) ?? "confirmed for this car"}` : ""}`,
     )
     .join("\n");
   const text = await callAI(
@@ -642,7 +655,7 @@ async function aiExplain(
       {
         role: "system",
         content:
-          "You are the shopping assistant for CarAccessories.ng, a Nigerian car accessories store. You write short, honest, specific reasons. You must ONLY talk about the listed products. Never invent products, prices, stock or compatibility. Never claim a product fits a specific car unless fit=fits; for fit=universal say it is universal fit. Return JSON only: {\"intro\": string (max 2 sentences), \"reasons\": {\"<id>\": string (max 25 words)}}.",
+          "You are the shopping assistant for CarAccessories.ng, a Nigerian car accessories store. You write short, honest, specific reasons. You must ONLY talk about the listed products. Never invent products, prices, stock or compatibility. Never claim a product fits a specific car unless fit=fits; for fit=universal say it is universal fit. When a fit note is given (e.g. a bulb socket and beam position, or a year range), mention it plainly so the shopper knows exactly which position it fits. If the shopper gave no year and the fit depends on year, tell them to confirm their year. Return JSON only: {\"intro\": string (max 2 sentences), \"reasons\": {\"<id>\": string (max 25 words)}}.",
       },
       {
         role: "user",
