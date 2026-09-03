@@ -450,7 +450,10 @@ export function pickOptions(scored: Scored[], limit: number, wantedColors: Set<s
   const base = (s: Scored) => s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase();
   const tiers: ColorMatch[][] = wantedColors.size ? [["exact"], ["partial", "neutral"], ["mismatch"]] : [["exact", "partial", "neutral", "mismatch"]];
   for (const tier of tiers) {
-    const pool = scored.filter((s) => tier.includes(colorMatch(s.product, wantedColors)));
+    // Items confirmed to fit the shopper's car always come before universal ones.
+    const pool = scored
+      .filter((s) => tier.includes(colorMatch(s.product, wantedColors)))
+      .sort((a, b) => Number(b.fit === "fits") - Number(a.fit === "fits"));
     const tierBases = new Set<string>();
     for (const s of pool) {
       if (picked.length >= limit) break;
