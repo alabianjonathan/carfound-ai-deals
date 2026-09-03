@@ -57,6 +57,80 @@ export function faqLd(faqs: { q: string; a: string }[]) {
   };
 }
 
+/** Official FRSC website — referenced wherever we talk about road-safety equipment checks. */
+export const FRSC_URL = "https://frsc.gov.ng";
+
+export const BUSINESS = {
+  legalName: "Carfanzy Accessories",
+  telephone: "+2348167386753",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "98 Obafemi Awolowo Way, Allen",
+    addressLocality: "Ikeja",
+    addressRegion: "Lagos",
+    postalCode: "100001",
+    addressCountry: "NG",
+  },
+} as const;
+
+/** Sitewide Organization / OnlineStore markup (rendered once from the root route). */
+export function organizationLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": ["Organization", "OnlineStore"],
+    "@id": `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    legalName: BUSINESS.legalName,
+    url: SITE_URL,
+    logo: `${SITE_URL}/apple-touch-icon.png`,
+    slogan: SITE_TAGLINE,
+    telephone: BUSINESS.telephone,
+    address: BUSINESS.address,
+    areaServed: { "@type": "Country", name: "Nigeria" },
+    currenciesAccepted: "NGN",
+    parentOrganization: { "@type": "Organization", name: BUSINESS.legalName, address: BUSINESS.address, telephone: BUSINESS.telephone },
+    contactPoint: [{ "@type": "ContactPoint", telephone: BUSINESS.telephone, contactType: "sales", areaServed: "NG", availableLanguage: "en" }],
+    hasMerchantReturnPolicy: returnPolicyLd(),
+  };
+}
+
+/** 7-day return window, as published on /return-policy. */
+export function returnPolicyLd() {
+  return {
+    "@type": "MerchantReturnPolicy",
+    applicableCountry: "NG",
+    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+    merchantReturnDays: 7,
+    returnMethod: "https://schema.org/ReturnByMail",
+    returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+    url: `${SITE_URL}/return-policy`,
+  };
+}
+
+/** Same-day within Lagos, 2–3 days elsewhere in Nigeria, as published on /shipping. */
+export function shippingLd() {
+  return [
+    {
+      "@type": "OfferShippingDetails",
+      shippingDestination: { "@type": "DefinedRegion", addressCountry: "NG", addressRegion: "Lagos" },
+      deliveryTime: {
+        "@type": "ShippingDeliveryTime",
+        handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+        transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+      },
+    },
+    {
+      "@type": "OfferShippingDetails",
+      shippingDestination: { "@type": "DefinedRegion", addressCountry: "NG" },
+      deliveryTime: {
+        "@type": "ShippingDeliveryTime",
+        handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+        transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 3, unitCode: "DAY" },
+      },
+    },
+  ];
+}
+
 export function productLd(p: Product, path: string) {
   const availability =
     p.stock_status === "in_stock"
@@ -69,6 +143,7 @@ export function productLd(p: Product, path: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": `${absUrl(path)}#product`,
     name: p.name,
     description: p.description ?? undefined,
     image: (p.images.length ? p.images : p.image ? [p.image] : []).map(absUrl),
@@ -83,7 +158,9 @@ export function productLd(p: Product, path: string) {
       price: String(effectivePrice(p)),
       availability,
       itemCondition: "https://schema.org/NewCondition",
-      seller: { "@type": "Organization", name: SITE_NAME },
+      seller: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
+      shippingDetails: shippingLd(),
+      hasMerchantReturnPolicy: returnPolicyLd(),
     },
   };
 }

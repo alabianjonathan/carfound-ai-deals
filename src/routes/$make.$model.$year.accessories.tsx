@@ -21,12 +21,11 @@ export const Route = createFileRoute("/$make/$model/$year/accessories")({
     const d = loaderData;
     const path = `/${params.make}/${params.model}/${params.year}/accessories`;
     const name = `${params.year} ${d.vehicle.makeName} ${d.vehicle.modelName}`;
-    const total = d.specific.length + d.universal.length;
     const hero = d.specific[0]?.image ?? d.essentials[0]?.image;
     return {
       ...pageMeta({
-        title: `${name} Accessories in Nigeria (${total} that fit) | CarAccessories.ng`,
-        description: `Accessories that fit the ${name}: ${d.specific.length} ${d.vehicle.makeName}-specific items plus universal seat covers, mats, safety and tech. Real prices in Naira, fitment checked.`,
+        title: `${name} Accessories in Nigeria | CarAccessories.ng`,
+        description: `Accessories that fit the ${name}: ${d.vehicle.makeName}-specific items plus universal seat covers, mats, safety and tech. Real prices in Naira, fitment checked.`,
         path,
         ...(hero ? { image: hero } : {}),
       }),

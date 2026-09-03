@@ -15,5 +15,7 @@ Allow: /
 Disallow: /cart
 Disallow: /assistant?
 Disallow: /shop?q=
+Disallow: /shop?category=
+Disallow: /shop?sort=
 
-Sitemap: /sitemap.xml
+Sitemap: https://caraccessories.ng/sitemap.xml

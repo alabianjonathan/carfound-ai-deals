@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { Category, FitVerdict, Product, VehicleMake, VehicleModel, VehicleSelection } from "./types";
+import { sevenSeaterVisible } from "./fit";
 
 export const getVehicleData = createServerFn({ method: "GET" }).handler(
   async (): Promise<{ makes: VehicleMake[]; models: VehicleModel[] }> => {
@@ -191,7 +192,9 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
     featuredModels,
     seatCovers,
     roadSafety,
-    productCount: cat.products.length,
+    // Same rule as the default /shop listing (7-seater-only covers hidden until a vehicle is chosen)
+    // so the homepage and shop never disagree on the catalogue size.
+    productCount: cat.products.filter((p) => sevenSeaterVisible(p, false)).length,
   };
 });
 

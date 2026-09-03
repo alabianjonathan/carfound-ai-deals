@@ -3,7 +3,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ShieldAlert, Sparkles } from "lucide-react";
 import { z } from "zod";
 import { getCollection, type CollectionData } from "@/lib/collections.functions";
-import { breadcrumbLd, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, FRSC_URL, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
 import { effectivePrice, formatNaira } from "@/lib/format";
 import { useVehicle } from "@/lib/session";
 import { clientFit, sevenSeaterVisible } from "@/lib/fit";
@@ -127,7 +127,11 @@ function CollectionPage() {
         <div className="mt-8 flex gap-3 rounded-xl border border-primary/25 bg-primary-soft/60 p-4 text-sm">
           <ShieldAlert className="mt-0.5 size-5 shrink-0 text-primary" />
           <p>
-            <b>Why this matters:</b> emergency kits and safety accessories are a must for every car owner and are generally recommended by the FRSC. A fire extinguisher, C-caution triangle, working jack and jump starter are the difference between a short stop and a long night on the expressway.
+            <b>Why this matters:</b> the{" "}
+            <a href={FRSC_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
+              Federal Road Safety Corps (FRSC)
+            </a>{" "}
+            checks for minimum safety equipment — a fire extinguisher, C-caution warning triangle, spare tyre, jack and wheel spanner — at checkpoints and vehicle inspections. Items such as jump starters, tow ropes and first-aid kits are strongly recommended road-safety accessories rather than legal requirements, but they are what turn a breakdown into a short stop instead of a long night on the expressway.
           </p>
         </div>
       )}

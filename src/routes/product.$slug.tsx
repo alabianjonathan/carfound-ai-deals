@@ -3,7 +3,7 @@ import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-route
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Check, ShieldAlert, ShoppingBag, Sparkles } from "lucide-react";
 import { getProduct } from "@/lib/catalog.functions";
-import { breadcrumbLd, jsonLd, pageMeta, productLd } from "@/lib/seo";
+import { breadcrumbLd, FRSC_URL, jsonLd, pageMeta, productLd } from "@/lib/seo";
 import { effectivePrice, formatNaira, stockLabel } from "@/lib/format";
 import { useCart, useVehicle } from "@/lib/session";
 import { clientFit } from "@/lib/fit";
@@ -24,6 +24,12 @@ const SLUG_REDIRECTS: Record<string, string> = {
 
 const SAFETY_CATEGORIES = new Set(["emergency-kits", "safety-accessories"]);
 
+/** First sentence of a description, trimmed to a max length for meta descriptions. */
+function firstSentence(text: string, max: number) {
+  const s = text.split(/(?<=[.!?])\s/)[0] ?? text;
+  return s.length <= max ? s : `${s.slice(0, max).replace(/\s+\S*$/, "")}…`;
+}
+
 export const Route = createFileRoute("/product/$slug")({
   loader: async ({ context, params }) => {
     const target = SLUG_REDIRECTS[params.slug];
@@ -40,7 +46,7 @@ export const Route = createFileRoute("/product/$slug")({
     return {
       ...pageMeta({
         title: `${p.name} — ${price} | CarAccessories.ng`.slice(0, 70),
-        description: `${p.description ?? p.name} Buy in Nigeria for ${price}. ${p.fitment_type === "universal" ? "Universal fit." : "Check if it fits your car."}`.slice(0, 160),
+        description: `${firstSentence(p.description ?? p.name, 105)} Buy in Nigeria for ${price}. ${p.fitment_type === "universal" ? "Universal fit." : "Check if it fits your car."}`.slice(0, 160),
         path,
         type: "product",
         ...(p.image ? { image: p.image } : {}),
@@ -130,15 +136,19 @@ function ProductPage() {
             />
           </div>
 
-          {p.description && <p className="mt-6 text-[15px] leading-relaxed text-foreground/85">{p.description}</p>}
+          {p.description && <p className="mt-6 whitespace-pre-line text-[15px] leading-relaxed text-foreground/85">{p.description}</p>}
 
           {p.category_slug && SAFETY_CATEGORIES.has(p.category_slug) && (
             <div className="mt-5 flex gap-3 rounded-xl border border-primary/25 bg-primary-soft/60 p-4 text-sm">
               <ShieldAlert className="mt-0.5 size-5 shrink-0 text-primary" />
               <p>
-                <b>Note:</b> emergency kits and safety accessories are a must for every car owner and are generally recommended by the FRSC.{" "}
+                <b>Road safety essential:</b> the{" "}
+                <a href={FRSC_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
+                  Federal Road Safety Corps (FRSC)
+                </a>{" "}
+                checks for basic safety equipment such as a fire extinguisher, C-caution triangle, spare tyre, jack and wheel spanner. Items beyond that list are recommended safety accessories, not a legal requirement.{" "}
                 <Link to="/collections/$slug" params={{ slug: "frsc-must-have-car-accessories" }} className="font-semibold text-primary hover:underline">
-                  See the full FRSC must-have list →
+                  See the road-safety list →
                 </Link>
               </p>
             </div>
