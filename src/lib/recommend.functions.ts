@@ -58,5 +58,26 @@ export const getRecommendations = createServerFn({ method: "POST" })
       focus,
       productIds,
     });
+    // Record what shoppers search for (admin insight). Never blocks or fails the response.
+    if (data.prompt && data.prompt.trim().length > 1) {
+      try {
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const query = data.prompt.trim().slice(0, 500);
+        await supabaseAdmin.from("search_logs").insert({
+          query,
+          query_norm: query.toLowerCase().replace(/[^a-z0-9₦ ]+/g, " ").replace(/\s+/g, " ").trim(),
+          make_slug: vehicle?.make.slug ?? data.makeSlug ?? null,
+          model_slug: vehicle?.model.slug ?? data.modelSlug ?? null,
+          year: vehicle?.year ?? data.year ?? null,
+          budget,
+          use_case: useCase,
+          goals,
+          results_count: result.items.length,
+          source: data.starterPack ? "new-car" : "ai-shopper",
+        });
+      } catch (e) {
+        console.error("search log failed", e);
+      }
+    }
     return parsed ? { ...result, parsed } : result;
   });
