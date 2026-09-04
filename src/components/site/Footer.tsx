@@ -58,7 +58,25 @@ export function Footer() {
             Nigeria's intelligent car accessories shopping assistant. Tell us your car and we'll find exactly what fits — from our real, in-stock catalogue.
           </p>
           <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Your car. Your style.</p>
+          <div className="mt-5">
+            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Follow us</p>
+            <div className="mt-2.5 flex items-center gap-3">
+              {SOCIAL_LINKS.map(({ href, label, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  <Icon className="size-5" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
+
         <div>
           <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Shop by vehicle</h3>
           <ul className="mt-4 space-y-2 text-sm">
