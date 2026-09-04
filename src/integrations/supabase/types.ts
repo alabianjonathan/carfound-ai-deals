@@ -346,6 +346,51 @@ export type Database = {
         }
         Relationships: []
       }
+      search_logs: {
+        Row: {
+          budget: number | null
+          created_at: string
+          goals: string[]
+          id: string
+          make_slug: string | null
+          model_slug: string | null
+          query: string
+          query_norm: string
+          results_count: number
+          source: string | null
+          use_case: string | null
+          year: number | null
+        }
+        Insert: {
+          budget?: number | null
+          created_at?: string
+          goals?: string[]
+          id?: string
+          make_slug?: string | null
+          model_slug?: string | null
+          query: string
+          query_norm: string
+          results_count?: number
+          source?: string | null
+          use_case?: string | null
+          year?: number | null
+        }
+        Update: {
+          budget?: number | null
+          created_at?: string
+          goals?: string[]
+          id?: string
+          make_slug?: string | null
+          model_slug?: string | null
+          query?: string
+          query_norm?: string
+          results_count?: number
+          source?: string | null
+          use_case?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
       shopping_sessions: {
         Row: {
           budget: number | null
