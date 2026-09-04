@@ -37,6 +37,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const title = p.seo_title || `${p.title} | ${SITE_NAME}`;
     const description = p.seo_description || p.excerpt || `${p.title} — car accessory advice from ${SITE_NAME}.`;
     const image = p.cover_image && /^https?:\/\//.test(p.cover_image) ? p.cover_image : undefined;
+    const faqs = extractFaqs(p.content);
     return {
       ...pageMeta({ title, description, path: `/blog/${p.slug}`, type: "article", ...(image ? { image } : {}) }),
       scripts: [
@@ -49,11 +50,12 @@ export const Route = createFileRoute("/blog/$slug")({
           image: image ? [image] : undefined,
           datePublished: p.published_at ?? undefined,
           dateModified: p.updated_at,
-          author: { "@type": "Organization", name: p.author_name || SITE_NAME },
-          publisher: { "@type": "Organization", name: SITE_NAME },
-          mainEntityOfPage: `/blog/${p.slug}`,
+          author: { "@type": "Organization", name: p.author_name || SITE_NAME, url: absUrl("/about") },
+          publisher: { "@type": "Organization", name: SITE_NAME, "@id": `${absUrl("/")}#organization` },
+          mainEntityOfPage: absUrl(`/blog/${p.slug}`),
           keywords: p.tags.join(", ") || undefined,
         }),
+        ...(faqs.length ? [jsonLd(faqLd(faqs))] : []),
       ],
     };
   },
