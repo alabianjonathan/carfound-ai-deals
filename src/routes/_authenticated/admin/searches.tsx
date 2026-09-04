@@ -68,7 +68,7 @@ function SearchesAdmin() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <StatCard label="Searches" value={v(d?.total)} hint={`last ${days} days · ${v(d?.allTime)} all time`} />
         <StatCard label="Unique phrases" value={v(d?.unique)} hint="different things people typed" tone="primary" />
-        <StatCard label="No results" value={v(d?.zeroResults)} hint="searches that found nothing" tone={d && d.zeroResults > 0 ? "warning" : undefined} />
+        <StatCard label="No results" value={v(d?.zeroResults)} hint="searches that found nothing" {...(d && d.zeroResults > 0 ? { tone: "warning" as const } : {})} />
         <StatCard label="With a car chosen" value={isLoading ? "…" : d?.topVehicles.reduce((n, x) => n + x.count, 0).toLocaleString()} hint="searches tied to a vehicle" />
       </div>
 
