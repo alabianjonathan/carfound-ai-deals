@@ -19,11 +19,11 @@ export const Route = createFileRoute("/collections/$slug")({
   loader: async ({ context, params }) => {
     const data = await context.queryClient.ensureQueryData(colQuery(params.slug));
     if (!data) throw notFound();
-    return { meta: data.meta, total: data.total, products: data.products.slice(0, 20), minPrice: data.minPrice, image: data.products[0]?.image ?? null };
+    return { meta: data.meta, total: data.total, products: data.products.slice(0, 20), minPrice: data.minPrice, image: data.products[0]?.image ?? null, faqs: collectionFaqs(data) };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Collection not found" }, { name: "robots", content: "noindex" }] };
-    const { meta, total, products, minPrice, image } = loaderData;
+    const { meta, total, products, minPrice, image, faqs } = loaderData;
     const path = `/collections/${params.slug}`;
     return {
       ...pageMeta({
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/collections/$slug")({
       scripts: [
         jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Recommendations", path: "/collections" }, { name: meta.label, path }])),
         jsonLd(itemListLd(products, meta.title)),
-        jsonLd(faqLd(collectionFaqs(loaderData as unknown as CollectionData))),
+        jsonLd(faqLd(faqs)),
       ],
     };
   },
