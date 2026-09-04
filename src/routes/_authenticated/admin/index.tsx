@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Car, FileText, Package, Plus, Settings, Sparkles, Tags } from "lucide-react";
+import { Car, FileText, Package, Plus, Search, Settings, Sparkles, Tags } from "lucide-react";
 import { getDashboard } from "@/lib/admin-cms.functions";
 import { formatNaira } from "@/lib/format";
 import { Panel, StatCard, StatusPill } from "@/components/admin/AdminUi";
@@ -29,13 +29,14 @@ function Dashboard() {
         )}
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-7">
         {[
           { to: "/admin/products/new", icon: Plus, label: "Add product" },
           { to: "/admin/posts/new", icon: FileText, label: "Write post" },
           { to: "/admin/categories", icon: Tags, label: "Categories" },
           { to: "/admin/tags", icon: Sparkles, label: "AI tags" },
           { to: "/admin/vehicles", icon: Car, label: "Vehicles" },
+          { to: "/admin/searches", icon: Search, label: "Searches" },
           { to: "/admin/settings", icon: Settings, label: "Settings" },
         ].map((a) => (
           <Link key={a.to} to={a.to} search={{}} className="flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2.5 text-sm font-semibold shadow-card transition-colors hover:border-primary hover:text-primary">

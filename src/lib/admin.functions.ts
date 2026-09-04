@@ -372,3 +372,83 @@ export const uploadProductImage = createServerFn({ method: "POST" })
     if (signed.error || !signed.data) throw new Error(signed.error?.message ?? "Could not create image URL");
     return { url: signed.data.signedUrl, path };
   });
+
+/* ------------------------------------------------------------------ */
+/* Search insights                                                     */
+/* ------------------------------------------------------------------ */
+
+export interface SearchLogRow {
+  id: string;
+  query: string;
+  make_slug: string | null;
+  model_slug: string | null;
+  year: number | null;
+  budget: number | null;
+  results_count: number;
+  source: string | null;
+  created_at: string;
+}
+
+export const getSearchInsights = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ days: z.number().int().min(1).max(365).optional(), q: z.string().trim().max(120).optional() }).parse(d ?? {}))
+  .handler(async ({ context, data }) => {
+    await requireAdmin(context);
+    const sb = context.supabase;
+    const days = data.days ?? 30;
+    const since = new Date(Date.now() - days * 86_400_000).toISOString();
+    let recentQ = sb
+      .from("search_logs")
+      .select("id,query,make_slug,model_slug,year,budget,results_count,source,created_at")
+      .gte("created_at", since)
+      .order("created_at", { ascending: false })
+      .limit(2000);
+    if (data.q) recentQ = recentQ.ilike("query", `%${data.q}%`);
+    const [{ data: rows, error }, totalAll] = await Promise.all([recentQ, sb.from("search_logs").select("id", { count: "exact", head: true })]);
+    if (error) throw new Error(error.message);
+    const recent = (rows ?? []) as (SearchLogRow & { query_norm?: string })[];
+
+    const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9₦ ]+/g, " ").replace(/\s+/g, " ").trim();
+    const agg = new Map<string, { term: string; count: number; zero: number; last: string }>();
+    const vehicles = new Map<string, number>();
+    let zeroResults = 0;
+    for (const r of recent) {
+      const k = norm(r.query);
+      if (!k) continue;
+      const a = agg.get(k) ?? { term: r.query, count: 0, zero: 0, last: r.created_at };
+      a.count++;
+      if (r.results_count === 0) {
+        a.zero++;
+        zeroResults++;
+      }
+      if (r.created_at > a.last) a.last = r.created_at;
+      agg.set(k, a);
+      if (r.make_slug) {
+        const vk = [r.make_slug, r.model_slug].filter(Boolean).join(" ");
+        vehicles.set(vk, (vehicles.get(vk) ?? 0) + 1);
+      }
+    }
+    const top = [...agg.values()].sort((a, b) => b.count - a.count).slice(0, 50);
+    const noResults = [...agg.values()].filter((a) => a.zero > 0).sort((a, b) => b.zero - a.zero).slice(0, 30);
+    const topVehicles = [...vehicles.entries()].map(([vehicle, count]) => ({ vehicle, count })).sort((a, b) => b.count - a.count).slice(0, 15);
+    return {
+      days,
+      total: recent.length,
+      unique: agg.size,
+      zeroResults,
+      allTime: totalAll.count ?? 0,
+      top,
+      noResults,
+      topVehicles,
+      recent: recent.slice(0, 100).map(({ query_norm: _q, ...r }) => ({ ...r, budget: r.budget == null ? null : Number(r.budget) })),
+    };
+  });
+
+export const clearSearchLogs = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await requireAdmin(context);
+    const { error } = await context.supabase.from("search_logs").delete().gte("created_at", "1970-01-01");
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
