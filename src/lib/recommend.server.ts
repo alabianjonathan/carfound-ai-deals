@@ -1,4 +1,5 @@
 import { effectivePrice } from "./format";
+import { queryTermGroups } from "./search-synonyms";
 import { fitVerdict, getCatalog, resolveVehicle, type CatalogSnapshot } from "./catalog.server";
 import type {
   FitVerdict,
@@ -69,63 +70,46 @@ export function detectFocus(prompt: string): string[] {
   return out;
 }
 
-const STOP_WORDS = new Set([
-  "i", "me", "my", "a", "an", "the", "for", "to", "of", "in", "on", "and", "or", "with", "want", "need", "looking", "buy",
-  "get", "show", "find", "please", "pls", "abeg", "some", "any", "good", "best", "nice", "quality", "cheap", "car", "cars",
-  "accessory", "accessories", "under", "below", "budget", "naira", "ngn", "k", "set", "new", "black", "white", "red", "grey",
-  "gray", "brown", "beige", "cream", "blue", "pink", "green", "orange", "yellow", "purple", "gold", "silver",
-]);
-
 /**
  * Exact-product intent: when the shopper's own words appear in product names
  * ("arm rest", "tissue box", "ikeda", "jump starter") return only those products
- * instead of a general recommendation bundle.
+ * instead of a general recommendation bundle. Everyday wording is expanded through the
+ * shared synonym map, so "steering cover" also finds "Steering Wheel Cover".
  */
 export function matchProductsByName(prompt: string, cat: CatalogSnapshot): string[] {
-  const raw = prompt.toLowerCase().replace(/[₦,]/g, " ").replace(/\b\d+\s?k?\b/g, " ");
-  const words = raw.split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP_WORDS.has(w));
-  if (!words.length) return [];
   // Ignore vehicle names so "camry arm rest" doesn't try to match "camry" as a product word.
   const vehicleWords = new Set<string>();
   for (const m of cat.makes) for (const w of m.name.toLowerCase().split(/\s+/)) vehicleWords.add(w);
   for (const m of cat.models) for (const w of m.name.toLowerCase().split(/[\s-]+/)) vehicleWords.add(w);
-  // Everyday Nigerian names → the words used in product titles.
-  const SYNONYMS: Record<string, string> = {
-    bulb: "headlight", bulbs: "headlight", lamp: "headlight", lamps: "headlight", headlamp: "headlight", headlamps: "headlight",
-    light: "led", lights: "led", foglight: "headlight", freshener: "air freshener", perfume: "air freshener",
-    footmat: "mat", footmats: "mat", mats: "mat", jack: "jack", extinguisher: "extinguisher", triangle: "caution",
-  };
-  const terms = words.filter((w) => !vehicleWords.has(w)).map((w) => SYNONYMS[w] ?? w);
-  if (!terms.length) return [];
+
+  const groups = queryTermGroups(prompt, vehicleWords);
+  if (!groups.length) return [];
 
   const singular = (w: string) => w.replace(/(ies)$/, "y").replace(/(s)$/, "");
   const active = cat.products.filter((p) => p.stock_status !== "out_of_stock");
   const nameOf = (p: Product) => ({ plain: p.name.toLowerCase(), squashed: squash(p.name) });
-  const has = (n: { plain: string; squashed: string }, t: string) => n.plain.includes(t) || n.squashed.includes(squash(t));
+  const has = (n: { plain: string; squashed: string }, t: string) =>
+    n.plain.includes(singular(t)) || n.squashed.includes(squash(singular(t)));
+  const hasGroup = (n: { plain: string; squashed: string }, g: string[]) => g.some((t) => has(n, t));
 
-  // Phrase match ("arm rest" → "armrest") is listed first, but we also keep every product that
-  // contains all the terms ("steering cover" → "Steering Wheel Cover"), so a phrase hit never
-  // hides the wider family of matching products.
-  const phrase = terms.join("");
-  const phraseHits = phrase.length > 4 ? active.filter((p) => nameOf(p).squashed.includes(singular(phrase))) : [];
-  const allTermHits = active.filter((p) => {
+  // Products matching every group, e.g. "steering cover" → any steering-cover wording.
+  const matches = active.filter((p) => {
     const n = nameOf(p);
-    return terms.every((t) => has(n, singular(t)));
+    return groups.every((g) => hasGroup(n, g));
   });
-  const merged: string[] = [];
-  for (const p of [...phraseHits, ...allTermHits]) if (!merged.includes(p.id)) merged.push(p.id);
-  if (merged.length) return merged;
+  if (matches.length) return matches.map((p) => p.id);
 
-  if (terms.length > 1) {
-    const longest = [...terms].sort((a, b) => b.length - a.length)[0]!;
-    if (longest.length >= 5) {
-      const ids = active.filter((p) => has(nameOf(p), singular(longest))).map((p) => p.id);
+  // Last resort: the single most specific group ("camry armrest" with no exact hit → armrests).
+  if (groups.length > 1) {
+    const best = [...groups].sort((a, b) => (b[0]?.length ?? 0) - (a[0]?.length ?? 0))[0]!;
+    if ((best[0]?.length ?? 0) >= 5) {
+      const ids = active.filter((p) => hasGroup(nameOf(p), best)).map((p) => p.id);
       if (ids.length) return ids;
     }
   }
   return [];
-
 }
+
 
 /** Products only made for 7-seat SUVs / minivans (e.g. "7 Seater SUV/Jeep ... Seat Cover"). */
 export function isSevenSeaterOnly(p: Pick<Product, "name">): boolean {
