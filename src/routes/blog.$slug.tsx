@@ -2,12 +2,28 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import { getBlogPost } from "@/lib/blog.functions";
-import { breadcrumbLd, jsonLd, pageMeta, SITE_NAME } from "@/lib/seo";
+import { absUrl, breadcrumbLd, faqLd, jsonLd, pageMeta, SITE_NAME } from "@/lib/seo";
 import { Markdown } from "@/components/site/Markdown";
 import { Button } from "@/components/ui/button";
 import { PostMeta } from "./blog.index";
 
 const postQuery = (slug: string) => queryOptions({ queryKey: ["blog-post", slug], queryFn: () => getBlogPost({ data: { slug } }), staleTime: 60_000 });
+
+/** Pull "### Question" + answer pairs out of a "## Frequently asked questions" section so FAQ markup always matches visible content. */
+function extractFaqs(markdown: string): { q: string; a: string }[] {
+  const m = /^##\s+frequently asked questions\s*$/im.exec(markdown);
+  if (!m) return [];
+  const rest = markdown.slice(m.index + m[0].length);
+  const end = rest.search(/^##\s/m);
+  const section = end === -1 ? rest : rest.slice(0, end);
+  const faqs: { q: string; a: string }[] = [];
+  for (const block of section.split(/^###\s+/m).slice(1)) {
+    const [q, ...body] = block.split("\n");
+    const a = body.join("\n").trim().replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*_`]/g, "").replace(/\s+/g, " ");
+    if (q?.trim() && a) faqs.push({ q: q.trim().replace(/[*_`]/g, ""), a });
+  }
+  return faqs;
+}
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ context, params }) => {
