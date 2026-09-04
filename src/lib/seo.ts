@@ -174,3 +174,36 @@ export function itemListLd(products: Product[], name: string) {
     itemListElement: products.slice(0, 20).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absUrl(`/product/${p.slug}`), name: p.name })),
   };
 }
+
+/** Product-specific FAQs — shown on the product page and emitted as FAQPage markup (must match visible content). */
+export function productFaqs(p: {
+  name: string;
+  price: number;
+  sale_price?: number | null;
+  stock_status: string;
+  fitment_type: string;
+  category_slug?: string | null;
+  category_name?: string | null;
+}) {
+  const price = new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(p.sale_price && p.sale_price < p.price ? p.sale_price : p.price);
+  const safety = p.category_slug === "emergency-kits" || p.category_slug === "safety-accessories";
+  const faqs: { q: string; a: string }[] = [
+    { q: `How much is the ${p.name} in Nigeria?`, a: `The ${p.name} sells for ${price} on CarAccessories.ng. Prices come from our live catalogue and include no hidden charges; delivery is arranged on WhatsApp at checkout.` },
+    {
+      q: `Will the ${p.name} fit my car?`,
+      a:
+        p.fitment_type === "universal"
+          ? `Yes — it is a universal-fit accessory designed to work with most cars sold in Nigeria. Confirm sizing or specifications for your vehicle before ordering.`
+          : `Fitment depends on your make, model and year. Check the vehicle fitment list on this page or ask our AI shopper; we only claim compatibility backed by our fitment data.`,
+    },
+    { q: `How fast is delivery for the ${p.name}?`, a: `Same-day delivery within Lagos on orders confirmed early in the day, and 2–3 working days to other states in Nigeria. Orders are placed and confirmed on WhatsApp (0816 738 6753).` },
+    { q: `Can I return the ${p.name}?`, a: `Yes. Unused items in original packaging can be returned within 7 days of delivery. Damaged or wrong items are replaced at no cost — see our return policy for details.` },
+  ];
+  if (safety) {
+    faqs.splice(1, 0, {
+      q: `Is the ${p.name} required by the FRSC?`,
+      a: `The Federal Road Safety Corps checks for basic safety equipment such as a fire extinguisher, C-caution warning triangle, spare tyre, jack and wheel spanner. Where the ${p.name} goes beyond that list, it is a recommended road-safety accessory rather than a legal requirement — but every Nigerian driver benefits from carrying it.`,
+    });
+  }
+  return faqs;
+}

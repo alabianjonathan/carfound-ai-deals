@@ -3,7 +3,7 @@ import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-route
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Check, ShieldAlert, ShoppingBag, Sparkles } from "lucide-react";
 import { getProduct } from "@/lib/catalog.functions";
-import { breadcrumbLd, FRSC_URL, jsonLd, pageMeta, productLd } from "@/lib/seo";
+import { breadcrumbLd, faqLd, FRSC_URL, jsonLd, pageMeta, productFaqs, productLd } from "@/lib/seo";
 import { effectivePrice, formatNaira, stockLabel } from "@/lib/format";
 import { useCart, useVehicle } from "@/lib/session";
 import { clientFit } from "@/lib/fit";
@@ -53,6 +53,7 @@ export const Route = createFileRoute("/product/$slug")({
       }),
       scripts: [
         jsonLd(productLd(p, path)),
+        jsonLd(faqLd(productFaqs(p))),
         jsonLd(
           breadcrumbLd([
             { name: "Home", path: "/" },
@@ -187,6 +188,17 @@ function ProductPage() {
 
           <AiWhy product={p} fit={fit} />
 
+          <section className="mt-6 rounded-xl border border-border p-4">
+            <h2 className="text-sm font-bold">Frequently asked questions</h2>
+            <dl className="mt-3 space-y-3">
+              {productFaqs(p).map((f) => (
+                <div key={f.q}>
+                  <dt className="text-sm font-semibold">{f.q}</dt>
+                  <dd className="mt-1 text-sm text-muted-foreground">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         </div>
       </div>
 

@@ -3,7 +3,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ShieldAlert, Sparkles } from "lucide-react";
 import { z } from "zod";
 import { getCollection, type CollectionData } from "@/lib/collections.functions";
-import { breadcrumbLd, FRSC_URL, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, faqLd, FRSC_URL, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
 import { effectivePrice, formatNaira } from "@/lib/format";
 import { useVehicle } from "@/lib/session";
 import { clientFit, sevenSeaterVisible } from "@/lib/fit";
@@ -19,11 +19,11 @@ export const Route = createFileRoute("/collections/$slug")({
   loader: async ({ context, params }) => {
     const data = await context.queryClient.ensureQueryData(colQuery(params.slug));
     if (!data) throw notFound();
-    return { meta: data.meta, total: data.total, products: data.products.slice(0, 20), minPrice: data.minPrice, image: data.products[0]?.image ?? null };
+    return { meta: data.meta, total: data.total, products: data.products.slice(0, 20), minPrice: data.minPrice, image: data.products[0]?.image ?? null, faqs: collectionFaqs(data) };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Collection not found" }, { name: "robots", content: "noindex" }] };
-    const { meta, total, products, minPrice, image } = loaderData;
+    const { meta, total, products, minPrice, image, faqs } = loaderData;
     const path = `/collections/${params.slug}`;
     return {
       ...pageMeta({
@@ -35,6 +35,7 @@ export const Route = createFileRoute("/collections/$slug")({
       scripts: [
         jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Recommendations", path: "/collections" }, { name: meta.label, path }])),
         jsonLd(itemListLd(products, meta.title)),
+        jsonLd(faqLd(faqs)),
       ],
     };
   },
