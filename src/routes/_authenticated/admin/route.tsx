@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Car, ExternalLink, FileText, LayoutDashboard, LogOut, Menu, Package, Plus, Settings, ShieldAlert, Sparkles, Tags, X } from "lucide-react";
+import { Car, ExternalLink, FileText, LayoutDashboard, LogOut, Menu, Package, Plus, Search, Settings, ShieldAlert, Sparkles, Tags, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { getAdminStatus } from "@/lib/admin.functions";
 import { Button } from "@/components/ui/button";
@@ -28,6 +28,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
     ],
   },
   { group: "Content", items: [{ label: "Blog posts", to: "/admin/posts", icon: FileText, children: [{ label: "All posts", to: "/admin/posts" }, { label: "Add new", to: "/admin/posts/new" }] }] },
+  { group: "Insights", items: [{ label: "Searches", to: "/admin/searches", icon: Search }] },
   { group: "Site", items: [{ label: "Settings", to: "/admin/settings", icon: Settings }] },
 ];
 
@@ -41,6 +42,7 @@ const TITLES: [string, string][] = [
   ["/admin/posts/new", "Write a post"],
   ["/admin/posts/", "Edit post"],
   ["/admin/posts", "Blog posts"],
+  ["/admin/searches", "What people search for"],
   ["/admin/settings", "Site settings"],
   ["/admin", "Dashboard"],
 ];
