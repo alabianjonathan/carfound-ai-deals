@@ -132,6 +132,13 @@ export function shippingLd() {
   ];
 }
 
+/** Rolling 30-day validity — the catalogue is live, so prices are re-confirmed on every render. */
+function priceValidUntil() {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() + 30);
+  return d.toISOString().slice(0, 10);
+}
+
 export function productLd(p: Product, path: string) {
   const availability =
     p.stock_status === "in_stock"
@@ -157,6 +164,7 @@ export function productLd(p: Product, path: string) {
       url: absUrl(path),
       priceCurrency: "NGN",
       price: String(effectivePrice(p)),
+      priceValidUntil: priceValidUntil(),
       availability,
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
