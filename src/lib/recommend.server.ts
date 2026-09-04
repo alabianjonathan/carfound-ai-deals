@@ -103,22 +103,28 @@ export function matchProductsByName(prompt: string, cat: CatalogSnapshot): strin
   const nameOf = (p: Product) => ({ plain: p.name.toLowerCase(), squashed: squash(p.name) });
   const has = (n: { plain: string; squashed: string }, t: string) => n.plain.includes(t) || n.squashed.includes(squash(t));
 
-  // Try the whole phrase (all terms adjacent, e.g. "arm rest" → "armrest") first, then all terms anywhere,
-  // then the longest single term as a last resort.
+  // Phrase match ("arm rest" → "armrest") is listed first, but we also keep every product that
+  // contains all the terms ("steering cover" → "Steering Wheel Cover"), so a phrase hit never
+  // hides the wider family of matching products.
   const phrase = terms.join("");
-  const attempts: ((n: { plain: string; squashed: string }) => boolean)[] = [
-    (n) => phrase.length > 4 && n.squashed.includes(singular(phrase)),
-    (n) => terms.every((t) => has(n, singular(t))),
-  ];
+  const phraseHits = phrase.length > 4 ? active.filter((p) => nameOf(p).squashed.includes(singular(phrase))) : [];
+  const allTermHits = active.filter((p) => {
+    const n = nameOf(p);
+    return terms.every((t) => has(n, singular(t)));
+  });
+  const merged: string[] = [];
+  for (const p of [...phraseHits, ...allTermHits]) if (!merged.includes(p.id)) merged.push(p.id);
+  if (merged.length) return merged;
+
   if (terms.length > 1) {
     const longest = [...terms].sort((a, b) => b.length - a.length)[0]!;
-    if (longest.length >= 5) attempts.push((n) => has(n, singular(longest)));
-  }
-  for (const test of attempts) {
-    const ids = active.filter((p) => test(nameOf(p))).map((p) => p.id);
-    if (ids.length) return ids;
+    if (longest.length >= 5) {
+      const ids = active.filter((p) => has(nameOf(p), singular(longest))).map((p) => p.id);
+      if (ids.length) return ids;
+    }
   }
   return [];
+
 }
 
 /** Products only made for 7-seat SUVs / minivans (e.g. "7 Seater SUV/Jeep ... Seat Cover"). */
