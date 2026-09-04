@@ -3,7 +3,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ShieldAlert, Sparkles } from "lucide-react";
 import { z } from "zod";
 import { getCollection, type CollectionData } from "@/lib/collections.functions";
-import { breadcrumbLd, FRSC_URL, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, faqLd, FRSC_URL, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
 import { effectivePrice, formatNaira } from "@/lib/format";
 import { useVehicle } from "@/lib/session";
 import { clientFit, sevenSeaterVisible } from "@/lib/fit";
@@ -35,6 +35,7 @@ export const Route = createFileRoute("/collections/$slug")({
       scripts: [
         jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Recommendations", path: "/collections" }, { name: meta.label, path }])),
         jsonLd(itemListLd(products, meta.title)),
+        jsonLd(faqLd(collectionFaqs(loaderData as unknown as CollectionData))),
       ],
     };
   },
