@@ -1,4 +1,5 @@
 import { effectivePrice } from "./format";
+import { queryTermGroups } from "./search-synonyms";
 import { fitVerdict, getCatalog, resolveVehicle, type CatalogSnapshot } from "./catalog.server";
 import type {
   FitVerdict,
