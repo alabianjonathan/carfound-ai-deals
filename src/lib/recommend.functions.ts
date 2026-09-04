@@ -66,8 +66,8 @@ export const getRecommendations = createServerFn({ method: "POST" })
         await supabaseAdmin.from("search_logs").insert({
           query,
           query_norm: query.toLowerCase().replace(/[^a-z0-9₦ ]+/g, " ").replace(/\s+/g, " ").trim(),
-          make_slug: vehicle?.make.slug ?? data.makeSlug ?? null,
-          model_slug: vehicle?.model.slug ?? data.modelSlug ?? null,
+          make_slug: vehicle?.makeSlug ?? data.makeSlug ?? null,
+          model_slug: vehicle?.modelSlug ?? data.modelSlug ?? null,
           year: vehicle?.year ?? data.year ?? null,
           budget,
           use_case: useCase,
