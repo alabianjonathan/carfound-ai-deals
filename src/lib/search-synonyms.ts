@@ -21,7 +21,7 @@ export const SEARCH_STOP_WORDS = new Set([
  */
 export const PHRASE_SYNONYMS: [RegExp, string[]][] = [
   // Steering
-  [/\bsteering(?:\s*wheel)?\s*(?:cover|covers|wrap|wraps|sock|socks)\b/, ["steering wheel cover", "steering cover", "steering"]],
+  [/\bsteering(?:\s*wheel)?\s*(?:cover|covers|wrap|wraps|sock|socks)\b/, ["steering wheel cover", "steering cover", "steering wrap"]],
   [/\bsteering\s*wheel\s*lock\b/, ["steering wheel lock"]],
   [/\bsteering\s*wheel\b/, ["steering wheel", "steering"]],
   // Seats & interior
