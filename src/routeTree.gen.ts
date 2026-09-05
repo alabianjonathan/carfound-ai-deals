@@ -44,7 +44,6 @@ import { Route as AuthenticatedAdminSearchesRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin/settings'
 import { Route as AuthenticatedAdminTagsRouteImport } from './routes/_authenticated/admin/tags'
 import { Route as AuthenticatedAdminVehiclesRouteImport } from './routes/_authenticated/admin/vehicles'
-import { Route as ApiPublicTmpBlogImportRouteImport } from './routes/api/public/tmp-blog-import'
 import { Route as MakeModelYearAccessoriesRouteImport } from './routes/$make.$model.$year.accessories'
 import { Route as AuthenticatedAdminPostsIndexRouteImport } from './routes/_authenticated/admin/posts.index'
 import { Route as AuthenticatedAdminPostsIdRouteImport } from './routes/_authenticated/admin/posts.$id'
@@ -231,11 +230,6 @@ const AuthenticatedAdminVehiclesRoute =
     path: '/vehicles',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
-const ApiPublicTmpBlogImportRoute = ApiPublicTmpBlogImportRouteImport.update({
-  id: '/api/public/tmp-blog-import',
-  path: '/api/public/tmp-blog-import',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const MakeModelYearAccessoriesRoute =
   MakeModelYearAccessoriesRouteImport.update({
     id: '/$make/$model/$year/accessories',
@@ -313,7 +307,6 @@ export interface FileRoutesByFullPath {
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/tags': typeof AuthenticatedAdminTagsRoute
   '/admin/vehicles': typeof AuthenticatedAdminVehiclesRoute
-  '/api/public/tmp-blog-import': typeof ApiPublicTmpBlogImportRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
   '/admin/posts/$id': typeof AuthenticatedAdminPostsIdRoute
@@ -356,7 +349,6 @@ export interface FileRoutesByTo {
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/tags': typeof AuthenticatedAdminTagsRoute
   '/admin/vehicles': typeof AuthenticatedAdminVehiclesRoute
-  '/api/public/tmp-blog-import': typeof ApiPublicTmpBlogImportRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
   '/admin/posts/$id': typeof AuthenticatedAdminPostsIdRoute
@@ -402,7 +394,6 @@ export interface FileRoutesById {
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/_authenticated/admin/tags': typeof AuthenticatedAdminTagsRoute
   '/_authenticated/admin/vehicles': typeof AuthenticatedAdminVehiclesRoute
-  '/api/public/tmp-blog-import': typeof ApiPublicTmpBlogImportRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
   '/_authenticated/admin/posts/$id': typeof AuthenticatedAdminPostsIdRoute
@@ -448,7 +439,6 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/tags'
     | '/admin/vehicles'
-    | '/api/public/tmp-blog-import'
     | '/admin/'
     | '/$make/$model/$year/accessories'
     | '/admin/posts/$id'
@@ -491,7 +481,6 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/tags'
     | '/admin/vehicles'
-    | '/api/public/tmp-blog-import'
     | '/admin'
     | '/$make/$model/$year/accessories'
     | '/admin/posts/$id'
@@ -536,7 +525,6 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/settings'
     | '/_authenticated/admin/tags'
     | '/_authenticated/admin/vehicles'
-    | '/api/public/tmp-blog-import'
     | '/_authenticated/admin/'
     | '/$make/$model/$year/accessories'
     | '/_authenticated/admin/posts/$id'
@@ -576,7 +564,6 @@ export interface RootRouteChildren {
   ProductSlugRoute: typeof ProductSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
-  ApiPublicTmpBlogImportRoute: typeof ApiPublicTmpBlogImportRoute
   MakeModelYearAccessoriesRoute: typeof MakeModelYearAccessoriesRoute
 }
 
@@ -827,13 +814,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminVehiclesRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
-    '/api/public/tmp-blog-import': {
-      id: '/api/public/tmp-blog-import'
-      path: '/api/public/tmp-blog-import'
-      fullPath: '/api/public/tmp-blog-import'
-      preLoaderRoute: typeof ApiPublicTmpBlogImportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/$make/$model/$year/accessories': {
       id: '/$make/$model/$year/accessories'
       path: '/$make/$model/$year/accessories'
@@ -962,7 +942,6 @@ const rootRouteChildren: RootRouteChildren = {
   ProductSlugRoute: ProductSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,
-  ApiPublicTmpBlogImportRoute: ApiPublicTmpBlogImportRoute,
   MakeModelYearAccessoriesRoute: MakeModelYearAccessoriesRoute,
 }
 export const routeTree = rootRouteImport
