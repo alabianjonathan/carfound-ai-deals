@@ -252,6 +252,10 @@
   box-shadow: var(--shadow-panel);
 }
 
+@utility shadow-elegant {
+  box-shadow: 0 20px 50px color-mix(in oklab, var(--color-foreground) 5%, transparent);
+}
+
 @utility fit-yes {
   background: var(--color-success-soft);
   color: color-mix(in oklab, var(--color-success) 80%, var(--color-foreground));
