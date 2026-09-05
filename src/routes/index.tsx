@@ -74,22 +74,24 @@ function HomePage() {
             </p>
           </div>
 
-          <div className="fade-up fade-up-delay-3 mx-auto mt-10 max-w-4xl">
-            {hydrated && vehicle && (
-              <div className="mx-auto mb-4 flex max-w-2xl flex-wrap items-center justify-between gap-2 rounded-full bg-primary-soft px-4 py-2 text-sm">
-                <span>
-                  Shopping for: <b>{vehicleLabel(vehicle)}</b>
-                </span>
-                <Link to="/$slug" params={{ slug: `${vehicle.makeSlug}-${vehicle.modelSlug}-accessories` }} search={vehicle.year ? { year: vehicle.year } : {}} className="font-semibold text-primary hover:underline">
-                  See what fits →
-                </Link>
-              </div>
-            )}
-            <AiPromptBox />
-            <div className="mt-8 flex flex-col items-center justify-center gap-4 text-sm font-semibold text-muted-foreground sm:flex-row sm:gap-10">
-              <span className="inline-flex items-center gap-2"><span className="rounded-lg bg-primary-soft p-1.5"><Database className="size-4 text-primary" /></span> {data.productCount} real products in stock</span>
-              <span className="inline-flex items-center gap-2"><span className="rounded-lg bg-primary-soft p-1.5"><BadgeCheck className="size-4 text-primary" /></span> Fitment checked against your vehicle</span>
-              <span className="inline-flex items-center gap-2"><span className="rounded-lg bg-primary-soft p-1.5"><ShieldCheck className="size-4 text-primary" /></span> Recommendations never invented</span>
+          <div className="fade-up fade-up-delay-3 mx-auto mt-8 max-w-4xl">
+            <div className="surface-panel p-4 sm:p-6">
+              {hydrated && vehicle && (
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-primary-soft px-3 py-2 text-sm">
+                  <span>
+                    Shopping for: <b>{vehicleLabel(vehicle)}</b>
+                  </span>
+                  <Link to="/$slug" params={{ slug: `${vehicle.makeSlug}-${vehicle.modelSlug}-accessories` }} search={vehicle.year ? { year: vehicle.year } : {}} className="font-semibold text-primary hover:underline">
+                    See what fits →
+                  </Link>
+                </div>
+              )}
+              <AiPromptBox />
+            </div>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5"><Database className="size-3.5 text-primary" /> {data.productCount} real products in stock catalogue</span>
+              <span className="inline-flex items-center gap-1.5"><BadgeCheck className="size-3.5 text-primary" /> Fitment checked against your vehicle</span>
+              <span className="inline-flex items-center gap-1.5"><ShieldCheck className="size-3.5 text-primary" /> Recommendations never invented</span>
             </div>
           </div>
         </div>
