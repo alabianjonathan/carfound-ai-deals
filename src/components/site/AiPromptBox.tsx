@@ -21,46 +21,55 @@ export function AiPromptBox({ initial = "", autoFocus, className, compact }: { i
     void navigate({ to: "/assistant", search: { q: t } });
   };
   return (
-    <div className={cn("w-full", className)}>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          go(value);
-        }}
-        className="surface-panel flex flex-col gap-3 p-3 focus-within:border-primary/50 sm:flex-row sm:items-end"
-      >
-        <label className="flex flex-1 items-start gap-3 px-1 pt-1">
-          <Sparkles className="mt-2.5 size-5 shrink-0 text-primary" />
-          <textarea
-            value={value}
-            autoFocus={autoFocus}
-            onChange={(e) => setValue(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                go(value);
-              }
-            }}
-            rows={compact ? 1 : 2}
-            maxLength={500}
-            placeholder="I drive a 2020 Toyota Camry and have ₦100,000. What accessories should I buy?"
-            className="min-h-11 w-full resize-none bg-transparent pt-2 text-sm leading-relaxed outline-none placeholder:text-muted-foreground/80 sm:text-[15px]"
-            aria-label="Ask the AI shopping assistant"
-          />
-        </label>
-        <Button type="submit" size="lg" className="h-11 shrink-0 sm:h-12" disabled={!value.trim()}>
-          Ask AI <ArrowRight className="size-4" />
-        </Button>
-      </form>
-      {!compact && (
-        <div className="mt-3 flex flex-wrap gap-2">
-          {EXAMPLE_PROMPTS.map((p) => (
-            <button key={p} type="button" onClick={() => go(p)} className="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-4 py-2 text-xs font-medium text-foreground/75 transition-colors hover:border-primary hover:text-primary sm:min-h-9 sm:px-3 sm:py-1.5">
-              {p}
-            </button>
-          ))}
-        </div>
-      )}
+    <div className={cn("group relative w-full", className)}>
+      {/* Soft glow that brightens on focus */}
+      <div aria-hidden className="pointer-events-none absolute -inset-1 -z-10 rounded-[32px] bg-gradient-to-r from-primary-soft to-primary/10 opacity-40 blur-xl transition-opacity duration-500 group-focus-within:opacity-90" />
+      <div className="rounded-[28px] border border-border/70 bg-card p-2 shadow-elegant sm:p-3">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            go(value);
+          }}
+          className="flex flex-col gap-3 sm:flex-row sm:items-center"
+        >
+          <label className="flex w-full flex-1 items-center gap-3 px-3 sm:px-4">
+            <Sparkles className="size-6 shrink-0 text-primary" />
+            <textarea
+              value={value}
+              autoFocus={autoFocus}
+              onChange={(e) => setValue(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  go(value);
+                }
+              }}
+              rows={1}
+              maxLength={500}
+              placeholder="I drive a 2020 Toyota Camry and have ₦100,000. What accessories should I buy?"
+              className="min-h-12 w-full resize-none bg-transparent py-3.5 text-sm font-medium leading-relaxed outline-none placeholder:text-muted-foreground/70 sm:text-base"
+              aria-label="Ask the AI shopping assistant"
+            />
+          </label>
+          <Button type="submit" size="lg" className="group/btn h-12 w-full shrink-0 rounded-2xl px-8 font-bold shadow-lg shadow-primary/25 sm:h-14 sm:w-auto" disabled={!value.trim()}>
+            Ask AI <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-1" />
+          </Button>
+        </form>
+        {!compact && (
+          <div className="mt-2 flex flex-wrap gap-2 border-t border-border/60 px-3 pb-2 pt-4 sm:px-4 sm:pb-3 sm:pt-5">
+            {EXAMPLE_PROMPTS.map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => go(p)}
+                className="inline-flex min-h-10 items-center rounded-full border border-border/70 bg-muted/60 px-4 py-2 text-xs font-medium text-foreground/75 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary-soft hover:text-primary sm:text-sm"
+              >
+                {p}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
