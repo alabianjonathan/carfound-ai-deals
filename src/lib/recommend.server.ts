@@ -427,10 +427,10 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     const cat = s.product.category_slug ?? "other";
     const count = usedCategories.get(cat) ?? 0;
     if (pass === 1 && count >= 1) return false;
-    // Seat covers & foot mats: show up to 3, each a different colour/material, so shoppers see real choice.
-    const cap = cat === "seat-covers" || cat === "car-mats" ? 3 : SINGLE_CATEGORIES.has(cat) ? 1 : 2;
+    // Variety categories: up to 4 different designs/price points per bundle.
+    const cap = VARIETY_CATEGORIES.has(cat) ? VARIETY_CAP : SINGLE_CATEGORIES.has(cat) ? 1 : 2;
     if (count >= cap) return false;
-    if (cat === "seat-covers") {
+    if (cat === "seat-covers" || cat === "steering-covers") {
       const sig = colourSignature(s.product.name);
       if (usedColours.has(sig)) return false;
       return true;
@@ -453,7 +453,7 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
       usedCategories.set(cat, (usedCategories.get(cat) ?? 0) + 1);
     }
     usedNames.add(s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase());
-    if (s.product.category_slug === "seat-covers") usedColours.add(colourSignature(s.product.name));
+    if (s.product.category_slug === "seat-covers" || s.product.category_slug === "steering-covers") usedColours.add(colourSignature(s.product.name));
     if (s.product.category_slug === "car-mats") usedMatTypes.add(matTypeSignature(s.product.name));
   };
 
