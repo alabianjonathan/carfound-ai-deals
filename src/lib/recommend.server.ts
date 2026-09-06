@@ -363,7 +363,7 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     // selected we still show one example per material type (TPE, double layer, leather);
     // the model is in the product name and the shopper is asked to confirm their car.
     if (!exact && p.fitment_type !== "universal" && p.compatibility.length > 0 && fit !== "fits") {
-      const matBrowse = p.category_slug === "car-mats" && !input.vehicle;
+      const matBrowse = p.category_slug === "car-mats" && !input.vehicle && !shopperMake;
       if (!matBrowse) continue;
     }
     if (p.stock_status === "out_of_stock") continue;
