@@ -228,6 +228,8 @@ const VARIETY_CATEGORIES = new Set([
   "car-electronics",
 ]);
 const VARIETY_CAP = 4;
+/** Minimum air fresheners in every general bundle (different brands/scents). */
+const MIN_FRESHENERS = 3;
 
 /**
  * FRSC-required kit for a new car, in the order it should appear. These are pinned to the
@@ -523,6 +525,12 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
   // (air fresheners included) gets its share. Pass 2: fill remaining slots/budget.
   for (const pass of [1, 1.5, 2]) {
     if (pass === 1.5) {
+      // Air fresheners are a near-universal buy: always show at least 3 scents/brands.
+      while (picked.length < limit && (usedCategories.get("air-fresheners") ?? 0) < MIN_FRESHENERS) {
+        const s = scored.find((x) => x.product.category_slug === "air-fresheners" && !picked.includes(x) && canAdd(x, pass));
+        if (!s) break;
+        add(s);
+      }
       let added = true;
       while (added && picked.length < limit) {
         added = false;
