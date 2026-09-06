@@ -276,15 +276,15 @@ const NEW_CAR_CATEGORY_BONUS: Record<string, number> = {
 const NG_CATEGORY_BASELINE: Record<string, number> = {
   "seat-covers": 3.0,
   "car-mats": 2.6,
+  "emergency-kits": 2.6,
   "air-fresheners": 2.3,
-  "emergency-kits": 2.2,
   "safety-accessories": 2.0,
   "steering-covers": 1.6,
   "phone-holders": 1.3,
   "car-organizers": 1.0,
   "car-care": 0.9,
   "cleaning-products": 0.8,
-  "car-electronics": 0.7,
+  "car-electronics": 0.9,
   "interior-accessories": 0.7,
   "comfort-accessories": 0.6,
   "exterior-accessories": 0.4,
@@ -292,6 +292,14 @@ const NG_CATEGORY_BASELINE: Record<string, number> = {
 
 /** Brands Nigerian owners ask for by name — Ikeda is the default air freshener recommendation. */
 const PREFERRED_BRAND = /\bikeda\b/i;
+
+/**
+ * Jack policy: the BIG RED 10-ton hydraulic jack is the shop's recommended jack.
+ * The 3-ton 12V electric jack kit stays sellable but should not be the jack we
+ * put in front of shoppers first.
+ */
+const PREFERRED_JACK_SLUG = "big-red-10-ton-hydraulic-jack";
+const ELECTRIC_JACK = /electric[\s-]?(car\s?)?jack|jack.*\b12\s?v\b/i;
 
 
 export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scored[] {
