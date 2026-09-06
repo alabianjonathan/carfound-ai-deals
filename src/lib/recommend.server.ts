@@ -435,6 +435,12 @@ function matTypeSignature(name: string): string {
   return "other:" + n.split(/ - | \| |\(/)[0]!.trim();
 }
 
+/** Brand key for an air freshener (brand column, else first word of the name). */
+function freshenerBrand(p: Product): string {
+  return (p.brand || p.name.split(/\s+/)[0] || "").trim().toLowerCase();
+}
+
+
 export function buildBundle(scored: Scored[], budget: number | null, limit: number, pinnedSlugs: string[] = []): Scored[] {
   const picked: Scored[] = [];
   const usedCategories = new Map<string, number>();
@@ -442,6 +448,7 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
   const usedColours = new Set<string>();
   const usedSteeringDesigns = new Set<string>();
   const usedMatTypes = new Set<string>();
+  const usedFreshenerBrands = new Set<string>();
   let spent = 0;
 
   const canAdd = (s: Scored, pass: number) => {
@@ -468,6 +475,13 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
       if (usedMatTypes.has(sig)) return false;
       return true;
     }
+    if (cat === "air-fresheners") {
+      // Every scent/brand is a real alternative; spread across brands first.
+      if (usedNames.has(s.product.name.toLowerCase())) return false;
+      const brand = freshenerBrand(s.product);
+      if (pass < 2 && usedFreshenerBrands.has(brand) && usedFreshenerBrands.size < 3) return false;
+      return true;
+    }
     // avoid colour variants of the same product
     const base = s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase();
     if (usedNames.has(base)) return false;
@@ -481,9 +495,11 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
       usedCategories.set(cat, (usedCategories.get(cat) ?? 0) + 1);
     }
     usedNames.add(s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase());
+    usedNames.add(s.product.name.toLowerCase());
     if (s.product.category_slug === "seat-covers") usedColours.add(colourSignature(s.product.name));
     if (s.product.category_slug === "steering-covers") usedSteeringDesigns.add(colourSignature(s.product.name));
     if (s.product.category_slug === "car-mats") usedMatTypes.add(matTypeSignature(s.product.name));
+    if (s.product.category_slug === "air-fresheners") usedFreshenerBrands.add(freshenerBrand(s.product));
   };
 
   // Pinned items (e.g. FRSC kit) go first, in the given order, exempt from the
