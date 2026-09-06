@@ -314,7 +314,13 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     if (fit === "not_compatible") continue;
     // Model-specific items (e.g. custom Camry 2012–2017 covers) only appear once the
     // shopper's car is confirmed to fit — never as a generic suggestion.
-    if (!exact && p.fitment_type !== "universal" && p.compatibility.length > 0 && fit !== "fits") continue;
+    // Exception: foot mats. They are sold as model-specific listings, so with no car
+    // selected we still show one example per material type (TPE, double layer, leather);
+    // the model is in the product name and the shopper is asked to confirm their car.
+    if (!exact && p.fitment_type !== "universal" && p.compatibility.length > 0 && fit !== "fits") {
+      const matBrowse = p.category_slug === "car-mats" && !input.vehicle;
+      if (!matBrowse) continue;
+    }
     if (p.stock_status === "out_of_stock") continue;
     let score = 0;
     for (const t of p.tags) {
