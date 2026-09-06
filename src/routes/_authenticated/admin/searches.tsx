@@ -13,12 +13,30 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/admin/searches")({ component: SearchesAdmin });
 
-const RANGES = [
-  { days: 7, label: "7 days" },
-  { days: 30, label: "30 days" },
-  { days: 90, label: "90 days" },
-  { days: 365, label: "1 year" },
+type RangeKey = "today" | "yesterday" | "7" | "30" | "90" | "365";
+const RANGES: { key: RangeKey; label: string }[] = [
+  { key: "today", label: "Today" },
+  { key: "yesterday", label: "Yesterday" },
+  { key: "7", label: "7 days" },
+  { key: "30", label: "30 days" },
+  { key: "90", label: "90 days" },
+  { key: "365", label: "1 year" },
 ];
+const LAGOS_OFFSET_MS = 60 * 60_000; // UTC+1, no DST
+
+/** Start of a Lagos calendar day, shifted by `daysAgo`, as an ISO timestamp. */
+function lagosDayStart(daysAgo: number) {
+  const nowLagos = Date.now() + LAGOS_OFFSET_MS;
+  const midnightLagos = Math.floor(nowLagos / 86_400_000) * 86_400_000 - daysAgo * 86_400_000;
+  return new Date(midnightLagos - LAGOS_OFFSET_MS).toISOString();
+}
+
+function rangeInput(key: RangeKey): { days?: number; from?: string; to?: string } {
+  if (key === "today") return { from: lagosDayStart(0) };
+  if (key === "yesterday") return { from: lagosDayStart(1), to: lagosDayStart(0) };
+  return { days: Number(key) };
+}
+const rangeHint = (key: RangeKey) => (key === "today" ? "today" : key === "yesterday" ? "yesterday" : `last ${key} days`);
 
 const when = (iso: string) => new Date(iso).toLocaleString("en-NG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const titleCase = (s: string) => s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -27,9 +45,12 @@ function SearchesAdmin() {
   const qc = useQueryClient();
   const fetchInsights = useServerFn(getSearchInsights);
   const clear = useServerFn(clearSearchLogs);
-  const [days, setDays] = useState(30);
+  const [range, setRange] = useState<RangeKey>("30");
   const [q, setQ] = useState("");
-  const { data: d, isLoading } = useQuery({ queryKey: ["admin-searches", days, q], queryFn: () => fetchInsights({ data: { days, q: q || undefined } }) });
+  const { data: d, isLoading } = useQuery({
+    queryKey: ["admin-searches", range, q],
+    queryFn: () => fetchInsights({ data: { ...rangeInput(range), q: q || undefined } }),
+  });
   const clearMut = useMutation({
     mutationFn: () => clear(),
     onSuccess: () => {
