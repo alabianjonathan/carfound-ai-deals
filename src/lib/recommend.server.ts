@@ -312,6 +312,9 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     if (isSevenSeaterOnly(p) && !sevenSeaterOk) continue;
     const fit = fitVerdict(p, v);
     if (fit === "not_compatible") continue;
+    // Model-specific items (e.g. custom Camry 2012–2017 covers) only appear once the
+    // shopper's car is confirmed to fit — never as a generic suggestion.
+    if (!exact && p.fitment_type !== "universal" && p.compatibility.length > 0 && fit !== "fits") continue;
     if (p.stock_status === "out_of_stock") continue;
     let score = 0;
     for (const t of p.tags) {
