@@ -210,15 +210,24 @@ export const GROUP_ORDER: RecommendationGroup[] = [
 
 /** Only one of each of these "single-purchase" categories should appear in a bundle. */
 const SINGLE_CATEGORIES = new Set([
-  "seat-covers",
-  "car-mats",
-  "steering-covers",
-  "air-fresheners",
   "phone-holders",
   "car-organizers",
   "comfort-accessories",
   "exterior-accessories",
 ]);
+
+/**
+ * Categories where shoppers want to compare designs and prices side by side —
+ * show up to 4 per bundle, each a different design/colour/material/price point.
+ */
+const VARIETY_CATEGORIES = new Set([
+  "seat-covers",
+  "car-mats",
+  "steering-covers",
+  "air-fresheners",
+  "car-electronics",
+]);
+const VARIETY_CAP = 4;
 
 /**
  * FRSC-required kit for a new car, in the order it should appear. These are pinned to the
