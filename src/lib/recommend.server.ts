@@ -228,6 +228,8 @@ const VARIETY_CATEGORIES = new Set([
   "car-electronics",
 ]);
 const VARIETY_CAP = 4;
+/** Minimum air fresheners in every general bundle (different brands/scents). */
+const MIN_FRESHENERS = 3;
 
 /**
  * FRSC-required kit for a new car, in the order it should appear. These are pinned to the
@@ -435,6 +437,12 @@ function matTypeSignature(name: string): string {
   return "other:" + n.split(/ - | \| |\(/)[0]!.trim();
 }
 
+/** Brand key for an air freshener (brand column, else first word of the name). */
+function freshenerBrand(p: Product): string {
+  return (p.brand || p.name.split(/\s+/)[0] || "").trim().toLowerCase();
+}
+
+
 export function buildBundle(scored: Scored[], budget: number | null, limit: number, pinnedSlugs: string[] = []): Scored[] {
   const picked: Scored[] = [];
   const usedCategories = new Map<string, number>();
@@ -442,6 +450,7 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
   const usedColours = new Set<string>();
   const usedSteeringDesigns = new Set<string>();
   const usedMatTypes = new Set<string>();
+  const usedFreshenerBrands = new Set<string>();
   let spent = 0;
 
   const canAdd = (s: Scored, pass: number) => {
@@ -468,6 +477,13 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
       if (usedMatTypes.has(sig)) return false;
       return true;
     }
+    if (cat === "air-fresheners") {
+      // Every scent/brand is a real alternative; spread across brands first.
+      if (usedNames.has(s.product.name.toLowerCase())) return false;
+      const brand = freshenerBrand(s.product);
+      if (pass < 2 && usedFreshenerBrands.has(brand) && usedFreshenerBrands.size < 3) return false;
+      return true;
+    }
     // avoid colour variants of the same product
     const base = s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase();
     if (usedNames.has(base)) return false;
@@ -481,9 +497,11 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
       usedCategories.set(cat, (usedCategories.get(cat) ?? 0) + 1);
     }
     usedNames.add(s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase());
+    usedNames.add(s.product.name.toLowerCase());
     if (s.product.category_slug === "seat-covers") usedColours.add(colourSignature(s.product.name));
     if (s.product.category_slug === "steering-covers") usedSteeringDesigns.add(colourSignature(s.product.name));
     if (s.product.category_slug === "car-mats") usedMatTypes.add(matTypeSignature(s.product.name));
+    if (s.product.category_slug === "air-fresheners") usedFreshenerBrands.add(freshenerBrand(s.product));
   };
 
   // Pinned items (e.g. FRSC kit) go first, in the given order, exempt from the
@@ -503,13 +521,36 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
 
   // Pass 1: one per category. Pass 1.5: extra designs of the variety categories
   // (seat covers, mats, steering covers, fresheners, electronics) so shoppers can
-  // compare styles and prices. Pass 2: fill remaining slots/budget.
+  // compare styles and prices — handed out round-robin so every variety category
+  // (air fresheners included) gets its share. Pass 2: fill remaining slots/budget.
   for (const pass of [1, 1.5, 2]) {
+    if (pass === 1.5) {
+      // Air fresheners are a near-universal buy: always show at least 3 scents/brands.
+      while (picked.length < limit && (usedCategories.get("air-fresheners") ?? 0) < MIN_FRESHENERS) {
+        const s = scored.find((x) => x.product.category_slug === "air-fresheners" && !picked.includes(x) && canAdd(x, pass));
+        if (!s) break;
+        add(s);
+      }
+      let added = true;
+      while (added && picked.length < limit) {
+        added = false;
+        for (const cat of VARIETY_CATEGORIES) {
+          if (picked.length >= limit) break;
+          const s = scored.find(
+            (x) => x.product.category_slug === cat && !picked.includes(x) && !(pinnedSlugs.length && duplicatesPinned(x)) && canAdd(x, pass),
+          );
+          if (s) {
+            add(s);
+            added = true;
+          }
+        }
+      }
+      continue;
+    }
     for (const s of scored) {
       // keep slots free for extra designs during pass 1
-      if (picked.length >= (pass === 1 ? Math.max(1, limit - 6) : limit)) break;
+      if (picked.length >= (pass === 1 ? Math.max(1, limit - 8) : limit)) break;
       if (picked.includes(s)) continue;
-      if (pass === 1.5 && !VARIETY_CATEGORIES.has(s.product.category_slug ?? "")) continue;
       if (pinnedSlugs.length && duplicatesPinned(s)) continue;
       if (canAdd(s, pass)) add(s);
     }
@@ -616,7 +657,7 @@ export async function recommend(input: RecommendInput): Promise<RecommendationRe
     mode = "bundle";
     scored = scoreProducts(cat, { ...input, focus: undefined });
   }
-  const limit = input.limit ?? (mode === "options" ? 12 : input.budget != null ? 12 : 16);
+  const limit = input.limit ?? (mode === "options" ? 12 : input.budget != null ? 12 : 18);
   const wantedColors = input.prompt ? extractColors(input.prompt) : new Set<string>();
   const newCar = !!input.starterPack || input.useCase === "new-car" || input.goals.includes("new-car");
   const picked =
