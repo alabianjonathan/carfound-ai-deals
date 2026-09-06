@@ -391,16 +391,27 @@ export interface SearchLogRow {
 
 export const getSearchInsights = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ days: z.number().int().min(1).max(365).optional(), q: z.string().trim().max(120).optional() }).parse(d ?? {}))
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        days: z.number().int().min(1).max(365).optional(),
+        from: z.string().datetime().optional(),
+        to: z.string().datetime().optional(),
+        q: z.string().trim().max(120).optional(),
+      })
+      .parse(d ?? {}),
+  )
   .handler(async ({ context, data }) => {
     await requireAdmin(context);
     const sb = context.supabase;
     const days = data.days ?? 30;
-    const since = new Date(Date.now() - days * 86_400_000).toISOString();
+    const since = data.from ?? new Date(Date.now() - days * 86_400_000).toISOString();
     let recentQ = sb
       .from("search_logs")
       .select("id,query,make_slug,model_slug,year,budget,results_count,source,created_at")
-      .gte("created_at", since)
+      .gte("created_at", since);
+    if (data.to) recentQ = recentQ.lt("created_at", data.to);
+    recentQ = recentQ
       .order("created_at", { ascending: false })
       .limit(2000);
     if (data.q) recentQ = recentQ.ilike("query", `%${data.q}%`);

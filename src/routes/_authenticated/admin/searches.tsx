@@ -13,12 +13,30 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/admin/searches")({ component: SearchesAdmin });
 
-const RANGES = [
-  { days: 7, label: "7 days" },
-  { days: 30, label: "30 days" },
-  { days: 90, label: "90 days" },
-  { days: 365, label: "1 year" },
+type RangeKey = "today" | "yesterday" | "7" | "30" | "90" | "365";
+const RANGES: { key: RangeKey; label: string }[] = [
+  { key: "today", label: "Today" },
+  { key: "yesterday", label: "Yesterday" },
+  { key: "7", label: "7 days" },
+  { key: "30", label: "30 days" },
+  { key: "90", label: "90 days" },
+  { key: "365", label: "1 year" },
 ];
+const LAGOS_OFFSET_MS = 60 * 60_000; // UTC+1, no DST
+
+/** Start of a Lagos calendar day, shifted by `daysAgo`, as an ISO timestamp. */
+function lagosDayStart(daysAgo: number) {
+  const nowLagos = Date.now() + LAGOS_OFFSET_MS;
+  const midnightLagos = Math.floor(nowLagos / 86_400_000) * 86_400_000 - daysAgo * 86_400_000;
+  return new Date(midnightLagos - LAGOS_OFFSET_MS).toISOString();
+}
+
+function rangeInput(key: RangeKey): { days?: number; from?: string; to?: string } {
+  if (key === "today") return { from: lagosDayStart(0) };
+  if (key === "yesterday") return { from: lagosDayStart(1), to: lagosDayStart(0) };
+  return { days: Number(key) };
+}
+const rangeHint = (key: RangeKey) => (key === "today" ? "today" : key === "yesterday" ? "yesterday" : `last ${key} days`);
 
 const when = (iso: string) => new Date(iso).toLocaleString("en-NG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const titleCase = (s: string) => s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -27,9 +45,12 @@ function SearchesAdmin() {
   const qc = useQueryClient();
   const fetchInsights = useServerFn(getSearchInsights);
   const clear = useServerFn(clearSearchLogs);
-  const [days, setDays] = useState(30);
+  const [range, setRange] = useState<RangeKey>("30");
   const [q, setQ] = useState("");
-  const { data: d, isLoading } = useQuery({ queryKey: ["admin-searches", days, q], queryFn: () => fetchInsights({ data: { days, q: q || undefined } }) });
+  const { data: d, isLoading } = useQuery({
+    queryKey: ["admin-searches", range, q],
+    queryFn: () => fetchInsights({ data: { ...rangeInput(range), q: q || undefined } }),
+  });
   const clearMut = useMutation({
     mutationFn: () => clear(),
     onSuccess: () => {
@@ -45,7 +66,7 @@ function SearchesAdmin() {
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex rounded-lg border border-border bg-card p-0.5">
           {RANGES.map((r) => (
-            <button key={r.days} onClick={() => setDays(r.days)} className={cn("rounded-md px-3 py-1.5 text-xs font-bold", days === r.days ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}>
+            <button key={r.key} onClick={() => setRange(r.key)} className={cn("rounded-md px-3 py-1.5 text-xs font-bold", range === r.key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}>
               {r.label}
             </button>
           ))}
@@ -66,7 +87,7 @@ function SearchesAdmin() {
       </div>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <StatCard label="Searches" value={v(d?.total)} hint={`last ${days} days · ${v(d?.allTime)} all time`} />
+        <StatCard label="Searches" value={v(d?.total)} hint={`${rangeHint(range)} · ${v(d?.allTime)} all time`} />
         <StatCard label="Unique phrases" value={v(d?.unique)} hint="different things people typed" tone="primary" />
         <StatCard label="No results" value={v(d?.zeroResults)} hint="searches that found nothing" {...(d && d.zeroResults > 0 ? { tone: "warning" as const } : {})} />
         <StatCard label="With a car chosen" value={isLoading ? "…" : d?.topVehicles.reduce((n, x) => n + x.count, 0).toLocaleString()} hint="searches tied to a vehicle" />
