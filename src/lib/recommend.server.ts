@@ -370,10 +370,14 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
       if (!focus && !exact && price > input.budget * 0.6) score -= 0.3;
     }
     if (input.goals.includes("budget") && effectivePrice(p) <= 30000) score += 0.4;
-    // Generic bundles: rotate which seat covers / mats surface so repeat visits see variety.
-    // Mats get a wider swing so different material types (TPE, double-layer, leather) take turns on top.
-    if (!focus && !exact && wantedColors.size === 0 && p.category_slug === "seat-covers") score += Math.random() * 0.6;
-    if (!focus && !exact && wantedColors.size === 0 && p.category_slug === "car-mats") score += Math.random() * 2.5;
+    // Recommend the BIG RED 10-ton hydraulic jack; keep the 12V electric jack below it.
+    if (p.slug === PREFERRED_JACK_SLUG) score += 2.0;
+    else if (ELECTRIC_JACK.test(p.name)) score -= 2.0;
+    // Generic bundles: rotate which seat covers / mats / steering covers / fresheners /
+    // electronics surface so repeat visits see variety in design and price.
+    if (!focus && !exact && wantedColors.size === 0 && VARIETY_CATEGORIES.has(p.category_slug ?? "")) {
+      score += Math.random() * (p.category_slug === "car-mats" ? 2.5 : 0.8);
+    }
     out.push({ product: p, score, fit });
   }
   return out.sort((a, b) => b.score - a.score);
