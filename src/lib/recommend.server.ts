@@ -389,6 +389,7 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
   const usedCategories = new Map<string, number>();
   const usedNames = new Set<string>();
   const usedColours = new Set<string>();
+  const usedMatTypes = new Set<string>();
   let spent = 0;
 
   const canAdd = (s: Scored, pass: number) => {
@@ -397,12 +398,17 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     const cat = s.product.category_slug ?? "other";
     const count = usedCategories.get(cat) ?? 0;
     if (pass === 1 && count >= 1) return false;
-    // Seat covers: show up to 3 in different colours so shoppers see real choice.
-    const cap = cat === "seat-covers" ? 3 : SINGLE_CATEGORIES.has(cat) ? 1 : 2;
+    // Seat covers & foot mats: show up to 3, each a different colour/material, so shoppers see real choice.
+    const cap = cat === "seat-covers" || cat === "car-mats" ? 3 : SINGLE_CATEGORIES.has(cat) ? 1 : 2;
     if (count >= cap) return false;
     if (cat === "seat-covers") {
       const sig = colourSignature(s.product.name);
       if (usedColours.has(sig)) return false;
+      return true;
+    }
+    if (cat === "car-mats") {
+      const sig = matTypeSignature(s.product.name);
+      if (usedMatTypes.has(sig)) return false;
       return true;
     }
     // avoid colour variants of the same product
@@ -419,6 +425,7 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     }
     usedNames.add(s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase());
     if (s.product.category_slug === "seat-covers") usedColours.add(colourSignature(s.product.name));
+    if (s.product.category_slug === "car-mats") usedMatTypes.add(matTypeSignature(s.product.name));
   };
 
   // Pinned items (e.g. FRSC kit) go first, in the given order, exempt from the
