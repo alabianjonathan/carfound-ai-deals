@@ -66,7 +66,7 @@ function SearchesAdmin() {
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex rounded-lg border border-border bg-card p-0.5">
           {RANGES.map((r) => (
-            <button key={r.days} onClick={() => setDays(r.days)} className={cn("rounded-md px-3 py-1.5 text-xs font-bold", days === r.days ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}>
+            <button key={r.key} onClick={() => setRange(r.key)} className={cn("rounded-md px-3 py-1.5 text-xs font-bold", range === r.key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}>
               {r.label}
             </button>
           ))}
@@ -87,7 +87,7 @@ function SearchesAdmin() {
       </div>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <StatCard label="Searches" value={v(d?.total)} hint={`last ${days} days · ${v(d?.allTime)} all time`} />
+        <StatCard label="Searches" value={v(d?.total)} hint={`${rangeHint(range)} · ${v(d?.allTime)} all time`} />
         <StatCard label="Unique phrases" value={v(d?.unique)} hint="different things people typed" tone="primary" />
         <StatCard label="No results" value={v(d?.zeroResults)} hint="searches that found nothing" {...(d && d.zeroResults > 0 ? { tone: "warning" as const } : {})} />
         <StatCard label="With a car chosen" value={isLoading ? "…" : d?.topVehicles.reduce((n, x) => n + x.count, 0).toLocaleString()} hint="searches tied to a vehicle" />
