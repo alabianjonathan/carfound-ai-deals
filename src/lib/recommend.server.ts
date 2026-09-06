@@ -649,7 +649,7 @@ export async function recommend(input: RecommendInput): Promise<RecommendationRe
     mode = "bundle";
     scored = scoreProducts(cat, { ...input, focus: undefined });
   }
-  const limit = input.limit ?? (mode === "options" ? 12 : input.budget != null ? 12 : 16);
+  const limit = input.limit ?? (mode === "options" ? 12 : input.budget != null ? 12 : 18);
   const wantedColors = input.prompt ? extractColors(input.prompt) : new Set<string>();
   const newCar = !!input.starterPack || input.useCase === "new-car" || input.goals.includes("new-car");
   const picked =
