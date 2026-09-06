@@ -365,6 +365,25 @@ function colourSignature(name: string): string {
   return c.length ? c.join("+") : name.toLowerCase();
 }
 
+/**
+ * Material/type of a foot mat — used to spread mat picks across TPE, TPE double-layer,
+ * leather double-layer, rubber etc. instead of repeating one listing.
+ */
+function matTypeSignature(name: string): string {
+  const n = name.toLowerCase();
+  const tpe = /\btpe\b/.test(n);
+  const leather = /leather/.test(n);
+  const double = /double[\s-]?layer|carpet insert|vip/.test(n);
+  if (tpe && double) return "tpe-double";
+  if (tpe) return "tpe";
+  if (leather && double) return "leather-double";
+  if (leather) return "leather";
+  if (double) return "double-layer";
+  if (/rubber/.test(n)) return "rubber";
+  if (/3d|5d|7d/.test(n)) return "3d-moulded";
+  return "other:" + n.split(/ - | \| |\(/)[0]!.trim();
+}
+
 export function buildBundle(scored: Scored[], budget: number | null, limit: number, pinnedSlugs: string[] = []): Scored[] {
   const picked: Scored[] = [];
   const usedCategories = new Map<string, number>();
