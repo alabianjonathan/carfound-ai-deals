@@ -45,7 +45,7 @@ function SearchesAdmin() {
   const qc = useQueryClient();
   const fetchInsights = useServerFn(getSearchInsights);
   const clear = useServerFn(clearSearchLogs);
-  const [range, setRange] = useState<RangeKey>("30");
+  const [range, setRange] = useState<RangeKey>("today");
   const [q, setQ] = useState("");
   const { data: d, isLoading } = useQuery({
     queryKey: ["admin-searches", range, q],
