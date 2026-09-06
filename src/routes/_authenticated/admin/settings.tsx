@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import logoLockup from "@/assets/logo-lockup.png.asset.json";
+import logoLockup from "@/assets/logo-lockup.webp.asset.json";
 import logoIcon from "@/assets/logo-icon.png.asset.json";
 
 export const Route = createFileRoute("/_authenticated/admin/settings")({ component: SettingsAdmin });

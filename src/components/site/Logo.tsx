@@ -1,5 +1,5 @@
 import logoIcon from "@/assets/logo-icon.png.asset.json";
-import logoLockup from "@/assets/logo-lockup.png.asset.json";
+import logoLockup from "@/assets/logo-lockup.webp.asset.json";
 import { cn } from "@/lib/utils";
 import { useSiteSettings } from "@/lib/site-settings";
 
@@ -20,8 +20,10 @@ export function Logo({ className, compact = false }: { className?: string; compa
       <img
         src={customLockup || logoLockup.url}
         alt="CarAccessories.ng — Your car. Your style."
-        width={1920}
-        height={485}
+        width={800}
+        height={169}
+        fetchPriority="high"
+        decoding="async"
         className="h-12 w-auto max-w-full object-contain sm:h-14"
       />
     </span>
