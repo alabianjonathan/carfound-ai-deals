@@ -210,15 +210,24 @@ export const GROUP_ORDER: RecommendationGroup[] = [
 
 /** Only one of each of these "single-purchase" categories should appear in a bundle. */
 const SINGLE_CATEGORIES = new Set([
-  "seat-covers",
-  "car-mats",
-  "steering-covers",
-  "air-fresheners",
   "phone-holders",
   "car-organizers",
   "comfort-accessories",
   "exterior-accessories",
 ]);
+
+/**
+ * Categories where shoppers want to compare designs and prices side by side —
+ * show up to 4 per bundle, each a different design/colour/material/price point.
+ */
+const VARIETY_CATEGORIES = new Set([
+  "seat-covers",
+  "car-mats",
+  "steering-covers",
+  "air-fresheners",
+  "car-electronics",
+]);
+const VARIETY_CAP = 4;
 
 /**
  * FRSC-required kit for a new car, in the order it should appear. These are pinned to the
@@ -267,15 +276,15 @@ const NEW_CAR_CATEGORY_BONUS: Record<string, number> = {
 const NG_CATEGORY_BASELINE: Record<string, number> = {
   "seat-covers": 3.0,
   "car-mats": 2.6,
+  "emergency-kits": 2.6,
   "air-fresheners": 2.3,
-  "emergency-kits": 2.2,
   "safety-accessories": 2.0,
   "steering-covers": 1.6,
   "phone-holders": 1.3,
   "car-organizers": 1.0,
   "car-care": 0.9,
   "cleaning-products": 0.8,
-  "car-electronics": 0.7,
+  "car-electronics": 0.9,
   "interior-accessories": 0.7,
   "comfort-accessories": 0.6,
   "exterior-accessories": 0.4,
@@ -283,6 +292,14 @@ const NG_CATEGORY_BASELINE: Record<string, number> = {
 
 /** Brands Nigerian owners ask for by name — Ikeda is the default air freshener recommendation. */
 const PREFERRED_BRAND = /\bikeda\b/i;
+
+/**
+ * Jack policy: the BIG RED 10-ton hydraulic jack is the shop's recommended jack.
+ * The 3-ton 12V electric jack kit stays sellable but should not be the jack we
+ * put in front of shoppers first.
+ */
+const PREFERRED_JACK_SLUG = "big-red-10-ton-hydraulic-jack";
+const ELECTRIC_JACK = /electric[\s-]?(car\s?)?jack|jack.*\b12\s?v\b/i;
 
 
 export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scored[] {
@@ -353,10 +370,14 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
       if (!focus && !exact && price > input.budget * 0.6) score -= 0.3;
     }
     if (input.goals.includes("budget") && effectivePrice(p) <= 30000) score += 0.4;
-    // Generic bundles: rotate which seat covers / mats surface so repeat visits see variety.
-    // Mats get a wider swing so different material types (TPE, double-layer, leather) take turns on top.
-    if (!focus && !exact && wantedColors.size === 0 && p.category_slug === "seat-covers") score += Math.random() * 0.6;
-    if (!focus && !exact && wantedColors.size === 0 && p.category_slug === "car-mats") score += Math.random() * 2.5;
+    // Recommend the BIG RED 10-ton hydraulic jack; keep the 12V electric jack below it.
+    if (p.slug === PREFERRED_JACK_SLUG) score += 2.0;
+    else if (ELECTRIC_JACK.test(p.name)) score -= 2.0;
+    // Generic bundles: rotate which seat covers / mats / steering covers / fresheners /
+    // electronics surface so repeat visits see variety in design and price.
+    if (!focus && !exact && wantedColors.size === 0 && VARIETY_CATEGORIES.has(p.category_slug ?? "")) {
+      score += Math.random() * (p.category_slug === "car-mats" ? 2.5 : 0.8);
+    }
     out.push({ product: p, score, fit });
   }
   return out.sort((a, b) => b.score - a.score);
@@ -397,6 +418,7 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
   const usedCategories = new Map<string, number>();
   const usedNames = new Set<string>();
   const usedColours = new Set<string>();
+  const usedSteeringDesigns = new Set<string>();
   const usedMatTypes = new Set<string>();
   let spent = 0;
 
@@ -406,12 +428,17 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     const cat = s.product.category_slug ?? "other";
     const count = usedCategories.get(cat) ?? 0;
     if (pass === 1 && count >= 1) return false;
-    // Seat covers & foot mats: show up to 3, each a different colour/material, so shoppers see real choice.
-    const cap = cat === "seat-covers" || cat === "car-mats" ? 3 : SINGLE_CATEGORIES.has(cat) ? 1 : 2;
+    // Variety categories: up to 4 different designs/price points per bundle.
+    const cap = VARIETY_CATEGORIES.has(cat) ? VARIETY_CAP : SINGLE_CATEGORIES.has(cat) ? 1 : 2;
     if (count >= cap) return false;
     if (cat === "seat-covers") {
       const sig = colourSignature(s.product.name);
       if (usedColours.has(sig)) return false;
+      return true;
+    }
+    if (cat === "steering-covers") {
+      const sig = colourSignature(s.product.name);
+      if (usedSteeringDesigns.has(sig)) return false;
       return true;
     }
     if (cat === "car-mats") {
@@ -433,6 +460,7 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     }
     usedNames.add(s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase());
     if (s.product.category_slug === "seat-covers") usedColours.add(colourSignature(s.product.name));
+    if (s.product.category_slug === "steering-covers") usedSteeringDesigns.add(colourSignature(s.product.name));
     if (s.product.category_slug === "car-mats") usedMatTypes.add(matTypeSignature(s.product.name));
   };
 
@@ -451,14 +479,15 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     return pinnedKinds.some((k) => (/jack/.test(k) && /jack/.test(n)) || (/extinguisher/.test(k) && /extinguisher/.test(n)) || (/emergency kit/.test(k) && /emergency kit/.test(n)));
   };
 
-  // Pass 1: one per category. Pass 1.5: extra seat-cover colours and foot-mat material
-  // types (both matter most to Nigerian owners of used cars). Pass 2: fill remaining slots/budget.
+  // Pass 1: one per category. Pass 1.5: extra designs of the variety categories
+  // (seat covers, mats, steering covers, fresheners, electronics) so shoppers can
+  // compare styles and prices. Pass 2: fill remaining slots/budget.
   for (const pass of [1, 1.5, 2]) {
     for (const s of scored) {
-      // keep two slots free for extra seat-cover colours during pass 1
-      if (picked.length >= (pass === 1 ? Math.max(1, limit - 2) : limit)) break;
+      // keep slots free for extra designs during pass 1
+      if (picked.length >= (pass === 1 ? Math.max(1, limit - 6) : limit)) break;
       if (picked.includes(s)) continue;
-      if (pass === 1.5 && s.product.category_slug !== "seat-covers" && s.product.category_slug !== "car-mats") continue;
+      if (pass === 1.5 && !VARIETY_CATEGORIES.has(s.product.category_slug ?? "")) continue;
       if (pinnedSlugs.length && duplicatesPinned(s)) continue;
       if (canAdd(s, pass)) add(s);
     }
@@ -565,7 +594,7 @@ export async function recommend(input: RecommendInput): Promise<RecommendationRe
     mode = "bundle";
     scored = scoreProducts(cat, { ...input, focus: undefined });
   }
-  const limit = input.limit ?? (mode === "options" ? 12 : input.budget != null ? 9 : 11);
+  const limit = input.limit ?? (mode === "options" ? 12 : input.budget != null ? 12 : 16);
   const wantedColors = input.prompt ? extractColors(input.prompt) : new Set<string>();
   const newCar = !!input.starterPack || input.useCase === "new-car" || input.goals.includes("new-car");
   const picked =
