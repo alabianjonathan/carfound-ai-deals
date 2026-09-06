@@ -315,7 +315,6 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     weights["safety"] = (weights["safety"] ?? 0) + 0.6;
   }
 
-  const v = input.vehicle ? { makeId: input.vehicle.makeId, modelId: input.vehicle.modelId, year: input.vehicle.year } : null;
   const exact = input.productIds && input.productIds.length ? new Set(input.productIds) : null;
   const focus = exact ? null : input.focus && input.focus.length ? new Set(input.focus) : null;
   // Brand badges: a product whose name carries a car brand (e.g. "Lexus Red Badge"
@@ -324,13 +323,27 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
   const promptLower = (input.prompt ?? "").toLowerCase();
   const makeWordsOf = (name: string) => name.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
   const makeWords = cat.makes.map((m) => ({ makeId: m.id, name: m.name, words: makeWordsOf(m.name) })).filter((m) => m.words.length > 0);
-  const shopperMake = input.vehicle ? makeWords.find((m) => m.makeId === input.vehicle!.makeId) : undefined;
   const brandMention = (name: string) => {
     const n = ` ${name.toLowerCase().replace(/[^a-z0-9]+/g, " ")} `;
     const hits: string[] = [];
     for (const m of makeWords) if (m.words.every((w) => n.includes(` ${w} `))) hits.push(m.name);
     return hits;
   };
+  // Shopper's brand: from the selected car, or — when the typed car isn't in our
+  // model list (e.g. "Nissan Pathfinder 2016") — from the single brand named in the
+  // prompt. Other brands' model-specific gear is then hidden and universal items fill in.
+  const promptMakes = brandMention(input.prompt ?? "");
+  const shopperMake = input.vehicle
+    ? makeWords.find((m) => m.makeId === input.vehicle!.makeId)
+    : promptMakes.length === 1
+      ? makeWords.find((m) => m.name === promptMakes[0])
+      : undefined;
+  const promptYearM = promptLower.match(/\b(19[89]\d|20[0-2]\d)\b/);
+  const v = input.vehicle
+    ? { makeId: input.vehicle.makeId, modelId: input.vehicle.modelId, year: input.vehicle.year }
+    : shopperMake
+      ? { makeId: shopperMake.makeId, modelId: null, year: promptYearM ? Number(promptYearM[1]) : null }
+      : null;
   // 7-seater-only products are shown only when the shopper's car is a 7-seat SUV/minivan
   // (or they explicitly asked for a 7-seater / SUV without selecting a car).
   const model = input.vehicle ? cat.models.find((m) => m.id === input.vehicle!.modelId) : null;
