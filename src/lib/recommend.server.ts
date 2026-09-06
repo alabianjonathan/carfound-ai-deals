@@ -418,6 +418,7 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
   const usedCategories = new Map<string, number>();
   const usedNames = new Set<string>();
   const usedColours = new Set<string>();
+  const usedSteeringDesigns = new Set<string>();
   const usedMatTypes = new Set<string>();
   let spent = 0;
 
@@ -430,9 +431,14 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     // Variety categories: up to 4 different designs/price points per bundle.
     const cap = VARIETY_CATEGORIES.has(cat) ? VARIETY_CAP : SINGLE_CATEGORIES.has(cat) ? 1 : 2;
     if (count >= cap) return false;
-    if (cat === "seat-covers" || cat === "steering-covers") {
+    if (cat === "seat-covers") {
       const sig = colourSignature(s.product.name);
       if (usedColours.has(sig)) return false;
+      return true;
+    }
+    if (cat === "steering-covers") {
+      const sig = colourSignature(s.product.name);
+      if (usedSteeringDesigns.has(sig)) return false;
       return true;
     }
     if (cat === "car-mats") {
@@ -453,7 +459,8 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
       usedCategories.set(cat, (usedCategories.get(cat) ?? 0) + 1);
     }
     usedNames.add(s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase());
-    if (s.product.category_slug === "seat-covers" || s.product.category_slug === "steering-covers") usedColours.add(colourSignature(s.product.name));
+    if (s.product.category_slug === "seat-covers") usedColours.add(colourSignature(s.product.name));
+    if (s.product.category_slug === "steering-covers") usedSteeringDesigns.add(colourSignature(s.product.name));
     if (s.product.category_slug === "car-mats") usedMatTypes.add(matTypeSignature(s.product.name));
   };
 
