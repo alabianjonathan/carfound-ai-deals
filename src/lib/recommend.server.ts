@@ -519,13 +519,30 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
 
   // Pass 1: one per category. Pass 1.5: extra designs of the variety categories
   // (seat covers, mats, steering covers, fresheners, electronics) so shoppers can
-  // compare styles and prices. Pass 2: fill remaining slots/budget.
+  // compare styles and prices — handed out round-robin so every variety category
+  // (air fresheners included) gets its share. Pass 2: fill remaining slots/budget.
   for (const pass of [1, 1.5, 2]) {
+    if (pass === 1.5) {
+      let added = true;
+      while (added && picked.length < limit) {
+        added = false;
+        for (const cat of VARIETY_CATEGORIES) {
+          if (picked.length >= limit) break;
+          const s = scored.find(
+            (x) => x.product.category_slug === cat && !picked.includes(x) && !(pinnedSlugs.length && duplicatesPinned(x)) && canAdd(x, pass),
+          );
+          if (s) {
+            add(s);
+            added = true;
+          }
+        }
+      }
+      continue;
+    }
     for (const s of scored) {
       // keep slots free for extra designs during pass 1
-      if (picked.length >= (pass === 1 ? Math.max(1, limit - 6) : limit)) break;
+      if (picked.length >= (pass === 1 ? Math.max(1, limit - 8) : limit)) break;
       if (picked.includes(s)) continue;
-      if (pass === 1.5 && !VARIETY_CATEGORIES.has(s.product.category_slug ?? "")) continue;
       if (pinnedSlugs.length && duplicatesPinned(s)) continue;
       if (canAdd(s, pass)) add(s);
     }
