@@ -344,6 +344,10 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     : shopperMake
       ? { makeId: shopperMake.makeId, modelId: null, year: promptYearM ? Number(promptYearM[1]) : null }
       : null;
+  // Did the shopper name a car at all? Selected vehicle, a known brand, or a brand we
+  // don't stock model-specific parts for (Nissan, Ford, Peugeot…). Once a car is named,
+  // other brands' model-specific items are hidden and universal items fill the slots.
+  const carNamed = !!input.vehicle || promptMakes.length > 0 || OTHER_MAKE.test(promptLower);
   // 7-seater-only products are shown only when the shopper's car is a 7-seat SUV/minivan
   // (or they explicitly asked for a 7-seater / SUV without selecting a car).
   const model = input.vehicle ? cat.models.find((m) => m.id === input.vehicle!.modelId) : null;
@@ -360,19 +364,19 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     // Model-specific items (e.g. custom Camry 2012–2017 covers) only appear once the
     // shopper's car is confirmed to fit — never as a generic suggestion.
     // Exception: foot mats. They are sold as model-specific listings, so with no car
-    // selected we still show one example per material type (TPE, double layer, leather);
+    // named at all we still show one example per material type (TPE, double layer, leather);
     // the model is in the product name and the shopper is asked to confirm their car.
     if (!exact && p.fitment_type !== "universal" && p.compatibility.length > 0 && fit !== "fits") {
-      const matBrowse = p.category_slug === "car-mats" && !input.vehicle && !shopperMake;
+      const matBrowse = p.category_slug === "car-mats" && !carNamed;
       if (!matBrowse) continue;
     }
     if (p.stock_status === "out_of_stock") continue;
-    // Wrong-brand badge: never show "Lexus" gear to a Toyota driver (and vice versa),
+    // Wrong-brand badge: never show "Lexus" gear to a Toyota (or Nissan) driver,
     // unless the shopper typed that brand themselves.
     const badges = brandMention(p.name);
-    if (shopperMake) {
-      const wrong = badges.filter((b) => b !== shopperMake.name && !promptLower.includes(b.toLowerCase()));
-      if (wrong.length && !exact) continue;
+    if (carNamed && !exact) {
+      const wrong = badges.filter((b) => b !== shopperMake?.name && !promptLower.includes(b.toLowerCase()));
+      if (wrong.length) continue;
     }
     let score = 0;
     // Right-brand badge: small boost so the Toyota variant surfaces for Toyota drivers.
