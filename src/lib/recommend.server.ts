@@ -312,6 +312,9 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     if (isSevenSeaterOnly(p) && !sevenSeaterOk) continue;
     const fit = fitVerdict(p, v);
     if (fit === "not_compatible") continue;
+    // Model-specific items (e.g. custom Camry 2012–2017 covers) only appear once the
+    // shopper's car is confirmed to fit — never as a generic suggestion.
+    if (!exact && p.fitment_type !== "universal" && p.compatibility.length > 0 && fit !== "fits") continue;
     if (p.stock_status === "out_of_stock") continue;
     let score = 0;
     for (const t of p.tags) {
@@ -344,6 +347,8 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
       if (!focus && !exact && price > input.budget * 0.6) score -= 0.3;
     }
     if (input.goals.includes("budget") && effectivePrice(p) <= 30000) score += 0.4;
+    // Generic bundles: rotate which seat covers / mats surface so repeat visits see variety.
+    if (!focus && !exact && wantedColors.size === 0 && (p.category_slug === "seat-covers" || p.category_slug === "car-mats")) score += Math.random() * 0.6;
     out.push({ product: p, score, fit });
   }
   return out.sort((a, b) => b.score - a.score);
