@@ -302,6 +302,9 @@ const PREFERRED_BRAND = /\bikeda\b/i;
  */
 const PREFERRED_JACK_SLUG = "big-red-10-ton-hydraulic-jack";
 const ELECTRIC_JACK = /electric[\s-]?(car\s?)?jack|jack.*\b12\s?v\b/i;
+/** Car brands we don't hold model-specific parts for — still count as "the shopper named a car". */
+const OTHER_MAKE =
+  /\b(nissan|ford|peugeot|volkswagen|vw|bmw|audi|mazda|mitsubishi|chevrolet|chevy|jeep|infiniti|subaru|suzuki|volvo|porsche|innoson|ivm|changan|gac|geely|chery|haval|jac|dodge|chrysler|gmc|cadillac|lincoln|isuzu|renault|fiat|skoda|opel|mini|tesla|jaguar|bentley|rolls[\s-]?royce|maserati|ferrari|lamborghini|tata|mahindra|daewoo|pontiac|buick|saab|citroen|seat|byd|mg)\b/;
 
 
 export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scored[] {
