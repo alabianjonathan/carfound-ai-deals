@@ -352,7 +352,16 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
       if (!matBrowse) continue;
     }
     if (p.stock_status === "out_of_stock") continue;
+    // Wrong-brand badge: never show "Lexus" gear to a Toyota driver (and vice versa),
+    // unless the shopper typed that brand themselves.
+    const badges = brandMention(p.name);
+    if (shopperMake) {
+      const wrong = badges.filter((b) => b !== shopperMake.name && !promptLower.includes(b.toLowerCase()));
+      if (wrong.length && !exact) continue;
+    }
     let score = 0;
+    // Right-brand badge: small boost so the Toyota variant surfaces for Toyota drivers.
+    if (shopperMake && badges.includes(shopperMake.name)) score += 0.9;
     for (const t of p.tags) {
       const w = weights[t.slug];
       if (!w) continue;
