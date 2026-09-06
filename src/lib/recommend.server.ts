@@ -347,6 +347,8 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
       if (!focus && !exact && price > input.budget * 0.6) score -= 0.3;
     }
     if (input.goals.includes("budget") && effectivePrice(p) <= 30000) score += 0.4;
+    // Generic bundles: rotate which seat covers / mats surface so repeat visits see variety.
+    if (!focus && !exact && wantedColors.size === 0 && (p.category_slug === "seat-covers" || p.category_slug === "car-mats")) score += Math.random() * 0.6;
     out.push({ product: p, score, fit });
   }
   return out.sort((a, b) => b.score - a.score);
