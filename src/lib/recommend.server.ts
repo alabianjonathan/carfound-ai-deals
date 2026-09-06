@@ -348,7 +348,9 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     }
     if (input.goals.includes("budget") && effectivePrice(p) <= 30000) score += 0.4;
     // Generic bundles: rotate which seat covers / mats surface so repeat visits see variety.
-    if (!focus && !exact && wantedColors.size === 0 && (p.category_slug === "seat-covers" || p.category_slug === "car-mats")) score += Math.random() * 0.6;
+    // Mats get a wider swing so different material types (TPE, double-layer, leather) take turns on top.
+    if (!focus && !exact && wantedColors.size === 0 && p.category_slug === "seat-covers") score += Math.random() * 0.6;
+    if (!focus && !exact && wantedColors.size === 0 && p.category_slug === "car-mats") score += Math.random() * 2.5;
     out.push({ product: p, score, fit });
   }
   return out.sort((a, b) => b.score - a.score);
@@ -443,14 +445,14 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     return pinnedKinds.some((k) => (/jack/.test(k) && /jack/.test(n)) || (/extinguisher/.test(k) && /extinguisher/.test(n)) || (/emergency kit/.test(k) && /emergency kit/.test(n)));
   };
 
-  // Pass 1: one per category. Pass 1.5: extra seat-cover colours (seat covers matter most to
-  // Nigerian owners of used cars). Pass 2: fill remaining slots/budget.
+  // Pass 1: one per category. Pass 1.5: extra seat-cover colours and foot-mat material
+  // types (both matter most to Nigerian owners of used cars). Pass 2: fill remaining slots/budget.
   for (const pass of [1, 1.5, 2]) {
     for (const s of scored) {
       // keep two slots free for extra seat-cover colours during pass 1
       if (picked.length >= (pass === 1 ? Math.max(1, limit - 2) : limit)) break;
       if (picked.includes(s)) continue;
-      if (pass === 1.5 && s.product.category_slug !== "seat-covers") continue;
+      if (pass === 1.5 && s.product.category_slug !== "seat-covers" && s.product.category_slug !== "car-mats") continue;
       if (pinnedSlugs.length && duplicatesPinned(s)) continue;
       if (canAdd(s, pass)) add(s);
     }
