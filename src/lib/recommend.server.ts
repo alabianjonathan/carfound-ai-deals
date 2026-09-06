@@ -479,14 +479,15 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     return pinnedKinds.some((k) => (/jack/.test(k) && /jack/.test(n)) || (/extinguisher/.test(k) && /extinguisher/.test(n)) || (/emergency kit/.test(k) && /emergency kit/.test(n)));
   };
 
-  // Pass 1: one per category. Pass 1.5: extra seat-cover colours and foot-mat material
-  // types (both matter most to Nigerian owners of used cars). Pass 2: fill remaining slots/budget.
+  // Pass 1: one per category. Pass 1.5: extra designs of the variety categories
+  // (seat covers, mats, steering covers, fresheners, electronics) so shoppers can
+  // compare styles and prices. Pass 2: fill remaining slots/budget.
   for (const pass of [1, 1.5, 2]) {
     for (const s of scored) {
-      // keep two slots free for extra seat-cover colours during pass 1
-      if (picked.length >= (pass === 1 ? Math.max(1, limit - 2) : limit)) break;
+      // keep slots free for extra designs during pass 1
+      if (picked.length >= (pass === 1 ? Math.max(1, limit - 6) : limit)) break;
       if (picked.includes(s)) continue;
-      if (pass === 1.5 && s.product.category_slug !== "seat-covers" && s.product.category_slug !== "car-mats") continue;
+      if (pass === 1.5 && !VARIETY_CATEGORIES.has(s.product.category_slug ?? "")) continue;
       if (pinnedSlugs.length && duplicatesPinned(s)) continue;
       if (canAdd(s, pass)) add(s);
     }
@@ -593,7 +594,7 @@ export async function recommend(input: RecommendInput): Promise<RecommendationRe
     mode = "bundle";
     scored = scoreProducts(cat, { ...input, focus: undefined });
   }
-  const limit = input.limit ?? (mode === "options" ? 12 : input.budget != null ? 9 : 11);
+  const limit = input.limit ?? (mode === "options" ? 12 : input.budget != null ? 12 : 16);
   const wantedColors = input.prompt ? extractColors(input.prompt) : new Set<string>();
   const newCar = !!input.starterPack || input.useCase === "new-car" || input.goals.includes("new-car");
   const picked =
