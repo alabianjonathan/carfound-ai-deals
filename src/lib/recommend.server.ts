@@ -314,7 +314,13 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     if (fit === "not_compatible") continue;
     // Model-specific items (e.g. custom Camry 2012–2017 covers) only appear once the
     // shopper's car is confirmed to fit — never as a generic suggestion.
-    if (!exact && p.fitment_type !== "universal" && p.compatibility.length > 0 && fit !== "fits") continue;
+    // Exception: foot mats. They are sold as model-specific listings, so with no car
+    // selected we still show one example per material type (TPE, double layer, leather);
+    // the model is in the product name and the shopper is asked to confirm their car.
+    if (!exact && p.fitment_type !== "universal" && p.compatibility.length > 0 && fit !== "fits") {
+      const matBrowse = p.category_slug === "car-mats" && !input.vehicle;
+      if (!matBrowse) continue;
+    }
     if (p.stock_status === "out_of_stock") continue;
     let score = 0;
     for (const t of p.tags) {
@@ -348,7 +354,9 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     }
     if (input.goals.includes("budget") && effectivePrice(p) <= 30000) score += 0.4;
     // Generic bundles: rotate which seat covers / mats surface so repeat visits see variety.
-    if (!focus && !exact && wantedColors.size === 0 && (p.category_slug === "seat-covers" || p.category_slug === "car-mats")) score += Math.random() * 0.6;
+    // Mats get a wider swing so different material types (TPE, double-layer, leather) take turns on top.
+    if (!focus && !exact && wantedColors.size === 0 && p.category_slug === "seat-covers") score += Math.random() * 0.6;
+    if (!focus && !exact && wantedColors.size === 0 && p.category_slug === "car-mats") score += Math.random() * 2.5;
     out.push({ product: p, score, fit });
   }
   return out.sort((a, b) => b.score - a.score);
@@ -365,11 +373,31 @@ function colourSignature(name: string): string {
   return c.length ? c.join("+") : name.toLowerCase();
 }
 
+/**
+ * Material/type of a foot mat — used to spread mat picks across TPE, TPE double-layer,
+ * leather double-layer, rubber etc. instead of repeating one listing.
+ */
+function matTypeSignature(name: string): string {
+  const n = name.toLowerCase();
+  const tpe = /\btpe\b/.test(n);
+  const leather = /leather/.test(n);
+  const double = /double[\s-]?layer|carpet insert|vip/.test(n);
+  if (tpe && double) return "tpe-double";
+  if (tpe) return "tpe";
+  if (leather && double) return "leather-double";
+  if (leather) return "leather";
+  if (double) return "double-layer";
+  if (/rubber/.test(n)) return "rubber";
+  if (/3d|5d|7d/.test(n)) return "3d-moulded";
+  return "other:" + n.split(/ - | \| |\(/)[0]!.trim();
+}
+
 export function buildBundle(scored: Scored[], budget: number | null, limit: number, pinnedSlugs: string[] = []): Scored[] {
   const picked: Scored[] = [];
   const usedCategories = new Map<string, number>();
   const usedNames = new Set<string>();
   const usedColours = new Set<string>();
+  const usedMatTypes = new Set<string>();
   let spent = 0;
 
   const canAdd = (s: Scored, pass: number) => {
@@ -378,12 +406,17 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     const cat = s.product.category_slug ?? "other";
     const count = usedCategories.get(cat) ?? 0;
     if (pass === 1 && count >= 1) return false;
-    // Seat covers: show up to 3 in different colours so shoppers see real choice.
-    const cap = cat === "seat-covers" ? 3 : SINGLE_CATEGORIES.has(cat) ? 1 : 2;
+    // Seat covers & foot mats: show up to 3, each a different colour/material, so shoppers see real choice.
+    const cap = cat === "seat-covers" || cat === "car-mats" ? 3 : SINGLE_CATEGORIES.has(cat) ? 1 : 2;
     if (count >= cap) return false;
     if (cat === "seat-covers") {
       const sig = colourSignature(s.product.name);
       if (usedColours.has(sig)) return false;
+      return true;
+    }
+    if (cat === "car-mats") {
+      const sig = matTypeSignature(s.product.name);
+      if (usedMatTypes.has(sig)) return false;
       return true;
     }
     // avoid colour variants of the same product
@@ -400,6 +433,7 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     }
     usedNames.add(s.product.name.split(/ - | \| |\(/)[0]!.trim().toLowerCase());
     if (s.product.category_slug === "seat-covers") usedColours.add(colourSignature(s.product.name));
+    if (s.product.category_slug === "car-mats") usedMatTypes.add(matTypeSignature(s.product.name));
   };
 
   // Pinned items (e.g. FRSC kit) go first, in the given order, exempt from the
@@ -417,14 +451,14 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     return pinnedKinds.some((k) => (/jack/.test(k) && /jack/.test(n)) || (/extinguisher/.test(k) && /extinguisher/.test(n)) || (/emergency kit/.test(k) && /emergency kit/.test(n)));
   };
 
-  // Pass 1: one per category. Pass 1.5: extra seat-cover colours (seat covers matter most to
-  // Nigerian owners of used cars). Pass 2: fill remaining slots/budget.
+  // Pass 1: one per category. Pass 1.5: extra seat-cover colours and foot-mat material
+  // types (both matter most to Nigerian owners of used cars). Pass 2: fill remaining slots/budget.
   for (const pass of [1, 1.5, 2]) {
     for (const s of scored) {
       // keep two slots free for extra seat-cover colours during pass 1
       if (picked.length >= (pass === 1 ? Math.max(1, limit - 2) : limit)) break;
       if (picked.includes(s)) continue;
-      if (pass === 1.5 && s.product.category_slug !== "seat-covers") continue;
+      if (pass === 1.5 && s.product.category_slug !== "seat-covers" && s.product.category_slug !== "car-mats") continue;
       if (pinnedSlugs.length && duplicatesPinned(s)) continue;
       if (canAdd(s, pass)) add(s);
     }
