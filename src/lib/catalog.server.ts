@@ -3,6 +3,7 @@ import type { Database } from "@/integrations/supabase/types";
 import type {
   Category,
   Compatibility,
+  FitmentStatus,
   FitVerdict,
   Product,
   VehicleMake,
