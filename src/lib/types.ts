@@ -123,7 +123,22 @@ export interface RecommendationResult {
   parsed?: { budget: number | null; goal: string | null } | undefined;
 }
 
+export interface ProductReview {
+  id: string;
+  author_name: string;
+  rating: number;
+  title: string | null;
+  body: string;
+  created_at: string;
+}
+
+export interface ReviewSummary {
+  count: number;
+  average: number;
+}
+
 export interface CartItemDTO {
+
   id: string;
   product: Product;
   quantity: number;
