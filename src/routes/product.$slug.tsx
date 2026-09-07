@@ -36,7 +36,7 @@ export const Route = createFileRoute("/product/$slug")({
     if (target) throw redirect({ to: "/product/$slug", params: { slug: target }, statusCode: 301 });
     const data = await context.queryClient.ensureQueryData(productQuery(params.slug));
     if (!data) throw notFound();
-    return { product: data.product };
+    return { product: data.product, reviews: data.reviews, reviewSummary: data.reviewSummary };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Product not found" }, { name: "robots", content: "noindex" }] };
@@ -52,7 +52,8 @@ export const Route = createFileRoute("/product/$slug")({
         ...(p.image ? { image: p.image } : {}),
       }),
       scripts: [
-        jsonLd(productLd(p, path)),
+        jsonLd(productLd(p, path, { reviews: loaderData.reviews, summary: loaderData.reviewSummary })),
+
         jsonLd(faqLd(productFaqs(p))),
         jsonLd(
           breadcrumbLd([
