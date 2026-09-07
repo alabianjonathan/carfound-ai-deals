@@ -15,7 +15,7 @@ export function paginate<T>(items: T[], page: number, size = PAGE_SIZE) {
  * Crawlable page controls: every number and the prev/next arrows are real <a href="?page=N">
  * links rendered server-side, so search engines can walk the whole catalogue.
  */
-export function Pagination({ page, pages, className }: { page: number; pages: number; className?: string | undefined }) {
+export function Pagination({ page, pages, className, onPage }: { page: number; pages: number; className?: string | undefined; onPage?: ((p: number) => void) | undefined }) {
   if (pages <= 1) return null;
   const nums: (number | "…")[] = [];
   for (let i = 1; i <= pages; i++) {
@@ -23,7 +23,23 @@ export function Pagination({ page, pages, className }: { page: number; pages: nu
     else if (nums[nums.length - 1] !== "…") nums.push("…");
   }
   const btn = "inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-2 text-sm font-semibold transition-colors";
-  const searchFor = (n: number) => (prev: Record<string, unknown>) => ({ ...prev, page: n > 1 ? n : undefined });
+  const searchFor = (n: number) => (((prev: Record<string, unknown>) => ({ ...prev, page: n > 1 ? n : undefined })) as never);
+  // Screens without their own URL state (admin tables) fall back to buttons.
+  if (onPage) {
+    return (
+      <nav aria-label="Pagination" className={cn("mt-8 flex flex-wrap items-center justify-center gap-1.5", className)}>
+        {nums.map((n, i) =>
+          n === "…" ? (
+            <span key={`e${i}`} className="px-1 text-sm text-muted-foreground">…</span>
+          ) : (
+            <button key={n} type="button" aria-current={n === page ? "page" : undefined} className={cn(btn, n === page ? "border-ink bg-ink text-ink-foreground" : "border-border hover:border-foreground/40")} onClick={() => onPage(n)}>
+              {n}
+            </button>
+          ),
+        )}
+      </nav>
+    );
+  }
   return (
     <nav aria-label="Pagination" className={cn("mt-8 flex flex-wrap items-center justify-center gap-1.5", className)}>
       {page > 1 ? (
