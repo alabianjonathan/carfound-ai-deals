@@ -4,10 +4,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/site/Logo";
 
+type OAuthDetails = {
+  client?: { name?: string } | undefined;
+  redirect_url?: string | undefined;
+  redirect_to?: string | undefined;
+};
+
 export const Route = createFileRoute("/.lovable/oauth/consent")({
   ssr: false,
   validateSearch: (s: Record<string, unknown>) => ({
-    authorization_id: typeof s.authorization_id === "string" ? s.authorization_id : "",
+    authorization_id: typeof s['authorization_id'] === "string" ? (s['authorization_id'] as string) : "",
   }),
   beforeLoad: async ({ search, location }) => {
     if (!search.authorization_id) throw new Error("Missing authorization_id");
@@ -19,9 +25,10 @@ export const Route = createFileRoute("/.lovable/oauth/consent")({
     const authorizationId = new URLSearchParams(location.search).get("authorization_id")!;
     const { data, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId);
     if (error) throw error;
-    const immediate = data?.redirect_url ?? data?.redirect_to;
-    if (immediate && !data?.client) throw redirect({ href: immediate });
-    return data;
+    const d = data as OAuthDetails | null;
+    const immediate = d?.redirect_url ?? d?.redirect_to;
+    if (immediate && !d?.client) throw redirect({ href: immediate });
+    return d;
   },
   head: () => ({ meta: [{ title: "Authorise access — CarAccessories.ng" }, { name: "robots", content: "noindex" }] }),
   component: Consent,
@@ -50,7 +57,8 @@ function Consent() {
       setError(error.message);
       return;
     }
-    const target = data?.redirect_url ?? data?.redirect_to;
+    const d = data as OAuthDetails | null;
+    const target = d?.redirect_url ?? d?.redirect_to;
     if (!target) {
       setBusy(false);
       setError("No redirect returned by the authorisation server.");
