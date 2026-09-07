@@ -10,6 +10,8 @@ import { clientFit } from "@/lib/fit";
 import type { Product } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
+import { ProductReviews, Stars } from "@/components/site/ProductReviews";
+
 import { WhatsAppCheckoutButton } from "@/components/site/WhatsAppCheckoutButton";
 import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Shared";
 import { cn } from "@/lib/utils";
@@ -36,7 +38,7 @@ export const Route = createFileRoute("/product/$slug")({
     if (target) throw redirect({ to: "/product/$slug", params: { slug: target }, statusCode: 301 });
     const data = await context.queryClient.ensureQueryData(productQuery(params.slug));
     if (!data) throw notFound();
-    return { product: data.product };
+    return { product: data.product, reviews: data.reviews, reviewSummary: data.reviewSummary };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Product not found" }, { name: "robots", content: "noindex" }] };
@@ -52,7 +54,8 @@ export const Route = createFileRoute("/product/$slug")({
         ...(p.image ? { image: p.image } : {}),
       }),
       scripts: [
-        jsonLd(productLd(p, path)),
+        jsonLd(productLd(p, path, { reviews: loaderData.reviews, summary: loaderData.reviewSummary })),
+
         jsonLd(faqLd(productFaqs(p))),
         jsonLd(
           breadcrumbLd([
@@ -80,7 +83,7 @@ function ProductPage() {
   const { addOne, adding } = useCart();
   const [img, setImg] = useState(0);
   if (!data) return null;
-  const { product: p, related, fitsVehicles } = data;
+  const { product: p, related, fitsVehicles, reviews, reviewSummary } = data;
   const images = p.images.length ? p.images : p.image ? [p.image] : [];
   const onSale = p.sale_price != null && p.sale_price < p.price;
   const fit = clientFit(p, vehicle ? { makeId: vehicle.makeId, modelId: vehicle.modelId, year: vehicle.year } : null);
@@ -116,6 +119,14 @@ function ProductPage() {
             {p.brand && <span className="text-xs font-semibold text-muted-foreground">· {p.brand}</span>}
           </div>
           <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{p.name}</h1>
+          {reviewSummary.count > 0 && (
+            <a href="#reviews" className="mt-2 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
+              <Stars value={reviewSummary.average} />
+              <span className="font-semibold">{reviewSummary.average.toFixed(1)}</span>
+              <span>({reviewSummary.count} {reviewSummary.count === 1 ? "review" : "reviews"})</span>
+            </a>
+          )}
+
           <div className="mt-4 flex items-end gap-3">
             <span className="text-3xl font-extrabold tracking-tight">{formatNaira(effectivePrice(p))}</span>
             {onSale && (
@@ -202,7 +213,10 @@ function ProductPage() {
         </div>
       </div>
 
+      <ProductReviews productId={p.id} productName={p.name} reviews={reviews} summary={reviewSummary} />
+
       {related.length > 0 && (
+
         <section className="mt-16">
           <SectionHeading eyebrow="You may also like" title="Related compatible accessories" />
           <ProductGrid>
