@@ -10,6 +10,8 @@ import { clientFit } from "@/lib/fit";
 import type { Product } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
+import { ProductReviews, Stars } from "@/components/site/ProductReviews";
+
 import { WhatsAppCheckoutButton } from "@/components/site/WhatsAppCheckoutButton";
 import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Shared";
 import { cn } from "@/lib/utils";
