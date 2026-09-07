@@ -4,7 +4,8 @@ import { useState } from "react";
 import { Search } from "lucide-react";
 import { z } from "zod";
 import { listProducts } from "@/lib/catalog.functions";
-import { loadSeo, seoMeta, seoTextFor } from "@/lib/seo-pages";
+import { pageMeta } from "@/lib/seo";
+import { loadSeo, seoTextFor, SEO_IMAGE_KEY } from "@/lib/seo-pages";
 import { useVehicle } from "@/lib/session";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
 import { Breadcrumbs, EmptyState, Pagination, paginate, SectionHeading } from "@/components/site/Shared";
@@ -45,11 +46,13 @@ export const Route = createFileRoute("/shop")({
     const page = match.search.page ?? 1;
     const filtered = !!q || !!match.search.sort;
     const text = seoTextFor(loaderData?.seo, "shop");
-    const base = q
-      ? { ...seoMeta(loaderData?.seo, "shop"), meta: seoMeta(loaderData?.seo, "shop").meta.map((m) => (m['title'] ? { title: `Search: ${q} — CarAccessories.ng` } : m)) }
-      : page > 1
-        ? { ...seoMeta(loaderData?.seo, "shop"), meta: seoMeta(loaderData?.seo, "shop").meta.map((m) => (m['title'] ? { title: `${text.title} — Page ${page}` } : m)) }
-        : seoMeta(loaderData?.seo, "shop");
+    const image = loaderData?.seo?.[SEO_IMAGE_KEY]?.trim();
+    const base = pageMeta({
+      title: q ? `Search: ${q} — CarAccessories.ng` : page > 1 ? `${text.title} — Page ${page}` : text.title,
+      description: text.description,
+      path: "/shop",
+      ...(image ? { image } : {}),
+    });
     // Search / sort variants: keep the links crawlable but out of the index (canonical stays /shop).
     return filtered ? { ...base, meta: [...base.meta, { name: "robots", content: "noindex,follow" }] } : base;
   },
