@@ -7,8 +7,8 @@ import type { SiteSettingsMap } from "@/lib/site-settings";
 export const siteSettingsQuery = queryOptions({ queryKey: ["site-settings"], queryFn: () => getSiteSettings(), staleTime: 60_000 });
 
 /** Use in a route loader so head() can read admin-managed SEO text. */
-export async function loadSeo(context: { queryClient: { ensureQueryData: (o: unknown) => Promise<unknown> } }): Promise<SiteSettingsMap> {
-  return (await (context.queryClient.ensureQueryData as any)(siteSettingsQuery).catch(() => ({}))) as SiteSettingsMap;
+export async function loadSeo(context: { queryClient: any }): Promise<SiteSettingsMap> {
+  return (await context.queryClient.ensureQueryData(siteSettingsQuery).catch(() => ({}))) as SiteSettingsMap;
 }
 
 export interface SeoPage {
