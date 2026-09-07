@@ -3,6 +3,9 @@ import type { FitVerdict, Product } from "./types";
 /** Client-safe mirror of the server fit rule — derived only from stored compatibility rows. */
 export function clientFit(product: Product, v: { makeId: string; modelId: string | null; year: number | null } | null): FitVerdict {
   if (!v) return "unknown";
+  // Admin override wins, but it can only ever weaken a claim — never invent a confirmed fit.
+  if (product.fitment_status === "confirm_before_ordering") return "unknown";
+  if (product.fitment_status === "universal") return "universal";
   if (product.fitment_type === "universal") return "universal";
   const rows = product.compatibility;
   if (rows.length === 0) return "unknown";

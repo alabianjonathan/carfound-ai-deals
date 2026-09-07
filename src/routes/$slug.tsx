@@ -61,7 +61,8 @@ export const Route = createFileRoute("/$slug")({
         ...pageMeta({
           title: `${categoryTitle(category)}${page > 1 ? ` — Page ${page}` : ""}`,
           description: `${category.description ?? `Shop ${category.name.toLowerCase()} in Nigeria.`} Real prices in Naira, same-day delivery in Lagos. Check fitment for your car before you buy.`,
-          path,
+          // Self-referencing canonical per page — page 2+ is never folded back into page 1.
+          path: page > 1 ? `${path}?page=${page}` : path,
           ...(products[0]?.image ? { image: products[0].image } : {}),
         }),
         scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Shop", path: "/shop" }, { name: category.name, path }])), jsonLd(itemListLd(products, category.name))],
@@ -107,7 +108,6 @@ function VehicleSlugPage({ slug }: { slug: string }) {
 
 function CategoryPage({ slug }: { slug: string }) {
   const { page = 1 } = Route.useSearch();
-  const navigate = Route.useNavigate();
   const { data } = useSuspenseQuery(catQuery(slug));
   const category = data.categories.find((c) => c.slug === slug);
   const { vehicle } = useVehicle();
@@ -131,7 +131,7 @@ function CategoryPage({ slug }: { slug: string }) {
               <ProductCard key={p.id} product={p} fit={p.fit} priority={i < 4} />
             ))}
           </ProductGrid>
-          <Pagination page={paged.page} pages={paged.pages} onPage={(n) => void navigate({ search: (prev) => ({ ...prev, page: n > 1 ? n : undefined }), resetScroll: true })} />
+          <Pagination page={paged.page} pages={paged.pages} />
         </>
       )}
     </div>

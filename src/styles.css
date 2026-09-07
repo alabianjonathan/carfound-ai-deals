@@ -52,6 +52,8 @@
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
   --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-border: var(--border);
@@ -102,6 +104,8 @@
   --warning: oklch(0.72 0.16 75);
   --warning-foreground: oklch(0.2 0.02 75);
   --warning-soft: oklch(0.97 0.05 85);
+  --info: oklch(0.55 0.14 250);
+  --info-soft: oklch(0.96 0.03 250);
   --ink: oklch(0.17 0.01 260);
   --ink-foreground: oklch(1 0 0);
   --border: oklch(0.92 0.004 260);
@@ -149,6 +153,8 @@
   --warning: oklch(0.8 0.16 80);
   --warning-foreground: oklch(0.15 0.02 75);
   --warning-soft: oklch(0.28 0.06 85);
+  --info: oklch(0.72 0.13 250);
+  --info-soft: oklch(0.26 0.05 250);
   --ink: oklch(0.98 0.002 260);
   --ink-foreground: oklch(0.13 0.01 260);
   --border: oklch(1 0 0 / 10%);
@@ -259,6 +265,10 @@
 @utility fit-maybe {
   background: var(--color-warning-soft);
   color: color-mix(in oklab, var(--color-warning) 60%, var(--color-foreground));
+}
+@utility fit-universal {
+  background: var(--color-info-soft);
+  color: color-mix(in oklab, var(--color-info) 80%, var(--color-foreground));
 }
 @utility fit-no {
   background: color-mix(in oklab, var(--color-destructive) 10%, var(--color-background));

@@ -1,13 +1,14 @@
-import { AlertTriangle, Check, Sparkles, ShieldCheck, X } from "lucide-react";
+import { AlertTriangle, Check, Globe, Sparkles, ShieldCheck, X } from "lucide-react";
 import type { FitVerdict, Product } from "@/lib/types";
 import { isSafetyEssential, purposeBadge, SAFETY_BADGE_LABEL } from "@/lib/fit";
 import { cn } from "@/lib/utils";
 
+/** Three shopper-facing fitment levels. "unknown" is never dressed up as a confirmed fit. */
 const CONFIG: Record<FitVerdict, { label: string; className: string; Icon: typeof Check }> = {
-  fits: { label: "Fits your car", className: "fit-yes", Icon: Check },
-  universal: { label: "Universal fit", className: "fit-maybe", Icon: AlertTriangle },
+  fits: { label: "Confirmed fit", className: "fit-yes", Icon: Check },
+  universal: { label: "Universal fit", className: "fit-universal", Icon: Globe },
   not_compatible: { label: "Not compatible", className: "fit-no", Icon: X },
-  unknown: { label: "Universal fit", className: "fit-maybe", Icon: AlertTriangle },
+  unknown: { label: "Confirm before ordering", className: "fit-maybe", Icon: AlertTriangle },
 };
 
 const MUST_HAVE = { label: "Must have", className: "bg-primary/10 text-primary", Icon: ShieldCheck };
@@ -19,6 +20,7 @@ export function FitBadge({
   longLabel,
   mustHave,
   product,
+  vehicleSelected,
 }: {
   fit: FitVerdict;
   size?: "sm" | "md";
@@ -26,13 +28,15 @@ export function FitBadge({
   longLabel?: boolean;
   mustHave?: boolean;
   product?: Pick<Product, "category_slug"> | undefined;
+  /** When a car is selected we show the real fitment level instead of a generic purpose label. */
+  vehicleSelected?: boolean;
 }) {
   const safety = mustHave || (product ? isSafetyEssential(product) : false);
   let c = safety && fit !== "not_compatible" ? MUST_HAVE : CONFIG[fit];
-  let label = !safety && longLabel && fit === "universal" ? "Universal fit — please confirm specifications" : c.label;
+  let label = !safety && longLabel && fit === "universal" ? "Universal fit — dimensions may need checking" : c.label;
 
   // No vehicle selected: show what the product is for instead of a vague prompt.
-  if (!safety && product && (fit === "unknown" || fit === "universal")) {
+  if (!safety && !vehicleSelected && product && (fit === "unknown" || fit === "universal")) {
     const p = purposeBadge(product);
     c = { label: p.label, className: "bg-secondary text-foreground/70", Icon: Sparkles };
     label = p.label;

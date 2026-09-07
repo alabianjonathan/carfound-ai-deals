@@ -3,6 +3,7 @@ import type { Database } from "@/integrations/supabase/types";
 import type {
   Category,
   Compatibility,
+  FitmentStatus,
   FitVerdict,
   Product,
   VehicleMake,
@@ -67,7 +68,7 @@ async function loadCatalog(): Promise<CatalogSnapshot> {
     sb
       .from("products")
       .select(
-        "id,name,slug,description,price,sale_price,image,images,category_id,brand,sku,stock_status,fitment_type,features,updated_at",
+        "id,name,slug,description,price,sale_price,image,images,category_id,brand,sku,stock_status,fitment_type,fitment_status,fitment_notes,installation_available,installation_price,bundle_eligible,product_priority,features,updated_at",
       )
       .eq("is_active", true)
       .order("name"),
@@ -124,6 +125,12 @@ async function loadCatalog(): Promise<CatalogSnapshot> {
       sku: p.sku,
       stock_status: p.stock_status as Product["stock_status"],
       fitment_type: p.fitment_type as Product["fitment_type"],
+      fitment_status: (p.fitment_status ?? null) as FitmentStatus | null,
+      fitment_notes: p.fitment_notes ?? null,
+      installation_available: !!p.installation_available,
+      installation_price: p.installation_price == null ? null : Number(p.installation_price),
+      bundle_eligible: p.bundle_eligible !== false,
+      product_priority: p.product_priority ?? 0,
       features: p.features ?? [],
       updated_at: p.updated_at,
       compatibility: compatByProduct.get(p.id) ?? [],
@@ -147,6 +154,9 @@ export function fitVerdict(
   vehicle: { makeId: string; modelId: string | null; year: number | null } | null,
 ): FitVerdict {
   if (!vehicle) return "unknown";
+  // Admin override wins, but it can only ever weaken a claim — never invent a confirmed fit.
+  if (product.fitment_status === "confirm_before_ordering") return "unknown";
+  if (product.fitment_status === "universal") return "universal";
   if (product.fitment_type === "universal") return "universal";
   const rows = product.compatibility;
   if (rows.length === 0) return "unknown";

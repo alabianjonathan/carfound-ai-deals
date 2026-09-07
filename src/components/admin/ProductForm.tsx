@@ -23,6 +23,12 @@ export const emptyProduct: ProductInput = {
   sku: null,
   stock_status: "in_stock",
   fitment_type: "universal",
+  fitment_status: null,
+  fitment_notes: null,
+  installation_available: false,
+  installation_price: null,
+  bundle_eligible: true,
+  product_priority: 0,
   features: [],
   is_active: true,
   tags: [],
@@ -222,9 +228,56 @@ export function ProductForm({ initial, onSaved }: { initial: ProductInput; onSav
           </div>
         </section>
 
+        {/* Installation & priority */}
+        <section className="surface-panel space-y-4 p-5">
+          <h2 className="font-extrabold">Installation & ranking</h2>
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <Label>Professional installation available</Label>
+              <p className="text-xs text-muted-foreground">Shows “Installation available in Ikeja” and lets shoppers add fitting at checkout.</p>
+            </div>
+            <Switch checked={p.installation_available} onCheckedChange={(v) => set("installation_available", v)} />
+          </div>
+          {p.installation_available && (
+            <div>
+              <Label htmlFor="install-price">Installation fee (₦)</Label>
+              <Input id="install-price" inputMode="numeric" value={p.installation_price ?? ""} onChange={(e) => set("installation_price", num(e.target.value))} className="mt-1 rounded-xl" placeholder="5000" />
+            </div>
+          )}
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <Label>Can appear in bundles</Label>
+              <p className="text-xs text-muted-foreground">Allow this product inside ready-made packs.</p>
+            </div>
+            <Switch checked={p.bundle_eligible} onCheckedChange={(v) => set("bundle_eligible", v)} />
+          </div>
+          <div>
+            <Label htmlFor="priority">Priority</Label>
+            <p className="text-xs text-muted-foreground">Higher numbers show earlier in listings and recommendations (-100 to 100).</p>
+            <Input id="priority" inputMode="numeric" value={p.product_priority} onChange={(e) => set("product_priority", Number(String(e.target.value).replace(/[^\d-]/g, "")) || 0)} className="mt-1 rounded-xl" />
+          </div>
+        </section>
+
         {/* Fitment */}
         <section className="surface-panel space-y-4 p-5">
           <h2 className="font-extrabold">Vehicle fitment</h2>
+          <div>
+            <Label>Fitment badge shown to shoppers</Label>
+            <select
+              value={p.fitment_status ?? ""}
+              onChange={(e) => set("fitment_status", (e.target.value || null) as ProductInput["fitment_status"])}
+              className={cn(field, "mt-1")}
+            >
+              <option value="">Automatic (from the fitment data below)</option>
+              <option value="confirmed">Confirmed fit</option>
+              <option value="universal">Universal fit</option>
+              <option value="confirm_before_ordering">Confirm before ordering</option>
+            </select>
+          </div>
+          <div>
+            <Label htmlFor="fit-notes">Fitment note</Label>
+            <Input id="fit-notes" value={p.fitment_notes ?? ""} onChange={(e) => set("fitment_notes", e.target.value || null)} className="mt-1 rounded-xl" placeholder="e.g. Check boot depth on facelift models" />
+          </div>
           <div className="flex flex-wrap gap-2">
             {(["universal", "make_specific", "vehicle_specific"] as const).map((f) => (
               <button key={f} type="button" onClick={() => set("fitment_type", f)} className={cn("rounded-full border px-3 py-1.5 text-sm font-semibold", p.fitment_type === f ? "border-ink bg-ink text-ink-foreground" : "border-border hover:border-foreground/40")}>

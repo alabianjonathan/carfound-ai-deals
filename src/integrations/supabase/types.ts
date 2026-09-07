@@ -65,6 +65,99 @@ export type Database = {
         }
         Relationships: []
       }
+      bundle_items: {
+        Row: {
+          bundle_id: string
+          created_at: string
+          id: string
+          is_swappable: boolean
+          product_id: string
+          quantity: number
+          role_label: string | null
+          sort_order: number
+        }
+        Insert: {
+          bundle_id: string
+          created_at?: string
+          id?: string
+          is_swappable?: boolean
+          product_id: string
+          quantity?: number
+          role_label?: string | null
+          sort_order?: number
+        }
+        Update: {
+          bundle_id?: string
+          created_at?: string
+          id?: string
+          is_swappable?: boolean
+          product_id?: string
+          quantity?: number
+          role_label?: string | null
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bundle_items_bundle_id_fkey"
+            columns: ["bundle_id"]
+            isOneToOne: false
+            referencedRelation: "bundles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bundle_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bundles: {
+        Row: {
+          created_at: string
+          description: string | null
+          discount_percent: number
+          id: string
+          image: string | null
+          is_active: boolean
+          name: string
+          slug: string
+          sort_order: number
+          tagline: string | null
+          updated_at: string
+          use_case: string | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          discount_percent?: number
+          id?: string
+          image?: string | null
+          is_active?: boolean
+          name: string
+          slug: string
+          sort_order?: number
+          tagline?: string | null
+          updated_at?: string
+          use_case?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          discount_percent?: number
+          id?: string
+          image?: string | null
+          is_active?: boolean
+          name?: string
+          slug?: string
+          sort_order?: number
+          tagline?: string | null
+          updated_at?: string
+          use_case?: string | null
+        }
+        Relationships: []
+      }
       cart_items: {
         Row: {
           cart_id: string
@@ -301,17 +394,23 @@ export type Database = {
       products: {
         Row: {
           brand: string | null
+          bundle_eligible: boolean
           category_id: string | null
           created_at: string
           description: string | null
           features: string[]
+          fitment_notes: string | null
+          fitment_status: string | null
           fitment_type: string
           id: string
           image: string | null
           images: Json
+          installation_available: boolean
+          installation_price: number | null
           is_active: boolean
           name: string
           price: number
+          product_priority: number
           sale_price: number | null
           sku: string | null
           slug: string
@@ -322,17 +421,23 @@ export type Database = {
         }
         Insert: {
           brand?: string | null
+          bundle_eligible?: boolean
           category_id?: string | null
           created_at?: string
           description?: string | null
           features?: string[]
+          fitment_notes?: string | null
+          fitment_status?: string | null
           fitment_type?: string
           id?: string
           image?: string | null
           images?: Json
+          installation_available?: boolean
+          installation_price?: number | null
           is_active?: boolean
           name: string
           price: number
+          product_priority?: number
           sale_price?: number | null
           sku?: string | null
           slug: string
@@ -343,17 +448,23 @@ export type Database = {
         }
         Update: {
           brand?: string | null
+          bundle_eligible?: boolean
           category_id?: string | null
           created_at?: string
           description?: string | null
           features?: string[]
+          fitment_notes?: string | null
+          fitment_status?: string | null
           fitment_type?: string
           id?: string
           image?: string | null
           images?: Json
+          installation_available?: boolean
+          installation_price?: number | null
           is_active?: boolean
           name?: string
           price?: number
+          product_priority?: number
           sale_price?: number | null
           sku?: string | null
           slug?: string
