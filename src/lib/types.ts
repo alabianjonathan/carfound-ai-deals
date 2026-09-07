@@ -1,6 +1,14 @@
 export type FitmentType = "universal" | "make_specific" | "vehicle_specific";
 export type StockStatus = "in_stock" | "limited" | "out_of_stock" | "preorder";
+/**
+ * Three shopper-facing fitment levels (plus "not_compatible", which hides the product):
+ *  fits      → Confirmed Fit
+ *  universal → Universal Fit
+ *  unknown   → Confirm Before Ordering
+ */
 export type FitVerdict = "fits" | "universal" | "not_compatible" | "unknown";
+/** Admin override stored on the product; null means "derive from compatibility data". */
+export type FitmentStatus = "confirmed" | "universal" | "confirm_before_ordering" | "not_compatible";
 
 export interface Category {
   id: string;
@@ -55,6 +63,12 @@ export interface Product {
   sku: string | null;
   stock_status: StockStatus;
   fitment_type: FitmentType;
+  fitment_status?: FitmentStatus | null;
+  fitment_notes?: string | null;
+  installation_available?: boolean;
+  installation_price?: number | null;
+  bundle_eligible?: boolean;
+  product_priority?: number;
   features: string[];
   updated_at?: string;
   compatibility: Compatibility[];
