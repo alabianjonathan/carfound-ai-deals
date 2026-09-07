@@ -1,0 +1,32 @@
+# CarAccessories.ng
+
+> Nigeria's AI-powered car accessories shop by Carfanzy Accessories (Ikeja, Lagos). Tell us your car's make, model and year and we recommend seat covers, floor mats, steering covers, FRSC road-safety kits, jacks, dash cams, Android head units and more that actually fit — priced in Naira, with same-day delivery in Lagos and 2–3 days nationwide. Orders are completed via WhatsApp on 0816 738 6753.
+
+## Pages
+
+- [Home](/): AI shopping assistant and every car owner's must-haves.
+- [Shop](/shop): Full catalogue of car accessories priced in Naira.
+- [AI Assistant](/assistant): Describe your car and needs; get fitment-checked recommendations.
+- [Shop by vehicle](/vehicles): Accessories grouped by make, model and year.
+- [Collections](/collections): Curated lists such as best accessories for Toyota, new-car starter packs and FRSC safety essentials.
+- [Blog](/blog): Fitment guides, seat-cover and mat buying guides, road-safety and car-care articles for Nigerian drivers.
+- [About Us](/about): Who Carfanzy Accessories are and where the Ikeja store is.
+- [Contact](/contact): Phone, WhatsApp and store address.
+- [FAQ](/faq): Delivery, fitment, payment and returns questions.
+- [Shipping](/shipping): Delivery times and costs across Nigeria.
+- [Return Policy](/return-policy): 7-day return window.
+
+## Categories
+
+- [Seat covers](/seat-covers): Universal and custom-fit leather and fabric seat covers.
+- [Car mats](/car-mats): TPE, double-layer and leather floor mats.
+- [Steering covers](/steering-covers): Leather and fabric steering wheel covers.
+- [Emergency kits](/emergency-kits): FRSC-required warning triangles, extinguishers, jacks and jump starters.
+- [Car electronics](/car-electronics): Dash cams, Android head units, chargers and phone holders.
+- [Air fresheners](/air-fresheners): Grandy, Mr. Poppy, Aiteli Monte Carlo and more.
+
+## Optional
+
+- [Sitemap](/sitemap.xml): Index of all product, category, vehicle and blog URLs.
+- [Terms](/terms): Terms of service.
+- [Privacy](/privacy): Privacy policy.

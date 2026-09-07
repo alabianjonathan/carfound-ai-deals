@@ -56,6 +56,7 @@ export interface Product {
   stock_status: StockStatus;
   fitment_type: FitmentType;
   features: string[];
+  updated_at?: string;
   compatibility: Compatibility[];
   tags: { slug: string; priority: number }[];
 }

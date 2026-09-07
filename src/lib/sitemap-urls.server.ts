@@ -5,7 +5,7 @@
  */
 export const SITEMAP_BASE_URL = "https://caraccessories.ng";
 
-export type SitemapUrl = { loc: string; priority: string; changefreq: string };
+export type SitemapUrl = { loc: string; priority: string; changefreq: string; lastmod?: string };
 
 export function escapeXml(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -17,13 +17,20 @@ export function xmlResponse(xml: string) {
   });
 }
 
+/** Page-specific timestamp (row updated_at) → YYYY-MM-DD; undefined when unknown. */
+function lastmodDate(ts: string | null | undefined) {
+  if (!ts) return undefined;
+  const d = new Date(ts);
+  return Number.isNaN(d.getTime()) ? undefined : d.toISOString().slice(0, 10);
+}
+
 export function renderUrlset(urls: SitemapUrl[]) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls
   .map(
     (u) =>
-      `  <url><loc>${SITEMAP_BASE_URL}${escapeXml(u.loc)}</loc><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`,
+      `  <url><loc>${SITEMAP_BASE_URL}${escapeXml(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}<changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`,
   )
   .join("\n")}
 </urlset>`;
@@ -75,7 +82,7 @@ export async function categoryUrls(): Promise<SitemapUrl[]> {
 export async function productUrls(): Promise<SitemapUrl[]> {
   const { getCatalog } = await import("@/lib/catalog.server");
   const cat = await getCatalog();
-  return cat.products.map((p) => ({ loc: `/product/${p.slug}`, priority: "0.7", changefreq: "weekly" }));
+  return cat.products.map((p) => ({ loc: `/product/${p.slug}`, priority: "0.7", changefreq: "weekly", lastmod: lastmodDate(p.updated_at) }));
 }
 
 /** Blog index + published posts. */
@@ -84,6 +91,6 @@ export async function blogUrls(): Promise<SitemapUrl[]> {
   const posts = await listPublishedPosts(500).catch(() => []);
   const urls: SitemapUrl[] = [];
   if (posts.length) urls.push({ loc: "/blog", priority: "0.8", changefreq: "weekly" });
-  for (const b of posts) urls.push({ loc: `/blog/${b.slug}`, priority: "0.7", changefreq: "monthly" });
+  for (const b of posts) urls.push({ loc: `/blog/${b.slug}`, priority: "0.7", changefreq: "monthly", lastmod: lastmodDate(b.updated_at ?? b.published_at) });
   return urls;
 }
