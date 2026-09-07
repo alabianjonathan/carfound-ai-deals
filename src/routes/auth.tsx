@@ -66,7 +66,7 @@ function AuthPage() {
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { data: { full_name: name.trim() }, emailRedirectTo: `${window.location.origin}/auth` },
+          options: { data: { full_name: name.trim() }, emailRedirectTo: `${window.location.origin}/auth?next=${encodeURIComponent(safeNext(next))}` },
         });
         if (error) throw error;
         if (!data.session) setNotice("Account created. Check your email for a confirmation link, then sign in.");
