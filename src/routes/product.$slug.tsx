@@ -9,7 +9,7 @@ import { useCart, useVehicle } from "@/lib/session";
 import { clientFit } from "@/lib/fit";
 import type { Product } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { FitBadge } from "@/components/site/FitBadge";
+
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
 import { ProductReviews, Stars } from "@/components/site/ProductReviews";
 
@@ -164,7 +164,7 @@ function ProductPage() {
             />
           </div>
 
-          {p.description && <p className="mt-6 whitespace-pre-line text-[15px] leading-relaxed text-foreground/85">{p.description.split(/\n\s*\n|\n/)[0].trim()}</p>}
+          {p.description && <p className="mt-6 whitespace-pre-line text-[15px] leading-relaxed text-foreground/85">{p.description.split(/\n\s*\n|\n/)[0]?.trim()}</p>}
 
           {p.category_slug && SAFETY_CATEGORIES.has(p.category_slug) && (
             <div className="mt-5 flex gap-3 rounded-xl border border-primary/25 bg-primary-soft/60 p-4 text-sm">
