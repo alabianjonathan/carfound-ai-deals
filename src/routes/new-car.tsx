@@ -4,7 +4,8 @@ import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { PartyPopper } from "lucide-react";
 import { getRecommendations } from "@/lib/recommend.functions";
-import { pageMeta, jsonLd, faqLd } from "@/lib/seo";
+import { jsonLd, faqLd } from "@/lib/seo";
+import { loadSeo, seoMeta } from "@/lib/seo-pages";
 import { useSession } from "@/lib/session";
 import type { VehicleSelection } from "@/lib/types";
 import { vehicleLabel } from "@/lib/format";
@@ -19,12 +20,9 @@ const FAQS = [
 ];
 
 export const Route = createFileRoute("/new-car")({
-  head: () => ({
-    ...pageMeta({
-      title: "I Just Bought a Car — New Car Accessories Starter Pack | CarAccessories.ng",
-      description: "Just bought a car in Nigeria? Select your vehicle and get a prioritised starter pack: safety essentials, interior protection, comfort, cleaning and tech — all from real stock.",
-      path: "/new-car",
-    }),
+  loader: async ({ context }) => ({ seo: await loadSeo(context) }),
+  head: ({ loaderData }) => ({
+    ...seoMeta(loaderData?.seo, "newcar"),
     scripts: [jsonLd(faqLd(FAQS))],
   }),
   component: NewCarPage,

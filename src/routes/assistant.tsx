@@ -5,7 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { getRecommendations } from "@/lib/recommend.functions";
 import type { Goal } from "@/lib/recommend.server";
-import { pageMeta } from "@/lib/seo";
+import { loadSeo, seoMeta } from "@/lib/seo-pages";
 import { useSession } from "@/lib/session";
 import { USE_CASES, type UseCase, type VehicleSelection } from "@/lib/types";
 import { vehicleLabel } from "@/lib/format";
@@ -26,13 +26,8 @@ export const Route = createFileRoute("/assistant")({
     use: useCaseEnum.optional(),
     budget: z.coerce.number().optional(),
   }),
-  head: () => ({
-    ...pageMeta({
-      title: "AI Car Accessories Shopping Assistant — CarAccessories.ng",
-      description: "Describe your car, budget and goals. Our AI recommends accessories that fit — only from products actually in our catalogue, with real Naira prices.",
-      path: "/assistant",
-    }),
-  }),
+  loader: async ({ context }) => ({ seo: await loadSeo(context) }),
+  head: ({ loaderData }) => ({ ...seoMeta(loaderData?.seo, "assistant") }),
   component: AssistantPage,
 });
 

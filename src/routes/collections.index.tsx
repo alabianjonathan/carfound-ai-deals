@@ -1,14 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { breadcrumbLd, jsonLd, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, jsonLd } from "@/lib/seo";
+import { loadSeo, seoMeta } from "@/lib/seo-pages";
 import { CollectionLinks } from "@/components/site/CollectionLinks";
 import { Breadcrumbs } from "@/components/site/Shared";
 
-const TITLE = "Car Accessories Recommendations for Nigeria — Curated Lists | CarAccessories.ng";
-const DESC = "Curated car accessory lists for Nigerian drivers: FRSC must-haves, new car essentials, accessories under ₦50k/₦100k/₦200k, best picks for Toyota, Lexus, SUVs, sedans and Uber/Bolt drivers.";
-
 export const Route = createFileRoute("/collections/")({
-  head: () => ({
-    ...pageMeta({ title: TITLE, description: DESC, path: "/collections" }),
+  loader: async ({ context }) => ({ seo: await loadSeo(context) }),
+  head: ({ loaderData }) => ({
+    ...seoMeta(loaderData?.seo, "collections"),
     scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Recommendations", path: "/collections" }]))],
   }),
   component: CollectionsIndex,

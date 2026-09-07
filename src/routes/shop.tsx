@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { z } from "zod";
 import { listProducts } from "@/lib/catalog.functions";
 import { pageMeta } from "@/lib/seo";
+import { loadSeo, seoTextFor, SEO_IMAGE_KEY } from "@/lib/seo-pages";
 import { useVehicle } from "@/lib/session";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
 import { Breadcrumbs, EmptyState, Pagination, paginate, SectionHeading } from "@/components/site/Shared";
@@ -35,16 +36,22 @@ export const Route = createFileRoute("/shop")({
     if (deps.category) {
       throw redirect({ to: "/$slug", params: { slug: deps.category }, search: deps.page && deps.page > 1 ? { page: deps.page } : {}, statusCode: 301 });
     }
-    return context.queryClient.ensureQueryData(shopQuery({ ...(deps.q ? { q: deps.q } : {}), ...(deps.sort ? { sort: deps.sort } : {}) }));
+    return (async () => {
+      await context.queryClient.ensureQueryData(shopQuery({ ...(deps.q ? { q: deps.q } : {}), ...(deps.sort ? { sort: deps.sort } : {}) }));
+      return { seo: await loadSeo(context) };
+    })();
   },
-  head: ({ match }) => {
+  head: ({ match, loaderData }) => {
     const q = match.search.q;
     const page = match.search.page ?? 1;
     const filtered = !!q || !!match.search.sort;
+    const text = seoTextFor(loaderData?.seo, "shop");
+    const image = loaderData?.seo?.[SEO_IMAGE_KEY]?.trim();
     const base = pageMeta({
-      title: q ? `Search: ${q} — CarAccessories.ng` : `Shop All Car Accessories in Nigeria${page > 1 ? ` — Page ${page}` : ""} | CarAccessories.ng`,
-      description: "Browse every car accessory in our catalogue — seat covers, floor mats, safety kits, electronics and more. Filter by category and see what fits your car.",
+      title: q ? `Search: ${q} — CarAccessories.ng` : page > 1 ? `${text.title} — Page ${page}` : text.title,
+      description: text.description,
       path: "/shop",
+      ...(image ? { image } : {}),
     });
     // Search / sort variants: keep the links crawlable but out of the index (canonical stays /shop).
     return filtered ? { ...base, meta: [...base.meta, { name: "robots", content: "noindex,follow" }] } : base;

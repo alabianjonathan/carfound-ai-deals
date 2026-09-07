@@ -1,21 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { breadcrumbLd, BUSINESS, jsonLd, pageMeta, SITE_NAME } from "@/lib/seo";
+import { breadcrumbLd, BUSINESS, jsonLd, SITE_NAME } from "@/lib/seo";
+import { loadSeo, seoMeta, seoTextFor } from "@/lib/seo-pages";
 import storeAsset from "@/assets/carfanzy-store-ikeja.webp.asset.json";
 import { Breadcrumbs } from "@/components/site/Shared";
 import { MapPin, Phone, Truck, ShieldCheck, Users, Headphones } from "lucide-react";
 
-const TITLE = `About Us — ${SITE_NAME}`;
-const DESC = "CarAccessories.ng is a product of Carfanzy Accessories. We use AI to help Nigerian drivers find car accessories that fit their vehicle, budget and lifestyle — with same-day delivery in Lagos.";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    ...pageMeta({ title: TITLE, description: DESC, path: "/about", image: BUSINESS.storeImage }),
+  loader: async ({ context }) => ({ seo: await loadSeo(context) }),
+  head: ({ loaderData }) => ({
+    ...seoMeta(loaderData?.seo, "about", { image: BUSINESS.storeImage }),
     scripts: [
       jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }])),
       jsonLd({
         "@context": "https://schema.org",
         "@type": "AboutPage",
-        name: TITLE,
+        name: seoTextFor(loaderData?.seo, "about").title,
         url: "https://caraccessories.ng/about",
         primaryImageOfPage: BUSINESS.storeImage,
         mainEntity: {

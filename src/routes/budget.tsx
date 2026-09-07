@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { getRecommendations } from "@/lib/recommend.functions";
-import { pageMeta } from "@/lib/seo";
+import { loadSeo, seoMeta } from "@/lib/seo-pages";
 import { useSession } from "@/lib/session";
 import { USE_CASES, type UseCase, type VehicleSelection } from "@/lib/types";
 import { formatNaira, vehicleLabel } from "@/lib/format";
@@ -17,13 +17,8 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/budget")({
   validateSearch: z.object({ budget: z.coerce.number().optional(), goal: z.string().optional() }),
-  head: () => ({
-    ...pageMeta({
-      title: "Budget Car Accessories Bundle — ₦50k to ₦250k | CarAccessories.ng",
-      description: "Pick a budget and your car. We build the best accessory bundle that fits without exceeding it — real products, individual prices, total and remaining budget.",
-      path: "/budget",
-    }),
-  }),
+  loader: async ({ context }) => ({ seo: await loadSeo(context) }),
+  head: ({ loaderData }) => ({ ...seoMeta(loaderData?.seo, "budget") }),
   component: BudgetPage,
 });
 
