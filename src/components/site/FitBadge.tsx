@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 /** Three shopper-facing fitment levels. "unknown" is never dressed up as a confirmed fit. */
 const CONFIG: Record<FitVerdict, { label: string; className: string; Icon: typeof Check }> = {
   fits: { label: "Confirmed fit", className: "fit-yes", Icon: Check },
-  universal: { label: "Universal fit", className: "bg-info-soft text-info", Icon: Globe },
+  universal: { label: "Universal fit", className: "fit-universal", Icon: Globe },
   not_compatible: { label: "Not compatible", className: "fit-no", Icon: X },
   unknown: { label: "Confirm before ordering", className: "fit-maybe", Icon: AlertTriangle },
 };
