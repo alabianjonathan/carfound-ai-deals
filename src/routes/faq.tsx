@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { breadcrumbLd, faqLd, jsonLd, pageMeta, SITE_NAME } from "@/lib/seo";
+import { breadcrumbLd, faqLd, jsonLd, SITE_NAME } from "@/lib/seo";
+import { loadSeo, seoMeta } from "@/lib/seo-pages";
 import { Breadcrumbs } from "@/components/site/Shared";
 
 const TITLE = `Frequently Asked Questions — ${SITE_NAME}`;
@@ -17,8 +18,9 @@ const FAQS = [
 ];
 
 export const Route = createFileRoute("/faq")({
-  head: () => ({
-    ...pageMeta({ title: TITLE, description: DESC, path: "/faq" }),
+  loader: async ({ context }) => ({ seo: await loadSeo(context) }),
+  head: ({ loaderData }) => ({
+    ...seoMeta(loaderData?.seo, "faq"),
     scripts: [
       jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }])),
       jsonLd(faqLd(FAQS)),
