@@ -5,7 +5,7 @@
  */
 export const SITEMAP_BASE_URL = "https://caraccessories.ng";
 
-export type SitemapUrl = { loc: string; priority: string; changefreq: string; lastmod?: string };
+export type SitemapUrl = { loc: string; priority: string; changefreq: string; lastmod?: string | undefined };
 
 export function escapeXml(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
