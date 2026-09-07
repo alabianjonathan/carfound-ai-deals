@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Search } from "lucide-react";
 import { z } from "zod";
 import { listProducts } from "@/lib/catalog.functions";
-import { pageMeta } from "@/lib/seo";
+import { loadSeo, seoMeta, seoTextFor } from "@/lib/seo-pages";
 import { useVehicle } from "@/lib/session";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
 import { Breadcrumbs, EmptyState, Pagination, paginate, SectionHeading } from "@/components/site/Shared";
@@ -35,17 +35,21 @@ export const Route = createFileRoute("/shop")({
     if (deps.category) {
       throw redirect({ to: "/$slug", params: { slug: deps.category }, search: deps.page && deps.page > 1 ? { page: deps.page } : {}, statusCode: 301 });
     }
-    return context.queryClient.ensureQueryData(shopQuery({ ...(deps.q ? { q: deps.q } : {}), ...(deps.sort ? { sort: deps.sort } : {}) }));
+    return (async () => {
+      await context.queryClient.ensureQueryData(shopQuery({ ...(deps.q ? { q: deps.q } : {}), ...(deps.sort ? { sort: deps.sort } : {}) }));
+      return { seo: await loadSeo(context) };
+    })();
   },
-  head: ({ match }) => {
+  head: ({ match, loaderData }) => {
     const q = match.search.q;
     const page = match.search.page ?? 1;
     const filtered = !!q || !!match.search.sort;
-    const base = pageMeta({
-      title: q ? `Search: ${q} — CarAccessories.ng` : `Shop All Car Accessories in Nigeria${page > 1 ? ` — Page ${page}` : ""} | CarAccessories.ng`,
-      description: "Browse every car accessory in our catalogue — seat covers, floor mats, safety kits, electronics and more. Filter by category and see what fits your car.",
-      path: "/shop",
-    });
+    const text = seoTextFor(loaderData?.seo, "shop");
+    const base = q
+      ? { ...seoMeta(loaderData?.seo, "shop"), meta: seoMeta(loaderData?.seo, "shop").meta.map((m) => (m['title'] ? { title: `Search: ${q} — CarAccessories.ng` } : m)) }
+      : page > 1
+        ? { ...seoMeta(loaderData?.seo, "shop"), meta: seoMeta(loaderData?.seo, "shop").meta.map((m) => (m['title'] ? { title: `${text.title} — Page ${page}` } : m)) }
+        : seoMeta(loaderData?.seo, "shop");
     // Search / sort variants: keep the links crawlable but out of the index (canonical stays /shop).
     return filtered ? { ...base, meta: [...base.meta, { name: "robots", content: "noindex,follow" }] } : base;
   },

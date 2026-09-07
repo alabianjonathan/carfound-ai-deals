@@ -1,20 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getAllVehicles } from "@/lib/catalog.functions";
-import { breadcrumbLd, jsonLd, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, jsonLd } from "@/lib/seo";
+import { loadSeo, seoMeta } from "@/lib/seo-pages";
 import { Breadcrumbs, SectionHeading } from "@/components/site/Shared";
 import { VehicleSelector } from "@/components/site/VehicleSelector";
 
 const q = queryOptions({ queryKey: ["all-vehicles"], queryFn: () => getAllVehicles(), staleTime: 60_000 });
 
 export const Route = createFileRoute("/vehicles")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(q),
-  head: () => ({
-    ...pageMeta({
-      title: "Car Accessories by Make & Model — Toyota, Lexus, Honda, Mercedes | CarAccessories.ng",
-      description: "Find accessories for your exact car. Browse Toyota Camry, Corolla, Highlander, Lexus RX350, Honda Accord, Mercedes-Benz C-Class and more popular cars in Nigeria.",
-      path: "/vehicles",
-    }),
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(q);
+    return { seo: await loadSeo(context) };
+  },
+  head: ({ loaderData }) => ({
+    ...seoMeta(loaderData?.seo, "vehicles"),
     scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Vehicles", path: "/vehicles" }]))],
   }),
   component: VehiclesPage,

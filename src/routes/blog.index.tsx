@@ -1,19 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getBlogIndex } from "@/lib/blog.functions";
-import { breadcrumbLd, jsonLd, pageMeta, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { breadcrumbLd, jsonLd, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { loadSeo, seoMeta, seoTextFor } from "@/lib/seo-pages";
 import { SectionHeading } from "@/components/site/Shared";
 
 const q = queryOptions({ queryKey: ["blog-index"], queryFn: () => getBlogIndex(), staleTime: 60_000 });
 
-const TITLE = "Car Accessories Blog — Tips for Nigerian Drivers | CarAccessories.ng";
-const DESC = "Guides on FRSC must-have accessories, seat covers, car mats, dash cams and more — practical advice for car owners in Nigeria.";
-
 export const Route = createFileRoute("/blog/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(q),
-  head: () => ({
-    ...pageMeta({ title: TITLE, description: DESC, path: "/blog" }),
-    scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])), jsonLd({ "@context": "https://schema.org", "@type": "Blog", name: `${SITE_NAME} Blog`, url: `${SITE_URL}/blog`, description: DESC })],
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(q);
+    return { seo: await loadSeo(context) };
+  },
+  head: ({ loaderData }) => ({
+    ...seoMeta(loaderData?.seo, "blog"),
+    scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])), jsonLd({ "@context": "https://schema.org", "@type": "Blog", name: `${SITE_NAME} Blog`, url: `${SITE_URL}/blog`, description: seoTextFor(loaderData?.seo, "blog").description })],
   }),
   errorComponent: () => <div className="container-page py-20 text-center text-muted-foreground">Could not load the blog right now.</div>,
   notFoundComponent: () => <div className="container-page py-20 text-center text-muted-foreground">Nothing here.</div>,
