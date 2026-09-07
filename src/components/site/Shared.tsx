@@ -43,7 +43,7 @@ export function Pagination({ page, pages, className, onPage }: { page: number; p
   return (
     <nav aria-label="Pagination" className={cn("mt-8 flex flex-wrap items-center justify-center gap-1.5", className)}>
       {page > 1 ? (
-        <Link search={searchFor(page - 1)} resetScroll rel="prev" className={cn(btn, "border-border hover:border-foreground/40")} aria-label="Previous page">
+        <Link to="." search={searchFor(page - 1)} resetScroll rel="prev" className={cn(btn, "border-border hover:border-foreground/40")} aria-label="Previous page">
           <ChevronLeft className="size-4" />
         </Link>
       ) : (
@@ -56,6 +56,7 @@ export function Pagination({ page, pages, className, onPage }: { page: number; p
           <span key={`e${i}`} className="px-1 text-sm text-muted-foreground">…</span>
         ) : (
           <Link
+            to="."
             key={n}
             search={searchFor(n)}
             resetScroll
@@ -68,7 +69,7 @@ export function Pagination({ page, pages, className, onPage }: { page: number; p
         ),
       )}
       {page < pages ? (
-        <Link search={searchFor(page + 1)} resetScroll rel="next" className={cn(btn, "border-border hover:border-foreground/40")} aria-label="Next page">
+        <Link to="." search={searchFor(page + 1)} resetScroll rel="next" className={cn(btn, "border-border hover:border-foreground/40")} aria-label="Next page">
           <ChevronRight className="size-4" />
         </Link>
       ) : (
