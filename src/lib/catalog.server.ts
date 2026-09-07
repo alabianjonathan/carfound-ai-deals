@@ -124,7 +124,7 @@ async function loadCatalog(): Promise<CatalogSnapshot> {
       sku: p.sku,
       stock_status: p.stock_status as Product["stock_status"],
       fitment_type: p.fitment_type as Product["fitment_type"],
-      fitment_status: (p.fitment_status ?? null) as Product["fitment_status"],
+      fitment_status: (p.fitment_status ?? null) as FitmentStatus | null,
       fitment_notes: p.fitment_notes ?? null,
       installation_available: !!p.installation_available,
       installation_price: p.installation_price == null ? null : Number(p.installation_price),
