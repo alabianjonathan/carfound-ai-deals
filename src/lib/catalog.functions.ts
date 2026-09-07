@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import type { Category, FitVerdict, Product, VehicleMake, VehicleModel, VehicleSelection } from "./types";
+import type { Category, FitVerdict, Product, ProductReview, ReviewSummary, VehicleMake, VehicleModel, VehicleSelection } from "./types";
 import { sevenSeaterVisible } from "./fit";
 
 export const getVehicleData = createServerFn({ method: "GET" }).handler(
