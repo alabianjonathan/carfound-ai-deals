@@ -119,6 +119,14 @@ function ProductPage() {
             {p.brand && <span className="text-xs font-semibold text-muted-foreground">· {p.brand}</span>}
           </div>
           <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{p.name}</h1>
+          {reviewSummary.count > 0 && (
+            <a href="#reviews" className="mt-2 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
+              <Stars value={reviewSummary.average} />
+              <span className="font-semibold">{reviewSummary.average.toFixed(1)}</span>
+              <span>({reviewSummary.count} {reviewSummary.count === 1 ? "review" : "reviews"})</span>
+            </a>
+          )}
+
           <div className="mt-4 flex items-end gap-3">
             <span className="text-3xl font-extrabold tracking-tight">{formatNaira(effectivePrice(p))}</span>
             {onSale && (
