@@ -50,7 +50,8 @@ export const Route = createFileRoute("/shop")({
     const base = pageMeta({
       title: q ? `Search: ${q} — CarAccessories.ng` : page > 1 ? `${text.title} — Page ${page}` : text.title,
       description: text.description,
-      path: "/shop",
+      // Self-referencing canonical per page — page 2+ is never folded back into page 1.
+      path: page > 1 ? `/shop?page=${page}` : "/shop",
       ...(image ? { image } : {}),
     });
     // Search / sort variants: keep the links crawlable but out of the index (canonical stays /shop).
@@ -73,9 +74,6 @@ function ShopPage() {
     .map((p) => ({ ...p, fit: vehicleFilter ? clientFit(p, vehicleFilter) : ("unknown" as const) }))
     .filter((p) => p.fit !== "not_compatible");
   const paged = paginate(products, search.page ?? 1);
-  const goPage = (page: number) => {
-    void navigate({ search: (prev) => ({ ...prev, page: page > 1 ? page : undefined }), resetScroll: true });
-  };
 
   return (
     <div className="container-page py-8">
@@ -128,7 +126,7 @@ function ShopPage() {
               <ProductCard key={p.id} product={p} fit={p.fit} priority={i < 4} />
             ))}
           </ProductGrid>
-          <Pagination page={paged.page} pages={paged.pages} onPage={goPage} />
+          <Pagination page={paged.page} pages={paged.pages} />
         </>
       )}
     </div>

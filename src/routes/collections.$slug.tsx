@@ -21,15 +21,17 @@ export const Route = createFileRoute("/collections/$slug")({
     if (!data) throw notFound();
     return { meta: data.meta, total: data.total, products: data.products.slice(0, 20), minPrice: data.minPrice, image: data.products[0]?.image ?? null, faqs: collectionFaqs(data) };
   },
-  head: ({ loaderData, params }) => {
+  head: ({ loaderData, params, match }) => {
     if (!loaderData) return { meta: [{ title: "Collection not found" }, { name: "robots", content: "noindex" }] };
     const { meta, total, products, minPrice, image, faqs } = loaderData;
     const path = `/collections/${params.slug}`;
+    const page = match.search.page ?? 1;
     return {
       ...pageMeta({
         title: meta.seoTitle.length > 60 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
         description: `${meta.description} ${total} products from ${formatNaira(minPrice)}.`.slice(0, 160),
-        path,
+        // Self-referencing canonical per page — page 2+ is never folded back into page 1.
+        path: page > 1 ? `${path}?page=${page}` : path,
         ...(image && image.startsWith("http") ? { image } : {}),
       }),
       scripts: [
@@ -148,7 +150,7 @@ function CollectionPage() {
                 <ProductCard key={p.id} product={p} fit={p.fit} priority={i < 4} />
               ))}
             </ProductGrid>
-            <Pagination page={paged.page} pages={paged.pages} onPage={(n) => void navigate({ search: { page: n > 1 ? n : undefined }, resetScroll: true })} />
+            <Pagination page={paged.page} pages={paged.pages} />
           </>
         )}
       </section>
