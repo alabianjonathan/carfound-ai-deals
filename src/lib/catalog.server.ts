@@ -125,6 +125,7 @@ async function loadCatalog(): Promise<CatalogSnapshot> {
       stock_status: p.stock_status as Product["stock_status"],
       fitment_type: p.fitment_type as Product["fitment_type"],
       features: p.features ?? [],
+      updated_at: p.updated_at,
       compatibility: compatByProduct.get(p.id) ?? [],
       tags: tagsByProduct.get(p.id) ?? [],
     };
