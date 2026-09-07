@@ -38,6 +38,7 @@ import { Route as CategorySlugRouteImport } from './routes/category.$slug'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin/categories'
 import { Route as AuthenticatedAdminSearchesRouteImport } from './routes/_authenticated/admin/searches'
@@ -196,6 +197,11 @@ const ProductSlugRoute = ProductSlugRouteImport.update({
   path: '/product/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -302,6 +308,7 @@ export interface FileRoutesByFullPath {
   '/product/$slug': typeof ProductSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/collections/': typeof CollectionsIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/searches': typeof AuthenticatedAdminSearchesRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
@@ -344,6 +351,7 @@ export interface FileRoutesByTo {
   '/product/$slug': typeof ProductSlugRoute
   '/blog': typeof BlogIndexRoute
   '/collections': typeof CollectionsIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/searches': typeof AuthenticatedAdminSearchesRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
@@ -389,6 +397,7 @@ export interface FileRoutesById {
   '/product/$slug': typeof ProductSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/collections/': typeof CollectionsIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/_authenticated/admin/searches': typeof AuthenticatedAdminSearchesRoute
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
@@ -434,6 +443,7 @@ export interface FileRouteTypes {
     | '/product/$slug'
     | '/blog/'
     | '/collections/'
+    | '/.lovable/oauth/consent'
     | '/admin/categories'
     | '/admin/searches'
     | '/admin/settings'
@@ -476,6 +486,7 @@ export interface FileRouteTypes {
     | '/product/$slug'
     | '/blog'
     | '/collections'
+    | '/.lovable/oauth/consent'
     | '/admin/categories'
     | '/admin/searches'
     | '/admin/settings'
@@ -520,6 +531,7 @@ export interface FileRouteTypes {
     | '/product/$slug'
     | '/blog/'
     | '/collections/'
+    | '/.lovable/oauth/consent'
     | '/_authenticated/admin/categories'
     | '/_authenticated/admin/searches'
     | '/_authenticated/admin/settings'
@@ -564,6 +576,7 @@ export interface RootRouteChildren {
   ProductSlugRoute: typeof ProductSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
+  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   MakeModelYearAccessoriesRoute: typeof MakeModelYearAccessoriesRoute
 }
 
@@ -772,6 +785,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
@@ -942,6 +962,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductSlugRoute: ProductSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,
+  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   MakeModelYearAccessoriesRoute: MakeModelYearAccessoriesRoute,
 }
 export const routeTree = rootRouteImport
