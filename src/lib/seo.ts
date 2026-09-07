@@ -157,6 +157,11 @@ function priceValidUntil() {
   return d.toISOString().slice(0, 10);
 }
 
+/** Today's date — the live catalogue price is valid from the moment the page renders. */
+function priceValidFrom() {
+  return new Date().toISOString().slice(0, 10);
+}
+
 export function productLd(p: Product, path: string) {
   const availability =
     p.stock_status === "in_stock"
@@ -174,7 +179,9 @@ export function productLd(p: Product, path: string) {
     description: p.description ?? undefined,
     image: (p.images.length ? p.images : p.image ? [p.image] : []).map(absUrl),
     sku: p.sku ?? undefined,
-    brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
+    mpn: p.sku ?? undefined,
+    // Google's merchant listings need a global identifier; unbranded stock is sold under our own name.
+    brand: { "@type": "Brand", name: p.brand || SITE_NAME },
     category: p.category_name ?? undefined,
     url: absUrl(path),
     offers: {
@@ -182,6 +189,7 @@ export function productLd(p: Product, path: string) {
       url: absUrl(path),
       priceCurrency: "NGN",
       price: String(effectivePrice(p)),
+      validFrom: priceValidFrom(),
       priceValidUntil: priceValidUntil(),
       availability,
       itemCondition: "https://schema.org/NewCondition",
@@ -191,6 +199,7 @@ export function productLd(p: Product, path: string) {
     },
   };
 }
+
 
 export function itemListLd(products: Product[], name: string) {
   return {
