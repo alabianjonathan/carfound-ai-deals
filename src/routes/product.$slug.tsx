@@ -81,7 +81,7 @@ function ProductPage() {
   const { addOne, adding } = useCart();
   const [img, setImg] = useState(0);
   if (!data) return null;
-  const { product: p, related, fitsVehicles } = data;
+  const { product: p, related, fitsVehicles, reviews, reviewSummary } = data;
   const images = p.images.length ? p.images : p.image ? [p.image] : [];
   const onSale = p.sale_price != null && p.sale_price < p.price;
   const fit = clientFit(p, vehicle ? { makeId: vehicle.makeId, modelId: vehicle.modelId, year: vehicle.year } : null);
