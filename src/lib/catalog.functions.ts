@@ -60,6 +60,8 @@ export interface ProductDetailResult {
   product: Product;
   related: Product[];
   fitsVehicles: { makeName: string; modelName: string | null; years: string | null; note: string | null }[];
+  reviews: ProductReview[];
+  reviewSummary: ReviewSummary;
 }
 
 export const getProduct = createServerFn({ method: "GET" })
@@ -78,8 +80,11 @@ export const getProduct = createServerFn({ method: "GET" })
       years: c.year_start || c.year_end ? `${c.year_start ?? ""}${c.year_start && c.year_end && c.year_start !== c.year_end ? "–" + c.year_end : ""}` : null,
       note: c.note,
     }));
-    return { product, related, fitsVehicles };
+    const { approvedReviews } = await import("./reviews.server");
+    const { reviews, summary } = await approvedReviews(product.id);
+    return { product, related, fitsVehicles, reviews, reviewSummary: summary };
   });
+
 
 export const checkFit = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) =>
