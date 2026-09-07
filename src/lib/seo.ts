@@ -165,7 +165,7 @@ function priceValidFrom() {
   return new Date().toISOString().slice(0, 10);
 }
 
-export function productLd(p: Product, path: string) {
+export function productLd(p: Product, path: string, reviewData?: { reviews: ProductReview[]; summary: ReviewSummary }) {
   const availability =
     p.stock_status === "in_stock"
       ? "https://schema.org/InStock"
@@ -174,6 +174,8 @@ export function productLd(p: Product, path: string) {
         : p.stock_status === "preorder"
           ? "https://schema.org/PreOrder"
           : "https://schema.org/LimitedAvailability";
+  const summary = reviewData?.summary;
+  const reviews = reviewData?.reviews ?? [];
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -183,10 +185,23 @@ export function productLd(p: Product, path: string) {
     image: (p.images.length ? p.images : p.image ? [p.image] : []).map(absUrl),
     sku: p.sku ?? undefined,
     mpn: p.sku ?? undefined,
-    // Google's merchant listings need a global identifier; unbranded stock is sold under our own name.
+    // Merchant listings need a global identifier; unbranded stock is sold under our own name.
     brand: { "@type": "Brand", name: p.brand || SITE_NAME },
     category: p.category_name ?? undefined,
     url: absUrl(path),
+    // Only emitted when real customers have left approved reviews.
+    aggregateRating:
+      summary && summary.count > 0
+        ? { "@type": "AggregateRating", ratingValue: summary.average, reviewCount: summary.count, bestRating: 5, worstRating: 1 }
+        : undefined,
+    review: reviews.slice(0, 10).map((r) => ({
+      "@type": "Review",
+      name: r.title ?? undefined,
+      reviewBody: r.body,
+      datePublished: r.created_at.slice(0, 10),
+      author: { "@type": "Person", name: r.author_name },
+      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+    })),
     offers: {
       "@type": "Offer",
       url: absUrl(path),
@@ -202,6 +217,7 @@ export function productLd(p: Product, path: string) {
     },
   };
 }
+
 
 
 export function itemListLd(products: Product[], name: string) {
