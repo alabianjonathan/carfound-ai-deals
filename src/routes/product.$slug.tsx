@@ -203,7 +203,10 @@ function ProductPage() {
         </div>
       </div>
 
+      <ProductReviews productId={p.id} productName={p.name} reviews={reviews} summary={reviewSummary} />
+
       {related.length > 0 && (
+
         <section className="mt-16">
           <SectionHeading eyebrow="You may also like" title="Related compatible accessories" />
           <ProductGrid>
