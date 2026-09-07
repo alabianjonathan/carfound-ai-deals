@@ -9,7 +9,7 @@ import { useCart, useVehicle } from "@/lib/session";
 import { clientFit } from "@/lib/fit";
 import type { Product } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { FitBadge } from "@/components/site/FitBadge";
+
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
 import { ProductReviews, Stars } from "@/components/site/ProductReviews";
 
@@ -164,7 +164,7 @@ function ProductPage() {
             />
           </div>
 
-          {p.description && <p className="mt-6 whitespace-pre-line text-[15px] leading-relaxed text-foreground/85">{p.description}</p>}
+          {p.description && <p className="mt-6 whitespace-pre-line text-[15px] leading-relaxed text-foreground/85">{p.description.split(/\n\s*\n|\n/)[0]?.trim()}</p>}
 
           {p.category_slug && SAFETY_CATEGORIES.has(p.category_slug) && (
             <div className="mt-5 flex gap-3 rounded-xl border border-primary/25 bg-primary-soft/60 p-4 text-sm">
@@ -192,30 +192,16 @@ function ProductPage() {
             </ul>
           )}
 
-          {/* Fitment data */}
-          <div className="mt-6 rounded-xl border border-border p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-bold">Vehicle fitment</h2>
-              <FitBadge fit={fit} vehicleSelected={!!vehicle} longLabel size="md" />
+          {p.fitment_type === "universal" ? (
+            <p className="mt-5 text-sm text-muted-foreground">Universal fit. Designed to work with most cars — please confirm sizing/specifications for your vehicle on WhatsApp before ordering.</p>
+          ) : fitsVehicles.length > 0 ? (
+            <div className="mt-5 text-sm text-muted-foreground">
+              <span className="font-semibold text-foreground">Fits: </span>
+              {fitsVehicles.map((f) => `${f.makeName}${f.modelName ? ` ${f.modelName}` : " (all models)"}${f.years ? ` ${f.years}` : ""}`).join(", ")}
+              {fitsVehicles.find((f) => f.note)?.note ? ` — ${fitsVehicles.find((f) => f.note)!.note}` : ""}
             </div>
-            {p.fitment_notes && <p className="mt-2 text-sm text-foreground/80">{p.fitment_notes}</p>}
-            {p.fitment_type === "universal" ? (
-              <p className="mt-1 text-sm text-muted-foreground">Universal fit. Designed to work with most cars — please confirm sizing/specifications for your vehicle before ordering.</p>
-            ) : fitsVehicles.length ? (
-              <ul className="mt-2 flex flex-wrap gap-1.5">
-                {fitsVehicles.map((f, i) => (
-                  <li key={i} className="rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold">
-                    {f.makeName}
-                    {f.modelName ? ` ${f.modelName}` : " (all models)"}
-                    {f.years ? ` · ${f.years}` : ""}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-1 text-sm text-muted-foreground">Fitment data not available for this product.</p>
-            )}
-            {fitsVehicles.find((f) => f.note)?.note && <p className="mt-2 text-xs text-muted-foreground">{fitsVehicles.find((f) => f.note)!.note}</p>}
-          </div>
+          ) : null}
+          {p.fitment_notes && <p className="mt-2 text-sm text-muted-foreground">{p.fitment_notes}</p>}
 
           <AiWhy product={p} fit={fit} />
 
