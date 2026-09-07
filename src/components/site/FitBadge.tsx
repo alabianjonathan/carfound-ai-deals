@@ -20,6 +20,7 @@ export function FitBadge({
   longLabel,
   mustHave,
   product,
+  vehicleSelected,
 }: {
   fit: FitVerdict;
   size?: "sm" | "md";
