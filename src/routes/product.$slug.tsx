@@ -196,7 +196,7 @@ function ProductPage() {
           <div className="mt-6 rounded-xl border border-border p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-bold">Vehicle fitment</h2>
-              <FitBadge fit={fit} vehicleSelected={!!vehicle} long />
+              <FitBadge fit={fit} vehicleSelected={!!vehicle} longLabel size="md" />
             </div>
             {p.fitment_notes && <p className="mt-2 text-sm text-foreground/80">{p.fitment_notes}</p>}
             {p.fitment_type === "universal" ? (
