@@ -126,12 +126,13 @@ export function returnPolicyLd() {
   };
 }
 
-/** Same-day within Lagos, 2–3 days elsewhere in Nigeria, as published on /shipping. */
+/** Same-day within Lagos, 2–3 days elsewhere in Nigeria; fees ₦3,500–₦9,500 by location, as published on /shipping. */
 export function shippingLd() {
   return [
     {
       "@type": "OfferShippingDetails",
       shippingDestination: { "@type": "DefinedRegion", addressCountry: "NG", addressRegion: "Lagos" },
+      shippingRate: { "@type": "MonetaryAmount", currency: "NGN", value: 3500 },
       deliveryTime: {
         "@type": "ShippingDeliveryTime",
         handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
@@ -141,6 +142,7 @@ export function shippingLd() {
     {
       "@type": "OfferShippingDetails",
       shippingDestination: { "@type": "DefinedRegion", addressCountry: "NG" },
+      shippingRate: { "@type": "MonetaryAmount", currency: "NGN", minValue: 3500, maxValue: 9500 },
       deliveryTime: {
         "@type": "ShippingDeliveryTime",
         handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
@@ -149,6 +151,7 @@ export function shippingLd() {
     },
   ];
 }
+
 
 /** Rolling 30-day validity — the catalogue is live, so prices are re-confirmed on every render. */
 function priceValidUntil() {
