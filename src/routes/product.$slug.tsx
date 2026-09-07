@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { Check, ShieldAlert, ShoppingBag, Sparkles } from "lucide-react";
+import { Check, ShieldAlert, ShoppingBag, Sparkles, Wrench } from "lucide-react";
 import { getProduct } from "@/lib/catalog.functions";
 import { breadcrumbLd, faqLd, FRSC_URL, jsonLd, pageMeta, productFaqs, productLd } from "@/lib/seo";
 import { effectivePrice, formatNaira, stockLabel } from "@/lib/format";
@@ -9,6 +9,7 @@ import { useCart, useVehicle } from "@/lib/session";
 import { clientFit } from "@/lib/fit";
 import type { Product } from "@/lib/types";
 import { Button } from "@/components/ui/button";
+import { FitBadge } from "@/components/site/FitBadge";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
 import { ProductReviews, Stars } from "@/components/site/ProductReviews";
 
@@ -82,6 +83,7 @@ function ProductPage() {
   const { vehicle } = useVehicle();
   const { addOne, adding } = useCart();
   const [img, setImg] = useState(0);
+  const [withInstall, setWithInstall] = useState(false);
   if (!data) return null;
   const { product: p, related, fitsVehicles, reviews, reviewSummary } = data;
   const images = p.images.length ? p.images : p.image ? [p.image] : [];
@@ -138,12 +140,26 @@ function ProductPage() {
           </div>
           <p className={cn("mt-1 text-xs font-semibold", p.stock_status === "in_stock" ? "text-success" : "text-muted-foreground")}>{stockLabel(p.stock_status)}</p>
 
+          {p.installation_available && (
+            <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-xl border border-border p-4">
+              <input type="checkbox" checked={withInstall} onChange={(e) => setWithInstall(e.target.checked)} className="mt-1 size-4 accent-[hsl(var(--primary))]" />
+              <span className="text-sm">
+                <span className="flex items-center gap-2 font-bold">
+                  <Wrench className="size-4 text-primary" /> Add professional installation
+                </span>
+                <span className="mt-0.5 block text-muted-foreground">
+                  Fitted at our Ikeja store{p.installation_price != null ? ` for ${formatNaira(p.installation_price)} extra` : ""}. {p.installation_price != null && <b className="text-foreground">Total {formatNaira(effectivePrice(p) + p.installation_price)}.</b>}
+                </span>
+              </span>
+            </label>
+          )}
+
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Button size="xl" className="h-14 flex-1 text-base font-extrabold sm:h-14" disabled={adding || p.stock_status === "out_of_stock"} onClick={() => addOne(p.id)}>
               <ShoppingBag className="size-6" /> Add to Cart
             </Button>
             <WhatsAppCheckoutButton
-              href={`https://wa.me/2348167386753?text=${encodeURIComponent(`Hello CarAccessories.ng, I'd like to order: ${p.name} (${formatNaira(effectivePrice(p))}).`)}`}
+              href={`https://wa.me/2348167386753?text=${encodeURIComponent(`Hello CarAccessories.ng, I'd like to order: ${p.name} (${formatNaira(effectivePrice(p))}).${withInstall ? ` Please include professional installation${p.installation_price != null ? ` (${formatNaira(p.installation_price)})` : ""}.` : ""}`)}`}
               className="h-14 flex-1"
             />
           </div>
@@ -178,7 +194,11 @@ function ProductPage() {
 
           {/* Fitment data */}
           <div className="mt-6 rounded-xl border border-border p-4">
-            <h2 className="text-sm font-bold">Vehicle fitment</h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-bold">Vehicle fitment</h2>
+              <FitBadge fit={fit} vehicleSelected={!!vehicle} long />
+            </div>
+            {p.fitment_notes && <p className="mt-2 text-sm text-foreground/80">{p.fitment_notes}</p>}
             {p.fitment_type === "universal" ? (
               <p className="mt-1 text-sm text-muted-foreground">Universal fit. Designed to work with most cars — please confirm sizing/specifications for your vehicle before ordering.</p>
             ) : fitsVehicles.length ? (
