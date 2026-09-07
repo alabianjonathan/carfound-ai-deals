@@ -19,7 +19,6 @@ import { Route as BudgetRouteImport } from './routes/budget'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
-import { Route as McpRouteImport } from './routes/mcp'
 import { Route as NewCarRouteImport } from './routes/new-car'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReturnPolicyRouteImport } from './routes/return-policy'
@@ -32,7 +31,6 @@ import { Route as SitemapProductsDotxmlRouteImport } from './routes/sitemap-prod
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VehiclesRouteImport } from './routes/vehicles'
-import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -40,7 +38,6 @@ import { Route as CategorySlugRouteImport } from './routes/category.$slug'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
-import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin/categories'
 import { Route as AuthenticatedAdminSearchesRouteImport } from './routes/_authenticated/admin/searches'
@@ -104,11 +101,6 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const NewCarRoute = NewCarRouteImport.update({
   id: '/new-car',
   path: '/new-car',
@@ -169,12 +161,6 @@ const VehiclesRoute = VehiclesRouteImport.update({
   path: '/vehicles',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Char91DotwellKnownChar93OauthProtectedResourceRoute =
-  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
-    id: '/.well-known/oauth-protected-resource',
-    path: '/.well-known/oauth-protected-resource',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -208,11 +194,6 @@ const CollectionsSlugRoute = CollectionsSlugRouteImport.update({
 const ProductSlugRoute = ProductSlugRouteImport.update({
   id: '/product/$slug',
   path: '/product/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
-  id: '/.lovable/oauth/consent',
-  path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
@@ -302,7 +283,6 @@ export interface FileRoutesByFullPath {
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
-  '/mcp': typeof McpRoute
   '/new-car': typeof NewCarRoute
   '/privacy': typeof PrivacyRoute
   '/return-policy': typeof ReturnPolicyRoute
@@ -316,14 +296,12 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/vehicles': typeof VehiclesRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
-  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/collections/': typeof CollectionsIndexRoute
-  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/searches': typeof AuthenticatedAdminSearchesRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
@@ -348,7 +326,6 @@ export interface FileRoutesByTo {
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
-  '/mcp': typeof McpRoute
   '/new-car': typeof NewCarRoute
   '/privacy': typeof PrivacyRoute
   '/return-policy': typeof ReturnPolicyRoute
@@ -361,14 +338,12 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/vehicles': typeof VehiclesRoute
-  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/blog': typeof BlogIndexRoute
   '/collections': typeof CollectionsIndexRoute
-  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/searches': typeof AuthenticatedAdminSearchesRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
@@ -395,7 +370,6 @@ export interface FileRoutesById {
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
-  '/mcp': typeof McpRoute
   '/new-car': typeof NewCarRoute
   '/privacy': typeof PrivacyRoute
   '/return-policy': typeof ReturnPolicyRoute
@@ -409,14 +383,12 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/vehicles': typeof VehiclesRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
-  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/collections/': typeof CollectionsIndexRoute
-  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/_authenticated/admin/searches': typeof AuthenticatedAdminSearchesRoute
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
@@ -443,7 +415,6 @@ export interface FileRouteTypes {
     | '/cart'
     | '/contact'
     | '/faq'
-    | '/mcp'
     | '/new-car'
     | '/privacy'
     | '/return-policy'
@@ -457,14 +428,12 @@ export interface FileRouteTypes {
     | '/terms'
     | '/vehicles'
     | '/admin'
-    | '/.well-known/oauth-protected-resource'
     | '/blog/$slug'
     | '/category/$slug'
     | '/collections/$slug'
     | '/product/$slug'
     | '/blog/'
     | '/collections/'
-    | '/.lovable/oauth/consent'
     | '/admin/categories'
     | '/admin/searches'
     | '/admin/settings'
@@ -489,7 +458,6 @@ export interface FileRouteTypes {
     | '/cart'
     | '/contact'
     | '/faq'
-    | '/mcp'
     | '/new-car'
     | '/privacy'
     | '/return-policy'
@@ -502,14 +470,12 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/vehicles'
-    | '/.well-known/oauth-protected-resource'
     | '/blog/$slug'
     | '/category/$slug'
     | '/collections/$slug'
     | '/product/$slug'
     | '/blog'
     | '/collections'
-    | '/.lovable/oauth/consent'
     | '/admin/categories'
     | '/admin/searches'
     | '/admin/settings'
@@ -535,7 +501,6 @@ export interface FileRouteTypes {
     | '/cart'
     | '/contact'
     | '/faq'
-    | '/mcp'
     | '/new-car'
     | '/privacy'
     | '/return-policy'
@@ -549,14 +514,12 @@ export interface FileRouteTypes {
     | '/terms'
     | '/vehicles'
     | '/_authenticated/admin'
-    | '/.well-known/oauth-protected-resource'
     | '/blog/$slug'
     | '/category/$slug'
     | '/collections/$slug'
     | '/product/$slug'
     | '/blog/'
     | '/collections/'
-    | '/.lovable/oauth/consent'
     | '/_authenticated/admin/categories'
     | '/_authenticated/admin/searches'
     | '/_authenticated/admin/settings'
@@ -583,7 +546,6 @@ export interface RootRouteChildren {
   CartRoute: typeof CartRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
-  McpRoute: typeof McpRoute
   NewCarRoute: typeof NewCarRoute
   PrivacyRoute: typeof PrivacyRoute
   ReturnPolicyRoute: typeof ReturnPolicyRoute
@@ -596,14 +558,12 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   VehiclesRoute: typeof VehiclesRoute
-  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CategorySlugRoute: typeof CategorySlugRoute
   CollectionsSlugRoute: typeof CollectionsSlugRoute
   ProductSlugRoute: typeof ProductSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
-  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   MakeModelYearAccessoriesRoute: typeof MakeModelYearAccessoriesRoute
 }
 
@@ -677,13 +637,6 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/new-car': {
@@ -770,13 +723,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VehiclesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.well-known/oauth-protected-resource': {
-      id: '/.well-known/oauth-protected-resource'
-      path: '/.well-known/oauth-protected-resource'
-      fullPath: '/.well-known/oauth-protected-resource'
-      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -824,13 +770,6 @@ declare module '@tanstack/react-router' {
       path: '/product/$slug'
       fullPath: '/product/$slug'
       preLoaderRoute: typeof ProductSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/.lovable/oauth/consent': {
-      id: '/.lovable/oauth/consent'
-      path: '/.lovable/oauth/consent'
-      fullPath: '/.lovable/oauth/consent'
-      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/': {
@@ -985,7 +924,6 @@ const rootRouteChildren: RootRouteChildren = {
   CartRoute: CartRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
-  McpRoute: McpRoute,
   NewCarRoute: NewCarRoute,
   PrivacyRoute: PrivacyRoute,
   ReturnPolicyRoute: ReturnPolicyRoute,
@@ -998,15 +936,12 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   VehiclesRoute: VehiclesRoute,
-  Char91DotwellKnownChar93OauthProtectedResourceRoute:
-    Char91DotwellKnownChar93OauthProtectedResourceRoute,
   BlogSlugRoute: BlogSlugRoute,
   CategorySlugRoute: CategorySlugRoute,
   CollectionsSlugRoute: CollectionsSlugRoute,
   ProductSlugRoute: ProductSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,
-  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   MakeModelYearAccessoriesRoute: MakeModelYearAccessoriesRoute,
 }
 export const routeTree = rootRouteImport
