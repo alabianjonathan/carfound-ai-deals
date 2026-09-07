@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { breadcrumbLd, jsonLd, pageMeta, SITE_NAME } from "@/lib/seo";
+import { breadcrumbLd, BUSINESS, jsonLd, pageMeta, SITE_NAME } from "@/lib/seo";
+import storeAsset from "@/assets/carfanzy-store-ikeja.webp.asset.json";
 import { Breadcrumbs } from "@/components/site/Shared";
 import { MapPin, Phone, Truck, ShieldCheck, Users, Headphones } from "lucide-react";
 
@@ -8,7 +9,7 @@ const DESC = "CarAccessories.ng is a product of Carfanzy Accessories. We use AI 
 
 export const Route = createFileRoute("/about")({
   head: () => ({
-    ...pageMeta({ title: TITLE, description: DESC, path: "/about" }),
+    ...pageMeta({ title: TITLE, description: DESC, path: "/about", image: BUSINESS.storeImage }),
     scripts: [
       jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }])),
       jsonLd({
@@ -16,20 +17,16 @@ export const Route = createFileRoute("/about")({
         "@type": "AboutPage",
         name: TITLE,
         url: "https://caraccessories.ng/about",
+        primaryImageOfPage: BUSINESS.storeImage,
         mainEntity: {
-          "@type": "Organization",
-          name: "Carfanzy Accessories",
+          "@type": ["Organization", "AutoPartsStore"],
+          name: BUSINESS.legalName,
           url: "https://caraccessories.ng",
+          image: BUSINESS.storeImage,
           brand: { "@type": "Brand", name: SITE_NAME },
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "98 Obafemi Awolowo Way, Allen",
-            addressLocality: "Ikeja",
-            addressRegion: "Lagos",
-            postalCode: "100001",
-            addressCountry: "NG",
-          },
-          telephone: "+2348167386753",
+          address: BUSINESS.address,
+          telephone: BUSINESS.telephone,
+          sameAs: [...BUSINESS.sameAs],
           areaServed: "Nigeria",
         },
       }),
@@ -50,6 +47,19 @@ function AboutPage() {
 
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
         <div className="space-y-8">
+          <figure className="overflow-hidden rounded-2xl border border-border">
+            <img
+              src={storeAsset.url}
+              alt="Carfanzy Accessories shop front at 98 Obafemi Awolowo Way, Ikeja, Lagos — seat covers, floor mats, car electronics and safety accessories"
+              width={1448}
+              height={1086}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full object-cover"
+            />
+            <figcaption className="px-4 py-2 text-xs text-muted-foreground">Our physical store on Obafemi Awolowo Way, Ikeja, Lagos.</figcaption>
+          </figure>
+
           <section className="surface-card p-6 sm:p-8">
             <h2 className="text-xl font-extrabold tracking-tight">What we do</h2>
             <p className="mt-3 text-muted-foreground">

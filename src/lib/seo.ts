@@ -72,6 +72,15 @@ export const BUSINESS = {
     postalCode: "100001",
     addressCountry: "NG",
   },
+  /** Official profiles — same handles as the footer. Used as sameAs so Google/AI can tie them to this business. */
+  sameAs: [
+    "https://www.instagram.com/caraccessoriesng1/",
+    "https://www.facebook.com/caraccessoriesng1",
+    "https://www.tiktok.com/@caraccessoriesng1",
+    "https://x.com/caraccessory_ng",
+  ],
+  /** Photo of the physical shop front in Ikeja (Lovable asset, absolute URL). */
+  storeImage: `${SITE_URL}/__l5e/assets-v1/d105bc83-1e80-4b3d-8deb-54c4bc896070/carfanzy-store-ikeja.webp`,
 } as const;
 
 /** Sitewide Organization / OnlineStore markup (rendered once from the root route). */
@@ -84,12 +93,21 @@ export function organizationLd() {
     legalName: BUSINESS.legalName,
     url: SITE_URL,
     logo: `${SITE_URL}/logo-social.png`,
+    image: BUSINESS.storeImage,
     slogan: SITE_TAGLINE,
     telephone: BUSINESS.telephone,
     address: BUSINESS.address,
+    sameAs: [...BUSINESS.sameAs],
     areaServed: { "@type": "Country", name: "Nigeria" },
     currenciesAccepted: "NGN",
-    parentOrganization: { "@type": "Organization", name: BUSINESS.legalName, address: BUSINESS.address, telephone: BUSINESS.telephone },
+    parentOrganization: {
+      "@type": ["Organization", "AutoPartsStore"],
+      name: BUSINESS.legalName,
+      image: BUSINESS.storeImage,
+      address: BUSINESS.address,
+      telephone: BUSINESS.telephone,
+      sameAs: [...BUSINESS.sameAs],
+    },
     contactPoint: [{ "@type": "ContactPoint", telephone: BUSINESS.telephone, contactType: "sales", areaServed: "NG", availableLanguage: "en" }],
     hasMerchantReturnPolicy: returnPolicyLd(),
   };
