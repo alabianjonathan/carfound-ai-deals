@@ -1,4 +1,4 @@
-import type { Product } from "./types";
+import type { Product, ProductReview, ReviewSummary } from "./types";
 import { effectivePrice } from "./format";
 
 export const SITE_NAME = "CarAccessories.ng";
