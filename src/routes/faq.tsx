@@ -3,8 +3,6 @@ import { breadcrumbLd, faqLd, jsonLd, SITE_NAME } from "@/lib/seo";
 import { loadSeo, seoMeta } from "@/lib/seo-pages";
 import { Breadcrumbs } from "@/components/site/Shared";
 
-const TITLE = `Frequently Asked Questions — ${SITE_NAME}`;
-const DESC = "Find answers about orders, delivery, returns, fitment and payments on CarAccessories.ng. Same-day Lagos delivery and WhatsApp checkout available.";
 
 const FAQS = [
   { q: "How does the AI shopping assistant work?", a: "Tell the assistant your car make, model, year, budget and what you need. It searches our real catalogue and ranks products by compatibility, price and relevance — never inventing items or prices." },

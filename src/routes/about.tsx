@@ -5,8 +5,6 @@ import storeAsset from "@/assets/carfanzy-store-ikeja.webp.asset.json";
 import { Breadcrumbs } from "@/components/site/Shared";
 import { MapPin, Phone, Truck, ShieldCheck, Users, Headphones } from "lucide-react";
 
-const TITLE = `About Us — ${SITE_NAME}`;
-const DESC = "CarAccessories.ng is a product of Carfanzy Accessories. We use AI to help Nigerian drivers find car accessories that fit their vehicle, budget and lifestyle — with same-day delivery in Lagos.";
 
 export const Route = createFileRoute("/about")({
   loader: async ({ context }) => ({ seo: await loadSeo(context) }),

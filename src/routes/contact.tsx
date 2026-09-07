@@ -4,8 +4,6 @@ import { loadSeo, seoMeta, seoTextFor } from "@/lib/seo-pages";
 import { Breadcrumbs } from "@/components/site/Shared";
 import { MapPin, Phone, Clock, MessageCircle, Mail } from "lucide-react";
 
-const TITLE = `Contact Us — ${SITE_NAME}`;
-const DESC = "Contact CarAccessories.ng by WhatsApp, phone or in person. Visit us at 98 Obafemi Awolowo Way, Allen, Ikeja, Lagos. Same-day delivery in Lagos, 2–3 days nationwide.";
 
 export const Route = createFileRoute("/contact")({
   loader: async ({ context }) => ({ seo: await loadSeo(context) }),
