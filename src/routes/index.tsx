@@ -14,20 +14,20 @@ import { Button } from "@/components/ui/button";
 
 const homeQuery = queryOptions({ queryKey: ["home", "v4"], queryFn: () => getHomeData(), staleTime: 60_000 });
 
-const TITLE = "CarAccessories.ng — Tell us your car. We'll find what fits.";
-const DESC = "AI-powered car accessories shopping for Nigeria. Select your make, model and year to get accessories that actually fit — seat covers, mats, safety kits and more, within your budget.";
-
 export const Route = createFileRoute("/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(homeQuery),
-  head: () => ({
-    ...pageMeta({ title: TITLE, description: DESC, path: "/" }),
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(homeQuery);
+    return { seo: await loadSeo(context) };
+  },
+  head: ({ loaderData }) => ({
+    ...seoMeta(loaderData?.seo, "home"),
     scripts: [
       jsonLd({
         "@context": "https://schema.org",
         "@type": "WebSite",
         name: SITE_NAME,
         url: SITE_URL,
-        description: DESC,
+        description: seoTextFor(loaderData?.seo, "home").description,
         potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/shop?q={search_term_string}`, "query-input": "required name=search_term_string" },
       }),
       
