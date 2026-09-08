@@ -5,9 +5,10 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const EXAMPLE_PROMPTS = [
-  "Best accessories for my Toyota Highlander",
+  "Best accessories for my Toyota Camry",
+  "I just bought a car, what do I need?",
   "I just bought a Lexus RX350",
-  "Upgrade my Camry interior under ₦150,000",
+  "Upgrade my Corolla interior under ₦150,000",
   "What safety accessories do I need?",
   "Accessories for my Bolt car",
 ];
