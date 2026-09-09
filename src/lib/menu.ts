@@ -2,6 +2,7 @@ export type MenuItem = { label: string; to: string };
 
 export const DEFAULT_MENU: MenuItem[] = [
   { label: "Shop", to: "/shop" },
+  { label: "Tyres", to: "/car-tyres" },
   { label: "By vehicle", to: "/vehicles" },
   { label: "Budget shopper", to: "/budget" },
   { label: "I just bought a car", to: "/new-car" },

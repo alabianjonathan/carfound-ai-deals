@@ -94,3 +94,16 @@ export async function blogUrls(): Promise<SitemapUrl[]> {
   for (const b of posts) urls.push({ loc: `/blog/${b.slug}`, priority: "0.7", changefreq: "monthly", lastmod: lastmodDate(b.updated_at ?? b.published_at) });
   return urls;
 }
+
+/** Tyre hub, size, brand, make and model pages. */
+export async function tyreUrls(): Promise<SitemapUrl[]> {
+  const { getTyres } = await import("@/lib/tyres.server");
+  const { groupModels, makesFrom } = await import("@/lib/tyres");
+  const snap = await getTyres();
+  const urls: SitemapUrl[] = [{ loc: "/car-tyres", priority: "0.9", changefreq: "weekly" }];
+  for (const s of snap.sizes) urls.push({ loc: `/car-tyres/${s.slug}`, priority: "0.8", changefreq: "weekly" });
+  for (const b of snap.brands) urls.push({ loc: `/car-tyres/${b.slug}`, priority: "0.8", changefreq: "weekly" });
+  for (const m of makesFrom(snap.fitments)) urls.push({ loc: `/car-tyres/${m.slug}`, priority: "0.7", changefreq: "weekly" });
+  for (const m of groupModels(snap.fitments)) urls.push({ loc: `/car-tyres/${m.makeSlug}/${m.modelSlug}`, priority: "0.8", changefreq: "weekly" });
+  return urls;
+}
