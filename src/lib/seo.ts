@@ -230,17 +230,43 @@ export function itemListLd(products: Product[], name: string) {
 }
 
 /** Product-specific FAQs — shown on the product page and emitted as FAQPage markup (must match visible content). */
-export function productFaqs(p: {
-  name: string;
-  price: number;
-  sale_price?: number | null;
-  stock_status: string;
-  fitment_type: string;
-  category_slug?: string | null;
-  category_name?: string | null;
-}) {
+export function productFaqs(
+  p: {
+    name: string;
+    price: number;
+    sale_price?: number | null;
+    stock_status: string;
+    fitment_type: string;
+    category_slug?: string | null;
+    category_name?: string | null;
+  },
+  slug?: string,
+) {
   const price = new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(p.sale_price && p.sale_price < p.price ? p.sale_price : p.price);
   const safety = p.category_slug === "emergency-kits" || p.category_slug === "safety-accessories";
+
+  // Special-case FAQs for products where the generic price/fitment questions are less useful.
+  if (slug === "3-ton-12v-electric-jack-kit-with-built-in") {
+    const faqs: { q: string; a: string }[] = [
+      {
+        q: "What car or SUV can the 3-Ton Electric Car Jack lift?",
+        a:
+          "It is rated for 3 tons and suits most Nigerian sedans, crossovers and compact SUVs. Common examples include Toyota Corolla, Camry, Avalon and Venza; Honda Accord, Civic and CR-V; Lexus ES, IS and RX350; Mercedes-Benz C-Class, E-Class and GLC; Hyundai Elantra, Sonata and Tucson; Kia Cerato and Sportage; Toyota RAV4; and Nissan Altima and X-Trail. It can also handle some larger SUVs and pickups, but use extra care with heavier vehicles such as Toyota Prado, Land Cruiser, Lexus GX/LX, Hilux, Ford Ranger and full-size SUVs, because weight distribution, jacking height and actual axle load become more important.",
+      },
+      { q: `How much is the ${p.name} in Nigeria?`, a: `The ${p.name} sells for ${price} on CarAccessories.ng. Prices come from our live catalogue and include no hidden charges; delivery is arranged on WhatsApp at checkout.` },
+      { q: `Will the ${p.name} fit my car?`, a: "It is a universal-fit accessory designed to work with most cars sold in Nigeria. Confirm your vehicle's weight, jacking height and ground clearance on WhatsApp before ordering." },
+      { q: `How fast is delivery for the ${p.name}?`, a: `Same-day delivery within Lagos on orders confirmed early in the day, and 2–3 working days to other states in Nigeria. Orders are placed and confirmed on WhatsApp (0816 738 6753).` },
+      { q: `Can I return the ${p.name}?`, a: `Yes. Unused items in original packaging can be returned within 7 days of delivery. Damaged or wrong items are replaced at no cost — see our return policy for details.` },
+    ];
+    if (safety) {
+      faqs.splice(2, 0, {
+        q: `Is the ${p.name} required by the FRSC?`,
+        a: `The Federal Road Safety Corps checks for basic safety equipment such as a fire extinguisher, C-caution warning triangle, spare tyre, jack and wheel spanner. Where the ${p.name} goes beyond that list, it is a recommended road-safety accessory rather than a legal requirement — but every Nigerian driver benefits from carrying it.`,
+      });
+    }
+    return faqs;
+  }
+
   const faqs: { q: string; a: string }[] = [
     { q: `How much is the ${p.name} in Nigeria?`, a: `The ${p.name} sells for ${price} on CarAccessories.ng. Prices come from our live catalogue and include no hidden charges; delivery is arranged on WhatsApp at checkout.` },
     {
