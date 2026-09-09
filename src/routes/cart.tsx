@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, SITE_URL } from "@/lib/seo";
 import { effectivePrice, formatNaira } from "@/lib/format";
 import { useCart } from "@/lib/session";
 import { Button } from "@/components/ui/button";
@@ -110,7 +110,7 @@ function CartPage() {
             <WhatsAppCheckoutButton
               href={`https://wa.me/2348167386753?text=${encodeURIComponent(
                 `Hello CarAccessories.ng, I'd like to order:\n${cart.items
-                  .map((i) => `• ${i.product.name} x${i.quantity} — ${formatNaira(effectivePrice(i.product) * i.quantity)}`)
+                  .map((i) => `• ${i.product.name} x${i.quantity} — ${formatNaira(effectivePrice(i.product) * i.quantity)}\n  ${SITE_URL}/product/${i.product.slug}`)
                   .join("\n")}\nTotal: ${formatNaira(cart.subtotal)}`,
               )}`}
               className="mt-5 w-full"
