@@ -2,14 +2,12 @@ import { Link } from "@tanstack/react-router";
 import { Plus, Wrench } from "lucide-react";
 import type { FitVerdict, Product } from "@/lib/types";
 import { effectivePrice, formatNaira } from "@/lib/format";
-import { useCart, useVehicle } from "@/lib/session";
+import { useCart } from "@/lib/session";
 import { Button } from "@/components/ui/button";
-import { FitBadge } from "./FitBadge";
 import { cn } from "@/lib/utils";
 
 export function ProductCard({ product, fit, reason, className, priority }: { product: Product; fit?: FitVerdict | undefined; reason?: string | undefined; className?: string; priority?: boolean }) {
   const { addOne, adding } = useCart();
-  const { vehicle } = useVehicle();
   const onSale = product.sale_price != null && product.sale_price < product.price;
   return (
     <article className={cn("surface-card surface-card-hover group flex flex-col overflow-hidden", className)}>
@@ -30,7 +28,6 @@ export function ProductCard({ product, fit, reason, className, priority }: { pro
           <div className="flex size-full items-center justify-center text-muted-foreground text-xs">No image</div>
         )}
         {onSale && <span className="absolute left-2 top-2 rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-primary-foreground">Sale</span>}
-        <FitBadge fit={fit ?? "unknown"} product={product} vehicleSelected={!!vehicle} className="absolute right-2 top-2 backdrop-blur" />
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-3.5">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{product.category_name}</div>
