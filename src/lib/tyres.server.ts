@@ -75,7 +75,7 @@ async function load(): Promise<TyreSnapshot> {
   const db = publicClient();
   const [sizesRes, brandsRes, tyresRes, fitRes] = await Promise.all([
     db.from("tyre_sizes").select("id,size,slug,width,aspect,rim,sort_order").order("rim").order("width"),
-    db.from("tyre_brands").select("id,name,slug,tier,origin,blurb,color,about,founded,strengths,sort_order").eq("is_active", true).order("sort_order"),
+    db.from("tyre_brands").select("id,name,slug,tier,origin,blurb,color,logo,about,founded,strengths,sort_order").eq("is_active", true).order("sort_order"),
     db.from("tyres").select("id,slug,brand_id,size_id,condition,price_from,price_to,origin,warranty,image,description,features").eq("is_active", true),
     db.from("tyre_fitments").select("make_slug,make_name,model_slug,model_name,year_start,year_end,size_id,is_default,sort_order").order("sort_order"),
   ]);
@@ -89,6 +89,7 @@ async function load(): Promise<TyreSnapshot> {
     origin: b.origin,
     blurb: b.blurb,
     color: b.color ?? null,
+    logo: b.logo ?? null,
     about: b.about ?? null,
     founded: b.founded ?? null,
     strengths: b.strengths ?? [],
