@@ -631,6 +631,7 @@ export type Database = {
           hero_image: string | null
           id: string
           is_active: boolean
+          logo: string | null
           name: string
           origin: string | null
           slug: string
@@ -647,6 +648,7 @@ export type Database = {
           hero_image?: string | null
           id?: string
           is_active?: boolean
+          logo?: string | null
           name: string
           origin?: string | null
           slug: string
@@ -663,6 +665,7 @@ export type Database = {
           hero_image?: string | null
           id?: string
           is_active?: boolean
+          logo?: string | null
           name?: string
           origin?: string | null
           slug?: string
