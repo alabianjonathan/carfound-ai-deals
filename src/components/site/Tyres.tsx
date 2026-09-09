@@ -141,34 +141,72 @@ export function TyreFinder({ snap, className }: { snap: TyreSnapshot; className?
   );
 }
 
-export function TyreCard({ t, vehicle }: { t: TyreListing; vehicle?: string }) {
+/** Typographic brand mark — we don't reproduce third-party trademarks. */
+export function BrandMark({ brand, size = "md" }: { brand: { name: string; color: string | null }; size?: "sm" | "md" | "lg" }) {
+  const initials = brand.name.slice(0, 2).toUpperCase();
+  const color = brand.color ?? "#111827";
+  const dim = size === "lg" ? "size-20 text-2xl" : size === "sm" ? "size-9 text-xs" : "size-12 text-base";
   return (
-    <div className="flex flex-col rounded-2xl border border-border bg-card p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <Link to="/car-tyres/$slug" params={{ slug: t.brandSlug }} className="text-sm font-extrabold tracking-tight hover:text-primary">
-            {t.brandName}
+    <span
+      aria-hidden
+      className={cn("inline-flex shrink-0 items-center justify-center rounded-2xl font-black tracking-tight text-white", dim)}
+      style={{ background: `linear-gradient(140deg, ${color}, ${color}cc)` }}
+    >
+      {initials}
+    </span>
+  );
+}
+
+/** Product-style card for a single tyre listing — links to its own page. */
+export function TyreCard({ t, vehicle, priority }: { t: TyreListing; vehicle?: string; priority?: boolean }) {
+  return (
+    <div className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-foreground/30">
+      <Link to="/car-tyres/$slug/$model" params={{ slug: t.brandSlug, model: t.sizeSlug }} className="block bg-muted/40">
+        {t.image ? (
+          <img
+            src={t.image}
+            alt={`${t.brandName} ${t.size} tyre`}
+            width={1024}
+            height={1024}
+            loading={priority ? "eager" : "lazy"}
+            className="aspect-square w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div className="aspect-square w-full" />
+        )}
+      </Link>
+      <div className="flex flex-1 flex-col p-4">
+        <div className="flex items-start justify-between gap-3">
+          <Link to="/car-tyres/$slug/$model" params={{ slug: t.brandSlug, model: t.sizeSlug }} className="text-sm font-extrabold tracking-tight hover:text-primary">
+            {t.brandName} {t.size}
+            {t.tier === "tokunbo" ? " Tokunbo" : ""}
           </Link>
-          <div className="mt-0.5 text-xs font-semibold text-muted-foreground">
-            <Link to="/car-tyres/$slug" params={{ slug: t.sizeSlug }} className="hover:text-foreground">
-              {t.size}
-            </Link>
-            {t.origin ? ` · ${t.origin}` : ""}
-            {t.warranty ? ` · ${t.warranty} warranty` : ""}
-          </div>
+          <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">{TIER_LABEL[t.tier]}</span>
         </div>
-        <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">{TIER_LABEL[t.tier]}</span>
+        <div className="mt-0.5 text-xs font-semibold text-muted-foreground">
+          {t.origin ? t.origin : ""}
+          {t.warranty ? ` · ${t.warranty} warranty` : ""}
+        </div>
+        <div className="mt-3 text-base font-extrabold">{priceRange(t)}</div>
+        <p className="text-[11px] font-medium text-muted-foreground">Indicative market price per tyre. Confirm today's price before ordering.</p>
+        <div className="mt-3 flex gap-2">
+          <Link
+            to="/car-tyres/$slug/$model"
+            params={{ slug: t.brandSlug, model: t.sizeSlug }}
+            className="inline-flex h-11 flex-1 items-center justify-center rounded-xl border border-border px-3 text-sm font-bold hover:bg-muted"
+          >
+            View tyre
+          </Link>
+          <a
+            href={tyreQuoteHref(t, vehicle)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 flex-1 items-center justify-center rounded-xl bg-primary px-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Get price
+          </a>
+        </div>
       </div>
-      <div className="mt-3 text-base font-extrabold">{priceRange(t)}</div>
-      <p className="text-[11px] font-medium text-muted-foreground">Indicative market price per tyre. Confirm today's price before ordering.</p>
-      <a
-        href={tyreQuoteHref(t, vehicle)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-3 inline-flex h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
-      >
-        Get today's price
-      </a>
     </div>
   );
 }
@@ -176,9 +214,9 @@ export function TyreCard({ t, vehicle }: { t: TyreListing; vehicle?: string }) {
 export function TyreList({ items, vehicle }: { items: TyreListing[]; vehicle?: string }) {
   const sorted = sortListings(items);
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {sorted.map((t) => (
-        <TyreCard key={t.id} t={t} {...(vehicle ? { vehicle } : {})} />
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {sorted.map((t, i) => (
+        <TyreCard key={t.id} t={t} priority={i < 3} {...(vehicle ? { vehicle } : {})} />
       ))}
     </div>
   );

@@ -18,21 +18,31 @@ export interface TyreBrand {
   tier: TyreTier;
   origin: string | null;
   blurb: string | null;
+  color: string | null;
+  about: string | null;
+  founded: string | null;
+  strengths: string[];
 }
 
 export interface TyreListing {
   id: string;
+  slug: string;
   brandSlug: string;
   brandName: string;
   tier: TyreTier;
   sizeSlug: string;
   size: string;
+  width: number;
+  aspect: number;
   rim: number;
   condition: string;
   priceFrom: number;
   priceTo: number | null;
   origin: string | null;
   warranty: string | null;
+  image: string | null;
+  description: string | null;
+  features: string[];
 }
 
 export interface TyreFitment {
@@ -64,13 +74,24 @@ async function load(): Promise<TyreSnapshot> {
   const db = publicClient();
   const [sizesRes, brandsRes, tyresRes, fitRes] = await Promise.all([
     db.from("tyre_sizes").select("id,size,slug,width,aspect,rim,sort_order").order("rim").order("width"),
-    db.from("tyre_brands").select("id,name,slug,tier,origin,blurb,sort_order").eq("is_active", true).order("sort_order"),
-    db.from("tyres").select("id,brand_id,size_id,condition,price_from,price_to,origin,warranty").eq("is_active", true),
+    db.from("tyre_brands").select("id,name,slug,tier,origin,blurb,color,about,founded,strengths,sort_order").eq("is_active", true).order("sort_order"),
+    db.from("tyres").select("id,slug,brand_id,size_id,condition,price_from,price_to,origin,warranty,image,description,features").eq("is_active", true),
     db.from("tyre_fitments").select("make_slug,make_name,model_slug,model_name,year_start,year_end,size_id,is_default,sort_order").order("sort_order"),
   ]);
 
   const sizes: TyreSize[] = (sizesRes.data ?? []).map((s) => ({ id: s.id, size: s.size, slug: s.slug, width: s.width, aspect: s.aspect, rim: s.rim }));
-  const brands: TyreBrand[] = (brandsRes.data ?? []).map((b) => ({ id: b.id, name: b.name, slug: b.slug, tier: b.tier as TyreTier, origin: b.origin, blurb: b.blurb }));
+  const brands: TyreBrand[] = (brandsRes.data ?? []).map((b) => ({
+    id: b.id,
+    name: b.name,
+    slug: b.slug,
+    tier: b.tier as TyreTier,
+    origin: b.origin,
+    blurb: b.blurb,
+    color: b.color ?? null,
+    about: b.about ?? null,
+    founded: b.founded ?? null,
+    strengths: b.strengths ?? [],
+  }));
   const sizeById = new Map(sizes.map((s) => [s.id, s]));
   const brandById = new Map(brands.map((b) => [b.id, b]));
 
@@ -81,17 +102,23 @@ async function load(): Promise<TyreSnapshot> {
     if (!s || !b) continue;
     listings.push({
       id: t.id,
+      slug: t.slug ?? `${b.slug}-${s.slug}`,
       brandSlug: b.slug,
       brandName: b.name,
       tier: b.tier,
       sizeSlug: s.slug,
       size: s.size,
+      width: s.width,
+      aspect: s.aspect,
       rim: s.rim,
       condition: t.condition,
       priceFrom: Number(t.price_from),
       priceTo: t.price_to == null ? null : Number(t.price_to),
       origin: t.origin,
       warranty: t.warranty,
+      image: t.image ?? null,
+      description: t.description ?? null,
+      features: t.features ?? [],
     });
   }
 

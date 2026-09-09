@@ -623,36 +623,51 @@ export type Database = {
       }
       tyre_brands: {
         Row: {
+          about: string | null
           blurb: string | null
+          color: string | null
           created_at: string
+          founded: string | null
+          hero_image: string | null
           id: string
           is_active: boolean
           name: string
           origin: string | null
           slug: string
           sort_order: number
+          strengths: string[]
           tier: string
         }
         Insert: {
+          about?: string | null
           blurb?: string | null
+          color?: string | null
           created_at?: string
+          founded?: string | null
+          hero_image?: string | null
           id?: string
           is_active?: boolean
           name: string
           origin?: string | null
           slug: string
           sort_order?: number
+          strengths?: string[]
           tier?: string
         }
         Update: {
+          about?: string | null
           blurb?: string | null
+          color?: string | null
           created_at?: string
+          founded?: string | null
+          hero_image?: string | null
           id?: string
           is_active?: boolean
           name?: string
           origin?: string | null
           slug?: string
           sort_order?: number
+          strengths?: string[]
           tier?: string
         }
         Relationships: []
@@ -748,7 +763,10 @@ export type Database = {
           brand_id: string
           condition: string
           created_at: string
+          description: string | null
+          features: string[]
           id: string
+          image: string | null
           is_active: boolean
           load_speed: string | null
           origin: string | null
@@ -756,6 +774,7 @@ export type Database = {
           price_from: number
           price_to: number | null
           size_id: string
+          slug: string | null
           updated_at: string
           warranty: string | null
         }
@@ -763,7 +782,10 @@ export type Database = {
           brand_id: string
           condition?: string
           created_at?: string
+          description?: string | null
+          features?: string[]
           id?: string
+          image?: string | null
           is_active?: boolean
           load_speed?: string | null
           origin?: string | null
@@ -771,6 +793,7 @@ export type Database = {
           price_from: number
           price_to?: number | null
           size_id: string
+          slug?: string | null
           updated_at?: string
           warranty?: string | null
         }
@@ -778,7 +801,10 @@ export type Database = {
           brand_id?: string
           condition?: string
           created_at?: string
+          description?: string | null
+          features?: string[]
           id?: string
+          image?: string | null
           is_active?: boolean
           load_speed?: string | null
           origin?: string | null
@@ -786,6 +812,7 @@ export type Database = {
           price_from?: number
           price_to?: number | null
           size_id?: string
+          slug?: string | null
           updated_at?: string
           warranty?: string | null
         }

@@ -3,7 +3,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getTyreData } from "@/lib/tyres.functions";
 import { breadcrumbLd, faqLd, jsonLd, pageMeta } from "@/lib/seo";
 import { Breadcrumbs, SectionHeading } from "@/components/site/Shared";
-import { FromPrice, SizeChips, TyreFinder } from "@/components/site/Tyres";
+import { BrandMark, FromPrice, SizeChips, TyreFinder } from "@/components/site/Tyres";
 import { groupModels, makesFrom, TIER_LABEL } from "@/lib/tyres";
 import { formatNaira } from "@/lib/format";
 
@@ -51,14 +51,17 @@ function TyreIndex() {
         {snap.brands.map((b) => {
           const items = snap.listings.filter((t) => t.brandSlug === b.slug);
           return (
-            <Link key={b.slug} to="/car-tyres/$slug" params={{ slug: b.slug }} className="rounded-2xl border border-border bg-card p-4 transition-colors hover:border-foreground/30">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-extrabold tracking-tight">{b.name}</span>
-                <span className="rounded-full border border-border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">{TIER_LABEL[b.tier]}</span>
-              </div>
-              <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{b.blurb}</p>
-              <div className="mt-2">
-                <FromPrice items={items} />
+            <Link key={b.slug} to="/car-tyres/$slug" params={{ slug: b.slug }} className="flex gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-foreground/30">
+              <BrandMark brand={b} />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-extrabold tracking-tight">{b.name}</span>
+                  <span className="rounded-full border border-border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">{TIER_LABEL[b.tier]}</span>
+                </div>
+                <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{b.blurb}</p>
+                <div className="mt-2">
+                  <FromPrice items={items} />
+                </div>
               </div>
             </Link>
           );
