@@ -57,7 +57,7 @@ export const Route = createFileRoute("/product/$slug")({
       scripts: [
         jsonLd(productLd(p, path, { reviews: loaderData.reviews, summary: loaderData.reviewSummary })),
 
-        jsonLd(faqLd(productFaqs(p))),
+        jsonLd(faqLd(productFaqs(p, params.slug))),
         jsonLd(
           breadcrumbLd([
             { name: "Home", path: "/" },
@@ -208,7 +208,7 @@ function ProductPage() {
           <section className="mt-6 rounded-xl border border-border p-4">
             <h2 className="text-sm font-bold">Frequently asked questions</h2>
             <dl className="mt-3 space-y-3">
-              {productFaqs(p).map((f) => (
+              {productFaqs(p, slug).map((f) => (
                 <div key={f.q}>
                   <dt className="text-sm font-semibold">{f.q}</dt>
                   <dd className="mt-1 text-sm text-muted-foreground">{f.a}</dd>
