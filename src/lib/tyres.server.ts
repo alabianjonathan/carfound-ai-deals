@@ -19,6 +19,7 @@ export interface TyreBrand {
   origin: string | null;
   blurb: string | null;
   color: string | null;
+  logo: string | null;
   about: string | null;
   founded: string | null;
   strengths: string[];
