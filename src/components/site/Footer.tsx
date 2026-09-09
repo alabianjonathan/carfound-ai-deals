@@ -126,6 +126,9 @@ export function Footer() {
               <Link to="/shop" className="text-foreground/80 hover:text-primary">All products</Link>
             </li>
             <li>
+              <Link to="/car-tyres" className="text-foreground/80 hover:text-primary">Car tyres</Link>
+            </li>
+            <li>
               <Link to="/blog" className="text-foreground/80 hover:text-primary">Blog</Link>
             </li>
             <li>
