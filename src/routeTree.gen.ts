@@ -34,6 +34,8 @@ import { Route as VehiclesRouteImport } from './routes/vehicles'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as CarTyresIndexRouteImport } from './routes/car-tyres.index'
+import { Route as CarTyresSlugRouteImport } from './routes/car-tyres.$slug'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
@@ -46,6 +48,8 @@ import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin/settings'
 import { Route as AuthenticatedAdminTagsRouteImport } from './routes/_authenticated/admin/tags'
 import { Route as AuthenticatedAdminVehiclesRouteImport } from './routes/_authenticated/admin/vehicles'
+import { Route as CarTyresSlugIndexRouteImport } from './routes/car-tyres.$slug.index'
+import { Route as CarTyresSlugModelRouteImport } from './routes/car-tyres.$slug.$model'
 import { Route as MakeModelYearAccessoriesRouteImport } from './routes/$make.$model.$year.accessories'
 import { Route as AuthenticatedAdminPostsIndexRouteImport } from './routes/_authenticated/admin/posts.index'
 import { Route as AuthenticatedAdminPostsIdRouteImport } from './routes/_authenticated/admin/posts.$id'
@@ -178,6 +182,16 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CarTyresIndexRoute = CarTyresIndexRouteImport.update({
+  id: '/car-tyres/',
+  path: '/car-tyres/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarTyresSlugRoute = CarTyresSlugRouteImport.update({
+  id: '/car-tyres/$slug',
+  path: '/car-tyres/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CategorySlugRoute = CategorySlugRouteImport.update({
   id: '/category/$slug',
   path: '/category/$slug',
@@ -243,6 +257,16 @@ const AuthenticatedAdminVehiclesRoute =
     path: '/vehicles',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const CarTyresSlugIndexRoute = CarTyresSlugIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CarTyresSlugRoute,
+} as any)
+const CarTyresSlugModelRoute = CarTyresSlugModelRouteImport.update({
+  id: '/$model',
+  path: '/$model',
+  getParentRoute: () => CarTyresSlugRoute,
+} as any)
 const MakeModelYearAccessoriesRoute =
   MakeModelYearAccessoriesRouteImport.update({
     id: '/$make/$model/$year/accessories',
@@ -310,10 +334,12 @@ export interface FileRoutesByFullPath {
   '/vehicles': typeof VehiclesRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
+  '/car-tyres/$slug': typeof CarTyresSlugRouteWithChildren
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/car-tyres/': typeof CarTyresIndexRoute
   '/collections/': typeof CollectionsIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
@@ -322,7 +348,9 @@ export interface FileRoutesByFullPath {
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/tags': typeof AuthenticatedAdminTagsRoute
   '/admin/vehicles': typeof AuthenticatedAdminVehiclesRoute
+  '/car-tyres/$slug/$model': typeof CarTyresSlugModelRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/car-tyres/$slug/': typeof CarTyresSlugIndexRoute
   '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
   '/admin/posts/$id': typeof AuthenticatedAdminPostsIdRoute
   '/admin/posts/new': typeof AuthenticatedAdminPostsNewRoute
@@ -358,6 +386,7 @@ export interface FileRoutesByTo {
   '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/blog': typeof BlogIndexRoute
+  '/car-tyres': typeof CarTyresIndexRoute
   '/collections': typeof CollectionsIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
@@ -366,7 +395,9 @@ export interface FileRoutesByTo {
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/tags': typeof AuthenticatedAdminTagsRoute
   '/admin/vehicles': typeof AuthenticatedAdminVehiclesRoute
+  '/car-tyres/$slug/$model': typeof CarTyresSlugModelRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/car-tyres/$slug': typeof CarTyresSlugIndexRoute
   '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
   '/admin/posts/$id': typeof AuthenticatedAdminPostsIdRoute
   '/admin/posts/new': typeof AuthenticatedAdminPostsNewRoute
@@ -401,10 +432,12 @@ export interface FileRoutesById {
   '/vehicles': typeof VehiclesRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
+  '/car-tyres/$slug': typeof CarTyresSlugRouteWithChildren
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/car-tyres/': typeof CarTyresIndexRoute
   '/collections/': typeof CollectionsIndexRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute
@@ -413,7 +446,9 @@ export interface FileRoutesById {
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/_authenticated/admin/tags': typeof AuthenticatedAdminTagsRoute
   '/_authenticated/admin/vehicles': typeof AuthenticatedAdminVehiclesRoute
+  '/car-tyres/$slug/$model': typeof CarTyresSlugModelRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/car-tyres/$slug/': typeof CarTyresSlugIndexRoute
   '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
   '/_authenticated/admin/posts/$id': typeof AuthenticatedAdminPostsIdRoute
   '/_authenticated/admin/posts/new': typeof AuthenticatedAdminPostsNewRoute
@@ -448,10 +483,12 @@ export interface FileRouteTypes {
     | '/vehicles'
     | '/admin'
     | '/blog/$slug'
+    | '/car-tyres/$slug'
     | '/category/$slug'
     | '/collections/$slug'
     | '/product/$slug'
     | '/blog/'
+    | '/car-tyres/'
     | '/collections/'
     | '/admin/categories'
     | '/admin/reviews'
@@ -460,7 +497,9 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/tags'
     | '/admin/vehicles'
+    | '/car-tyres/$slug/$model'
     | '/admin/'
+    | '/car-tyres/$slug/'
     | '/$make/$model/$year/accessories'
     | '/admin/posts/$id'
     | '/admin/posts/new'
@@ -496,6 +535,7 @@ export interface FileRouteTypes {
     | '/collections/$slug'
     | '/product/$slug'
     | '/blog'
+    | '/car-tyres'
     | '/collections'
     | '/admin/categories'
     | '/admin/reviews'
@@ -504,7 +544,9 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/tags'
     | '/admin/vehicles'
+    | '/car-tyres/$slug/$model'
     | '/admin'
+    | '/car-tyres/$slug'
     | '/$make/$model/$year/accessories'
     | '/admin/posts/$id'
     | '/admin/posts/new'
@@ -538,10 +580,12 @@ export interface FileRouteTypes {
     | '/vehicles'
     | '/_authenticated/admin'
     | '/blog/$slug'
+    | '/car-tyres/$slug'
     | '/category/$slug'
     | '/collections/$slug'
     | '/product/$slug'
     | '/blog/'
+    | '/car-tyres/'
     | '/collections/'
     | '/_authenticated/admin/categories'
     | '/_authenticated/admin/reviews'
@@ -550,7 +594,9 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/settings'
     | '/_authenticated/admin/tags'
     | '/_authenticated/admin/vehicles'
+    | '/car-tyres/$slug/$model'
     | '/_authenticated/admin/'
+    | '/car-tyres/$slug/'
     | '/$make/$model/$year/accessories'
     | '/_authenticated/admin/posts/$id'
     | '/_authenticated/admin/posts/new'
@@ -584,10 +630,12 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   VehiclesRoute: typeof VehiclesRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  CarTyresSlugRoute: typeof CarTyresSlugRouteWithChildren
   CategorySlugRoute: typeof CategorySlugRoute
   CollectionsSlugRoute: typeof CollectionsSlugRoute
   ProductSlugRoute: typeof ProductSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  CarTyresIndexRoute: typeof CarTyresIndexRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
   MakeModelYearAccessoriesRoute: typeof MakeModelYearAccessoriesRoute
 }
@@ -769,6 +817,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/car-tyres/': {
+      id: '/car-tyres/'
+      path: '/car-tyres'
+      fullPath: '/car-tyres/'
+      preLoaderRoute: typeof CarTyresIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/car-tyres/$slug': {
+      id: '/car-tyres/$slug'
+      path: '/car-tyres/$slug'
+      fullPath: '/car-tyres/$slug'
+      preLoaderRoute: typeof CarTyresSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/category/$slug': {
       id: '/category/$slug'
       path: '/category/$slug'
@@ -852,6 +914,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/vehicles'
       preLoaderRoute: typeof AuthenticatedAdminVehiclesRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/car-tyres/$slug/': {
+      id: '/car-tyres/$slug/'
+      path: '/'
+      fullPath: '/car-tyres/$slug/'
+      preLoaderRoute: typeof CarTyresSlugIndexRouteImport
+      parentRoute: typeof CarTyresSlugRoute
+    }
+    '/car-tyres/$slug/$model': {
+      id: '/car-tyres/$slug/$model'
+      path: '/$model'
+      fullPath: '/car-tyres/$slug/$model'
+      preLoaderRoute: typeof CarTyresSlugModelRouteImport
+      parentRoute: typeof CarTyresSlugRoute
     }
     '/$make/$model/$year/accessories': {
       id: '/$make/$model/$year/accessories'
@@ -956,6 +1032,20 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface CarTyresSlugRouteChildren {
+  CarTyresSlugModelRoute: typeof CarTyresSlugModelRoute
+  CarTyresSlugIndexRoute: typeof CarTyresSlugIndexRoute
+}
+
+const CarTyresSlugRouteChildren: CarTyresSlugRouteChildren = {
+  CarTyresSlugModelRoute: CarTyresSlugModelRoute,
+  CarTyresSlugIndexRoute: CarTyresSlugIndexRoute,
+}
+
+const CarTyresSlugRouteWithChildren = CarTyresSlugRoute._addFileChildren(
+  CarTyresSlugRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -980,10 +1070,12 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   VehiclesRoute: VehiclesRoute,
   BlogSlugRoute: BlogSlugRoute,
+  CarTyresSlugRoute: CarTyresSlugRouteWithChildren,
   CategorySlugRoute: CategorySlugRoute,
   CollectionsSlugRoute: CollectionsSlugRoute,
   ProductSlugRoute: ProductSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
+  CarTyresIndexRoute: CarTyresIndexRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,
   MakeModelYearAccessoriesRoute: MakeModelYearAccessoriesRoute,
 }
