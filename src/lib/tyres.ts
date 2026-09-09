@@ -7,10 +7,20 @@ export const TIER_LABEL: Record<TyreTier, string> = {
   premium: "Premium",
   mid: "Mid-range",
   budget: "Budget",
-  tokunbo: "Tokunbo (used)",
+  tokunbo: "Tokunbo",
 };
 
 export const TIER_ORDER: TyreTier[] = ["premium", "mid", "budget", "tokunbo"];
+
+/** Product-style name for a single tyre listing. */
+export function tyreName(t: TyreListing) {
+  return `${t.brandName} ${t.size}${t.tier === "tokunbo" ? " Tokunbo" : ""} Tyre`;
+}
+
+/** A single tyre lives at /car-tyres/{brand}/{size}. */
+export function findListing(snap: TyreSnapshot, brandSlug: string, sizeSlug: string) {
+  return snap.listings.find((t) => t.brandSlug === brandSlug && t.sizeSlug === sizeSlug) ?? null;
+}
 
 /** "225/65 R17" → "225-65-r17"; also accepts loose user input like "225 65 17" or "225/65R17". */
 export function tyreSizeSlug(input: string): string | null {

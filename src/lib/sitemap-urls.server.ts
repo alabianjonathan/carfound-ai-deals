@@ -105,5 +105,6 @@ export async function tyreUrls(): Promise<SitemapUrl[]> {
   for (const b of snap.brands) urls.push({ loc: `/car-tyres/${b.slug}`, priority: "0.8", changefreq: "weekly" });
   for (const m of makesFrom(snap.fitments)) urls.push({ loc: `/car-tyres/${m.slug}`, priority: "0.7", changefreq: "weekly" });
   for (const m of groupModels(snap.fitments)) urls.push({ loc: `/car-tyres/${m.makeSlug}/${m.modelSlug}`, priority: "0.8", changefreq: "weekly" });
+  for (const t of snap.listings) urls.push({ loc: `/car-tyres/${t.brandSlug}/${t.sizeSlug}`, priority: "0.7", changefreq: "weekly" });
   return urls;
 }
