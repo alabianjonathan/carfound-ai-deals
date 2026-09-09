@@ -37,6 +37,12 @@ const VEHICLE_LINKS = [
   ["mercedes-benz-c-class-accessories", "Mercedes-Benz C-Class"],
 ] as const;
 
+const GUIDE_LINKS = [
+  ["tinted-glass-permit-nigeria-guide", "Tinted glass permit guide"],
+  ["car-seat-cover-price-nigeria", "Car seat cover prices"],
+  ["car-key-cover-price-nigeria", "Car key cover prices"],
+] as const;
+
 const CATEGORY_LINKS = [
   ["seat-covers", "Seat Covers"],
   ["car-mats", "Car Mats"],
