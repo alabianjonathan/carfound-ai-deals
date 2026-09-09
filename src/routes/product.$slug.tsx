@@ -57,7 +57,7 @@ export const Route = createFileRoute("/product/$slug")({
       scripts: [
         jsonLd(productLd(p, path, { reviews: loaderData.reviews, summary: loaderData.reviewSummary })),
 
-        jsonLd(faqLd(productFaqs(p))),
+        jsonLd(faqLd(productFaqs(p, params.slug))),
         jsonLd(
           breadcrumbLd([
             { name: "Home", path: "/" },
