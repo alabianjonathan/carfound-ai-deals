@@ -28,6 +28,7 @@ import { Route as SitemapBlogDotxmlRouteImport } from './routes/sitemap-blog[.]x
 import { Route as SitemapCategoriesDotxmlRouteImport } from './routes/sitemap-categories[.]xml'
 import { Route as SitemapPagesDotxmlRouteImport } from './routes/sitemap-pages[.]xml'
 import { Route as SitemapProductsDotxmlRouteImport } from './routes/sitemap-products[.]xml'
+import { Route as SitemapTyresDotxmlRouteImport } from './routes/sitemap-tyres[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VehiclesRouteImport } from './routes/vehicles'
@@ -150,6 +151,11 @@ const SitemapPagesDotxmlRoute = SitemapPagesDotxmlRouteImport.update({
 const SitemapProductsDotxmlRoute = SitemapProductsDotxmlRouteImport.update({
   id: '/sitemap-products.xml',
   path: '/sitemap-products.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapTyresDotxmlRoute = SitemapTyresDotxmlRouteImport.update({
+  id: '/sitemap-tyres.xml',
+  path: '/sitemap-tyres.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -329,6 +335,7 @@ export interface FileRoutesByFullPath {
   '/sitemap-categories.xml': typeof SitemapCategoriesDotxmlRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap-products.xml': typeof SitemapProductsDotxmlRoute
+  '/sitemap-tyres.xml': typeof SitemapTyresDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/vehicles': typeof VehiclesRoute
@@ -378,6 +385,7 @@ export interface FileRoutesByTo {
   '/sitemap-categories.xml': typeof SitemapCategoriesDotxmlRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap-products.xml': typeof SitemapProductsDotxmlRoute
+  '/sitemap-tyres.xml': typeof SitemapTyresDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/vehicles': typeof VehiclesRoute
@@ -427,6 +435,7 @@ export interface FileRoutesById {
   '/sitemap-categories.xml': typeof SitemapCategoriesDotxmlRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap-products.xml': typeof SitemapProductsDotxmlRoute
+  '/sitemap-tyres.xml': typeof SitemapTyresDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/vehicles': typeof VehiclesRoute
@@ -478,6 +487,7 @@ export interface FileRouteTypes {
     | '/sitemap-categories.xml'
     | '/sitemap-pages.xml'
     | '/sitemap-products.xml'
+    | '/sitemap-tyres.xml'
     | '/sitemap.xml'
     | '/terms'
     | '/vehicles'
@@ -527,6 +537,7 @@ export interface FileRouteTypes {
     | '/sitemap-categories.xml'
     | '/sitemap-pages.xml'
     | '/sitemap-products.xml'
+    | '/sitemap-tyres.xml'
     | '/sitemap.xml'
     | '/terms'
     | '/vehicles'
@@ -575,6 +586,7 @@ export interface FileRouteTypes {
     | '/sitemap-categories.xml'
     | '/sitemap-pages.xml'
     | '/sitemap-products.xml'
+    | '/sitemap-tyres.xml'
     | '/sitemap.xml'
     | '/terms'
     | '/vehicles'
@@ -626,6 +638,7 @@ export interface RootRouteChildren {
   SitemapCategoriesDotxmlRoute: typeof SitemapCategoriesDotxmlRoute
   SitemapPagesDotxmlRoute: typeof SitemapPagesDotxmlRoute
   SitemapProductsDotxmlRoute: typeof SitemapProductsDotxmlRoute
+  SitemapTyresDotxmlRoute: typeof SitemapTyresDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   VehiclesRoute: typeof VehiclesRoute
@@ -773,6 +786,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap-products.xml'
       fullPath: '/sitemap-products.xml'
       preLoaderRoute: typeof SitemapProductsDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-tyres.xml': {
+      id: '/sitemap-tyres.xml'
+      path: '/sitemap-tyres.xml'
+      fullPath: '/sitemap-tyres.xml'
+      preLoaderRoute: typeof SitemapTyresDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -1066,6 +1086,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapCategoriesDotxmlRoute: SitemapCategoriesDotxmlRoute,
   SitemapPagesDotxmlRoute: SitemapPagesDotxmlRoute,
   SitemapProductsDotxmlRoute: SitemapProductsDotxmlRoute,
+  SitemapTyresDotxmlRoute: SitemapTyresDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   VehiclesRoute: VehiclesRoute,
