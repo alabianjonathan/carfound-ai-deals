@@ -3,7 +3,7 @@ import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-route
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Check, ShieldAlert, ShoppingBag, Sparkles, Wrench } from "lucide-react";
 import { getProduct } from "@/lib/catalog.functions";
-import { breadcrumbLd, faqLd, FRSC_URL, jsonLd, pageMeta, productFaqs, productLd } from "@/lib/seo";
+import { breadcrumbLd, faqLd, FRSC_URL, jsonLd, pageMeta, productFaqs, productLd, SITE_URL } from "@/lib/seo";
 import { effectivePrice, formatNaira, stockLabel } from "@/lib/format";
 import { useCart, useVehicle } from "@/lib/session";
 import { clientFit } from "@/lib/fit";
@@ -159,7 +159,7 @@ function ProductPage() {
               <ShoppingBag className="size-6" /> Add to Cart
             </Button>
             <WhatsAppCheckoutButton
-              href={`https://wa.me/2348167386753?text=${encodeURIComponent(`Hello CarAccessories.ng, I'd like to order: ${p.name} (${formatNaira(effectivePrice(p))}).${withInstall ? ` Please include professional installation${p.installation_price != null ? ` (${formatNaira(p.installation_price)})` : ""}.` : ""}`)}`}
+              href={`https://wa.me/2348167386753?text=${encodeURIComponent(`Hello CarAccessories.ng, I'd like to order: ${p.name} (${formatNaira(effectivePrice(p))}).${withInstall ? ` Please include professional installation${p.installation_price != null ? ` (${formatNaira(p.installation_price)})` : ""}.` : ""}\n${SITE_URL}/product/${p.slug}`)}`}
               className="h-14 flex-1"
             />
           </div>
