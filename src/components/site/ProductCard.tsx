@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 
 export function ProductCard({ product, fit, reason, className, priority }: { product: Product; fit?: FitVerdict | undefined; reason?: string | undefined; className?: string; priority?: boolean }) {
   const { addOne, adding } = useCart();
-  const { vehicle } = useVehicle();
   const onSale = product.sale_price != null && product.sale_price < product.price;
   return (
     <article className={cn("surface-card surface-card-hover group flex flex-col overflow-hidden", className)}>
