@@ -4,7 +4,6 @@ import type { FitVerdict, Product } from "@/lib/types";
 import { effectivePrice, formatNaira } from "@/lib/format";
 import { useCart, useVehicle } from "@/lib/session";
 import { Button } from "@/components/ui/button";
-import { FitBadge } from "./FitBadge";
 import { cn } from "@/lib/utils";
 
 export function ProductCard({ product, fit, reason, className, priority }: { product: Product; fit?: FitVerdict | undefined; reason?: string | undefined; className?: string; priority?: boolean }) {
