@@ -1,5 +1,6 @@
 import type { TyreFitment, TyreListing, TyreSnapshot, TyreTier } from "./tyres.functions";
 import { formatNaira } from "./format";
+import { SITE_URL } from "./seo";
 
 export const TYRE_WHATSAPP = "2348167386753";
 
@@ -39,7 +40,7 @@ export function quoteHref(text: string) {
 
 export function tyreQuoteHref(t: TyreListing, vehicle?: string) {
   return quoteHref(
-    `Hello CarAccessories.ng, I'd like today's price for ${t.brandName} ${t.size}${t.condition === "tokunbo" ? " (tokunbo)" : ""}${vehicle ? ` for my ${vehicle}` : ""}. How many do you have in stock?`,
+    `Hello CarAccessories.ng, I'd like today's price for ${t.brandName} ${t.size}${t.condition === "tokunbo" ? " (tokunbo)" : ""}${vehicle ? ` for my ${vehicle}` : ""}. How many do you have in stock?\n${SITE_URL}/car-tyres/${t.brandSlug}/${t.sizeSlug}`,
   );
 }
 
