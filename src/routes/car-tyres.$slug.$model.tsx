@@ -54,6 +54,9 @@ function ModelTyres() {
   const items = snap.listings.filter((t) => sizeSlugs.includes(t.sizeSlug));
   const min = cheapest(items);
   const vehicle = `${year ? `${year} ` : ""}${name}`;
+  const chips: { size: string; slug: string; isDefault: boolean }[] = fits.length
+    ? fits.map((f) => ({ size: f.size, slug: f.sizeSlug, isDefault: f.isDefault }))
+    : model.sizes;
 
   return (
     <div className="container-page py-8">
