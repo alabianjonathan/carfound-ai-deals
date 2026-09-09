@@ -61,11 +61,11 @@ function ModelTyres() {
       <SectionHeading
         as="h1"
         title={`${vehicle} tyres`}
-        description={`Sizes that fit: ${(fits.length ? fits : model.sizes.map((s) => ({ size: s.size }))).map((f) => f.size).join(" · ")}.${min ? ` Prices from ${formatNaira(min.priceFrom)} per tyre.` : ""}`}
+        description={`Sizes that fit: ${chips.map((f) => f.size).join(" · ")}.${min ? ` Prices from ${formatNaira(min.priceFrom)} per tyre.` : ""}`}
       />
       <div className="mb-6 flex flex-wrap gap-2">
-        {(fits.length ? fits : model.sizes).map((f) => (
-          <Link key={f.sizeSlug ?? f.slug} to="/car-tyres/$slug" params={{ slug: (f.sizeSlug ?? f.slug) as string }} className="rounded-full border border-border px-3.5 py-1.5 text-xs font-bold hover:bg-muted">
+        {chips.map((f) => (
+          <Link key={f.slug} to="/car-tyres/$slug" params={{ slug: f.slug }} className="rounded-full border border-border px-3.5 py-1.5 text-xs font-bold hover:bg-muted">
             {f.size}
             {f.isDefault ? " · standard" : ""}
           </Link>
