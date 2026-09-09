@@ -57,7 +57,7 @@ const CATEGORY_LINKS = [
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-border bg-secondary/50">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-3 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1fr_1fr]">
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
