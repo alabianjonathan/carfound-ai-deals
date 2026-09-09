@@ -147,9 +147,10 @@ export function BrandMark({ brand, size = "md" }: { brand: { name: string; color
   const color = brand.color ?? "#111827";
   const dim = size === "lg" ? "size-20 text-2xl" : size === "sm" ? "size-9 text-xs" : "size-12 text-base";
   if (brand.logo) {
+    const logoDim = size === "lg" ? "h-20 w-36" : size === "sm" ? "h-9 w-16" : "h-12 w-24";
     return (
-      <span className={cn("inline-flex shrink-0 items-center justify-center rounded-2xl border border-border bg-white px-2", dim)}>
-        <img src={brand.logo} alt={`${brand.name} logo`} className={cn("w-auto object-contain", size === "lg" ? "h-10" : size === "sm" ? "h-4" : "h-6")} />
+      <span className={cn("inline-flex shrink-0 items-center justify-center rounded-2xl border border-border bg-white px-3", logoDim)}>
+        <img src={brand.logo} alt={`${brand.name} logo`} className={cn("w-auto object-contain", size === "lg" ? "h-12" : size === "sm" ? "h-5" : "h-7")} />
       </span>
     );
   }
