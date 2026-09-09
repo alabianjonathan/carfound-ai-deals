@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Plus, Wrench } from "lucide-react";
 import type { FitVerdict, Product } from "@/lib/types";
 import { effectivePrice, formatNaira } from "@/lib/format";
-import { useCart, useVehicle } from "@/lib/session";
+import { useCart } from "@/lib/session";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
