@@ -37,6 +37,12 @@ const VEHICLE_LINKS = [
   ["mercedes-benz-c-class-accessories", "Mercedes-Benz C-Class"],
 ] as const;
 
+const GUIDE_LINKS = [
+  ["tinted-glass-permit-nigeria-guide", "Tinted glass permit guide"],
+  ["car-seat-cover-price-nigeria", "Car seat cover prices"],
+  ["car-key-cover-price-nigeria", "Car key cover prices"],
+] as const;
+
 const CATEGORY_LINKS = [
   ["seat-covers", "Seat Covers"],
   ["car-mats", "Car Mats"],
@@ -51,7 +57,7 @@ const CATEGORY_LINKS = [
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-border bg-secondary/50">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-3 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1fr_1fr]">
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
@@ -151,6 +157,18 @@ export function Footer() {
             <li>
               <Link to="/privacy" className="text-foreground/80 hover:text-primary">Privacy policy</Link>
             </li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Buying guides</h3>
+          <ul className="mt-4 space-y-2 text-sm">
+            {GUIDE_LINKS.map(([slug, label]) => (
+              <li key={slug}>
+                <Link to="/blog/$slug" params={{ slug }} className="text-foreground/80 hover:text-primary">
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
