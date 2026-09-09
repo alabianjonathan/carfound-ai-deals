@@ -621,6 +621,191 @@ export type Database = {
         }
         Relationships: []
       }
+      tyre_brands: {
+        Row: {
+          blurb: string | null
+          created_at: string
+          id: string
+          is_active: boolean
+          name: string
+          origin: string | null
+          slug: string
+          sort_order: number
+          tier: string
+        }
+        Insert: {
+          blurb?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          origin?: string | null
+          slug: string
+          sort_order?: number
+          tier?: string
+        }
+        Update: {
+          blurb?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          origin?: string | null
+          slug?: string
+          sort_order?: number
+          tier?: string
+        }
+        Relationships: []
+      }
+      tyre_fitments: {
+        Row: {
+          created_at: string
+          id: string
+          is_default: boolean
+          make_name: string
+          make_slug: string
+          model_name: string
+          model_slug: string
+          note: string | null
+          size_id: string
+          sort_order: number
+          year_end: number
+          year_start: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          make_name: string
+          make_slug: string
+          model_name: string
+          model_slug: string
+          note?: string | null
+          size_id: string
+          sort_order?: number
+          year_end?: number
+          year_start?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          make_name?: string
+          make_slug?: string
+          model_name?: string
+          model_slug?: string
+          note?: string | null
+          size_id?: string
+          sort_order?: number
+          year_end?: number
+          year_start?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tyre_fitments_size_id_fkey"
+            columns: ["size_id"]
+            isOneToOne: false
+            referencedRelation: "tyre_sizes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tyre_sizes: {
+        Row: {
+          aspect: number
+          created_at: string
+          id: string
+          rim: number
+          size: string
+          slug: string
+          sort_order: number
+          width: number
+        }
+        Insert: {
+          aspect: number
+          created_at?: string
+          id?: string
+          rim: number
+          size: string
+          slug: string
+          sort_order?: number
+          width: number
+        }
+        Update: {
+          aspect?: number
+          created_at?: string
+          id?: string
+          rim?: number
+          size?: string
+          slug?: string
+          sort_order?: number
+          width?: number
+        }
+        Relationships: []
+      }
+      tyres: {
+        Row: {
+          brand_id: string
+          condition: string
+          created_at: string
+          id: string
+          is_active: boolean
+          load_speed: string | null
+          origin: string | null
+          pattern: string | null
+          price_from: number
+          price_to: number | null
+          size_id: string
+          updated_at: string
+          warranty: string | null
+        }
+        Insert: {
+          brand_id: string
+          condition?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          load_speed?: string | null
+          origin?: string | null
+          pattern?: string | null
+          price_from: number
+          price_to?: number | null
+          size_id: string
+          updated_at?: string
+          warranty?: string | null
+        }
+        Update: {
+          brand_id?: string
+          condition?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          load_speed?: string | null
+          origin?: string | null
+          pattern?: string | null
+          price_from?: number
+          price_to?: number | null
+          size_id?: string
+          updated_at?: string
+          warranty?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tyres_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "tyre_brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tyres_size_id_fkey"
+            columns: ["size_id"]
+            isOneToOne: false
+            referencedRelation: "tyre_sizes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
