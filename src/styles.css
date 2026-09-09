@@ -308,7 +308,8 @@
 .prose-blog ol { list-style: decimal; padding-left: 1.4em; }
 .prose-blog li + li { margin-top: 0.35em; }
 .prose-blog blockquote { border-left: 3px solid var(--color-primary); padding-left: 1em; color: var(--color-muted-foreground); font-style: italic; }
-.prose-blog img { border-radius: 1rem; max-width: 100%; height: auto; }
+.prose-blog img { border-radius: 1rem; max-width: 100%; height: auto; display: block; margin-inline: auto; }
+.prose-blog p > em:only-child { display: block; text-align: center; font-size: 0.9em; color: var(--color-muted-foreground); font-style: normal; margin-top: -0.5em; }
 .prose-blog code { background: var(--color-secondary); padding: 0.1em 0.35em; border-radius: 0.3em; font-size: 0.9em; }
 .prose-blog hr { border-color: var(--color-border); }
 .prose-blog table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
