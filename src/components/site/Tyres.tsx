@@ -141,11 +141,18 @@ export function TyreFinder({ snap, className }: { snap: TyreSnapshot; className?
   );
 }
 
-/** Typographic brand mark — we don't reproduce third-party trademarks. */
-export function BrandMark({ brand, size = "md" }: { brand: { name: string; color: string | null }; size?: "sm" | "md" | "lg" }) {
+/** Brand logo tile — real wordmark when available, initials as fallback. */
+export function BrandMark({ brand, size = "md" }: { brand: { name: string; color: string | null; logo?: string | null }; size?: "sm" | "md" | "lg" }) {
   const initials = brand.name.slice(0, 2).toUpperCase();
   const color = brand.color ?? "#111827";
   const dim = size === "lg" ? "size-20 text-2xl" : size === "sm" ? "size-9 text-xs" : "size-12 text-base";
+  if (brand.logo) {
+    return (
+      <span className={cn("inline-flex shrink-0 items-center justify-center rounded-2xl border border-border bg-white px-2", dim)}>
+        <img src={brand.logo} alt={`${brand.name} logo`} className={cn("w-auto object-contain", size === "lg" ? "h-10" : size === "sm" ? "h-4" : "h-6")} />
+      </span>
+    );
+  }
   return (
     <span
       aria-hidden
