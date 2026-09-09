@@ -159,6 +159,18 @@ export function Footer() {
             </li>
           </ul>
         </div>
+        <div>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Buying guides</h3>
+          <ul className="mt-4 space-y-2 text-sm">
+            {GUIDE_LINKS.map(([slug, label]) => (
+              <li key={slug}>
+                <Link to="/blog/$slug" params={{ slug }} className="text-foreground/80 hover:text-primary">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <div className="border-t border-border">
         <div className="container-page flex flex-col gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
