@@ -175,12 +175,34 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-border">
-        <div className="container-page flex flex-col gap-3 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} CarAccessories.ng. All rights reserved.</span>
-          <span className="max-w-xl text-center sm:text-right">
-            Managed and operated by <strong className="text-foreground">Carfanzy Accessories</strong>. Visit us at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos, Nigeria.
-          </span>
+      <div className="border-t-2 border-primary bg-background">
+        <div className="container-page flex flex-col items-center py-8 text-center">
+          <div className="flex flex-col items-center gap-1">
+            <p className="text-sm font-semibold tracking-tight text-foreground">© {new Date().getFullYear()} CarAccessories.ng</p>
+            <p className="text-[11px] font-medium uppercase tracking-widest text-muted-foreground">All rights reserved</p>
+          </div>
+
+          <div className="mt-4 h-1.5 w-1.5 rounded-full bg-primary/10" aria-hidden="true" />
+
+          <div className="mt-4 space-y-3">
+            <p className="px-2 text-[13px] leading-relaxed text-muted-foreground">
+              Managed and operated by <span className="font-semibold text-foreground">Carfanzy Accessories</span>.
+            </p>
+
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center" aria-hidden="true">
+                <div className="w-full border-t border-border" />
+              </div>
+              <div className="relative flex justify-center">
+                <span className="bg-background px-2 text-[10px] font-bold uppercase tracking-tighter text-primary">Location</span>
+              </div>
+            </div>
+
+            <address className="mx-auto max-w-[280px] text-[12px] leading-relaxed text-muted-foreground not-italic">
+              Visit us at 98 Awolowo Way, Ikeja <span className="hidden sm:inline"><br /></span>
+              <span className="text-[11px] text-muted-foreground/80">(Opposite MAN House, Adjacent SLOT HQ), Lagos, Nigeria.</span>
+            </address>
+          </div>
         </div>
       </div>
     </footer>
