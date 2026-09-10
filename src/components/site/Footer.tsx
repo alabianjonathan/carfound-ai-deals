@@ -176,9 +176,11 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-border">
-        <div className="container-page flex flex-col gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page flex flex-col gap-3 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} CarAccessories.ng. All rights reserved.</span>
-          <span>Prices in Nigerian Naira (₦). Availability confirmed before dispatch.</span>
+          <span className="max-w-xl text-center sm:text-right">
+            Managed and operated by <strong className="text-foreground">Carfanzy Accessories</strong>. Visit us at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos, Nigeria.
+          </span>
         </div>
       </div>
     </footer>
