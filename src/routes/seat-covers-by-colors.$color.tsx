@@ -22,7 +22,7 @@ export const Route = createFileRoute("/seat-covers-by-colors/$color")({
   },
   head: ({ loaderData, params, match }) => {
     if (!loaderData) return { meta: [{ title: "Seat cover colour not found" }, { name: "robots", content: "noindex" }] };
-    const { meta, total, minPrice, products, image } = loaderData;
+    const { meta, total, minPrice, products } = loaderData;
     const path = `/seat-covers-by-colors/${params.color}`;
     const page = match.search.page ?? 1;
     return {
