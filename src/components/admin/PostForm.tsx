@@ -85,8 +85,7 @@ export function PostForm({ initial, onSaved }: { initial: PostInput; onSaved: (r
     }
   };
 
-  /** Insert text at the cursor position inside the content textarea. */
-  const insertAtCursor = (snippet: string) => {
+  const slugPreview = p.slug?.trim() ? slugify(p.slug) : slugify(p.title);
     const el = textRef.current;
     const current = p.content ?? "";
     if (!el) {
