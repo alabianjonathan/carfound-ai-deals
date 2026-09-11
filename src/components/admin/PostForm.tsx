@@ -86,46 +86,6 @@ export function PostForm({ initial, onSaved }: { initial: PostInput; onSaved: (r
   };
 
   const slugPreview = p.slug?.trim() ? slugify(p.slug) : slugify(p.title);
-    const el = textRef.current;
-    const current = p.content ?? "";
-    if (!el) {
-      set("content", `${current}${current.endsWith("\n") || !current ? "" : "\n\n"}${snippet}`);
-      return;
-    }
-    const start = el.selectionStart ?? current.length;
-    const end = el.selectionEnd ?? start;
-    const next = `${current.slice(0, start)}${snippet}${current.slice(end)}`;
-    set("content", next);
-    requestAnimationFrame(() => {
-      el.focus();
-      const pos = start + snippet.length;
-      el.setSelectionRange(pos, pos);
-    });
-  };
-
-  const onInlineImage = async (f: File | undefined) => {
-    if (!f) return;
-    if (f.size > 5 * 1024 * 1024) {
-      toast.error("Image is over 5MB");
-      return;
-    }
-    setInlineUploading(true);
-    try {
-      const base64 = await fileToBase64(f);
-      const res = await uploadFn({ data: { filename: f.name, contentType: f.type as "image/jpeg", base64 } });
-      const alt = f.name.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").trim() || "Image";
-      setPreview(false);
-      insertAtCursor(`\n\n![${alt}](${res.url})\n*Caption — describe the photo*\n\n`);
-      toast.success("Image added to the post");
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Upload failed");
-    } finally {
-      setInlineUploading(false);
-      if (inlineRef.current) inlineRef.current.value = "";
-    }
-  };
-
-  const slugPreview = p.slug?.trim() ? slugify(p.slug) : slugify(p.title);
 
   return (
     <form className="grid gap-6 lg:grid-cols-[1fr_300px]" onSubmit={(e) => e.preventDefault()}>
