@@ -15,16 +15,16 @@ const FAQS = [
   { q: "How much do leather car seat covers cost in Nigeria?", a: "Crown leather sets start around ₦75,000, Nappa and Hongtu full-coverage leather sets are about ₦120,000, and 7-seater SUV sets are around ₦185,000. Every price shown comes from our live catalogue." },
 ];
 
-export const Route = createFileRoute("/car-seat-covers/")({
+export const Route = createFileRoute("/seat-covers-by-colors/")({
   loader: async ({ context }) => ({ entries: await context.queryClient.ensureQueryData(hubQuery) }),
   head: () => ({
     ...pageMeta({
       title: "Car Seat Covers by Colour in Nigeria | CarAccessories.ng",
       description: "Shop car seat covers by colour in Nigeria: pure black, black and ash/grey, cream and black, beige leather, brown, red, blue and pink. Real Naira prices.",
-      path: "/car-seat-covers",
+      path: "/seat-covers-by-colors",
     }),
     scripts: [
-      jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Seat covers by colour", path: "/car-seat-covers" }])),
+      jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Seat covers by colour", path: "/seat-covers-by-colors" }])),
       jsonLd(faqLd(FAQS)),
     ],
   }),
@@ -60,7 +60,7 @@ function SeatColorHub() {
           {entries.map(({ meta, count, image, minPrice }) => (
             <Link
               key={meta.slug}
-              to="/car-seat-covers/$color"
+              to="/seat-covers-by-colors/$color"
               params={{ color: meta.slug }}
               className="surface-card surface-card-hover flex items-center gap-4 overflow-hidden p-3"
             >

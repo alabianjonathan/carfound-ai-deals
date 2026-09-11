@@ -12,7 +12,7 @@ import { Breadcrumbs, EmptyState, Pagination, paginate, SectionHeading } from "@
 
 const colorQuery = (slug: string) => queryOptions({ queryKey: ["seat-color", slug], queryFn: () => getSeatColor({ data: { slug } }), staleTime: 60_000 });
 
-export const Route = createFileRoute("/car-seat-covers/$color")({
+export const Route = createFileRoute("/seat-covers-by-colors/$color")({
   validateSearch: z.object({ page: z.number().int().min(1).optional() }),
   loader: async ({ context, params }) => {
     const data = await context.queryClient.ensureQueryData(colorQuery(params.color));
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/car-seat-covers/$color")({
   head: ({ loaderData, params, match }) => {
     if (!loaderData) return { meta: [{ title: "Seat cover colour not found" }, { name: "robots", content: "noindex" }] };
     const { meta, total, minPrice, products, image } = loaderData;
-    const path = `/car-seat-covers/${params.color}`;
+    const path = `/seat-covers-by-colors/${params.color}`;
     const page = match.search.page ?? 1;
     return {
       ...pageMeta({
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/car-seat-covers/$color")({
         ...(image && image.startsWith("http") ? { image } : {}),
       }),
       scripts: [
-        jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Seat covers by colour", path: "/car-seat-covers" }, { name: meta.label, path }])),
+        jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Seat covers by colour", path: "/seat-covers-by-colors" }, { name: meta.label, path }])),
         jsonLd(itemListLd(products, meta.title)),
         jsonLd(faqLd(colorFaqs(meta.label, total, minPrice, loaderData.maxPrice))),
       ],
@@ -66,7 +66,7 @@ function SeatColorPage() {
 
   return (
     <div className="container-page py-8">
-      <Breadcrumbs items={[{ name: "Seat covers by colour", to: "/car-seat-covers" }, { name: meta.label }]} />
+      <Breadcrumbs items={[{ name: "Seat covers by colour", to: "/seat-covers-by-colors" }, { name: meta.label }]} />
       <header className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-start">
         <div>
           <div className="eyebrow mb-2 flex items-center gap-2">
@@ -86,7 +86,7 @@ function SeatColorPage() {
               </Link>
             </Button>
             <Button asChild variant="outline">
-              <Link to="/car-seat-covers">All colours</Link>
+              <Link to="/seat-covers-by-colors">All colours</Link>
             </Button>
           </div>
         </div>
@@ -131,7 +131,7 @@ function SeatColorPage() {
         <SectionHeading eyebrow="Other colours" title="Browse another interior colour" />
         <div className="flex flex-wrap gap-2">
           {others.map((c) => (
-            <Link key={c.slug} to="/car-seat-covers/$color" params={{ color: c.slug }} className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-sm font-semibold hover:border-primary hover:text-primary">
+            <Link key={c.slug} to="/seat-covers-by-colors/$color" params={{ color: c.slug }} className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-sm font-semibold hover:border-primary hover:text-primary">
               <span className="flex items-center gap-1">
                 {c.swatch.map((s) => (
                   <span key={s} className="size-2.5 rounded-full border border-border" style={{ background: s }} aria-hidden="true" />
