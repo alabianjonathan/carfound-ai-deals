@@ -30,7 +30,7 @@ export const Route = createFileRoute("/seat-covers-by-colors/$color")({
         title: meta.seoTitle.length > 60 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
         description: `${meta.description} ${total} sets from ${formatNaira(minPrice)}.`.slice(0, 160),
         path: page > 1 ? `${path}?page=${page}` : path,
-        ...(image && image.startsWith("http") ? { image } : {}),
+        image: ogImage.url,
       }),
       scripts: [
         jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Seat covers by colour", path: "/seat-covers-by-colors" }, { name: meta.label, path }])),
