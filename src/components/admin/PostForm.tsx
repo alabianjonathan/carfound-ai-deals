@@ -39,10 +39,7 @@ export function PostForm({ initial, onSaved }: { initial: PostInput; onSaved: (r
   const [tagsText, setTagsText] = useState(initial.tags.join(", "));
   const [preview, setPreview] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [inlineUploading, setInlineUploading] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
-  const inlineRef = useRef<HTMLInputElement>(null);
-  const textRef = useRef<HTMLTextAreaElement>(null);
   const saveFn = useServerFn(savePost);
   const uploadFn = useServerFn(uploadProductImage);
   const set = <K extends keyof PostInput>(k: K, v: PostInput[K]) => setP((prev) => ({ ...prev, [k]: v }));
@@ -88,47 +85,6 @@ export function PostForm({ initial, onSaved }: { initial: PostInput; onSaved: (r
     }
   };
 
-  /** Insert text at the cursor position inside the content textarea. */
-  const insertAtCursor = (snippet: string) => {
-    const el = textRef.current;
-    const current = p.content ?? "";
-    if (!el) {
-      set("content", `${current}${current.endsWith("\n") || !current ? "" : "\n\n"}${snippet}`);
-      return;
-    }
-    const start = el.selectionStart ?? current.length;
-    const end = el.selectionEnd ?? start;
-    const next = `${current.slice(0, start)}${snippet}${current.slice(end)}`;
-    set("content", next);
-    requestAnimationFrame(() => {
-      el.focus();
-      const pos = start + snippet.length;
-      el.setSelectionRange(pos, pos);
-    });
-  };
-
-  const onInlineImage = async (f: File | undefined) => {
-    if (!f) return;
-    if (f.size > 5 * 1024 * 1024) {
-      toast.error("Image is over 5MB");
-      return;
-    }
-    setInlineUploading(true);
-    try {
-      const base64 = await fileToBase64(f);
-      const res = await uploadFn({ data: { filename: f.name, contentType: f.type as "image/jpeg", base64 } });
-      const alt = f.name.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").trim() || "Image";
-      setPreview(false);
-      insertAtCursor(`\n\n![${alt}](${res.url})\n*Caption — describe the photo*\n\n`);
-      toast.success("Image added to the post");
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Upload failed");
-    } finally {
-      setInlineUploading(false);
-      if (inlineRef.current) inlineRef.current.value = "";
-    }
-  };
-
   const slugPreview = p.slug?.trim() ? slugify(p.slug) : slugify(p.title);
 
   return (
@@ -138,29 +94,18 @@ export function PostForm({ initial, onSaved }: { initial: PostInput; onSaved: (r
         <p className="-mt-2 text-xs text-muted-foreground">Permalink: /blog/{slugPreview || "…"}</p>
         <Panel
           title="Content"
-          description="Markdown supported: # headings, **bold**, - lists, [links](https://…). Use Add image to drop a photo anywhere in the post."
+          description="Markdown supported: # headings, **bold**, - lists, [links](https://…)."
           action={
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => inlineRef.current?.click()}
-                disabled={inlineUploading}
-                className="flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1 text-xs font-semibold hover:border-primary hover:text-primary disabled:opacity-60"
-              >
-                {inlineUploading ? <Loader2 className="size-3.5 animate-spin" /> : <ImagePlus className="size-3.5" />} Add image
-              </button>
-              <div className="flex rounded-lg border border-border p-0.5 text-xs font-semibold">
-                <button type="button" onClick={() => setPreview(false)} className={`rounded-md px-2.5 py-1 ${!preview ? "bg-ink text-ink-foreground" : ""}`}>Write</button>
-                <button type="button" onClick={() => setPreview(true)} className={`rounded-md px-2.5 py-1 ${preview ? "bg-ink text-ink-foreground" : ""}`}>Preview</button>
-              </div>
+            <div className="flex rounded-lg border border-border p-0.5 text-xs font-semibold">
+              <button type="button" onClick={() => setPreview(false)} className={`rounded-md px-2.5 py-1 ${!preview ? "bg-ink text-ink-foreground" : ""}`}>Write</button>
+              <button type="button" onClick={() => setPreview(true)} className={`rounded-md px-2.5 py-1 ${preview ? "bg-ink text-ink-foreground" : ""}`}>Preview</button>
             </div>
           }
         >
-          <input ref={inlineRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden onChange={(e) => void onInlineImage(e.target.files?.[0])} />
           {preview ? (
             <div className="prose-blog min-h-[320px]">{p.content ? <Markdown>{p.content}</Markdown> : <p className="text-sm text-muted-foreground">Nothing to preview yet.</p>}</div>
           ) : (
-            <Textarea ref={textRef} rows={18} value={p.content} onChange={(e) => set("content", e.target.value)} className="min-h-[320px] rounded-lg font-mono text-[13px] leading-relaxed" placeholder={"## Why every Nigerian driver needs a fire extinguisher\n\nThe FRSC requires…"} />
+            <Textarea rows={18} value={p.content} onChange={(e) => set("content", e.target.value)} className="min-h-[320px] rounded-lg font-mono text-[13px] leading-relaxed" placeholder={"## Why every Nigerian driver needs a fire extinguisher\n\nThe FRSC requires…"} />
           )}
         </Panel>
         <Panel title="Excerpt" description="Short summary shown on the blog list and in search results.">
