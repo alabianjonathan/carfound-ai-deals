@@ -45,17 +45,31 @@ export const getCity = createServerFn({ method: "GET" })
     }
     const products = [...spread, ...byCity.filter((p) => !spread.includes(p))].slice(0, 12);
 
-    // Seat covers get their own section on every city page, varied by colour wording.
+    // Seat covers get their own section on every city page, mixed across colours AND price points.
     const covers = ranked.filter((p) => p.category_slug === "seat-covers");
+    const colorKey = (p: Product) => {
+      const found = p.name.toLowerCase().match(/\b(black|grey|gray|ash|cream|beige|brown|coffee|red|white|blue|pink|apricot|orange)\b/g) ?? [];
+      return found.length ? [...new Set(found)].sort().join("-") : "other";
+    };
+    // One cover per distinct colour combination first (so "Black & Cream" doesn't block pure Black).
     const colorSeen = new Set<string>();
-    const variedCovers: Product[] = [];
+    const byColor: Product[] = [];
     for (const p of covers) {
-      const key = (p.name.match(/\b(black|grey|gray|ash|cream|beige|brown|coffee|red|white|blue|pink|apricot|orange)\b/i)?.[1] ?? "other").toLowerCase();
+      const key = colorKey(p);
       if (colorSeen.has(key)) continue;
       colorSeen.add(key);
-      variedCovers.push(p);
+      byColor.push(p);
     }
-    const seatCovers = [...variedCovers, ...covers.filter((p) => !variedCovers.includes(p))].slice(0, 6);
+    // Mix price points: alternate cheapest/priciest so budget and premium covers appear together.
+    const byPrice = [...byColor].sort((a, b) => effectivePrice(a) - effectivePrice(b));
+    const mixed: Product[] = [];
+    let lo = 0;
+    let hi = byPrice.length - 1;
+    while (lo <= hi) {
+      mixed.push(byPrice[lo++]);
+      if (lo <= hi) mixed.push(byPrice[hi--]);
+    }
+    const seatCovers = [...mixed, ...covers.filter((p) => !byColor.includes(p))].slice(0, 6);
 
     const counts = new Map<string, number>();
     for (const p of available) if (p.category_slug) counts.set(p.category_slug, (counts.get(p.category_slug) ?? 0) + 1);
