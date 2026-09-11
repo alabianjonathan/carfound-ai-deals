@@ -88,6 +88,29 @@ export function PostForm({ initial, onSaved }: { initial: PostInput; onSaved: (r
     }
   };
 
+  const onInlineFile = async (f: File | undefined) => {
+    if (!f) return;
+    if (f.size > 5 * 1024 * 1024) {
+      toast.error("Image is over 5MB");
+      return;
+    }
+    setInlineUploading(true);
+    try {
+      const base64 = await fileToBase64(f);
+      const res = await uploadFn({ data: { filename: f.name, contentType: f.type as "image/jpeg", base64 } });
+      const ta = contentRef.current;
+      const start = ta?.selectionStart ?? p.content.length;
+      const snippet = `\n![Add a caption for this image](${res.url})\n`;
+      set("content", p.content.slice(0, start) + snippet + p.content.slice(start));
+      toast.success("Image added to post");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Upload failed");
+    } finally {
+      setInlineUploading(false);
+      if (inlineFileRef.current) inlineFileRef.current.value = "";
+    }
+  };
+
   const slugPreview = p.slug?.trim() ? slugify(p.slug) : slugify(p.title);
 
   return (
