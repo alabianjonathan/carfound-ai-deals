@@ -3,6 +3,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Sparkles } from "lucide-react";
 import { getSeatColorHub } from "@/lib/seat-colors.functions";
 import { breadcrumbLd, faqLd, jsonLd, pageMeta } from "@/lib/seo";
+import ogImage from "@/assets/seat-covers-by-colour-og.jpg.asset.json";
 import { formatNaira } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs, SectionHeading } from "@/components/site/Shared";
