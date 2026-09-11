@@ -39,7 +39,10 @@ export function PostForm({ initial, onSaved }: { initial: PostInput; onSaved: (r
   const [tagsText, setTagsText] = useState(initial.tags.join(", "));
   const [preview, setPreview] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [inlineUploading, setInlineUploading] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const inlineFileRef = useRef<HTMLInputElement>(null);
+  const contentRef = useRef<HTMLTextAreaElement>(null);
   const saveFn = useServerFn(savePost);
   const uploadFn = useServerFn(uploadProductImage);
   const set = <K extends keyof PostInput>(k: K, v: PostInput[K]) => setP((prev) => ({ ...prev, [k]: v }));
