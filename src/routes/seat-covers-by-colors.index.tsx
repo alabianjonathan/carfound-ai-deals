@@ -3,6 +3,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Sparkles } from "lucide-react";
 import { getSeatColorHub } from "@/lib/seat-colors.functions";
 import { breadcrumbLd, faqLd, jsonLd, pageMeta } from "@/lib/seo";
+import ogImage from "@/assets/seat-covers-by-colour-og.jpg.asset.json";
 import { formatNaira } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs, SectionHeading } from "@/components/site/Shared";
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/seat-covers-by-colors/")({
       title: "Car Seat Covers by Colour in Nigeria | CarAccessories.ng",
       description: "Shop car seat covers by colour in Nigeria: pure black, black and ash/grey, cream and black, beige leather, brown, red, blue and pink. Real Naira prices.",
       path: "/seat-covers-by-colors",
+      image: ogImage.url,
     }),
     scripts: [
       jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Seat covers by colour", path: "/seat-covers-by-colors" }])),

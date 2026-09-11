@@ -5,6 +5,7 @@ import { Sparkles } from "lucide-react";
 import { getSeatColor } from "@/lib/seat-colors.functions";
 import { SEAT_COLORS } from "@/lib/seat-colors";
 import { breadcrumbLd, faqLd, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
+import ogImage from "@/assets/seat-covers-by-colour-og.jpg.asset.json";
 import { formatNaira } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/seat-covers-by-colors/$color")({
   },
   head: ({ loaderData, params, match }) => {
     if (!loaderData) return { meta: [{ title: "Seat cover colour not found" }, { name: "robots", content: "noindex" }] };
-    const { meta, total, minPrice, products, image } = loaderData;
+    const { meta, total, minPrice, products } = loaderData;
     const path = `/seat-covers-by-colors/${params.color}`;
     const page = match.search.page ?? 1;
     return {
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/seat-covers-by-colors/$color")({
         title: meta.seoTitle.length > 60 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
         description: `${meta.description} ${total} sets from ${formatNaira(minPrice)}.`.slice(0, 160),
         path: page > 1 ? `${path}?page=${page}` : path,
-        ...(image && image.startsWith("http") ? { image } : {}),
+        image: ogImage.url,
       }),
       scripts: [
         jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Seat covers by colour", path: "/seat-covers-by-colors" }, { name: meta.label, path }])),
