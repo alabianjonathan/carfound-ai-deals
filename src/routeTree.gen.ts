@@ -42,6 +42,8 @@ import { Route as CarTyresSlugRouteImport } from './routes/car-tyres.$slug'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
+import { Route as DeliveryIndexRouteImport } from './routes/delivery.index'
+import { Route as DeliveryCityRouteImport } from './routes/delivery.$city'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 import { Route as SeatCoversByColorsIndexRouteImport } from './routes/seat-covers-by-colors.index'
 import { Route as SeatCoversByColorsColorRouteImport } from './routes/seat-covers-by-colors.$color'
@@ -227,6 +229,16 @@ const CollectionsSlugRoute = CollectionsSlugRouteImport.update({
   path: '/collections/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DeliveryIndexRoute = DeliveryIndexRouteImport.update({
+  id: '/delivery/',
+  path: '/delivery/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeliveryCityRoute = DeliveryCityRouteImport.update({
+  id: '/delivery/$city',
+  path: '/delivery/$city',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductSlugRoute = ProductSlugRouteImport.update({
   id: '/product/$slug',
   path: '/product/$slug',
@@ -369,12 +381,14 @@ export interface FileRoutesByFullPath {
   '/car-tyres/$slug': typeof CarTyresSlugRouteWithChildren
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
+  '/delivery/$city': typeof DeliveryCityRoute
   '/product/$slug': typeof ProductSlugRoute
   '/seat-covers-by-colors/$color': typeof SeatCoversByColorsColorRoute
   '/blog/': typeof BlogIndexRoute
   '/car-accessories/': typeof CarAccessoriesIndexRoute
   '/car-tyres/': typeof CarTyresIndexRoute
   '/collections/': typeof CollectionsIndexRoute
+  '/delivery/': typeof DeliveryIndexRoute
   '/seat-covers-by-colors/': typeof SeatCoversByColorsIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
@@ -421,12 +435,14 @@ export interface FileRoutesByTo {
   '/car-accessories/$city': typeof CarAccessoriesCityRoute
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
+  '/delivery/$city': typeof DeliveryCityRoute
   '/product/$slug': typeof ProductSlugRoute
   '/seat-covers-by-colors/$color': typeof SeatCoversByColorsColorRoute
   '/blog': typeof BlogIndexRoute
   '/car-accessories': typeof CarAccessoriesIndexRoute
   '/car-tyres': typeof CarTyresIndexRoute
   '/collections': typeof CollectionsIndexRoute
+  '/delivery': typeof DeliveryIndexRoute
   '/seat-covers-by-colors': typeof SeatCoversByColorsIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
@@ -477,12 +493,14 @@ export interface FileRoutesById {
   '/car-tyres/$slug': typeof CarTyresSlugRouteWithChildren
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
+  '/delivery/$city': typeof DeliveryCityRoute
   '/product/$slug': typeof ProductSlugRoute
   '/seat-covers-by-colors/$color': typeof SeatCoversByColorsColorRoute
   '/blog/': typeof BlogIndexRoute
   '/car-accessories/': typeof CarAccessoriesIndexRoute
   '/car-tyres/': typeof CarTyresIndexRoute
   '/collections/': typeof CollectionsIndexRoute
+  '/delivery/': typeof DeliveryIndexRoute
   '/seat-covers-by-colors/': typeof SeatCoversByColorsIndexRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute
@@ -533,12 +551,14 @@ export interface FileRouteTypes {
     | '/car-tyres/$slug'
     | '/category/$slug'
     | '/collections/$slug'
+    | '/delivery/$city'
     | '/product/$slug'
     | '/seat-covers-by-colors/$color'
     | '/blog/'
     | '/car-accessories/'
     | '/car-tyres/'
     | '/collections/'
+    | '/delivery/'
     | '/seat-covers-by-colors/'
     | '/admin/categories'
     | '/admin/reviews'
@@ -585,12 +605,14 @@ export interface FileRouteTypes {
     | '/car-accessories/$city'
     | '/category/$slug'
     | '/collections/$slug'
+    | '/delivery/$city'
     | '/product/$slug'
     | '/seat-covers-by-colors/$color'
     | '/blog'
     | '/car-accessories'
     | '/car-tyres'
     | '/collections'
+    | '/delivery'
     | '/seat-covers-by-colors'
     | '/admin/categories'
     | '/admin/reviews'
@@ -640,12 +662,14 @@ export interface FileRouteTypes {
     | '/car-tyres/$slug'
     | '/category/$slug'
     | '/collections/$slug'
+    | '/delivery/$city'
     | '/product/$slug'
     | '/seat-covers-by-colors/$color'
     | '/blog/'
     | '/car-accessories/'
     | '/car-tyres/'
     | '/collections/'
+    | '/delivery/'
     | '/seat-covers-by-colors/'
     | '/_authenticated/admin/categories'
     | '/_authenticated/admin/reviews'
@@ -695,12 +719,14 @@ export interface RootRouteChildren {
   CarTyresSlugRoute: typeof CarTyresSlugRouteWithChildren
   CategorySlugRoute: typeof CategorySlugRoute
   CollectionsSlugRoute: typeof CollectionsSlugRoute
+  DeliveryCityRoute: typeof DeliveryCityRoute
   ProductSlugRoute: typeof ProductSlugRoute
   SeatCoversByColorsColorRoute: typeof SeatCoversByColorsColorRoute
   BlogIndexRoute: typeof BlogIndexRoute
   CarAccessoriesIndexRoute: typeof CarAccessoriesIndexRoute
   CarTyresIndexRoute: typeof CarTyresIndexRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
+  DeliveryIndexRoute: typeof DeliveryIndexRoute
   SeatCoversByColorsIndexRoute: typeof SeatCoversByColorsIndexRoute
   MakeModelYearAccessoriesRoute: typeof MakeModelYearAccessoriesRoute
 }
@@ -936,6 +962,20 @@ declare module '@tanstack/react-router' {
       path: '/collections/$slug'
       fullPath: '/collections/$slug'
       preLoaderRoute: typeof CollectionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delivery/': {
+      id: '/delivery/'
+      path: '/delivery'
+      fullPath: '/delivery/'
+      preLoaderRoute: typeof DeliveryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delivery/$city': {
+      id: '/delivery/$city'
+      path: '/delivery/$city'
+      fullPath: '/delivery/$city'
+      preLoaderRoute: typeof DeliveryCityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/product/$slug': {
@@ -1175,12 +1215,14 @@ const rootRouteChildren: RootRouteChildren = {
   CarTyresSlugRoute: CarTyresSlugRouteWithChildren,
   CategorySlugRoute: CategorySlugRoute,
   CollectionsSlugRoute: CollectionsSlugRoute,
+  DeliveryCityRoute: DeliveryCityRoute,
   ProductSlugRoute: ProductSlugRoute,
   SeatCoversByColorsColorRoute: SeatCoversByColorsColorRoute,
   BlogIndexRoute: BlogIndexRoute,
   CarAccessoriesIndexRoute: CarAccessoriesIndexRoute,
   CarTyresIndexRoute: CarTyresIndexRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,
+  DeliveryIndexRoute: DeliveryIndexRoute,
   SeatCoversByColorsIndexRoute: SeatCoversByColorsIndexRoute,
   MakeModelYearAccessoriesRoute: MakeModelYearAccessoriesRoute,
 }

@@ -68,8 +68,8 @@ export async function categoryUrls(): Promise<SitemapUrl[]> {
   for (const c of COLLECTIONS) urls.push({ loc: `/collections/${c.slug}`, priority: "0.9", changefreq: "weekly" });
   urls.push({ loc: "/seat-covers-by-colors", priority: "0.9", changefreq: "weekly" });
   for (const c of SEAT_COLORS) urls.push({ loc: `/seat-covers-by-colors/${c.slug}`, priority: "0.8", changefreq: "weekly" });
-  urls.push({ loc: "/car-accessories", priority: "0.7", changefreq: "monthly" });
-  for (const c of CITIES) urls.push({ loc: `/car-accessories/${c.slug}`, priority: "0.8", changefreq: "weekly" });
+  urls.push({ loc: "/delivery", priority: "0.7", changefreq: "monthly" });
+  for (const c of CITIES) urls.push({ loc: `/delivery/${c.slug}`, priority: "0.8", changefreq: "weekly" });
   for (const m of cat.models) {
     const make = cat.makes.find((x) => x.id === m.make_id);
     if (!make) continue;
