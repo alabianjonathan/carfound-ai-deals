@@ -39,7 +39,10 @@ export function PostForm({ initial, onSaved }: { initial: PostInput; onSaved: (r
   const [tagsText, setTagsText] = useState(initial.tags.join(", "));
   const [preview, setPreview] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [inlineUploading, setInlineUploading] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const inlineFileRef = useRef<HTMLInputElement>(null);
+  const contentRef = useRef<HTMLTextAreaElement>(null);
   const saveFn = useServerFn(savePost);
   const uploadFn = useServerFn(uploadProductImage);
   const set = <K extends keyof PostInput>(k: K, v: PostInput[K]) => setP((prev) => ({ ...prev, [k]: v }));
@@ -85,6 +88,29 @@ export function PostForm({ initial, onSaved }: { initial: PostInput; onSaved: (r
     }
   };
 
+  const onInlineFile = async (f: File | undefined) => {
+    if (!f) return;
+    if (f.size > 5 * 1024 * 1024) {
+      toast.error("Image is over 5MB");
+      return;
+    }
+    setInlineUploading(true);
+    try {
+      const base64 = await fileToBase64(f);
+      const res = await uploadFn({ data: { filename: f.name, contentType: f.type as "image/jpeg", base64 } });
+      const ta = contentRef.current;
+      const start = ta?.selectionStart ?? p.content.length;
+      const snippet = `\n![Add a caption for this image](${res.url})\n`;
+      set("content", p.content.slice(0, start) + snippet + p.content.slice(start));
+      toast.success("Image added to post");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Upload failed");
+    } finally {
+      setInlineUploading(false);
+      if (inlineFileRef.current) inlineFileRef.current.value = "";
+    }
+  };
+
   const slugPreview = p.slug?.trim() ? slugify(p.slug) : slugify(p.title);
 
   return (
@@ -96,16 +122,24 @@ export function PostForm({ initial, onSaved }: { initial: PostInput; onSaved: (r
           title="Content"
           description="Markdown supported: # headings, **bold**, - lists, [links](https://…)."
           action={
-            <div className="flex rounded-lg border border-border p-0.5 text-xs font-semibold">
-              <button type="button" onClick={() => setPreview(false)} className={`rounded-md px-2.5 py-1 ${!preview ? "bg-ink text-ink-foreground" : ""}`}>Write</button>
-              <button type="button" onClick={() => setPreview(true)} className={`rounded-md px-2.5 py-1 ${preview ? "bg-ink text-ink-foreground" : ""}`}>Preview</button>
+            <div className="flex items-center gap-2">
+              <input ref={inlineFileRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden onChange={(e) => void onInlineFile(e.target.files?.[0])} />
+              {!preview && (
+                <button type="button" onClick={() => inlineFileRef.current?.click()} disabled={inlineUploading} className="flex items-center gap-1 rounded-md border border-border px-2.5 py-1 text-xs font-semibold hover:border-primary hover:text-primary disabled:opacity-50">
+                  {inlineUploading ? <Loader2 className="size-3.5 animate-spin" /> : <ImagePlus className="size-3.5" />} Add image
+                </button>
+              )}
+              <div className="flex rounded-lg border border-border p-0.5 text-xs font-semibold">
+                <button type="button" onClick={() => setPreview(false)} className={`rounded-md px-2.5 py-1 ${!preview ? "bg-ink text-ink-foreground" : ""}`}>Write</button>
+                <button type="button" onClick={() => setPreview(true)} className={`rounded-md px-2.5 py-1 ${preview ? "bg-ink text-ink-foreground" : ""}`}>Preview</button>
+              </div>
             </div>
           }
         >
           {preview ? (
             <div className="prose-blog min-h-[320px]">{p.content ? <Markdown>{p.content}</Markdown> : <p className="text-sm text-muted-foreground">Nothing to preview yet.</p>}</div>
           ) : (
-            <Textarea rows={18} value={p.content} onChange={(e) => set("content", e.target.value)} className="min-h-[320px] rounded-lg font-mono text-[13px] leading-relaxed" placeholder={"## Why every Nigerian driver needs a fire extinguisher\n\nThe FRSC requires…"} />
+            <Textarea ref={contentRef} rows={18} value={p.content} onChange={(e) => set("content", e.target.value)} className="min-h-[320px] rounded-lg font-mono text-[13px] leading-relaxed" placeholder={"## Why every Nigerian driver needs a fire extinguisher\n\nThe FRSC requires…"} />
           )}
         </Panel>
         <Panel title="Excerpt" description="Short summary shown on the blog list and in search results.">
