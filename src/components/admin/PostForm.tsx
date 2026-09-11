@@ -105,7 +105,7 @@ export function PostForm({ initial, onSaved }: { initial: PostInput; onSaved: (r
           {preview ? (
             <div className="prose-blog min-h-[320px]">{p.content ? <Markdown>{p.content}</Markdown> : <p className="text-sm text-muted-foreground">Nothing to preview yet.</p>}</div>
           ) : (
-            <Textarea ref={textRef} rows={18} value={p.content} onChange={(e) => set("content", e.target.value)} className="min-h-[320px] rounded-lg font-mono text-[13px] leading-relaxed" placeholder={"## Why every Nigerian driver needs a fire extinguisher\n\nThe FRSC requires…"} />
+            <Textarea rows={18} value={p.content} onChange={(e) => set("content", e.target.value)} className="min-h-[320px] rounded-lg font-mono text-[13px] leading-relaxed" placeholder={"## Why every Nigerian driver needs a fire extinguisher\n\nThe FRSC requires…"} />
           )}
         </Panel>
         <Panel title="Excerpt" description="Short summary shown on the blog list and in search results.">
