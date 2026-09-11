@@ -186,8 +186,8 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link to="/car-accessories" className="text-foreground/80 hover:text-primary">
-                Delivery cities
+              <Link to="/delivery" className="text-foreground/80 hover:text-primary">
+                Delivery locations
               </Link>
             </li>
           </ul>
