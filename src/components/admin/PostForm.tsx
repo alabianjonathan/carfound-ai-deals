@@ -122,16 +122,24 @@ export function PostForm({ initial, onSaved }: { initial: PostInput; onSaved: (r
           title="Content"
           description="Markdown supported: # headings, **bold**, - lists, [links](https://…)."
           action={
-            <div className="flex rounded-lg border border-border p-0.5 text-xs font-semibold">
-              <button type="button" onClick={() => setPreview(false)} className={`rounded-md px-2.5 py-1 ${!preview ? "bg-ink text-ink-foreground" : ""}`}>Write</button>
-              <button type="button" onClick={() => setPreview(true)} className={`rounded-md px-2.5 py-1 ${preview ? "bg-ink text-ink-foreground" : ""}`}>Preview</button>
+            <div className="flex items-center gap-2">
+              <input ref={inlineFileRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden onChange={(e) => void onInlineFile(e.target.files?.[0])} />
+              {!preview && (
+                <button type="button" onClick={() => inlineFileRef.current?.click()} disabled={inlineUploading} className="flex items-center gap-1 rounded-md border border-border px-2.5 py-1 text-xs font-semibold hover:border-primary hover:text-primary disabled:opacity-50">
+                  {inlineUploading ? <Loader2 className="size-3.5 animate-spin" /> : <ImagePlus className="size-3.5" />} Add image
+                </button>
+              )}
+              <div className="flex rounded-lg border border-border p-0.5 text-xs font-semibold">
+                <button type="button" onClick={() => setPreview(false)} className={`rounded-md px-2.5 py-1 ${!preview ? "bg-ink text-ink-foreground" : ""}`}>Write</button>
+                <button type="button" onClick={() => setPreview(true)} className={`rounded-md px-2.5 py-1 ${preview ? "bg-ink text-ink-foreground" : ""}`}>Preview</button>
+              </div>
             </div>
           }
         >
           {preview ? (
             <div className="prose-blog min-h-[320px]">{p.content ? <Markdown>{p.content}</Markdown> : <p className="text-sm text-muted-foreground">Nothing to preview yet.</p>}</div>
           ) : (
-            <Textarea rows={18} value={p.content} onChange={(e) => set("content", e.target.value)} className="min-h-[320px] rounded-lg font-mono text-[13px] leading-relaxed" placeholder={"## Why every Nigerian driver needs a fire extinguisher\n\nThe FRSC requires…"} />
+            <Textarea ref={contentRef} rows={18} value={p.content} onChange={(e) => set("content", e.target.value)} className="min-h-[320px] rounded-lg font-mono text-[13px] leading-relaxed" placeholder={"## Why every Nigerian driver needs a fire extinguisher\n\nThe FRSC requires…"} />
           )}
         </Panel>
         <Panel title="Excerpt" description="Short summary shown on the blog list and in search results.">
