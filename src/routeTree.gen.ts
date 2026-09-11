@@ -35,14 +35,14 @@ import { Route as VehiclesRouteImport } from './routes/vehicles'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
-import { Route as CarSeatCoversIndexRouteImport } from './routes/car-seat-covers.index'
-import { Route as CarSeatCoversColorRouteImport } from './routes/car-seat-covers.$color'
 import { Route as CarTyresIndexRouteImport } from './routes/car-tyres.index'
 import { Route as CarTyresSlugRouteImport } from './routes/car-tyres.$slug'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
+import { Route as SeatCoversByColorsIndexRouteImport } from './routes/seat-covers-by-colors.index'
+import { Route as SeatCoversByColorsColorRouteImport } from './routes/seat-covers-by-colors.$color'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin/categories'
 import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin/reviews'
@@ -190,16 +190,6 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CarSeatCoversIndexRoute = CarSeatCoversIndexRouteImport.update({
-  id: '/car-seat-covers/',
-  path: '/car-seat-covers/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CarSeatCoversColorRoute = CarSeatCoversColorRouteImport.update({
-  id: '/car-seat-covers/$color',
-  path: '/car-seat-covers/$color',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CarTyresIndexRoute = CarTyresIndexRouteImport.update({
   id: '/car-tyres/',
   path: '/car-tyres/',
@@ -228,6 +218,16 @@ const CollectionsSlugRoute = CollectionsSlugRouteImport.update({
 const ProductSlugRoute = ProductSlugRouteImport.update({
   id: '/product/$slug',
   path: '/product/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeatCoversByColorsIndexRoute = SeatCoversByColorsIndexRouteImport.update({
+  id: '/seat-covers-by-colors/',
+  path: '/seat-covers-by-colors/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeatCoversByColorsColorRoute = SeatCoversByColorsColorRouteImport.update({
+  id: '/seat-covers-by-colors/$color',
+  path: '/seat-covers-by-colors/$color',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
@@ -353,15 +353,15 @@ export interface FileRoutesByFullPath {
   '/vehicles': typeof VehiclesRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
-  '/car-seat-covers/$color': typeof CarSeatCoversColorRoute
   '/car-tyres/$slug': typeof CarTyresSlugRouteWithChildren
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
+  '/seat-covers-by-colors/$color': typeof SeatCoversByColorsColorRoute
   '/blog/': typeof BlogIndexRoute
-  '/car-seat-covers/': typeof CarSeatCoversIndexRoute
   '/car-tyres/': typeof CarTyresIndexRoute
   '/collections/': typeof CollectionsIndexRoute
+  '/seat-covers-by-colors/': typeof SeatCoversByColorsIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/searches': typeof AuthenticatedAdminSearchesRoute
@@ -404,14 +404,14 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/vehicles': typeof VehiclesRoute
   '/blog/$slug': typeof BlogSlugRoute
-  '/car-seat-covers/$color': typeof CarSeatCoversColorRoute
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
+  '/seat-covers-by-colors/$color': typeof SeatCoversByColorsColorRoute
   '/blog': typeof BlogIndexRoute
-  '/car-seat-covers': typeof CarSeatCoversIndexRoute
   '/car-tyres': typeof CarTyresIndexRoute
   '/collections': typeof CollectionsIndexRoute
+  '/seat-covers-by-colors': typeof SeatCoversByColorsIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/searches': typeof AuthenticatedAdminSearchesRoute
@@ -457,15 +457,15 @@ export interface FileRoutesById {
   '/vehicles': typeof VehiclesRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
-  '/car-seat-covers/$color': typeof CarSeatCoversColorRoute
   '/car-tyres/$slug': typeof CarTyresSlugRouteWithChildren
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
+  '/seat-covers-by-colors/$color': typeof SeatCoversByColorsColorRoute
   '/blog/': typeof BlogIndexRoute
-  '/car-seat-covers/': typeof CarSeatCoversIndexRoute
   '/car-tyres/': typeof CarTyresIndexRoute
   '/collections/': typeof CollectionsIndexRoute
+  '/seat-covers-by-colors/': typeof SeatCoversByColorsIndexRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/_authenticated/admin/searches': typeof AuthenticatedAdminSearchesRoute
@@ -511,15 +511,15 @@ export interface FileRouteTypes {
     | '/vehicles'
     | '/admin'
     | '/blog/$slug'
-    | '/car-seat-covers/$color'
     | '/car-tyres/$slug'
     | '/category/$slug'
     | '/collections/$slug'
     | '/product/$slug'
+    | '/seat-covers-by-colors/$color'
     | '/blog/'
-    | '/car-seat-covers/'
     | '/car-tyres/'
     | '/collections/'
+    | '/seat-covers-by-colors/'
     | '/admin/categories'
     | '/admin/reviews'
     | '/admin/searches'
@@ -562,14 +562,14 @@ export interface FileRouteTypes {
     | '/terms'
     | '/vehicles'
     | '/blog/$slug'
-    | '/car-seat-covers/$color'
     | '/category/$slug'
     | '/collections/$slug'
     | '/product/$slug'
+    | '/seat-covers-by-colors/$color'
     | '/blog'
-    | '/car-seat-covers'
     | '/car-tyres'
     | '/collections'
+    | '/seat-covers-by-colors'
     | '/admin/categories'
     | '/admin/reviews'
     | '/admin/searches'
@@ -614,15 +614,15 @@ export interface FileRouteTypes {
     | '/vehicles'
     | '/_authenticated/admin'
     | '/blog/$slug'
-    | '/car-seat-covers/$color'
     | '/car-tyres/$slug'
     | '/category/$slug'
     | '/collections/$slug'
     | '/product/$slug'
+    | '/seat-covers-by-colors/$color'
     | '/blog/'
-    | '/car-seat-covers/'
     | '/car-tyres/'
     | '/collections/'
+    | '/seat-covers-by-colors/'
     | '/_authenticated/admin/categories'
     | '/_authenticated/admin/reviews'
     | '/_authenticated/admin/searches'
@@ -667,15 +667,15 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   VehiclesRoute: typeof VehiclesRoute
   BlogSlugRoute: typeof BlogSlugRoute
-  CarSeatCoversColorRoute: typeof CarSeatCoversColorRoute
   CarTyresSlugRoute: typeof CarTyresSlugRouteWithChildren
   CategorySlugRoute: typeof CategorySlugRoute
   CollectionsSlugRoute: typeof CollectionsSlugRoute
   ProductSlugRoute: typeof ProductSlugRoute
+  SeatCoversByColorsColorRoute: typeof SeatCoversByColorsColorRoute
   BlogIndexRoute: typeof BlogIndexRoute
-  CarSeatCoversIndexRoute: typeof CarSeatCoversIndexRoute
   CarTyresIndexRoute: typeof CarTyresIndexRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
+  SeatCoversByColorsIndexRoute: typeof SeatCoversByColorsIndexRoute
   MakeModelYearAccessoriesRoute: typeof MakeModelYearAccessoriesRoute
 }
 
@@ -863,20 +863,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/car-seat-covers/': {
-      id: '/car-seat-covers/'
-      path: '/car-seat-covers'
-      fullPath: '/car-seat-covers/'
-      preLoaderRoute: typeof CarSeatCoversIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/car-seat-covers/$color': {
-      id: '/car-seat-covers/$color'
-      path: '/car-seat-covers/$color'
-      fullPath: '/car-seat-covers/$color'
-      preLoaderRoute: typeof CarSeatCoversColorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/car-tyres/': {
       id: '/car-tyres/'
       path: '/car-tyres'
@@ -917,6 +903,20 @@ declare module '@tanstack/react-router' {
       path: '/product/$slug'
       fullPath: '/product/$slug'
       preLoaderRoute: typeof ProductSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seat-covers-by-colors/': {
+      id: '/seat-covers-by-colors/'
+      path: '/seat-covers-by-colors'
+      fullPath: '/seat-covers-by-colors/'
+      preLoaderRoute: typeof SeatCoversByColorsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seat-covers-by-colors/$color': {
+      id: '/seat-covers-by-colors/$color'
+      path: '/seat-covers-by-colors/$color'
+      fullPath: '/seat-covers-by-colors/$color'
+      preLoaderRoute: typeof SeatCoversByColorsColorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/': {
@@ -1131,15 +1131,15 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   VehiclesRoute: VehiclesRoute,
   BlogSlugRoute: BlogSlugRoute,
-  CarSeatCoversColorRoute: CarSeatCoversColorRoute,
   CarTyresSlugRoute: CarTyresSlugRouteWithChildren,
   CategorySlugRoute: CategorySlugRoute,
   CollectionsSlugRoute: CollectionsSlugRoute,
   ProductSlugRoute: ProductSlugRoute,
+  SeatCoversByColorsColorRoute: SeatCoversByColorsColorRoute,
   BlogIndexRoute: BlogIndexRoute,
-  CarSeatCoversIndexRoute: CarSeatCoversIndexRoute,
   CarTyresIndexRoute: CarTyresIndexRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,
+  SeatCoversByColorsIndexRoute: SeatCoversByColorsIndexRoute,
   MakeModelYearAccessoriesRoute: MakeModelYearAccessoriesRoute,
 }
 export const routeTree = rootRouteImport

@@ -1,5 +1,5 @@
 /**
- * Colour-led seat cover landing pages (/car-seat-covers/{colour}).
+ * Colour-led seat cover landing pages (/seat-covers-by-colors/{colour}).
  * Client-safe metadata + a pure matcher over product names.
  */
 export interface SeatColorMeta {
