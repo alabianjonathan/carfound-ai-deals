@@ -66,8 +66,10 @@ export const getCity = createServerFn({ method: "GET" })
     let lo = 0;
     let hi = byPrice.length - 1;
     while (lo <= hi) {
-      mixed.push(byPrice[lo++]);
-      if (lo <= hi) mixed.push(byPrice[hi--]);
+      const cheap = byPrice[lo++];
+      if (cheap) mixed.push(cheap);
+      const pricey = byPrice[hi--];
+      if (lo <= hi && pricey) mixed.push(pricey);
     }
     const seatCovers = [...mixed, ...covers.filter((p) => !byColor.includes(p))].slice(0, 6);
 
