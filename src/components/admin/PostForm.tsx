@@ -39,7 +39,10 @@ export function PostForm({ initial, onSaved }: { initial: PostInput; onSaved: (r
   const [tagsText, setTagsText] = useState(initial.tags.join(", "));
   const [preview, setPreview] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [inlineUploading, setInlineUploading] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const inlineRef = useRef<HTMLInputElement>(null);
+  const textRef = useRef<HTMLTextAreaElement>(null);
   const saveFn = useServerFn(savePost);
   const uploadFn = useServerFn(uploadProductImage);
   const set = <K extends keyof PostInput>(k: K, v: PostInput[K]) => setP((prev) => ({ ...prev, [k]: v }));
@@ -82,6 +85,47 @@ export function PostForm({ initial, onSaved }: { initial: PostInput; onSaved: (r
     } finally {
       setUploading(false);
       if (fileRef.current) fileRef.current.value = "";
+    }
+  };
+
+  /** Insert text at the cursor position inside the content textarea. */
+  const insertAtCursor = (snippet: string) => {
+    const el = textRef.current;
+    const current = p.content ?? "";
+    if (!el) {
+      set("content", `${current}${current.endsWith("\n") || !current ? "" : "\n\n"}${snippet}`);
+      return;
+    }
+    const start = el.selectionStart ?? current.length;
+    const end = el.selectionEnd ?? start;
+    const next = `${current.slice(0, start)}${snippet}${current.slice(end)}`;
+    set("content", next);
+    requestAnimationFrame(() => {
+      el.focus();
+      const pos = start + snippet.length;
+      el.setSelectionRange(pos, pos);
+    });
+  };
+
+  const onInlineImage = async (f: File | undefined) => {
+    if (!f) return;
+    if (f.size > 5 * 1024 * 1024) {
+      toast.error("Image is over 5MB");
+      return;
+    }
+    setInlineUploading(true);
+    try {
+      const base64 = await fileToBase64(f);
+      const res = await uploadFn({ data: { filename: f.name, contentType: f.type as "image/jpeg", base64 } });
+      const alt = f.name.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").trim() || "Image";
+      setPreview(false);
+      insertAtCursor(`\n\n![${alt}](${res.url})\n*Caption — describe the photo*\n\n`);
+      toast.success("Image added to the post");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Upload failed");
+    } finally {
+      setInlineUploading(false);
+      if (inlineRef.current) inlineRef.current.value = "";
     }
   };
 
