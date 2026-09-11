@@ -185,6 +185,11 @@ export function Footer() {
                 Tyre buying guide
               </Link>
             </li>
+            <li>
+              <Link to="/car-accessories" className="text-foreground/80 hover:text-primary">
+                Delivery cities
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
