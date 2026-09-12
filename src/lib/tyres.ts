@@ -18,9 +18,9 @@ export function tyreName(t: TyreListing) {
   return `${t.brandName} ${t.size}${t.tier === "tokunbo" ? " Tokunbo" : ""} Tyre`;
 }
 
-/** Every tyre landing page address ends in "-tyres", e.g. /car-tyres/continental-tyres. */
+/** Tyre landing pages use the clean slug, e.g. /car-tyres/michelin. Old "-tyres" addresses 301 here. */
 export function tyreUrlSlug(slug: string) {
-  return `${slug}-tyres`;
+  return slug;
 }
 
 /** Read a /car-tyres/{slug} address back to its underlying brand, size or make slug. */
