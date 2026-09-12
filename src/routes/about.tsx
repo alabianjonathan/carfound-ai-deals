@@ -42,7 +42,7 @@ function AboutPage() {
       <header className="mb-10 max-w-2xl">
         <div className="eyebrow mb-2">About us</div>
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Your car. Your style. Smarter shopping for Nigeria.</h1>
-        <p className="mt-3 text-muted-foreground">CarAccessories.ng is a product of <strong>Carfanzy Accessories</strong> — a Lagos-based automotive accessories company built to make car upgrades simple, honest and fast.</p>
+        <p className="mt-3 text-muted-foreground"><strong>CarAccessories.ng</strong> is a brand of <strong>Carfanzy Accessories</strong> — a Lagos-based automotive accessories company built to make car upgrades simple, honest and fast.</p>
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
