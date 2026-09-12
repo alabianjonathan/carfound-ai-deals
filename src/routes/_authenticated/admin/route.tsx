@@ -28,7 +28,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
     ],
   },
   { group: "Content", items: [{ label: "Blog posts", to: "/admin/posts", icon: FileText, children: [{ label: "All posts", to: "/admin/posts" }, { label: "Add new", to: "/admin/posts/new" }] }] },
-  { group: "Insights", items: [{ label: "Searches", to: "/admin/searches", icon: Search }, { label: "Reviews", to: "/admin/reviews", icon: Star }] },
+  { group: "Insights", items: [{ label: "Searches", to: "/admin/searches", icon: Search }, { label: "WhatsApp", to: "/admin/whatsapp", icon: MessageCircle }, { label: "Reviews", to: "/admin/reviews", icon: Star }] },
   { group: "Site", items: [{ label: "SEO", to: "/admin/seo", icon: Globe }, { label: "Settings", to: "/admin/settings", icon: Settings }] },
 ];
 
@@ -43,6 +43,7 @@ const TITLES: [string, string][] = [
   ["/admin/posts/", "Edit post"],
   ["/admin/posts", "Blog posts"],
   ["/admin/searches", "What people search for"],
+  ["/admin/whatsapp", "WhatsApp enquiries"],
   ["/admin/reviews", "Customer reviews"],
   ["/admin/settings", "Site settings"],
   ["/admin", "Dashboard"],
