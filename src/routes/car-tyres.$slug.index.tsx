@@ -1,10 +1,10 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Check } from "lucide-react";
 import { absUrl, breadcrumbLd, faqLd, jsonLd, pageMeta, SITE_NAME } from "@/lib/seo";
 import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Shared";
 import { BrandMark, SizeChips, TyreFinder, TyreList } from "@/components/site/Tyres";
-import { cheapest, groupModels, quoteHref, resolveTyreSlug, TIER_LABEL } from "@/lib/tyres";
+import { baseTyreSlug, cheapest, groupModels, quoteHref, resolveTyreSlug, TIER_LABEL, tyreUrlSlug } from "@/lib/tyres";
 import { formatNaira } from "@/lib/format";
 import { tyreQuery } from "./car-tyres.index";
 
@@ -13,6 +13,8 @@ export const Route = createFileRoute("/car-tyres/$slug/")({
     const snap = await context.queryClient.ensureQueryData(tyreQuery);
     const resolved = resolveTyreSlug(snap, params.slug);
     if (!resolved) throw notFound();
+    const canonical = tyreUrlSlug(baseTyreSlug(params.slug));
+    if (params.slug !== canonical) throw redirect({ to: "/car-tyres/$slug", params: { slug: canonical }, statusCode: 301 });
     const min = cheapest(
       resolved.kind === "size" ? snap.listings.filter((t) => t.sizeSlug === resolved.size.slug) : resolved.kind === "brand" ? snap.listings.filter((t) => t.brandSlug === resolved.brand.slug) : [],
     );
@@ -88,7 +90,7 @@ function TyreSlugPage() {
         <SectionHeading as="h1" title={`${r.make.name} tyres in Nigeria`} description={`Pick your ${r.make.name} model to see the exact tyre sizes that fit, plus prices for premium, mid-range, budget and tokunbo options.`} />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {models.map((m) => (
-            <Link key={m.modelSlug} to="/car-tyres/$slug/$model" params={{ slug: m.makeSlug, model: m.modelSlug }} className="rounded-2xl border border-border bg-card p-4 hover:border-foreground/30">
+            <Link key={m.modelSlug} to="/car-tyres/$slug/$model" params={{ slug: tyreUrlSlug(m.makeSlug), model: m.modelSlug }} className="rounded-2xl border border-border bg-card p-4 hover:border-foreground/30">
               <div className="text-sm font-extrabold tracking-tight">
                 {m.makeName} {m.modelName}
               </div>
@@ -202,7 +204,7 @@ function TyreSlugPage() {
           <h2 className="mb-3 text-lg font-extrabold tracking-tight">Cars that use {r.size.size}</h2>
           <div className="flex flex-wrap gap-2">
             {fitModels.map((m) => (
-              <Link key={`${m.makeSlug}-${m.modelSlug}`} to="/car-tyres/$slug/$model" params={{ slug: m.makeSlug, model: m.modelSlug }} className="rounded-full border border-border px-3.5 py-1.5 text-xs font-bold hover:bg-muted">
+              <Link key={`${m.makeSlug}-${m.modelSlug}`} to="/car-tyres/$slug/$model" params={{ slug: tyreUrlSlug(m.makeSlug), model: m.modelSlug }} className="rounded-full border border-border px-3.5 py-1.5 text-xs font-bold hover:bg-muted">
                 {m.makeName} {m.modelName}
               </Link>
             ))}
