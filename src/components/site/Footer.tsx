@@ -204,7 +204,7 @@ export function Footer() {
 
           <div className="mt-4 space-y-3">
             <p className="px-2 text-[13px] leading-relaxed text-muted-foreground">
-              Managed and operated by <span className="font-semibold text-foreground">Carfanzy Accessories</span>.
+              <span className="font-semibold text-foreground">CarAccessories.ng</span> is a brand of <span className="font-semibold text-foreground">Carfanzy Accessories</span>.
             </p>
 
             <div className="relative">

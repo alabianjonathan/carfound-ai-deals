@@ -85,7 +85,7 @@ export const SEO_PAGES: SeoPage[] = [
     path: "/about",
     title: "About Us — CarAccessories.ng",
     description:
-      "CarAccessories.ng is a product of Carfanzy Accessories. We use AI to help Nigerian drivers find car accessories that fit their vehicle, budget and lifestyle — with same-day delivery in Lagos.",
+      "CarAccessories.ng is a brand of Carfanzy Accessories. We use AI to help Nigerian drivers find car accessories that fit their vehicle, budget and lifestyle — with same-day delivery in Lagos.",
   },
   {
     key: "contact",
