@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Car, ExternalLink, FileText, Globe, LayoutDashboard, LogOut, Menu, Package, Plus, Search, Settings, ShieldAlert, Sparkles, Star, Tags, X } from "lucide-react";
+import { Car, ExternalLink, FileText, Globe, LayoutDashboard, LogOut, Menu, MessageCircle, Package, Plus, Search, Settings, ShieldAlert, Sparkles, Star, Tags, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { getAdminStatus } from "@/lib/admin.functions";
 import { Button } from "@/components/ui/button";
