@@ -957,6 +957,36 @@ export type Database = {
           },
         ]
       }
+      whatsapp_clicks: {
+        Row: {
+          created_at: string
+          id: string
+          label: string | null
+          page_path: string | null
+          product_slug: string | null
+          referrer: string | null
+          source: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          label?: string | null
+          page_path?: string | null
+          product_slug?: string | null
+          referrer?: string | null
+          source?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          label?: string | null
+          page_path?: string | null
+          product_slug?: string | null
+          referrer?: string | null
+          source?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
