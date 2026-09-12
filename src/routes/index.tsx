@@ -255,10 +255,10 @@ function HomePage() {
           <div className="flex flex-col justify-center">
             <div className="eyebrow mb-4">Shop with confidence</div>
             <h2 className="max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-              Why Choose Carfanzy Accessories?
+              Why Choose CarAccessories.ng?
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Carfanzy combines a physical Ikeja store, practical product guidance and nationwide order support for Nigerian car owners.
+              CarAccessories.ng is a brand of Carfanzy Accessories — combining a physical Ikeja store, practical product guidance and nationwide order support for Nigerian car owners.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
