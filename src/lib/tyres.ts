@@ -18,9 +18,20 @@ export function tyreName(t: TyreListing) {
   return `${t.brandName} ${t.size}${t.tier === "tokunbo" ? " Tokunbo" : ""} Tyre`;
 }
 
-/** A single tyre lives at /car-tyres/{brand}/{size}. */
+/** Every tyre landing page address ends in "-tyres", e.g. /car-tyres/continental-tyres. */
+export function tyreUrlSlug(slug: string) {
+  return `${slug}-tyres`;
+}
+
+/** Read a /car-tyres/{slug} address back to its underlying brand, size or make slug. */
+export function baseTyreSlug(param: string) {
+  return param.trim().toLowerCase().replace(/-tyres$/, "");
+}
+
+/** A single tyre lives at /car-tyres/{brand}-tyres/{size}. */
 export function findListing(snap: TyreSnapshot, brandSlug: string, sizeSlug: string) {
-  return snap.listings.find((t) => t.brandSlug === brandSlug && t.sizeSlug === sizeSlug) ?? null;
+  const b = baseTyreSlug(brandSlug);
+  return snap.listings.find((t) => t.brandSlug === b && t.sizeSlug === sizeSlug) ?? null;
 }
 
 /** "225/65 R17" → "225-65-r17"; also accepts loose user input like "225 65 17" or "225/65R17". */
@@ -40,7 +51,7 @@ export function quoteHref(text: string) {
 
 export function tyreQuoteHref(t: TyreListing, vehicle?: string) {
   return quoteHref(
-    `Hello CarAccessories.ng, I'd like today's price for ${t.brandName} ${t.size}${t.condition === "tokunbo" ? " (tokunbo)" : ""}${vehicle ? ` for my ${vehicle}` : ""}. How many do you have in stock?\n${SITE_URL}/car-tyres/${t.brandSlug}/${t.sizeSlug}`,
+    `Hello CarAccessories.ng, I'd like today's price for ${t.brandName} ${t.size}${t.condition === "tokunbo" ? " (tokunbo)" : ""}${vehicle ? ` for my ${vehicle}` : ""}. How many do you have in stock?\n${SITE_URL}/car-tyres/${tyreUrlSlug(t.brandSlug)}/${t.sizeSlug}`,
   );
 }
 
@@ -97,7 +108,8 @@ export function sizesForModel(fitments: TyreFitment[], makeSlug: string, modelSl
 }
 
 /** What kind of page a /car-tyres/{slug} address is. */
-export function resolveTyreSlug(snap: TyreSnapshot, slug: string) {
+export function resolveTyreSlug(snap: TyreSnapshot, param: string) {
+  const slug = baseTyreSlug(param);
   const size = snap.sizes.find((s) => s.slug === slug);
   if (size) return { kind: "size" as const, size };
   const brand = snap.brands.find((b) => b.slug === slug);

@@ -1,11 +1,11 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { Check, ShieldCheck, Truck, Wrench } from "lucide-react";
 import { absUrl, breadcrumbLd, faqLd, jsonLd, pageMeta, SITE_NAME } from "@/lib/seo";
 import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Shared";
 import { BrandMark, TyreFinder, TyreList } from "@/components/site/Tyres";
-import { cheapest, findListing, groupModels, priceRange, sizesForModel, TIER_LABEL, tyreName, tyreQuoteHref } from "@/lib/tyres";
+import { baseTyreSlug, cheapest, findListing, groupModels, priceRange, sizesForModel, TIER_LABEL, tyreName, tyreQuoteHref, tyreUrlSlug } from "@/lib/tyres";
 import type { TyreListing } from "@/lib/tyres.functions";
 import { formatNaira } from "@/lib/format";
 import { tyreQuery } from "./car-tyres.index";
@@ -19,15 +19,18 @@ export const Route = createFileRoute("/car-tyres/$slug/$model")({
   validateSearch: z.object({ year: z.coerce.number().int().min(1990).max(2030).optional() }),
   loader: async ({ context, params }) => {
     const snap = await context.queryClient.ensureQueryData(tyreQuery);
+    const base = baseTyreSlug(params.slug);
+    const canonical = tyreUrlSlug(base);
+    if (params.slug !== canonical) throw redirect({ to: "/car-tyres/$slug/$model", params: { slug: canonical, model: params.model }, statusCode: 301 });
     const listing = findListing(snap, params.slug, params.model);
     if (listing) {
-      const brand = snap.brands.find((b) => b.slug === params.slug)!;
+      const brand = snap.brands.find((b) => b.slug === base)!;
       const fits = groupModels(snap.fitments)
         .filter((m) => m.sizes.some((s) => s.slug === listing.sizeSlug))
         .map((m) => `${m.makeName} ${m.modelName}`);
       return { kind: "tyre" as const, listing, brandName: brand.name, fits };
     }
-    const model = groupModels(snap.fitments).find((m) => m.makeSlug === params.slug && m.modelSlug === params.model);
+    const model = groupModels(snap.fitments).find((m) => m.makeSlug === base && m.modelSlug === params.model);
     if (!model) throw notFound();
     return { kind: "model" as const, model };
   },
@@ -52,7 +55,7 @@ export const Route = createFileRoute("/car-tyres/$slug/$model")({
             breadcrumbLd([
               { name: "Home", path: "/" },
               { name: "Car tyres", path: "/car-tyres" },
-              { name: `${t.brandName} tyres`, path: `/car-tyres/${t.brandSlug}` },
+              { name: `${t.brandName} tyres`, path: `/car-tyres/${tyreUrlSlug(t.brandSlug)}` },
               { name, path },
             ]),
           ),
@@ -128,7 +131,7 @@ function TyreDetail({ t }: { t: TyreListing }) {
 
   return (
     <div className="container-page py-8">
-      <Breadcrumbs items={[{ name: "Car tyres", to: "/car-tyres" }, { name: `${t.brandName} tyres`, to: `/car-tyres/${t.brandSlug}` }, { name: `${t.size}` }]} />
+      <Breadcrumbs items={[{ name: "Car tyres", to: "/car-tyres" }, { name: `${t.brandName} tyres`, to: `/car-tyres/${tyreUrlSlug(t.brandSlug)}` }, { name: `${t.size}` }]} />
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="overflow-hidden rounded-3xl border border-border bg-muted/40">
           {t.image ? <img src={t.image} alt={`${name} for sale in Nigeria`} width={1024} height={1024} className="aspect-square w-full object-contain" /> : null}
@@ -137,7 +140,7 @@ function TyreDetail({ t }: { t: TyreListing }) {
           <div className="flex items-center gap-3">
             {brand ? <BrandMark brand={brand} /> : null}
             <div>
-              <Link to="/car-tyres/$slug" params={{ slug: t.brandSlug }} className="text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-primary">
+              <Link to="/car-tyres/$slug" params={{ slug: tyreUrlSlug(t.brandSlug) }} className="text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-primary">
                 {t.brandName}
               </Link>
               <span className="ml-2 rounded-full border border-border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">{TIER_LABEL[t.tier]}</span>
@@ -212,7 +215,7 @@ function TyreDetail({ t }: { t: TyreListing }) {
           <h2 className="mb-3 text-lg font-extrabold tracking-tight">Cars that use {t.size}</h2>
           <div className="flex flex-wrap gap-2">
             {fitModels.map((m) => (
-              <Link key={`${m.makeSlug}-${m.modelSlug}`} to="/car-tyres/$slug/$model" params={{ slug: m.makeSlug, model: m.modelSlug }} className="rounded-full border border-border px-3.5 py-1.5 text-xs font-bold hover:bg-muted">
+              <Link key={`${m.makeSlug}-${m.modelSlug}`} to="/car-tyres/$slug/$model" params={{ slug: tyreUrlSlug(m.makeSlug), model: m.modelSlug }} className="rounded-full border border-border px-3.5 py-1.5 text-xs font-bold hover:bg-muted">
                 {m.makeName} {m.modelName}
               </Link>
             ))}
@@ -235,7 +238,8 @@ function TyreDetail({ t }: { t: TyreListing }) {
 }
 
 function ModelTyres() {
-  const { slug, model: modelSlug } = Route.useParams();
+  const { slug: slugParam, model: modelSlug } = Route.useParams();
+  const slug = baseTyreSlug(slugParam);
   const { year } = Route.useSearch();
   const { data: snap } = useSuspenseQuery(tyreQuery);
   const model = groupModels(snap.fitments).find((m) => m.makeSlug === slug && m.modelSlug === modelSlug);
@@ -250,11 +254,11 @@ function ModelTyres() {
 
   return (
     <div className="container-page py-8">
-      <Breadcrumbs items={[{ name: "Car tyres", to: "/car-tyres" }, { name: `${model.makeName} tyres`, to: `/car-tyres/${slug}` }, { name: `${model.modelName} tyres` }]} />
+      <Breadcrumbs items={[{ name: "Car tyres", to: "/car-tyres" }, { name: `${model.makeName} tyres`, to: `/car-tyres/${slugParam}` }, { name: `${model.modelName} tyres` }]} />
       <SectionHeading as="h1" title={`${vehicle} tyres`} description={`Sizes that fit: ${chips.map((f) => f.size).join(" · ")}.${min ? ` Prices from ${formatNaira(min.priceFrom)} per tyre.` : ""}`} />
       <div className="mb-6 flex flex-wrap gap-2">
         {chips.map((f) => (
-          <Link key={f.slug} to="/car-tyres/$slug" params={{ slug: f.slug }} className="rounded-full border border-border px-3.5 py-1.5 text-xs font-bold hover:bg-muted">
+          <Link key={f.slug} to="/car-tyres/$slug" params={{ slug: tyreUrlSlug(f.slug) }} className="rounded-full border border-border px-3.5 py-1.5 text-xs font-bold hover:bg-muted">
             {f.size}
             {f.isDefault ? " · standard" : ""}
           </Link>

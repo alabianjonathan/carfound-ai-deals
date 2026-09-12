@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ChevronDown, Search, ShieldCheck } from "lucide-react";
 import type { TyreListing, TyreSnapshot } from "@/lib/tyres.functions";
-import { cheapest, groupModels, makesFrom, priceRange, sizesForModel, sortListings, TIER_LABEL, tyreQuoteHref, tyreSizeSlug } from "@/lib/tyres";
+import { cheapest, groupModels, makesFrom, priceRange, sortListings, TIER_LABEL, tyreQuoteHref, tyreSizeSlug, tyreUrlSlug } from "@/lib/tyres";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { formatNaira } from "@/lib/format";
@@ -46,7 +46,7 @@ export function TyreFinder({ snap, className }: { snap: TyreSnapshot; className?
         onSubmit={(e) => {
           e.preventDefault();
           if (!makeSlug || !modelSlug) return;
-          void navigate({ to: "/car-tyres/$slug/$model", params: { slug: makeSlug, model: modelSlug }, search: year ? { year: Number(year) } : {} });
+          void navigate({ to: "/car-tyres/$slug/$model", params: { slug: tyreUrlSlug(makeSlug), model: modelSlug }, search: year ? { year: Number(year) } : {} });
         }}
       >
         <Field label="Make">
@@ -116,7 +116,7 @@ export function TyreFinder({ snap, className }: { snap: TyreSnapshot; className?
             return;
           }
           setSizeError("");
-          void navigate({ to: "/car-tyres/$slug", params: { slug } });
+          void navigate({ to: "/car-tyres/$slug", params: { slug: tyreUrlSlug(slug) } });
         }}
       >
         <div className="flex h-12 flex-1 items-center gap-2 rounded-xl border border-input bg-background px-3.5 focus-within:border-primary">
@@ -169,7 +169,7 @@ export function BrandMark({ brand, size = "md" }: { brand: { name: string; color
 export function TyreCard({ t, vehicle, priority }: { t: TyreListing; vehicle?: string; priority?: boolean }) {
   return (
     <div className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-foreground/30">
-      <Link to="/car-tyres/$slug/$model" params={{ slug: t.brandSlug, model: t.sizeSlug }} className="block bg-muted/40">
+      <Link to="/car-tyres/$slug/$model" params={{ slug: tyreUrlSlug(t.brandSlug), model: t.sizeSlug }} className="block bg-muted/40">
         {t.image ? (
           <img
             src={t.image}
@@ -185,7 +185,7 @@ export function TyreCard({ t, vehicle, priority }: { t: TyreListing; vehicle?: s
       </Link>
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-3">
-          <Link to="/car-tyres/$slug/$model" params={{ slug: t.brandSlug, model: t.sizeSlug }} className="text-sm font-extrabold tracking-tight hover:text-primary">
+          <Link to="/car-tyres/$slug/$model" params={{ slug: tyreUrlSlug(t.brandSlug), model: t.sizeSlug }} className="text-sm font-extrabold tracking-tight hover:text-primary">
             {t.brandName} {t.size}
             {t.tier === "tokunbo" ? " Tokunbo" : ""}
           </Link>
@@ -200,7 +200,7 @@ export function TyreCard({ t, vehicle, priority }: { t: TyreListing; vehicle?: s
         <div className="mt-3 flex gap-2">
           <Link
             to="/car-tyres/$slug/$model"
-            params={{ slug: t.brandSlug, model: t.sizeSlug }}
+            params={{ slug: tyreUrlSlug(t.brandSlug), model: t.sizeSlug }}
             className="inline-flex h-11 flex-1 items-center justify-center rounded-xl border border-border px-3 text-sm font-bold hover:bg-muted"
           >
             View tyre
@@ -237,7 +237,7 @@ export function SizeChips({ sizes }: { sizes: { size: string; slug: string }[] }
         <Link
           key={s.slug}
           to="/car-tyres/$slug"
-          params={{ slug: s.slug }}
+          params={{ slug: tyreUrlSlug(s.slug) }}
           className="rounded-full border border-border px-3.5 py-1.5 text-xs font-bold hover:border-foreground/40 hover:bg-muted"
         >
           {s.size}

@@ -4,7 +4,7 @@ import { getTyreData } from "@/lib/tyres.functions";
 import { breadcrumbLd, faqLd, jsonLd, pageMeta } from "@/lib/seo";
 import { Breadcrumbs, SectionHeading } from "@/components/site/Shared";
 import { BrandMark, FromPrice, SizeChips, TyreFinder } from "@/components/site/Tyres";
-import { groupModels, makesFrom, TIER_LABEL } from "@/lib/tyres";
+import { groupModels, makesFrom, TIER_LABEL, tyreUrlSlug } from "@/lib/tyres";
 import { formatNaira } from "@/lib/format";
 
 export const tyreQuery = queryOptions({ queryKey: ["tyres"], queryFn: () => getTyreData(), staleTime: 300_000 });
@@ -51,7 +51,7 @@ function TyreIndex() {
         {snap.brands.map((b) => {
           const items = snap.listings.filter((t) => t.brandSlug === b.slug);
           return (
-            <Link key={b.slug} to="/car-tyres/$slug" params={{ slug: b.slug }} className="flex gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-foreground/30">
+            <Link key={b.slug} to="/car-tyres/$slug" params={{ slug: tyreUrlSlug(b.slug) }} className="flex gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-foreground/30">
               <BrandMark brand={b} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
@@ -79,7 +79,7 @@ function TyreIndex() {
           <Link
             key={`${m.makeSlug}-${m.modelSlug}`}
             to="/car-tyres/$slug/$model"
-            params={{ slug: m.makeSlug, model: m.modelSlug }}
+            params={{ slug: tyreUrlSlug(m.makeSlug), model: m.modelSlug }}
             className="rounded-2xl border border-border bg-card p-4 transition-colors hover:border-foreground/30"
           >
             <div className="text-sm font-extrabold tracking-tight">
@@ -93,7 +93,7 @@ function TyreIndex() {
       <h2 className="mb-3 text-lg font-extrabold tracking-tight">Browse by make</h2>
       <div className="mb-10 flex flex-wrap gap-2">
         {makes.map((m) => (
-          <Link key={m.slug} to="/car-tyres/$slug" params={{ slug: m.slug }} className="rounded-full border border-border px-3.5 py-1.5 text-xs font-bold hover:bg-muted">
+          <Link key={m.slug} to="/car-tyres/$slug" params={{ slug: tyreUrlSlug(m.slug) }} className="rounded-full border border-border px-3.5 py-1.5 text-xs font-bold hover:bg-muted">
             {m.name} tyres
           </Link>
         ))}
