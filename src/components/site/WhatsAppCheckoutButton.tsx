@@ -1,17 +1,21 @@
 import { cn } from "@/lib/utils";
+import { trackWhatsAppClick } from "@/lib/whatsapp-track";
 
 interface WhatsAppCheckoutButtonProps {
   href: string;
   children?: React.ReactNode;
   className?: string;
+  /** Where the button sits, e.g. "product_page" or "cart". */
+  source?: string;
 }
 
-export function WhatsAppCheckoutButton({ href, children, className }: WhatsAppCheckoutButtonProps) {
+export function WhatsAppCheckoutButton({ href, children, className, source = "checkout_button" }: WhatsAppCheckoutButtonProps) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => trackWhatsAppClick({ source, label: "WhatsApp checkout" })}
       className={cn(
         "group relative inline-flex min-h-14 flex-1 items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl border-b-4 border-[#128C7E] bg-[#25D366] px-5 py-3 text-white shadow-[0_10px_20px_-5px_rgba(37,211,102,0.4)] transition-all duration-300 hover:bg-[#20bd5a] hover:shadow-[0_15px_25px_-5px_rgba(37,211,102,0.5)] active:scale-[0.98]",
         className,
