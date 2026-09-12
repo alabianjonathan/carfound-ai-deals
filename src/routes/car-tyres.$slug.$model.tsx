@@ -238,7 +238,8 @@ function TyreDetail({ t }: { t: TyreListing }) {
 }
 
 function ModelTyres() {
-  const { slug, model: modelSlug } = Route.useParams();
+  const { slug: slugParam, model: modelSlug } = Route.useParams();
+  const slug = baseTyreSlug(slugParam);
   const { year } = Route.useSearch();
   const { data: snap } = useSuspenseQuery(tyreQuery);
   const model = groupModels(snap.fitments).find((m) => m.makeSlug === slug && m.modelSlug === modelSlug);
@@ -253,7 +254,7 @@ function ModelTyres() {
 
   return (
     <div className="container-page py-8">
-      <Breadcrumbs items={[{ name: "Car tyres", to: "/car-tyres" }, { name: `${model.makeName} tyres`, to: `/car-tyres/${slug}` }, { name: `${model.modelName} tyres` }]} />
+      <Breadcrumbs items={[{ name: "Car tyres", to: "/car-tyres" }, { name: `${model.makeName} tyres`, to: `/car-tyres/${slugParam}` }, { name: `${model.modelName} tyres` }]} />
       <SectionHeading as="h1" title={`${vehicle} tyres`} description={`Sizes that fit: ${chips.map((f) => f.size).join(" · ")}.${min ? ` Prices from ${formatNaira(min.priceFrom)} per tyre.` : ""}`} />
       <div className="mb-6 flex flex-wrap gap-2">
         {chips.map((f) => (
