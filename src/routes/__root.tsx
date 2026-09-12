@@ -21,7 +21,9 @@ import { getSiteSettings } from "@/lib/blog.functions";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { MobileTabBar } from "@/components/site/MobileTabBar";
+import { WhatsAppChatButton } from "@/components/site/WhatsAppChatButton";
 import { Toaster } from "@/components/ui/sonner";
+
 
 function NotFoundComponent() {
   return (
@@ -159,7 +161,9 @@ function RootComponent() {
             </main>
             <Footer />
             <MobileTabBar />
+            <WhatsAppChatButton />
           </div>
+
         )}
         <Toaster position="bottom-center" richColors />
       </SessionProvider>
