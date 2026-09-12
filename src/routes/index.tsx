@@ -12,6 +12,7 @@ import { SectionHeading } from "@/components/site/Shared";
 import { useVehicle } from "@/lib/session";
 import { vehicleLabel } from "@/lib/format";
 import { Button } from "@/components/ui/button";
+import storeAsset from "@/assets/carfanzy-store-ikeja.webp.asset.json";
 
 const homeQuery = queryOptions({ queryKey: ["home", "v4"], queryFn: () => getHomeData(), staleTime: 60_000 });
 
@@ -234,6 +235,52 @@ function HomePage() {
           }
         />
         <CollectionLinks />
+      </section>
+
+      {/* Store trust */}
+      <section className="border-t border-border bg-secondary/30">
+        <div className="container-page grid items-stretch gap-8 py-14 lg:grid-cols-2 lg:gap-10 lg:py-20">
+          <figure className="min-h-[320px] overflow-hidden rounded-lg border border-border bg-muted sm:min-h-[440px] lg:min-h-[560px]">
+            <img
+              src={storeAsset.url}
+              alt="Carfanzy Accessories physical store at 98 Obafemi Awolowo Way, Ikeja, Lagos"
+              width={1448}
+              height={1086}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          </figure>
+
+          <div className="flex flex-col justify-center">
+            <div className="eyebrow mb-4">Shop with confidence</div>
+            <h2 className="max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+              Why Choose Carfanzy Accessories?
+            </h2>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Carfanzy combines a physical Ikeja store, practical product guidance and nationwide order support for Nigerian car owners.
+            </p>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-lg border border-border bg-background p-5">
+                <h3 className="text-lg font-extrabold">Physical Store</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Inspect products at 98 Obafemi Awolowo Way, Ikeja.</p>
+              </div>
+              <div className="rounded-lg border border-border bg-background p-5">
+                <h3 className="text-lg font-extrabold">Fitment Support</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Confirm your car model before purchase.</p>
+              </div>
+              <div className="rounded-lg border border-border bg-background p-5">
+                <h3 className="text-lg font-extrabold">Fast Delivery</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Same-day in Lagos, with convenient nationwide delivery.</p>
+              </div>
+              <div className="rounded-lg border border-border bg-background p-5">
+                <h3 className="text-lg font-extrabold">WhatsApp Ordering</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Every product sends its exact URL and details.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   );
