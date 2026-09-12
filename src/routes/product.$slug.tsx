@@ -160,6 +160,7 @@ function ProductPage() {
             </Button>
             <WhatsAppCheckoutButton
               href={`https://wa.me/2348167386753?text=${encodeURIComponent(`Hello CarAccessories.ng, I'd like to order: ${p.name} (${formatNaira(effectivePrice(p))}).${withInstall ? ` Please include professional installation${p.installation_price != null ? ` (${formatNaira(p.installation_price)})` : ""}.` : ""}\n${SITE_URL}/product/${p.slug}`)}`}
+              source="product_page"
               className="h-14 flex-1"
             />
           </div>

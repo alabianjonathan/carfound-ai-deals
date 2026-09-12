@@ -113,6 +113,7 @@ function CartPage() {
                   .map((i) => `• ${i.product.name} x${i.quantity} — ${formatNaira(effectivePrice(i.product) * i.quantity)}\n  ${SITE_URL}/product/${i.product.slug}`)
                   .join("\n")}\nTotal: ${formatNaira(cart.subtotal)}`,
               )}`}
+              source="cart"
               className="mt-5 w-full"
             />
             <button type="button" onClick={() => clear()} className="mt-3 w-full text-center text-xs text-muted-foreground underline-offset-2 hover:underline">
