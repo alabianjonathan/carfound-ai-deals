@@ -161,7 +161,9 @@ function RootComponent() {
             </main>
             <Footer />
             <MobileTabBar />
+            <WhatsAppChatButton />
           </div>
+
         )}
         <Toaster position="bottom-center" richColors />
       </SessionProvider>
