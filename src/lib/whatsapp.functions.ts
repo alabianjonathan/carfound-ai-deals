@@ -2,35 +2,6 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-/** Public: record a WhatsApp button click (support enquiry conversion). */
-export const logWhatsAppClick = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) =>
-    z
-      .object({
-        source: z.string().trim().max(40).default("floating_button"),
-        page_path: z.string().trim().max(300).optional(),
-        product_slug: z.string().trim().max(160).optional(),
-        label: z.string().trim().max(120).optional(),
-        referrer: z.string().trim().max(300).optional(),
-      })
-      .parse(d ?? {}),
-  )
-  .handler(async ({ data }) => {
-    try {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      await supabaseAdmin.from("whatsapp_clicks").insert({
-        source: data.source,
-        page_path: data.page_path ?? null,
-        product_slug: data.product_slug ?? null,
-        label: data.label ?? null,
-        referrer: data.referrer ?? null,
-      });
-    } catch (e) {
-      console.error("whatsapp click log failed", e);
-    }
-    return { ok: true };
-  });
-
 type ClickRow = {
   id: string;
   created_at: string;
