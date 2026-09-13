@@ -128,7 +128,7 @@ function CategoryPage({ slug }: { slug: string }) {
         <>
           <ProductGrid>
             {paged.items.map((p, i) => (
-              <ProductCard key={p.id} product={p} fit={p.fit} priority={i < 2} />
+              <ProductCard key={p.id} product={p} fit={p.fit} priority={i < 1} />
             ))}
           </ProductGrid>
           <Pagination page={paged.page} pages={paged.pages} />

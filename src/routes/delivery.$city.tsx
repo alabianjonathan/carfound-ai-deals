@@ -156,7 +156,7 @@ function CityPage() {
         ) : (
           <ProductGrid>
             {products.map((p, i) => (
-              <ProductCard key={p.id} product={p} priority={i < 4} />
+              <ProductCard key={p.id} product={p} priority={i < 1} />
             ))}
           </ProductGrid>
         )}

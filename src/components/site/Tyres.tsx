@@ -224,7 +224,7 @@ export function TyreList({ items, vehicle }: { items: TyreListing[]; vehicle?: s
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {sorted.map((t, i) => (
-        <TyreCard key={t.id} t={t} priority={i < 3} {...(vehicle ? { vehicle } : {})} />
+        <TyreCard key={t.id} t={t} priority={i < 1} {...(vehicle ? { vehicle } : {})} />
       ))}
     </div>
   );

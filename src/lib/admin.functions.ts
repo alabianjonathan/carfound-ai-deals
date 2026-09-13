@@ -384,11 +384,14 @@ export const uploadProductImage = createServerFn({ method: "POST" })
     const base = slugify(data.filename.replace(/\.[a-z0-9]+$/i, "")) || "image";
     const path = `${new Date().toISOString().slice(0, 10)}/${base}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
     const bytes = Buffer.from(data.base64, "base64");
-    const up = await supabaseAdmin.storage.from("product-images").upload(path, bytes, { contentType: data.contentType, upsert: false });
+    const up = await supabaseAdmin.storage.from("product-images").upload(path, bytes, {
+      contentType: data.contentType,
+      cacheControl: "31536000",
+      upsert: false,
+    });
     if (up.error) throw new Error(up.error.message);
-    const signed = await supabaseAdmin.storage.from("product-images").createSignedUrl(path, TEN_YEARS);
-    if (signed.error || !signed.data) throw new Error(signed.error?.message ?? "Could not create image URL");
-    return { url: signed.data.signedUrl, path };
+    const publicUrl = supabaseAdmin.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+    return { url: publicUrl, path };
   });
 
 /* ------------------------------------------------------------------ */
