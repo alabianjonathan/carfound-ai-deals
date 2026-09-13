@@ -7,6 +7,38 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  vite: {
+    environments: {
+      client: {
+        build: {
+          rollupOptions: {
+            output: {
+              // Without grouping, the shared runtime is emitted as ~20 tiny chunks and
+              // every one of them becomes a <link rel="modulepreload"> on the first
+              // paint. Collapsing vendor code into two stable chunks (and merging the
+              // remaining micro-chunks) keeps the same code in the graph with far
+              // fewer requests. Client only — SSR output is untouched.
+              advancedChunks: {
+                minSize: 20_000,
+                groups: [
+                  {
+                    name: "framework",
+                    test: /node_modules[\\/](react|react-dom|scheduler|use-sync-external-store|@tanstack)[\\/]/,
+                    priority: 20,
+                  },
+                  {
+                    name: "vendor",
+                    test: /node_modules[\\/]/,
+                    priority: 10,
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
+    },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
@@ -28,3 +60,4 @@ export default defineConfig({
     },
   },
 });
+
