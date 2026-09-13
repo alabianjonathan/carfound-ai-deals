@@ -14,23 +14,21 @@ export default defineConfig({
           rollupOptions: {
             output: {
               // Without grouping, the shared runtime is emitted as ~20 tiny chunks and
-              // every one of them becomes a <link rel="modulepreload"> on the first
-              // paint. Collapsing shared dependency code into one stable chunk (and
-              // merging the remaining micro-chunks) keeps the same modules in the graph
-              // with far fewer requests. lucide-react is excluded so each page keeps
-              // downloading only the icons it renders. Client only — SSR is untouched.
+              // every one of them becomes a <link rel="modulepreload"> on first paint.
+              // Collapsing the always-needed runtime (React, router, Query, Supabase,
+              // styling helpers) into one group keeps the same modules in the graph with
+              // far fewer requests. Route-only libraries (markdown, charts, forms,
+              // carousels) and lucide icons stay out so they keep splitting per route.
+              // Client only — the SSR build is untouched.
               advancedChunks: {
-                minSize: 0,
                 groups: [
                   {
-                    name: "vendor",
-                    test: (id: string) =>
-                      /node_modules[\\/]/.test(id) && !/node_modules[\\/]lucide-react[\\/]/.test(id),
+                    name: "framework",
+                    test: /node_modules[\\/](react|react-dom|scheduler|use-sync-external-store|@tanstack|@supabase|@lovable\.dev|zod|clsx|tailwind-merge|class-variance-authority|sonner|@radix-ui)[\\/]/,
                     priority: 10,
                   },
                 ],
               },
-
             },
           },
         },
@@ -58,4 +56,3 @@ export default defineConfig({
     },
   },
 });
-
