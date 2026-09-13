@@ -8,3 +8,4 @@
 - [x] Android head units: 34 car-specific screens (Jumia image+price only, own copy) across Toyota, Lexus, Honda, Mercedes, Hyundai; new models Avalon, 4Runner, Matrix, ES330, GX470, ML-Class
 - [x] Blog: 20 SEO articles (fitment, seat covers, mats, steering covers, jump starter/jack/inflator/extinguisher/emergency kit, breakdowns, heat, smells, phone holders, removable upgrades) with cover images, FAQ schema, GFM tables
 - [x] Performance: isolate route loaders so homepage SSR does not preload unrelated admin, blog, tyre, product, delivery, or auth code
+- [x] Performance: limit repeated homepage product cards, serve responsive catalogue images, use one high-priority listing image, and apply year-long caching to new public uploads
