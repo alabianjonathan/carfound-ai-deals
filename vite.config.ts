@@ -7,6 +7,36 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  vite: {
+    environments: {
+      client: {
+        build: {
+          rollupOptions: {
+            output: {
+              // Without grouping, the shared runtime is emitted as ~20 tiny chunks and
+              // every one of them becomes a <link rel="modulepreload"> on the first
+              // paint. Collapsing shared dependency code into one stable chunk (and
+              // merging the remaining micro-chunks) keeps the same modules in the graph
+              // with far fewer requests. lucide-react is excluded so each page keeps
+              // downloading only the icons it renders. Client only — SSR is untouched.
+              advancedChunks: {
+                minSize: 0,
+                groups: [
+                  {
+                    name: "vendor",
+                    test: (id: string) =>
+                      /node_modules[\\/]/.test(id) && !/node_modules[\\/]lucide-react[\\/]/.test(id),
+                    priority: 10,
+                  },
+                ],
+              },
+
+            },
+          },
+        },
+      },
+    },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
@@ -28,3 +58,4 @@ export default defineConfig({
     },
   },
 });
+
