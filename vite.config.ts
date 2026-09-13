@@ -24,12 +24,12 @@ export default defineConfig({
                   {
                     name: "framework",
                     test: /node_modules[\\/](react|react-dom|scheduler|use-sync-external-store|@tanstack)[\\/]/,
-                    priority: 20,
+                    priority: 100,
                   },
                   {
                     name: "vendor",
                     test: /node_modules[\\/]/,
-                    priority: 10,
+                    priority: 1,
                   },
                 ],
               },
