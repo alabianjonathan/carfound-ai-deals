@@ -118,7 +118,7 @@ function HomePage() {
           }
         />
         <ProductGrid className="md:grid-cols-5 lg:grid-cols-5">
-          {data.featured.map((p, i) => (
+          {data.featured.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </ProductGrid>
