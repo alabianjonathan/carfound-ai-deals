@@ -364,8 +364,6 @@ export const deleteAdminProduct = createServerFn({ method: "POST" })
 /* Images                                                              */
 /* ------------------------------------------------------------------ */
 
-const TEN_YEARS = 60 * 60 * 24 * 365 * 10;
-
 export const uploadProductImage = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) =>
