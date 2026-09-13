@@ -15,24 +15,22 @@ export default defineConfig({
             output: {
               // Without grouping, the shared runtime is emitted as ~20 tiny chunks and
               // every one of them becomes a <link rel="modulepreload"> on the first
-              // paint. Collapsing vendor code into two stable chunks (and merging the
-              // remaining micro-chunks) keeps the same code in the graph with far
-              // fewer requests. Client only — SSR output is untouched.
+              // paint. Collapsing shared dependency code into one stable chunk (and
+              // merging the remaining micro-chunks) keeps the same modules in the graph
+              // with far fewer requests. lucide-react is excluded so each page keeps
+              // downloading only the icons it renders. Client only — SSR is untouched.
               advancedChunks: {
                 minSize: 8_000,
                 groups: [
                   {
-                    name: "framework",
-                    test: /node_modules[\\/](react|react-dom|scheduler|use-sync-external-store|@tanstack)[\\/]/,
-                    priority: 100,
-                  },
-                  {
                     name: "vendor",
-                    test: /node_modules[\\/]/,
-                    priority: 1,
+                    test: (id: string) =>
+                      /node_modules[\\/]/.test(id) && !/node_modules[\\/]lucide-react[\\/]/.test(id),
+                    priority: 10,
                   },
                 ],
               },
+
             },
           },
         },
