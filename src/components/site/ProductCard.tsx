@@ -5,6 +5,7 @@ import { effectivePrice, formatNaira } from "@/lib/format";
 import { useCart } from "@/lib/session";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { publicImageSrcSet } from "@/lib/responsive-image";
 
 export function ProductCard({ product, fit, reason, className, priority }: { product: Product; fit?: FitVerdict | undefined; reason?: string | undefined; className?: string; priority?: boolean }) {
   const { addOne, adding } = useCart();
@@ -15,6 +16,7 @@ export function ProductCard({ product, fit, reason, className, priority }: { pro
         {product.image ? (
           <img
             src={product.image}
+             srcSet={publicImageSrcSet(product.image)}
             alt={product.name}
             width={400}
             height={400}
