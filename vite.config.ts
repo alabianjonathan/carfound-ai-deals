@@ -19,7 +19,7 @@ export default defineConfig({
               // remaining micro-chunks) keeps the same code in the graph with far
               // fewer requests. Client only — SSR output is untouched.
               advancedChunks: {
-                minSize: 20_000,
+                minSize: 8_000,
                 groups: [
                   {
                     name: "framework",
