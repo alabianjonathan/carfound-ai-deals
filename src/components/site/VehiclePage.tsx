@@ -95,7 +95,7 @@ export function VehiclePageView({ data }: { data: VehiclePageData; path: string 
           <SectionHeading eyebrow="Vehicle-specific" title={`Made for the ${vehicle.makeName} ${vehicle.modelName}`} description="Fitment data in our database lists these for your vehicle." />
           <ProductGrid>
             {specific.slice(0, 8).map((p, i) => (
-              <ProductCard key={p.id} product={p} fit="fits" priority={i < 4} />
+              <ProductCard key={p.id} product={p} fit="fits" priority={i < 2} />
             ))}
           </ProductGrid>
         </section>
