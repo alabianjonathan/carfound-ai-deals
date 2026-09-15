@@ -110,6 +110,8 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        {/* Google Merchant Center store verification (separate token from Search Console) */}
+        <meta name="google-site-verification" content="P2el1aWy2KrPj6S6FNJ0cSA5gc6tpRX3oTr581dN3Oo" />
         <HeadContent />
       </head>
       <body>
