@@ -9,5 +9,5 @@ export function publicImageSrcSet(src: string, widths = [240, 400, 640]): string
   if (!src.includes(PUBLIC_OBJECT_PATH) || src.includes("/sign/")) return undefined;
   const renderUrl = src.replace(PUBLIC_OBJECT_PATH, PUBLIC_RENDER_PATH);
   const separator = renderUrl.includes("?") ? "&" : "?";
-  return widths.map((width) => `${renderUrl}${separator}width=${width}&quality=78 ${width}w`).join(", ");
+  return widths.map((width) => `${renderUrl}${separator}width=${width}&height=${width}&resize=contain&quality=78 ${width}w`).join(", ");
 }
