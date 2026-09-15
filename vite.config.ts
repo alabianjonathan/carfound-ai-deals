@@ -40,13 +40,12 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
     router: {
-      // Route components are split by default, but loaders otherwise remain in the
-      // client entry graph. With many content/admin routes that makes Vite emit a
-      // modulepreload for every loader and its imports on every page. Isolating
-      // loaders keeps SSR intact while the browser only fetches the matched route.
+      // Keep route UI split, but leave loaders with their route definitions.
+      // Loader-level splitting creates development-only `?tsr-split=loader`
+      // imports that the hosted preview can intermittently reject, leaving a
+      // blank screen. Components still load on demand and SSR remains unchanged.
       codeSplittingOptions: {
         defaultBehavior: [
-          ["loader"],
           ["component"],
           ["pendingComponent"],
           ["errorComponent"],
