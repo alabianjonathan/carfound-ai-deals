@@ -21,6 +21,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as NewCarRouteImport } from './routes/new-car'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProductFeedDotxmlRouteImport } from './routes/product-feed[.]xml'
 import { Route as ReturnPolicyRouteImport } from './routes/return-policy'
 import { Route as ShippingRouteImport } from './routes/shipping'
 import { Route as ShopRouteImport } from './routes/shop'
@@ -124,6 +125,11 @@ const NewCarRoute = NewCarRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductFeedDotxmlRoute = ProductFeedDotxmlRouteImport.update({
+  id: '/product-feed.xml',
+  path: '/product-feed.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReturnPolicyRoute = ReturnPolicyRouteImport.update({
@@ -377,6 +383,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/new-car': typeof NewCarRoute
   '/privacy': typeof PrivacyRoute
+  '/product-feed.xml': typeof ProductFeedDotxmlRoute
   '/return-policy': typeof ReturnPolicyRoute
   '/shipping': typeof ShippingRoute
   '/shop': typeof ShopRoute
@@ -435,6 +442,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/new-car': typeof NewCarRoute
   '/privacy': typeof PrivacyRoute
+  '/product-feed.xml': typeof ProductFeedDotxmlRoute
   '/return-policy': typeof ReturnPolicyRoute
   '/shipping': typeof ShippingRoute
   '/shop': typeof ShopRoute
@@ -493,6 +501,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/new-car': typeof NewCarRoute
   '/privacy': typeof PrivacyRoute
+  '/product-feed.xml': typeof ProductFeedDotxmlRoute
   '/return-policy': typeof ReturnPolicyRoute
   '/shipping': typeof ShippingRoute
   '/shop': typeof ShopRoute
@@ -553,6 +562,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/new-car'
     | '/privacy'
+    | '/product-feed.xml'
     | '/return-policy'
     | '/shipping'
     | '/shop'
@@ -611,6 +621,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/new-car'
     | '/privacy'
+    | '/product-feed.xml'
     | '/return-policy'
     | '/shipping'
     | '/shop'
@@ -668,6 +679,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/new-car'
     | '/privacy'
+    | '/product-feed.xml'
     | '/return-policy'
     | '/shipping'
     | '/shop'
@@ -728,6 +740,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   NewCarRoute: typeof NewCarRoute
   PrivacyRoute: typeof PrivacyRoute
+  ProductFeedDotxmlRoute: typeof ProductFeedDotxmlRoute
   ReturnPolicyRoute: typeof ReturnPolicyRoute
   ShippingRoute: typeof ShippingRoute
   ShopRoute: typeof ShopRoute
@@ -841,6 +854,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product-feed.xml': {
+      id: '/product-feed.xml'
+      path: '/product-feed.xml'
+      fullPath: '/product-feed.xml'
+      preLoaderRoute: typeof ProductFeedDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/return-policy': {
@@ -1241,6 +1261,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   NewCarRoute: NewCarRoute,
   PrivacyRoute: PrivacyRoute,
+  ProductFeedDotxmlRoute: ProductFeedDotxmlRoute,
   ReturnPolicyRoute: ReturnPolicyRoute,
   ShippingRoute: ShippingRoute,
   ShopRoute: ShopRoute,
