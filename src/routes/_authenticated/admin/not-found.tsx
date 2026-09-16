@@ -63,11 +63,11 @@ function NotFoundAdmin() {
       </div>
 
       <Panel title="Most requested missing URLs">
-        <Table head={[th("URL"), th("Hits")]}>
+        <Table head={<tr><th className={th}>URL</th><th className={cn(th, "text-right")}>Hits</th></tr>}>
           {(data?.byPath ?? []).map((r) => (
             <tr key={r.name} className="border-t">
-              {td(<span className="break-all font-mono text-xs">{r.name}</span>)}
-              {td(r.count)}
+              <td className={td}><span className="break-all font-mono text-xs">{r.name}</span></td>
+              <td className={cn(td, "text-right")}>{r.count}</td>
             </tr>
           ))}
           {!isLoading && (data?.byPath.length ?? 0) === 0 && (
@@ -81,23 +81,23 @@ function NotFoundAdmin() {
       </Panel>
 
       <Panel title="Where they came from">
-        <Table head={[th("Referrer"), th("Hits")]}>
+        <Table head={<tr><th className={th}>Referrer</th><th className={cn(th, "text-right")}>Hits</th></tr>}>
           {(data?.byReferrer ?? []).map((r) => (
             <tr key={r.name} className="border-t">
-              {td(<span className="break-all text-xs">{r.name}</span>)}
-              {td(r.count)}
+              <td className={td}><span className="break-all text-xs">{r.name}</span></td>
+              <td className={cn(td, "text-right")}>{r.count}</td>
             </tr>
           ))}
         </Table>
       </Panel>
 
       <Panel title="Recent hits">
-        <Table head={[th("When"), th("URL"), th("Referrer")]}>
+        <Table head={<tr><th className={th}>When</th><th className={th}>URL</th><th className={th}>Referrer</th></tr>}>
           {(data?.recent ?? []).map((r) => (
             <tr key={r.id} className="border-t">
-              {td(<span className="whitespace-nowrap text-xs">{when(r.created_at)}</span>)}
-              {td(<span className="break-all font-mono text-xs">{r.path}</span>)}
-              {td(<span className="break-all text-xs text-muted-foreground">{r.referrer ?? "—"}</span>)}
+              <td className={td}><span className="whitespace-nowrap text-xs">{when(r.created_at)}</span></td>
+              <td className={td}><span className="break-all font-mono text-xs">{r.path}</span></td>
+              <td className={td}><span className="break-all text-xs text-muted-foreground">{r.referrer ?? "—"}</span></td>
             </tr>
           ))}
         </Table>
