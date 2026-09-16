@@ -74,8 +74,8 @@ export const BUSINESS = {
   },
   /** Official profiles — same handles as the footer. Used as sameAs so Google/AI can tie them to this business. */
   sameAs: [
-    "https://www.instagram.com/caraccessoriesng1/",
-    "https://www.facebook.com/caraccessoriesng1",
+    "https://www.instagram.com/caraccessories_ng/",
+    "https://www.facebook.com/car.accessories.nig",
     "https://www.tiktok.com/@caraccessoriesng1",
     "https://x.com/caraccessory_ng",
   ],
