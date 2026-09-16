@@ -3,8 +3,8 @@ import { Instagram, Facebook } from "lucide-react";
 import { Logo } from "./Logo";
 
 const SOCIAL_LINKS = [
-  { href: "https://www.instagram.com/caraccessoriesng1/", label: "Instagram", icon: Instagram },
-  { href: "https://www.facebook.com/caraccessoriesng1", label: "Facebook", icon: Facebook },
+  { href: "https://www.instagram.com/caraccessories_ng/", label: "Instagram", icon: Instagram },
+  { href: "https://www.facebook.com/car.accessories.nig", label: "Facebook", icon: Facebook },
   {
     href: "https://www.tiktok.com/@caraccessoriesng1",
     label: "TikTok",
