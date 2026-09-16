@@ -24,13 +24,48 @@ import { WhatsAppChatButton } from "@/components/site/WhatsAppChatButton";
 import { Toaster } from "@/components/ui/sonner";
 
 
+const NOT_FOUND_LINKS: { label: string; to: string }[] = [
+  { label: "Shop all accessories", to: "/shop" },
+  { label: "Seat covers", to: "/seat-covers-by-colors" },
+  { label: "Car tyres", to: "/car-tyres" },
+  { label: "Find parts for my car", to: "/vehicles" },
+  { label: "Ask the AI shopper", to: "/assistant" },
+  { label: "Guides & advice", to: "/blog" },
+];
+
 function NotFoundComponent() {
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    void fetch("/api/public/not-found", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        path: `${window.location.pathname}${window.location.search}`.slice(0, 400),
+        referrer: document.referrer ? document.referrer.slice(0, 400) : undefined,
+      }),
+    }).catch(() => {});
+  }, []);
+
   return (
-    <div className="flex min-h-[60vh] items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
+    <div className="flex min-h-[60vh] items-center justify-center bg-background px-4 py-12">
+      <div className="max-w-lg text-center">
         <h1 className="text-7xl font-extrabold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">The page you're looking for doesn't exist or has been moved.</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          The page you're looking for doesn't exist or has been moved. Try one of these instead:
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          {NOT_FOUND_LINKS.map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="inline-flex items-center justify-center rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </div>
         <div className="mt-6">
           <Link to="/" className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
             Go home

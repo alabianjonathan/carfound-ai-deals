@@ -57,6 +57,7 @@ import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminTagsRouteImport } from './routes/_authenticated/admin/tags'
 import { Route as AuthenticatedAdminVehiclesRouteImport } from './routes/_authenticated/admin/vehicles'
 import { Route as AuthenticatedAdminWhatsappRouteImport } from './routes/_authenticated/admin/whatsapp'
+import { Route as ApiPublicNotFoundRouteImport } from './routes/api/public/not-found'
 import { Route as ApiPublicWhatsappClickRouteImport } from './routes/api/public/whatsapp-click'
 import { Route as CarTyresSlugIndexRouteImport } from './routes/car-tyres.$slug.index'
 import { Route as CarTyresSlugModelRouteImport } from './routes/car-tyres.$slug.$model'
@@ -313,6 +314,11 @@ const AuthenticatedAdminWhatsappRoute =
     path: '/whatsapp',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const ApiPublicNotFoundRoute = ApiPublicNotFoundRouteImport.update({
+  id: '/api/public/not-found',
+  path: '/api/public/not-found',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicWhatsappClickRoute = ApiPublicWhatsappClickRouteImport.update({
   id: '/api/public/whatsapp-click',
   path: '/api/public/whatsapp-click',
@@ -418,6 +424,7 @@ export interface FileRoutesByFullPath {
   '/admin/tags': typeof AuthenticatedAdminTagsRoute
   '/admin/vehicles': typeof AuthenticatedAdminVehiclesRoute
   '/admin/whatsapp': typeof AuthenticatedAdminWhatsappRoute
+  '/api/public/not-found': typeof ApiPublicNotFoundRoute
   '/api/public/whatsapp-click': typeof ApiPublicWhatsappClickRoute
   '/car-tyres/$slug/$model': typeof CarTyresSlugModelRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
@@ -475,6 +482,7 @@ export interface FileRoutesByTo {
   '/admin/tags': typeof AuthenticatedAdminTagsRoute
   '/admin/vehicles': typeof AuthenticatedAdminVehiclesRoute
   '/admin/whatsapp': typeof AuthenticatedAdminWhatsappRoute
+  '/api/public/not-found': typeof ApiPublicNotFoundRoute
   '/api/public/whatsapp-click': typeof ApiPublicWhatsappClickRoute
   '/car-tyres/$slug/$model': typeof CarTyresSlugModelRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
@@ -536,6 +544,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/tags': typeof AuthenticatedAdminTagsRoute
   '/_authenticated/admin/vehicles': typeof AuthenticatedAdminVehiclesRoute
   '/_authenticated/admin/whatsapp': typeof AuthenticatedAdminWhatsappRoute
+  '/api/public/not-found': typeof ApiPublicNotFoundRoute
   '/api/public/whatsapp-click': typeof ApiPublicWhatsappClickRoute
   '/car-tyres/$slug/$model': typeof CarTyresSlugModelRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
@@ -597,6 +606,7 @@ export interface FileRouteTypes {
     | '/admin/tags'
     | '/admin/vehicles'
     | '/admin/whatsapp'
+    | '/api/public/not-found'
     | '/api/public/whatsapp-click'
     | '/car-tyres/$slug/$model'
     | '/admin/'
@@ -654,6 +664,7 @@ export interface FileRouteTypes {
     | '/admin/tags'
     | '/admin/vehicles'
     | '/admin/whatsapp'
+    | '/api/public/not-found'
     | '/api/public/whatsapp-click'
     | '/car-tyres/$slug/$model'
     | '/admin'
@@ -714,6 +725,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/tags'
     | '/_authenticated/admin/vehicles'
     | '/_authenticated/admin/whatsapp'
+    | '/api/public/not-found'
     | '/api/public/whatsapp-click'
     | '/car-tyres/$slug/$model'
     | '/_authenticated/admin/'
@@ -766,6 +778,7 @@ export interface RootRouteChildren {
   CollectionsIndexRoute: typeof CollectionsIndexRoute
   DeliveryIndexRoute: typeof DeliveryIndexRoute
   SeatCoversByColorsIndexRoute: typeof SeatCoversByColorsIndexRoute
+  ApiPublicNotFoundRoute: typeof ApiPublicNotFoundRoute
   ApiPublicWhatsappClickRoute: typeof ApiPublicWhatsappClickRoute
   MakeModelYearAccessoriesRoute: typeof MakeModelYearAccessoriesRoute
 }
@@ -1108,6 +1121,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminWhatsappRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/api/public/not-found': {
+      id: '/api/public/not-found'
+      path: '/api/public/not-found'
+      fullPath: '/api/public/not-found'
+      preLoaderRoute: typeof ApiPublicNotFoundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/whatsapp-click': {
       id: '/api/public/whatsapp-click'
       path: '/api/public/whatsapp-click'
@@ -1287,6 +1307,7 @@ const rootRouteChildren: RootRouteChildren = {
   CollectionsIndexRoute: CollectionsIndexRoute,
   DeliveryIndexRoute: DeliveryIndexRoute,
   SeatCoversByColorsIndexRoute: SeatCoversByColorsIndexRoute,
+  ApiPublicNotFoundRoute: ApiPublicNotFoundRoute,
   ApiPublicWhatsappClickRoute: ApiPublicWhatsappClickRoute,
   MakeModelYearAccessoriesRoute: MakeModelYearAccessoriesRoute,
 }
