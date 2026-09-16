@@ -118,8 +118,8 @@ function HomePage() {
           }
         />
         <ProductGrid className="md:grid-cols-5 lg:grid-cols-5">
-          {data.featured.slice(0, 5).map((p) => (
-            <ProductCard key={p.id} product={p} />
+          {data.featured.map((p, i) => (
+            <ProductCard key={p.id} product={p} priority={i < 5} />
           ))}
         </ProductGrid>
       </section>
@@ -138,7 +138,7 @@ function HomePage() {
             }
           />
           <ProductGrid className="md:grid-cols-5 lg:grid-cols-5">
-            {data.seatCovers.slice(0, 5).map((p) => (
+            {data.seatCovers.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </ProductGrid>
@@ -159,7 +159,7 @@ function HomePage() {
             }
           />
           <ProductGrid className="md:grid-cols-5 lg:grid-cols-5">
-            {data.roadSafety.slice(0, 5).map((p) => (
+            {data.roadSafety.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </ProductGrid>
