@@ -126,9 +126,6 @@ export function Footer() {
               <Link to="/shop" className="text-foreground/80 hover:text-primary">All products</Link>
             </li>
             <li>
-              <Link to="/car-tyres" className="text-foreground/80 hover:text-primary">Car tyres</Link>
-            </li>
-            <li>
               <Link to="/seat-covers-by-colors" className="text-foreground/80 hover:text-primary">Seat covers by colour</Link>
             </li>
             <li>
@@ -178,11 +175,6 @@ export function Footer() {
             <li>
               <Link to="/seat-covers-by-colors" className="text-foreground/80 hover:text-primary">
                 Seat covers by colour
-              </Link>
-            </li>
-            <li>
-              <Link to="/car-tyres" className="text-foreground/80 hover:text-primary">
-                Tyre buying guide
               </Link>
             </li>
             <li>

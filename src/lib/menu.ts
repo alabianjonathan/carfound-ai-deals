@@ -2,7 +2,6 @@ export type MenuItem = { label: string; to: string };
 
 export const DEFAULT_MENU: MenuItem[] = [
   { label: "Shop", to: "/shop" },
-  { label: "Tyres", to: "/car-tyres" },
   { label: "By vehicle", to: "/vehicles" },
   { label: "Budget shopper", to: "/budget" },
   { label: "I just bought a car", to: "/new-car" },
@@ -16,7 +15,7 @@ export function parseMenu(raw: string | undefined | null): MenuItem[] {
     if (!Array.isArray(arr)) return DEFAULT_MENU;
     const items = arr
       .map((x) => ({ label: String(x?.label ?? "").trim(), to: String(x?.to ?? "").trim() }))
-      .filter((x) => x.label && x.to);
+      .filter((x) => x.label && x.to && !x.to.startsWith("/car-tyres"));
     return items;
   } catch {
     return DEFAULT_MENU;
