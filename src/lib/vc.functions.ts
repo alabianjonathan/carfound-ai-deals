@@ -177,29 +177,7 @@ export const getCategoryVehicleLinks = createServerFn({ method: "GET" })
   });
 
 /** All eligible combo URLs (model level + year pages where year-bounded) for the sitemap. */
-export const listVehicleCategoryCombos = createServerFn({ method: "GET" }).handler(async (): Promise<{ loc: string; priority: string }[]> => {
-  const { getCatalog } = await import("./catalog.server");
-  const cat = await getCatalog();
-  const urls: { loc: string; priority: string }[] = [];
-  for (const category of cat.categories) {
-    const inCategory = cat.products.filter((p) => p.category_slug === category.slug);
-    for (const model of cat.models) {
-      const make = cat.makes.find((x) => x.id === model.make_id);
-      if (!make) continue;
-      const specificCount = inCategory.filter(
-        (p) => p.fitment_type !== "universal" && p.compatibility.some((r) => r.make_id === make.id && (r.model_id == null || r.model_id === model.id)),
-      ).length;
-      if (specificCount === 0) continue;
-      const base = vcPath(category.slug, { makeSlug: make.slug, modelSlug: model.slug });
-      if (!base) continue;
-      urls.push({ loc: base, priority: model.is_featured ? "0.8" : "0.6" });
-      // Year pages only when fitment actually varies by year — keeps the sitemap free of duplicates.
-      if (model.is_featured && categoryHasYearBounds(inCategory, model.id, make.id)) {
-        for (let y = model.year_end; y >= Math.max(model.year_start, model.year_end - 11); y--) {
-          urls.push({ loc: `${base}-${y}`, priority: "0.5" });
-        }
-      }
-    }
-  }
-  return urls;
+export const listVehicleCategoryCombos = createServerFn({ method: "GET" }).handler(async () => {
+  const { vehicleCategoryComboUrls } = await import("./vc.server");
+  return (await vehicleCategoryComboUrls()).map((u) => ({ loc: u.loc, priority: u.priority }));
 });
