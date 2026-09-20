@@ -78,6 +78,11 @@ export function categoryHasYearBounds(products: Product[], modelId: string, make
   );
 }
 
+/** Seat-cover pages may use stocked universal-fit covers; other categories require an exact fit. */
+export function categorySupportsUniversalVehiclePage(categorySlug: string): boolean {
+  return categorySlug === "seat-covers";
+}
+
 /** Practical benefit copy per category — factual, no unsupported safety claims. */
 const WHY_SPECIFIC: Record<string, string[]> = {
   "car-mats": [
@@ -129,7 +134,9 @@ export function vcFaqs(d: VehicleCategoryData): { q: string; a: string }[] {
   const faqs: { q: string; a: string }[] = [
     {
       q: `What ${category.name.toLowerCase()} fit a ${name}?`,
-      a: `We list ${specific.length} ${v.makeName}-specific ${specific.length === 1 ? "option" : "options"}${universal.length ? ` plus ${universal.length} universal-fit ${universal.length === 1 ? "product" : "products"}` : ""} for the ${name}. Every fitment claim on this page comes from our compatibility database — if an item is not listed for your car, we say so.`,
+      a: specific.length
+        ? `We list ${specific.length} ${v.makeName}-specific ${specific.length === 1 ? "option" : "options"}${universal.length ? ` plus ${universal.length} universal-fit ${universal.length === 1 ? "product" : "products"}` : ""} for the ${name}. Every fitment claim on this page comes from our compatibility database — if an item is not listed for your car, we say so.`
+        : `We list ${universal.length} universal-fit ${category.name.toLowerCase()} for the ${name}. Because seat shapes and seating layouts vary, confirm your seat configuration with us before ordering.`,
     },
     {
       q: `How much are ${name} ${category.name.toLowerCase()} in Nigeria?`,
