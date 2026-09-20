@@ -1,0 +1,1 @@
+UPDATE public.products SET is_active = true WHERE slug = 'adexin-dashboard-polish';
