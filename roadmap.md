@@ -11,3 +11,10 @@
 - [x] Performance: limit repeated homepage product cards, serve responsive catalogue images, use one high-priority listing image, and apply year-long caching to new public uploads
 - [x] Checkout: branded guest details, delivery choice, cart summary, and WhatsApp order handoff
 - [x] Retire tyre shopping and articles; permanently redirect old tyre URLs to /shop
+## Programmatic SEO (vehicle × category) — DONE 2026-09-20
+- /{cat}/{make}-{model}[-year] pages (src/routes/$cat.$veh.tsx + src/lib/vc*)
+- Only indexable with ≥1 vehicle-specific product; thin combos 404; year pages only when year-bounded fitment
+- Internal links: category pages "Shop by car", vehicle page category tiles → combo pages
+- Combo URLs in sitemap-categories.xml (836 URLs total)
+## Remaining from the blueprint (not requested yet)
+- Reserve & Inspect at Store, bundles, photo fitment upload, SEO admin dashboard
