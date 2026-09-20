@@ -4,6 +4,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import type { VehiclePageData } from "@/lib/catalog.functions";
 import { useVehicle } from "@/lib/session";
 import { formatNaira, effectivePrice } from "@/lib/format";
+import { vcPath } from "@/lib/vc";
 import { Button } from "@/components/ui/button";
 import { ProductCard, ProductGrid } from "./ProductCard";
 import { Breadcrumbs, SectionHeading } from "./Shared";
@@ -134,12 +135,27 @@ export function VehiclePageView({ data }: { data: VehiclePageData; path: string 
           }
         />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {categoryCounts.map(({ category, count }) => (
-            <Link key={category.id} to="/$slug" params={{ slug: category.slug }} className="surface-card surface-card-hover flex items-center justify-between p-4">
-              <span className="text-sm font-bold">{category.name}</span>
-              <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-bold text-muted-foreground">{count}</span>
-            </Link>
-          ))}
+          {categoryCounts.map(({ category, count }) => {
+            // Vehicle × category combo pages are the crawlable SEO landing pages;
+            // fall back to the plain category page when no combo page exists.
+            const combo = vcPath(category.slug, { makeSlug: vehicle.makeSlug, modelSlug: vehicle.modelSlug });
+            const label = (
+              <>
+                <span className="text-sm font-bold">{category.name}</span>
+                <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-bold text-muted-foreground">{count}</span>
+              </>
+            );
+            const cls = "surface-card surface-card-hover flex items-center justify-between p-4";
+            return combo ? (
+              <Link key={category.id} to="/$cat/$veh" params={{ cat: combo.split("/")[1]!, veh: combo.split("/")[2]! }} className={cls}>
+                {label}
+              </Link>
+            ) : (
+              <Link key={category.id} to="/$slug" params={{ slug: category.slug }} className={cls}>
+                {label}
+              </Link>
+            );
+          })}
         </div>
       </section>
 
