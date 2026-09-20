@@ -1,7 +1,9 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { z } from "zod";
+import { ArrowRight } from "lucide-react";
 import { getVehiclePageBySlug, listProducts } from "@/lib/catalog.functions";
+import { getCategoryVehicleLinks } from "@/lib/vc.functions";
 import { breadcrumbLd, faqLd, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
 import { VehiclePageView, vehicleFaqs } from "@/components/site/VehiclePage";
 import { Breadcrumbs, EmptyState, Pagination, paginate, SectionHeading } from "@/components/site/Shared";
@@ -17,6 +19,7 @@ import { clientFit, sevenSeaterVisible } from "@/lib/fit";
  */
 const vehicleQuery = (slug: string, year: number | null) => queryOptions({ queryKey: ["vehicle-page", slug, year], queryFn: () => getVehiclePageBySlug({ data: { slug, year } }), staleTime: 60_000 });
 const catQuery = (slug: string) => queryOptions({ queryKey: ["category", slug], queryFn: () => listProducts({ data: { category: slug } }), staleTime: 60_000 });
+const catVehicleLinksQuery = (slug: string) => queryOptions({ queryKey: ["category-vehicle-links", slug], queryFn: () => getCategoryVehicleLinks({ data: { categorySlug: slug } }), staleTime: 60_000 });
 
 const isVehicleSlug = (slug: string) => /-accessories$/.test(slug);
 
@@ -43,7 +46,10 @@ export const Route = createFileRoute("/$slug")({
     // Categories win over the vehicle pattern: slugs like "safety-accessories" are categories, not "{make}-{model}-accessories".
     const data = await context.queryClient.ensureQueryData(catQuery(params.slug));
     const category = data.categories.find((c) => c.slug === params.slug);
-    if (category) return { kind: "category" as const, category, count: data.total, products: data.products.slice(0, 20) };
+    if (category) {
+      const vehicleLinks = await context.queryClient.ensureQueryData(catVehicleLinksQuery(params.slug));
+      return { kind: "category" as const, category, count: data.total, products: data.products.slice(0, 20), vehicleLinks };
+    }
     if (isVehicleSlug(params.slug)) {
       const vehicle = await context.queryClient.ensureQueryData(vehicleQuery(params.slug, deps.year));
       if (!vehicle) throw notFound();
@@ -109,6 +115,7 @@ function VehicleSlugPage({ slug }: { slug: string }) {
 function CategoryPage({ slug }: { slug: string }) {
   const { page = 1 } = Route.useSearch();
   const { data } = useSuspenseQuery(catQuery(slug));
+  const { data: vehicleLinks } = useSuspenseQuery(catVehicleLinksQuery(slug));
   const category = data.categories.find((c) => c.slug === slug);
   const { vehicle } = useVehicle();
   const v = vehicle ? { makeId: vehicle.makeId, modelId: vehicle.modelId, year: vehicle.year } : null;
@@ -133,6 +140,20 @@ function CategoryPage({ slug }: { slug: string }) {
           </ProductGrid>
           <Pagination page={paged.page} pages={paged.pages} />
         </>
+      )}
+      {vehicleLinks.length > 0 && (
+        <section className="mt-14">
+          <SectionHeading eyebrow="Shop by car" title={`Popular ${category.name.toLowerCase()} searches`} description="Pages built from our real fitment data — pick your car to see what fits." />
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {vehicleLinks.map((l) => (
+              <li key={l.path}>
+                <Link to="/$cat/$veh" params={{ cat: l.path.split("/")[1]!, veh: l.path.split("/")[2]! }} className="surface-card surface-card-hover flex items-center justify-between p-3 text-sm font-semibold">
+                  {l.label} <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   );
