@@ -83,8 +83,9 @@ function VehicleCategoryPage() {
         <div className="eyebrow mb-2">Shopping for: {name}</div>
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{name} {category.name}</h1>
         <p className="mt-3 text-muted-foreground">
-          Find {category.name.toLowerCase()} suitable for the {name}. Browse {specific.length} vehicle-specific option{specific.length === 1 ? "" : "s"}
-          {universal.length ? ` and ${universal.length} universal-fit product${universal.length === 1 ? "" : "s"}` : ""}, compare prices and check fitment before ordering.
+          Find {category.name.toLowerCase()} suitable for the {name}. {specific.length > 0
+            ? `Browse ${specific.length} vehicle-specific option${specific.length === 1 ? "" : "s"}${universal.length ? ` and ${universal.length} universal-fit product${universal.length === 1 ? "" : "s"}` : ""}`
+            : `Browse ${universal.length} universal-fit product${universal.length === 1 ? "" : "s"} designed for most cars and SUVs`}, compare prices and confirm your seat layout and sizing before ordering.
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           <Button asChild>
