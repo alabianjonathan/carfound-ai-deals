@@ -81,6 +81,10 @@ export async function categoryUrls(): Promise<SitemapUrl[]> {
       }
     }
   }
+  // Vehicle × category programmatic pages (e.g. /mats/lexus-rx350-2010) — only
+  // combinations with real vehicle-specific products are included.
+  const { vehicleCategoryComboUrls } = await import("./vc.server");
+  urls.push(...(await vehicleCategoryComboUrls()));
   return urls;
 }
 
