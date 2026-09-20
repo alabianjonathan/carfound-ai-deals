@@ -24,6 +24,7 @@ const listSchema = z.object({
   year: z.number().int().min(1980).max(2030).optional(),
   sort: z.enum(["relevance", "price_asc", "price_desc", "name"]).optional(),
   maxPrice: z.number().optional(),
+  pickupToday: z.boolean().optional(),
 });
 
 export interface ProductListResult {
@@ -46,6 +47,7 @@ export const listProducts = createServerFn({ method: "GET" })
       .filter((p) => !data.category || p.category_slug === data.category)
       .filter((p) => !q || `${p.name} ${p.brand ?? ""} ${p.category_name ?? ""} ${p.description ?? ""}`.toLowerCase().includes(q))
       .filter((p) => data.maxPrice == null || effectivePrice(p) <= data.maxPrice)
+      .filter((p) => !data.pickupToday || p.pickup_today_available)
       .map((p) => ({ ...p, fit: fitVerdict(p, v) }))
       .filter((p) => p.fit !== "not_compatible");
     const sort = data.sort ?? "relevance";
