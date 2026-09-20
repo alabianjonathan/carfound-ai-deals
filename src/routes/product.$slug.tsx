@@ -27,7 +27,6 @@ const SLUG_REDIRECTS: Record<string, string> = {
 
 const RETIRED_TYRE_PRODUCTS = new Set([
   "12v-portable-tyre-inflator",
-  "adexin-dashboard-polish",
   "adexin-tyre-polish",
   "caltucus-aluminium-tyre-valve-caps-4pcs",
   "digital-lcd-tyre-pressure-gauge",
