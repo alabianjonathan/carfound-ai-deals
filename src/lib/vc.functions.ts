@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { CATEGORY_ALIASES, parseVehicleParam, vcPath, categoryHasYearBounds, type VehicleCategoryData } from "./vc";
+import { CATEGORY_ALIASES, parseVehicleParam, vcPath, categoryHasYearBounds, categorySupportsUniversalVehiclePage, type VehicleCategoryData } from "./vc";
 import type { CatalogSnapshot } from "./catalog.server";
 
 /**
@@ -63,8 +63,9 @@ function buildData(
 
   const specific = scored.filter((x) => x.fit === "fits").map((x) => x.p);
   const universal = scored.filter((x) => x.fit === "universal").map((x) => x.p);
-  // No vehicle-specific products → no indexable page.
-  if (specific.length === 0) return null;
+  // Seat covers are intentionally useful across most cars and SUVs when they
+  // are stored as universal-fit. Other categories still need an exact fit.
+  if (specific.length === 0 && !(categorySupportsUniversalVehiclePage(categorySlug) && universal.length > 0)) return null;
 
   const vehicle: VehicleCategoryData["vehicle"] = {
     makeId: make.id,
@@ -89,17 +90,21 @@ function buildData(
     })
     .filter((c) => c.count > 0 && c.category.slug !== categorySlug);
 
-  // Other popular vehicles with specific products in this category.
+  // Other popular vehicles with eligible products in this category.
   const otherVehicles = cat.models
     .filter((m) => m.is_featured && m.id !== model.id)
     .map((m) => {
-      const mk = cat.makes.find((x) => x.id === m.make_id)!;
-      const count = cat.products.filter(
+      const mk = cat.makes.find((x) => x.id === m.make_id);
+      if (!mk) return null;
+      const specificCount = cat.products.filter(
         (p) => p.category_slug === categorySlug && p.fitment_type !== "universal" && p.compatibility.some((r) => r.make_id === mk.id && (r.model_id == null || r.model_id === m.id)),
       ).length;
-      return { m, mk, count };
+      const universalCount = categorySupportsUniversalVehiclePage(categorySlug)
+        ? cat.products.filter((p) => p.category_slug === categorySlug && (p.fitment_status === "universal" || p.fitment_type === "universal")).length
+        : 0;
+      return { m, mk, count: specificCount + universalCount };
     })
-    .filter((x) => x.count > 0)
+    .filter((x): x is NonNullable<typeof x> => x != null && x.count > 0)
     .sort((a, b) => b.count - a.count)
     .slice(0, 6)
     .map((x) => ({
@@ -160,13 +165,17 @@ export const getCategoryVehicleLinks = createServerFn({ method: "GET" })
     return cat.models
       .filter((m) => m.is_featured)
       .map((m) => {
-        const mk = cat.makes.find((x) => x.id === m.make_id)!;
-        const count = cat.products.filter(
+        const mk = cat.makes.find((x) => x.id === m.make_id);
+        if (!mk) return null;
+        const specificCount = cat.products.filter(
           (p) => p.category_slug === data.categorySlug && p.fitment_type !== "universal" && p.compatibility.some((r) => r.make_id === mk.id && (r.model_id == null || r.model_id === m.id)),
         ).length;
-        return { m, mk, count };
+        const universalCount = categorySupportsUniversalVehiclePage(data.categorySlug)
+          ? cat.products.filter((p) => p.category_slug === data.categorySlug && (p.fitment_status === "universal" || p.fitment_type === "universal")).length
+          : 0;
+        return { m, mk, count: specificCount + universalCount };
       })
-      .filter((x) => x.count > 0)
+      .filter((x): x is NonNullable<typeof x> => x != null && x.count > 0)
       .sort((a, b) => b.count - a.count)
       .slice(0, 8)
       .map((x) => ({

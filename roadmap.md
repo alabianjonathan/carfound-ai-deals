@@ -16,5 +16,6 @@
 - Only indexable with ≥1 vehicle-specific product; thin combos 404; year pages only when year-bounded fitment
 - Internal links: category pages "Shop by car", vehicle page category tiles → combo pages
 - Combo URLs in sitemap-categories.xml (836 URLs total)
+- Seat-cover pages cover popular cars and SUVs using clearly labelled universal-fit stock when no exact-fit cover exists
 ## Remaining from the blueprint (not requested yet)
 - Reserve & Inspect at Store, bundles, photo fitment upload, SEO admin dashboard

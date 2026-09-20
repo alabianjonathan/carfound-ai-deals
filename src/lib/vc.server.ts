@@ -1,4 +1,4 @@
-import { vcPath, categoryHasYearBounds } from "./vc";
+import { vcPath, categoryHasYearBounds, categorySupportsUniversalVehiclePage } from "./vc";
 import type { SitemapUrl } from "./sitemap-urls.server";
 
 /** All indexable vehicle × category combo URLs for the sitemap (server-side). */
@@ -14,7 +14,8 @@ export async function vehicleCategoryComboUrls(): Promise<SitemapUrl[]> {
       const specificCount = inCategory.filter(
         (p) => p.fitment_type !== "universal" && p.compatibility.some((r) => r.make_id === make.id && (r.model_id == null || r.model_id === model.id)),
       ).length;
-      if (specificCount === 0) continue;
+      const hasUniversal = categorySupportsUniversalVehiclePage(category.slug) && inCategory.some((p) => p.fitment_status === "universal" || p.fitment_type === "universal");
+      if (specificCount === 0 && !hasUniversal) continue;
       const base = vcPath(category.slug, { makeSlug: make.slug, modelSlug: model.slug });
       if (!base) continue;
       urls.push({ loc: base, priority: model.is_featured ? "0.8" : "0.6", changefreq: "weekly" });

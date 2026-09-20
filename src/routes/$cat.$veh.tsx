@@ -13,8 +13,8 @@ import { Button } from "@/components/ui/button";
 /**
  * Programmatic vehicle × category landing pages:
  *   /mats/lexus-rx350-2010, /seat-covers/toyota-camry, /dash-cams/honda-accord …
- * A page only exists (and is indexable) when the catalogue has at least one
- * vehicle-specific product in that category for that car — otherwise notFound.
+ * Most pages require a vehicle-specific product. Seat-cover pages can also
+ * show stocked universal-fit options, clearly labelled for confirmation.
  */
 const vcQuery = (prefix: string, vehicleParam: string) =>
   queryOptions({ queryKey: ["vc-page", prefix, vehicleParam], queryFn: () => getVehicleCategoryPage({ data: { prefix, vehicleParam } }), staleTime: 60_000 });
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/$cat/$veh")({
     return {
       ...pageMeta({
         title: vcTitle(d),
-        description: `Shop ${d.category.name.toLowerCase()} for the ${name} in Nigeria. ${d.specific.length} vehicle-specific option${d.specific.length === 1 ? "" : "s"}${d.universal.length ? ` plus ${d.universal.length} universal-fit` : ""}, real Naira prices, fitment checked before you order.`,
+        description: `Shop ${d.category.name.toLowerCase()} for the ${name} in Nigeria. ${d.specific.length ? `${d.specific.length} vehicle-specific option${d.specific.length === 1 ? "" : "s"}${d.universal.length ? ` plus ${d.universal.length} universal-fit` : ""}` : `${d.universal.length} universal-fit options`}, real Naira prices, fitment checked before you order.`,
         path,
         type: "website",
         ...(hero ? { image: hero } : {}),
@@ -127,18 +127,20 @@ function VehicleCategoryPage() {
         </div>
       )}
 
-      <section className="mt-10">
-        <SectionHeading eyebrow="Vehicle-specific" title={`${category.name} made for the ${v.makeName} ${v.modelName}`} description="Our fitment data lists these for your vehicle." />
-        <ProductGrid>
-          {specific.map((p, i) => (
-            <ProductCard key={p.id} product={p} fit="fits" priority={i < 1} />
-          ))}
-        </ProductGrid>
-      </section>
+      {specific.length > 0 && (
+        <section className="mt-10">
+          <SectionHeading eyebrow="Vehicle-specific" title={`${category.name} made for the ${v.makeName} ${v.modelName}`} description="Our fitment data lists these for your vehicle." />
+          <ProductGrid>
+            {specific.map((p, i) => (
+              <ProductCard key={p.id} product={p} fit="fits" priority={i < 1} />
+            ))}
+          </ProductGrid>
+        </section>
+      )}
 
       {universal.length > 0 && (
-        <section className="mt-14">
-          <SectionHeading eyebrow="Universal fit" title={`Universal ${category.name.toLowerCase()} that also work`} description="Designed to work across most cars — confirm sizing with us before ordering." />
+        <section className={specific.length > 0 ? "mt-14" : "mt-10"}>
+          <SectionHeading eyebrow="Universal fit" title={`Universal ${category.name.toLowerCase()} for the ${v.makeName} ${v.modelName}`} description="Designed for most cars and SUVs — confirm your seat layout and sizing with us before ordering." />
           <ProductGrid>
             {universal.map((p) => (
               <ProductCard key={p.id} product={p} fit="universal" />
@@ -147,7 +149,7 @@ function VehicleCategoryPage() {
         </section>
       )}
 
-      {why.length > 0 && (
+      {why.length > 0 && specific.length > 0 && (
         <section className="mt-14 max-w-3xl">
           <h2 className="text-2xl font-extrabold tracking-tight">Why choose vehicle-specific {category.name.toLowerCase()}?</h2>
           <ul className="mt-4 space-y-2">
