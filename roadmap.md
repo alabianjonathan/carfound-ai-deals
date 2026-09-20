@@ -9,3 +9,4 @@
 - [x] Blog: 20 SEO articles (fitment, seat covers, mats, steering covers, jump starter/jack/inflator/extinguisher/emergency kit, breakdowns, heat, smells, phone holders, removable upgrades) with cover images, FAQ schema, GFM tables
 - [x] Performance: isolate route loaders so homepage SSR does not preload unrelated admin, blog, tyre, product, delivery, or auth code
 - [x] Performance: limit repeated homepage product cards, serve responsive catalogue images, use one high-priority listing image, and apply year-long caching to new public uploads
+- [ ] Checkout: branded guest details, delivery choice, cart summary, and WhatsApp order handoff
