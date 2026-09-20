@@ -69,6 +69,7 @@ export interface Product {
   installation_price?: number | null;
   bundle_eligible?: boolean;
   product_priority?: number;
+  pickup_today_available: boolean;
   features: string[];
   updated_at?: string;
   compatibility: Compatibility[];

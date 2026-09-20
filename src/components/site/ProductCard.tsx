@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Plus, Wrench } from "lucide-react";
+import { MapPin, Plus, Wrench } from "lucide-react";
 import type { FitVerdict, Product } from "@/lib/types";
 import { effectivePrice, formatNaira } from "@/lib/format";
 import { useCart } from "@/lib/session";
@@ -40,6 +40,11 @@ export function ProductCard({ product, fit, reason, className, priority }: { pro
         {product.installation_available && (
           <span className="inline-flex w-fit items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-[11px] font-semibold text-foreground/70">
             <Wrench className="size-3" /> Installation available
+          </span>
+        )}
+        {product.pickup_today_available && (
+          <span className="inline-flex w-fit items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-semibold text-success">
+            <MapPin className="size-3" /> Pick up today in Ikeja
           </span>
         )}
         <div className="mt-auto flex items-end justify-between gap-2 pt-1">

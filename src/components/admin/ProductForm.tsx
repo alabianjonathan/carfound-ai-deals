@@ -29,6 +29,7 @@ export const emptyProduct: ProductInput = {
   installation_price: null,
   bundle_eligible: true,
   product_priority: 0,
+  pickup_today_available: false,
   features: [],
   is_active: true,
   tags: [],
@@ -231,6 +232,13 @@ export function ProductForm({ initial, onSaved }: { initial: ProductInput; onSav
         {/* Installation & priority */}
         <section className="surface-panel space-y-4 p-5">
           <h2 className="font-extrabold">Installation & ranking</h2>
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <Label>Available for pickup today</Label>
+              <p className="text-xs text-muted-foreground">Only turn this on when the item is physically available at the Ikeja store.</p>
+            </div>
+            <Switch checked={p.pickup_today_available} onCheckedChange={(v) => set("pickup_today_available", v)} />
+          </div>
           <div className="flex items-center justify-between gap-3">
             <div>
               <Label>Professional installation available</Label>

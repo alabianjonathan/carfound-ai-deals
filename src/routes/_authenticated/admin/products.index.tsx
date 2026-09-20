@@ -113,6 +113,7 @@ function ProductsAdmin() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Link to="/admin/products/$id" params={{ id: p.id }} className="truncate text-sm font-semibold hover:text-primary">{p.name}</Link>
                   {!p.is_active && <span className="rounded-md bg-secondary px-1.5 py-0.5 text-[10px] font-bold uppercase text-muted-foreground">Hidden</span>}
+                  {p.pickup_today_available && <span className="rounded-md bg-success-soft px-1.5 py-0.5 text-[10px] font-bold uppercase text-success">Ikeja today</span>}
                 </div>
                 <div className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-muted-foreground">
                   <span>{p.category_name ?? "No category"}</span>

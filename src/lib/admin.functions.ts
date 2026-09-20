@@ -127,6 +127,7 @@ export interface AdminProductRow {
   stock_status: string;
   fitment_type: string;
   is_active: boolean;
+  pickup_today_available: boolean;
   category_id: string | null;
   category_name: string | null;
   updated_at: string;
@@ -141,7 +142,7 @@ export const listAdminProducts = createServerFn({ method: "POST" })
     const page = data.page ?? 1;
     let q = context.supabase
       .from("products")
-      .select("id,name,slug,price,sale_price,image,brand,stock_status,fitment_type,is_active,category_id,updated_at,categories(name)", { count: "exact" })
+      .select("id,name,slug,price,sale_price,image,brand,stock_status,fitment_type,is_active,pickup_today_available,category_id,updated_at,categories(name)", { count: "exact" })
       .order("updated_at", { ascending: false })
       .range((page - 1) * size, page * size - 1);
     if (data.q) q = q.ilike("name", `%${data.q}%`);
@@ -161,6 +162,7 @@ export const listAdminProducts = createServerFn({ method: "POST" })
       stock_status: r.stock_status,
       fitment_type: r.fitment_type,
       is_active: r.is_active,
+      pickup_today_available: !!r.pickup_today_available,
       category_id: r.category_id,
       category_name: r.categories?.name ?? null,
       updated_at: r.updated_at,
@@ -203,6 +205,7 @@ export const productInputSchema = z.object({
   installation_price: z.number().min(0).max(10_000_000).nullable(),
   bundle_eligible: z.boolean(),
   product_priority: z.number().int().min(-100).max(100),
+  pickup_today_available: z.boolean(),
   features: z.array(z.string().trim().max(200)).max(30),
   is_active: z.boolean(),
   tags: z.array(z.object({ tag_id: z.string().uuid(), priority: z.number().int().min(1).max(100) })).max(30),
@@ -244,6 +247,7 @@ export const getAdminProduct = createServerFn({ method: "POST" })
       installation_price: r.installation_price == null ? null : Number(r.installation_price),
       bundle_eligible: r.bundle_eligible !== false,
       product_priority: r.product_priority ?? 0,
+      pickup_today_available: !!r.pickup_today_available,
       features: r.features ?? [],
       is_active: r.is_active,
       tags: (tags.data ?? []) as { tag_id: string; priority: number }[],
@@ -295,6 +299,7 @@ export const saveAdminProduct = createServerFn({ method: "POST" })
       installation_price: data.installation_available ? data.installation_price : null,
       bundle_eligible: data.bundle_eligible,
       product_priority: data.product_priority,
+      pickup_today_available: data.pickup_today_available,
       features: data.features.filter(Boolean),
       is_active: data.is_active,
     };
