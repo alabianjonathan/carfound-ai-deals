@@ -16,6 +16,7 @@ import { ProductReviews, Stars } from "@/components/site/ProductReviews";
 import { WhatsAppCheckoutButton } from "@/components/site/WhatsAppCheckoutButton";
 import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Shared";
 import { cn } from "@/lib/utils";
+import { StoreReservationDialog } from "@/components/site/StoreReservationDialog";
 
 const productQuery = (slug: string) => queryOptions({ queryKey: ["product", slug], queryFn: () => getProduct({ data: { slug } }), staleTime: 60_000 });
 
@@ -148,6 +149,9 @@ function ProductPage() {
             )}
           </div>
           <p className={cn("mt-1 text-xs font-semibold", p.stock_status === "in_stock" ? "text-success" : "text-muted-foreground")}>{stockLabel(p.stock_status)}</p>
+          {p.pickup_today_available && p.stock_status !== "out_of_stock" ? (
+            <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-success"><Check className="size-4" /> Pick up today at our Ikeja store</p>
+          ) : null}
 
           {p.installation_available && (
             <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-xl border border-border p-4">
@@ -173,6 +177,12 @@ function ProductPage() {
               className="h-14 flex-1"
             />
           </div>
+          {p.pickup_today_available && p.stock_status !== "out_of_stock" ? (
+            <div className="mt-3">
+              <StoreReservationDialog product={p} vehicle={vehicle} />
+              <p className="mt-2 text-center text-xs text-muted-foreground">No online payment. We’ll confirm the item is held before you travel.</p>
+            </div>
+          ) : null}
 
           {p.description && <p className="mt-6 whitespace-pre-line text-[15px] leading-relaxed text-foreground/85">{p.description.split(/\n\s*\n|\n/)[0]?.trim()}</p>}
 

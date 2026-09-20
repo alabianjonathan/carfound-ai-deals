@@ -52,6 +52,7 @@ import { Route as SeatCoversByColorsColorRouteImport } from './routes/seat-cover
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin/categories'
 import { Route as AuthenticatedAdminNotFoundRouteImport } from './routes/_authenticated/admin/not-found'
+import { Route as AuthenticatedAdminReservationsRouteImport } from './routes/_authenticated/admin/reservations'
 import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin/reviews'
 import { Route as AuthenticatedAdminSearchesRouteImport } from './routes/_authenticated/admin/searches'
 import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticated/admin/seo'
@@ -285,6 +286,12 @@ const AuthenticatedAdminNotFoundRoute =
     path: '/not-found',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const AuthenticatedAdminReservationsRoute =
+  AuthenticatedAdminReservationsRouteImport.update({
+    id: '/reservations',
+    path: '/reservations',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedAdminReviewsRoute =
   AuthenticatedAdminReviewsRouteImport.update({
     id: '/reviews',
@@ -420,6 +427,7 @@ export interface FileRoutesByFullPath {
   '/seat-covers-by-colors/': typeof SeatCoversByColorsIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/not-found': typeof AuthenticatedAdminNotFoundRoute
+  '/admin/reservations': typeof AuthenticatedAdminReservationsRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/searches': typeof AuthenticatedAdminSearchesRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
@@ -479,6 +487,7 @@ export interface FileRoutesByTo {
   '/seat-covers-by-colors': typeof SeatCoversByColorsIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/not-found': typeof AuthenticatedAdminNotFoundRoute
+  '/admin/reservations': typeof AuthenticatedAdminReservationsRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/searches': typeof AuthenticatedAdminSearchesRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
@@ -541,6 +550,7 @@ export interface FileRoutesById {
   '/seat-covers-by-colors/': typeof SeatCoversByColorsIndexRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/_authenticated/admin/not-found': typeof AuthenticatedAdminNotFoundRoute
+  '/_authenticated/admin/reservations': typeof AuthenticatedAdminReservationsRoute
   '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/_authenticated/admin/searches': typeof AuthenticatedAdminSearchesRoute
   '/_authenticated/admin/seo': typeof AuthenticatedAdminSeoRoute
@@ -603,6 +613,7 @@ export interface FileRouteTypes {
     | '/seat-covers-by-colors/'
     | '/admin/categories'
     | '/admin/not-found'
+    | '/admin/reservations'
     | '/admin/reviews'
     | '/admin/searches'
     | '/admin/seo'
@@ -662,6 +673,7 @@ export interface FileRouteTypes {
     | '/seat-covers-by-colors'
     | '/admin/categories'
     | '/admin/not-found'
+    | '/admin/reservations'
     | '/admin/reviews'
     | '/admin/searches'
     | '/admin/seo'
@@ -723,6 +735,7 @@ export interface FileRouteTypes {
     | '/seat-covers-by-colors/'
     | '/_authenticated/admin/categories'
     | '/_authenticated/admin/not-found'
+    | '/_authenticated/admin/reservations'
     | '/_authenticated/admin/reviews'
     | '/_authenticated/admin/searches'
     | '/_authenticated/admin/seo'
@@ -1089,6 +1102,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminNotFoundRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/reservations': {
+      id: '/_authenticated/admin/reservations'
+      path: '/reservations'
+      fullPath: '/admin/reservations'
+      preLoaderRoute: typeof AuthenticatedAdminReservationsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/reviews': {
       id: '/_authenticated/admin/reviews'
       path: '/reviews'
@@ -1207,6 +1227,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminCategoriesRoute: typeof AuthenticatedAdminCategoriesRoute
   AuthenticatedAdminNotFoundRoute: typeof AuthenticatedAdminNotFoundRoute
+  AuthenticatedAdminReservationsRoute: typeof AuthenticatedAdminReservationsRoute
   AuthenticatedAdminReviewsRoute: typeof AuthenticatedAdminReviewsRoute
   AuthenticatedAdminSearchesRoute: typeof AuthenticatedAdminSearchesRoute
   AuthenticatedAdminSeoRoute: typeof AuthenticatedAdminSeoRoute
@@ -1227,6 +1248,7 @@ const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren
   {
     AuthenticatedAdminCategoriesRoute: AuthenticatedAdminCategoriesRoute,
     AuthenticatedAdminNotFoundRoute: AuthenticatedAdminNotFoundRoute,
+    AuthenticatedAdminReservationsRoute: AuthenticatedAdminReservationsRoute,
     AuthenticatedAdminReviewsRoute: AuthenticatedAdminReviewsRoute,
     AuthenticatedAdminSearchesRoute: AuthenticatedAdminSearchesRoute,
     AuthenticatedAdminSeoRoute: AuthenticatedAdminSeoRoute,

@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { z } from "zod";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { getVehiclePageBySlug, listProducts } from "@/lib/catalog.functions";
 import { getCategoryVehicleLinks } from "@/lib/vc.functions";
 import { breadcrumbLd, faqLd, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
@@ -11,6 +11,7 @@ import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
 import { VehicleChip } from "@/components/site/Header";
 import { useVehicle } from "@/lib/session";
 import { clientFit, sevenSeaterVisible } from "@/lib/fit";
+import { Button } from "@/components/ui/button";
 
 /**
  * Top-level slug route serving two SEO page types:
@@ -18,7 +19,7 @@ import { clientFit, sevenSeaterVisible } from "@/lib/fit";
  *  - /{category-slug}             → category page (e.g. /seat-covers)
  */
 const vehicleQuery = (slug: string, year: number | null) => queryOptions({ queryKey: ["vehicle-page", slug, year], queryFn: () => getVehiclePageBySlug({ data: { slug, year } }), staleTime: 60_000 });
-const catQuery = (slug: string) => queryOptions({ queryKey: ["category", slug], queryFn: () => listProducts({ data: { category: slug } }), staleTime: 60_000 });
+const catQuery = (slug: string, pickup = false) => queryOptions({ queryKey: ["category", slug, pickup], queryFn: () => listProducts({ data: { category: slug, ...(pickup ? { pickupToday: true } : {}) } }), staleTime: 60_000 });
 const catVehicleLinksQuery = (slug: string) => queryOptions({ queryKey: ["category-vehicle-links", slug], queryFn: () => getCategoryVehicleLinks({ data: { categorySlug: slug } }), staleTime: 60_000 });
 
 const isVehicleSlug = (slug: string) => /-accessories$/.test(slug);
@@ -40,11 +41,11 @@ const categoryTitle = (c: { name: string; slug: string }) => {
 };
 
 export const Route = createFileRoute("/$slug")({
-  validateSearch: z.object({ year: z.coerce.number().int().optional(), page: z.number().int().min(1).optional() }),
-  loaderDeps: ({ search }) => ({ year: search.year ?? null }),
+  validateSearch: z.object({ year: z.coerce.number().int().optional(), page: z.number().int().min(1).optional(), pickup: z.boolean().optional() }),
+  loaderDeps: ({ search }) => ({ year: search.year ?? null, pickup: search.pickup ?? false }),
   loader: async ({ context, params, deps }) => {
     // Categories win over the vehicle pattern: slugs like "safety-accessories" are categories, not "{make}-{model}-accessories".
-    const data = await context.queryClient.ensureQueryData(catQuery(params.slug));
+    const data = await context.queryClient.ensureQueryData(catQuery(params.slug, deps.pickup));
     const category = data.categories.find((c) => c.slug === params.slug);
     if (category) {
       const vehicleLinks = await context.queryClient.ensureQueryData(catVehicleLinksQuery(params.slug));
@@ -63,14 +64,15 @@ export const Route = createFileRoute("/$slug")({
     if (loaderData.kind === "category") {
       const { category, products } = loaderData;
       const page = match.search.page ?? 1;
-      return {
-        ...pageMeta({
+      const meta = pageMeta({
           title: `${categoryTitle(category)}${page > 1 ? ` — Page ${page}` : ""}`,
           description: `${category.description ?? `Shop ${category.name.toLowerCase()} in Nigeria.`} Real prices in Naira, same-day delivery in Lagos. Check fitment for your car before you buy.`,
-          // Self-referencing canonical per page — page 2+ is never folded back into page 1.
           path: page > 1 ? `${path}?page=${page}` : path,
           ...(products[0]?.image ? { image: products[0].image } : {}),
-        }),
+        });
+      return {
+        ...meta,
+        ...(match.search.pickup ? { meta: [...meta.meta, { name: "robots", content: "noindex,follow" }] } : {}),
         scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Shop", path: "/shop" }, { name: category.name, path }])), jsonLd(itemListLd(products, category.name))],
       };
     }
@@ -113,8 +115,9 @@ function VehicleSlugPage({ slug }: { slug: string }) {
 }
 
 function CategoryPage({ slug }: { slug: string }) {
-  const { page = 1 } = Route.useSearch();
-  const { data } = useSuspenseQuery(catQuery(slug));
+  const { page = 1, pickup = false } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const { data } = useSuspenseQuery(catQuery(slug, pickup));
   const { data: vehicleLinks } = useSuspenseQuery(catVehicleLinksQuery(slug));
   const category = data.categories.find((c) => c.slug === slug);
   const { vehicle } = useVehicle();
@@ -129,6 +132,11 @@ function CategoryPage({ slug }: { slug: string }) {
     <div className="container-page py-8">
       <Breadcrumbs items={[{ name: "Shop", to: "/shop" }, { name: category.name }]} />
       <SectionHeading as="h1" title={category.name} description={`${category.description ?? ""}${paged.pages > 1 ? ` ${products.length} products · page ${paged.page} of ${paged.pages}.` : ""}`.trim() || undefined} action={<VehicleChip />} />
+      <div className="mb-6">
+        <Button type="button" variant={pickup ? "default" : "outline"} aria-pressed={pickup} onClick={() => void navigate({ search: (prev) => ({ ...prev, pickup: prev.pickup ? undefined : true, page: undefined }) })}>
+          <MapPin className="size-4" /> Pick Up Today in Ikeja
+        </Button>
+      </div>
       {products.length === 0 ? (
         <EmptyState title="Nothing here yet" description="No products in this category fit the selected car." />
       ) : (

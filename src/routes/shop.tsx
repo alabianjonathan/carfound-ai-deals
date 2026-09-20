@@ -1,7 +1,7 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { MapPin, Search } from "lucide-react";
 import { z } from "zod";
 import { listProducts } from "@/lib/catalog.functions";
 import { pageMeta } from "@/lib/seo";
@@ -12,24 +12,26 @@ import { Breadcrumbs, EmptyState, Pagination, paginate, SectionHeading } from "@
 import { VehicleChip } from "@/components/site/Header";
 import { cn } from "@/lib/utils";
 import { clientFit, sevenSeaterVisible } from "@/lib/fit";
+import { Button } from "@/components/ui/button";
 
 const searchSchema = z.object({
   q: z.string().max(120).optional(),
   category: z.string().max(80).optional(),
   sort: z.enum(["relevance", "price_asc", "price_desc", "name"]).optional(),
   page: z.number().int().min(1).optional(),
+  pickup: z.boolean().optional(),
 });
 
 const shopQuery = (s: z.infer<typeof searchSchema>) =>
   queryOptions({
-    queryKey: ["shop", s.q, s.category, s.sort],
-    queryFn: () => listProducts({ data: { ...(s.q ? { q: s.q } : {}), ...(s.category ? { category: s.category } : {}), ...(s.sort ? { sort: s.sort } : {}) } }),
+    queryKey: ["shop", s.q, s.category, s.sort, s.pickup],
+    queryFn: () => listProducts({ data: { ...(s.q ? { q: s.q } : {}), ...(s.category ? { category: s.category } : {}), ...(s.sort ? { sort: s.sort } : {}), ...(s.pickup ? { pickupToday: true } : {}) } }),
     staleTime: 60_000,
   });
 
 export const Route = createFileRoute("/shop")({
   validateSearch: searchSchema,
-  loaderDeps: ({ search }) => ({ q: search.q, category: search.category, sort: search.sort, page: search.page }),
+  loaderDeps: ({ search }) => ({ q: search.q, category: search.category, sort: search.sort, page: search.page, pickup: search.pickup }),
   loader: ({ context, deps }) => {
     // Filtered listings duplicate the clean category pages (/seat-covers). Send crawlers and
     // shoppers to the canonical URL instead of indexing /shop?category=... variants.
@@ -37,14 +39,14 @@ export const Route = createFileRoute("/shop")({
       throw redirect({ to: "/$slug", params: { slug: deps.category }, search: deps.page && deps.page > 1 ? { page: deps.page } : {}, statusCode: 301 });
     }
     return (async () => {
-      await context.queryClient.ensureQueryData(shopQuery({ ...(deps.q ? { q: deps.q } : {}), ...(deps.sort ? { sort: deps.sort } : {}) }));
+      await context.queryClient.ensureQueryData(shopQuery({ ...(deps.q ? { q: deps.q } : {}), ...(deps.sort ? { sort: deps.sort } : {}), ...(deps.pickup ? { pickup: true } : {}) }));
       return { seo: await loadSeo(context) };
     })();
   },
   head: ({ match, loaderData }) => {
     const q = match.search.q;
     const page = match.search.page ?? 1;
-    const filtered = !!q || !!match.search.sort;
+    const filtered = !!q || !!match.search.sort || !!match.search.pickup;
     const text = seoTextFor(loaderData?.seo, "shop");
     const image = loaderData?.seo?.[SEO_IMAGE_KEY]?.trim();
     const base = pageMeta({
@@ -106,6 +108,15 @@ function ShopPage() {
           <option value="price_desc">Price: high to low</option>
           <option value="name">Name A–Z</option>
         </select>
+        <Button
+          type="button"
+          variant={search.pickup ? "default" : "outline"}
+          aria-pressed={!!search.pickup}
+          onClick={() => void navigate({ search: (prev) => ({ ...prev, pickup: prev.pickup ? undefined : true, page: undefined }) })}
+          className="h-11 shrink-0"
+        >
+          <MapPin className="size-4" /> Pick Up Today in Ikeja
+        </Button>
       </div>
       <div className="mb-6 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <Link to="/shop" className={cn("shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold", "border-ink bg-ink text-ink-foreground")}>
