@@ -97,7 +97,7 @@ function VehicleCategoryPage() {
               <Sparkles className="size-4" /> Ask our AI
             </Link>
           </Button>
-          <VehicleChip label="Check another vehicle" />
+          <VehicleChip />
         </div>
         <p className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground">
           <MapPin className="size-3.5" /> Store pickup in Ikeja, Lagos · Home delivery within Lagos · Waybill outside Lagos

@@ -34,6 +34,7 @@ import { Route as SitemapProductsDotxmlRouteImport } from './routes/sitemap-prod
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VehiclesRouteImport } from './routes/vehicles'
+import { Route as CatVehRouteImport } from './routes/$cat.$veh'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -190,6 +191,11 @@ const TermsRoute = TermsRouteImport.update({
 const VehiclesRoute = VehiclesRouteImport.update({
   id: '/vehicles',
   path: '/vehicles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatVehRoute = CatVehRouteImport.update({
+  id: '/$cat/$veh',
+  path: '/$cat/$veh',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
@@ -398,6 +404,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/vehicles': typeof VehiclesRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/$cat/$veh': typeof CatVehRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/car-accessories/$city': typeof CarAccessoriesCityRoute
   '/car-tyres/$': typeof CarTyresSplatRoute
@@ -456,6 +463,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/vehicles': typeof VehiclesRoute
+  '/$cat/$veh': typeof CatVehRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/car-accessories/$city': typeof CarAccessoriesCityRoute
   '/car-tyres/$': typeof CarTyresSplatRoute
@@ -517,6 +525,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/vehicles': typeof VehiclesRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/$cat/$veh': typeof CatVehRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/car-accessories/$city': typeof CarAccessoriesCityRoute
   '/car-tyres/$': typeof CarTyresSplatRoute
@@ -578,6 +587,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/vehicles'
     | '/admin'
+    | '/$cat/$veh'
     | '/blog/$slug'
     | '/car-accessories/$city'
     | '/car-tyres/$'
@@ -636,6 +646,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/vehicles'
+    | '/$cat/$veh'
     | '/blog/$slug'
     | '/car-accessories/$city'
     | '/car-tyres/$'
@@ -696,6 +707,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/vehicles'
     | '/_authenticated/admin'
+    | '/$cat/$veh'
     | '/blog/$slug'
     | '/car-accessories/$city'
     | '/car-tyres/$'
@@ -756,6 +768,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   VehiclesRoute: typeof VehiclesRoute
+  CatVehRoute: typeof CatVehRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CarAccessoriesCityRoute: typeof CarAccessoriesCityRoute
   CategorySlugRoute: typeof CategorySlugRoute
@@ -948,6 +961,13 @@ declare module '@tanstack/react-router' {
       path: '/vehicles'
       fullPath: '/vehicles'
       preLoaderRoute: typeof VehiclesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$cat/$veh': {
+      id: '/$cat/$veh'
+      path: '/$cat/$veh'
+      fullPath: '/$cat/$veh'
+      preLoaderRoute: typeof CatVehRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -1277,6 +1297,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   VehiclesRoute: VehiclesRoute,
+  CatVehRoute: CatVehRoute,
   BlogSlugRoute: BlogSlugRoute,
   CarAccessoriesCityRoute: CarAccessoriesCityRoute,
   CategorySlugRoute: CategorySlugRoute,
