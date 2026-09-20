@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, ChevronLeft, Home, LockKeyhole, MapPin, Minus, Plus, ShieldCheck, Trash2 } from "lucide-react";
+import { Check, ChevronLeft, Home, LockKeyhole, MapPin, Minus, PackageCheck, Plus, ShieldCheck, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { EmptyState, Skeleton } from "@/components/site/Shared";
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/checkout")({
   component: CheckoutPage,
 });
 
-type DeliveryMethod = "delivery" | "pickup";
+type DeliveryMethod = "pickup" | "delivery" | "waybill";
 
 const inputClass =
   "h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15";
@@ -44,7 +44,7 @@ function CheckoutPage() {
   });
 
   const requiredFields = useMemo(
-    () => [details.firstName, details.lastName, details.email, details.phone, ...(deliveryMethod === "delivery" ? [details.address, details.city, details.state] : [])],
+    () => [details.firstName, details.lastName, details.email, details.phone, ...(deliveryMethod === "pickup" ? [] : [details.address, details.city, details.state])],
     [details, deliveryMethod],
   );
   const invalid = submitted && requiredFields.some((value) => !value.trim());
@@ -63,8 +63,10 @@ function CheckoutPage() {
 
     const delivery =
       deliveryMethod === "pickup"
-        ? "Pickup from Carfanzy Accessories, 98 Awolowo Way, Ikeja, Lagos"
-        : `Home delivery: ${details.address}, ${details.city}, ${details.state}`;
+        ? "Store pickup from Carfanzy Accessories, 98 Awolowo Way, Ikeja, Lagos"
+        : deliveryMethod === "delivery"
+          ? `Home delivery within Lagos: ${details.address}, ${details.city}, Lagos`
+          : `Waybill outside Lagos: ${details.address}, ${details.city}, ${details.state}`;
     const message = [
       "Hello CarAccessories.ng, I'd like to place this order:",
       "",
@@ -143,15 +145,8 @@ function CheckoutPage() {
                 </div>
               </CheckoutSection>
 
-              <CheckoutSection number="2" title="Delivery option" description="Choose delivery or collect from our Ikeja store.">
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <DeliveryOption
-                    selected={deliveryMethod === "delivery"}
-                    title="Home delivery"
-                    description="Delivered to your address. Cost is confirmed before payment."
-                    icon={<Home className="size-5" />}
-                    onClick={() => setDeliveryMethod("delivery")}
-                  />
+              <CheckoutSection number="2" title="Delivery option" description="Choose store pickup, Lagos home delivery, or waybill outside Lagos.">
+                <div className="grid gap-3 sm:grid-cols-3">
                   <DeliveryOption
                     selected={deliveryMethod === "pickup"}
                     title="Store pickup"
@@ -159,19 +154,42 @@ function CheckoutPage() {
                     icon={<MapPin className="size-5" />}
                     onClick={() => setDeliveryMethod("pickup")}
                   />
+                  <DeliveryOption
+                    selected={deliveryMethod === "delivery"}
+                    title="Home delivery"
+                    description="Delivery to your address within Lagos only."
+                    icon={<Home className="size-5" />}
+                    onClick={() => {
+                      setDeliveryMethod("delivery");
+                      updateDetail("state", "Lagos");
+                    }}
+                  />
+                  <DeliveryOption
+                    selected={deliveryMethod === "waybill"}
+                    title="Waybill"
+                    description="Sent through a transport company to destinations outside Lagos."
+                    icon={<PackageCheck className="size-5" />}
+                    onClick={() => {
+                      setDeliveryMethod("waybill");
+                      if (details.state === "Lagos") updateDetail("state", "");
+                    }}
+                  />
                 </div>
 
-                {deliveryMethod === "delivery" ? (
+                {deliveryMethod !== "pickup" ? (
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                    <Field className="sm:col-span-2" label="Delivery address" required invalid={submitted && !details.address.trim()}>
-                      <input className={inputClass} autoComplete="street-address" placeholder="House number and street" value={details.address} onChange={(e) => updateDetail("address", e.target.value)} />
+                    <Field className="sm:col-span-2" label={deliveryMethod === "delivery" ? "Delivery address" : "Waybill destination address"} required invalid={submitted && !details.address.trim()}>
+                      <input className={inputClass} autoComplete="street-address" placeholder={deliveryMethod === "delivery" ? "House number and street" : "Transport park or destination address"} value={details.address} onChange={(e) => updateDetail("address", e.target.value)} />
                     </Field>
                     <Field label="City / area" required invalid={submitted && !details.city.trim()}>
-                      <input className={inputClass} autoComplete="address-level2" placeholder="e.g. Lekki" value={details.city} onChange={(e) => updateDetail("city", e.target.value)} />
+                      <input className={inputClass} autoComplete="address-level2" placeholder={deliveryMethod === "delivery" ? "e.g. Lekki" : "e.g. Abuja"} value={details.city} onChange={(e) => updateDetail("city", e.target.value)} />
                     </Field>
                     <Field label="State" required invalid={submitted && !details.state.trim()}>
-                      <input className={inputClass} autoComplete="address-level1" value={details.state} onChange={(e) => updateDetail("state", e.target.value)} />
+                      <input className={cn(inputClass, deliveryMethod === "delivery" && "bg-secondary text-muted-foreground")} autoComplete="address-level1" value={deliveryMethod === "delivery" ? "Lagos" : details.state} readOnly={deliveryMethod === "delivery"} placeholder={deliveryMethod === "waybill" ? "Destination state" : undefined} onChange={(e) => updateDetail("state", e.target.value)} />
                     </Field>
+                    <p className="sm:col-span-2 text-xs text-muted-foreground">
+                      {deliveryMethod === "delivery" ? "Home delivery is available only within Lagos. Cost is confirmed before payment." : "Waybill is available only for destinations outside Lagos. Transport cost is confirmed before payment."}
+                    </p>
                   </div>
                 ) : (
                   <div className="mt-4 flex gap-3 rounded-lg bg-primary-soft p-4 text-sm">
@@ -249,8 +267,8 @@ function CheckoutPage() {
                     <dd className="font-bold">{formatNaira(cart.subtotal)}</dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-muted-foreground">Delivery</dt>
-                    <dd className="text-right font-semibold">{deliveryMethod === "pickup" ? "Store pickup" : "Confirmed on WhatsApp"}</dd>
+                    <dt className="text-muted-foreground">Fulfilment</dt>
+                    <dd className="text-right font-semibold">{deliveryMethod === "pickup" ? "Store pickup" : deliveryMethod === "delivery" ? "Home delivery · Lagos" : "Waybill · Outside Lagos"}</dd>
                   </div>
                   <div className="flex justify-between gap-4 border-t border-border pt-3 text-lg">
                     <dt className="font-extrabold">Order total</dt>
