@@ -1,0 +1,152 @@
+import type { Category, Product, VehicleModel, VehicleSelection } from "./types";
+import { effectivePrice, formatNaira } from "./format";
+
+/**
+ * Vehicle × category programmatic SEO engine — shared, browser-safe helpers.
+ *
+ * URLs: /{cat-prefix}/{make}-{model}[-{year}]  e.g. /mats/lexus-rx350-2010
+ * Category prefixes are short aliases; each maps to a real category slug.
+ */
+
+/** Short URL prefix per category slug (first = canonical). */
+export const CATEGORY_PREFIX: Record<string, string> = {
+  "car-mats": "mats",
+  "seat-covers": "seat-covers",
+  "steering-covers": "steering-covers",
+  "car-electronics": "dash-cams",
+  "emergency-kits": "emergency-kits",
+  "safety-accessories": "safety",
+  "air-fresheners": "air-fresheners",
+  "phone-holders": "phone-holders",
+  "car-care": "car-care",
+  "cleaning-products": "cleaning",
+  "car-organizers": "organizers",
+  "interior-accessories": "interior",
+  "exterior-accessories": "exterior",
+  "comfort-accessories": "comfort",
+};
+
+/** Extra accepted prefixes (aliases) that 301-redirect to the canonical prefix. */
+export const CATEGORY_ALIASES: Record<string, string> = {
+  "floor-mats": "car-mats",
+  mats: "car-mats",
+  "car-mats": "car-mats",
+  "dash-cams": "car-electronics",
+  "car-electronics": "car-electronics",
+  safety: "safety-accessories",
+  "safety-accessories": "safety-accessories",
+  "emergency-kits": "emergency-kits",
+  "seat-covers": "seat-covers",
+  "steering-covers": "steering-covers",
+  "air-fresheners": "air-fresheners",
+  "phone-holders": "phone-holders",
+  "car-care": "car-care",
+  cleaning: "cleaning-products",
+  "cleaning-products": "cleaning-products",
+  organizers: "car-organizers",
+  "car-organizers": "car-organizers",
+  interior: "interior-accessories",
+  "interior-accessories": "interior-accessories",
+  exterior: "exterior-accessories",
+  "exterior-accessories": "exterior-accessories",
+  comfort: "comfort-accessories",
+  "comfort-accessories": "comfort-accessories",
+};
+
+export function vcPath(categorySlug: string, vehicle: { makeSlug: string; modelSlug: string; year?: number | null }): string | null {
+  const prefix = CATEGORY_PREFIX[categorySlug];
+  if (!prefix) return null;
+  return `/${prefix}/${vehicle.makeSlug}-${vehicle.modelSlug}${vehicle.year ? `-${vehicle.year}` : ""}`;
+}
+
+/** Split "lexus-rx350-2010" → { vehicleKey: "lexus-rx350", year: 2010 } */
+export function parseVehicleParam(param: string): { vehicleKey: string; year: number | null } {
+  const m = param.match(/^(.*)-((?:19|20)\d{2})$/);
+  if (!m) return { vehicleKey: param, year: null };
+  return { vehicleKey: m[1]!, year: Number(m[2]) };
+}
+
+/** True when at least one vehicle-specific product in this category bounds years (year pages add info). */
+export function categoryHasYearBounds(products: Product[], modelId: string, makeId: string): boolean {
+  return products.some((p) =>
+    p.compatibility.some(
+      (c) =>
+        c.make_id === makeId &&
+        (c.model_id == null || c.model_id === modelId) &&
+        (c.year_start != null || c.year_end != null),
+    ),
+  );
+}
+
+/** Practical benefit copy per category — factual, no unsupported safety claims. */
+const WHY_SPECIFIC: Record<string, string[]> = {
+  "car-mats": [
+    "Coverage shaped to the footwells of your exact model, not a one-size mat that slides around",
+    "Raised edges and retention points stay in place and protect the original carpet",
+    "Easier installation — no trimming or forcing a universal mat to fit",
+    "Simple to remove, wash and refit when cleaning",
+  ],
+  "seat-covers": [
+    "Cut for your seat shape and seating configuration (5-seater vs 7-seater)",
+    "Headrests, seatbelts and controls remain accessible",
+    "Neater, more factory-looking finish than loose universal covers",
+  ],
+  "car-electronics": [
+    "Screen sizes and mounting points that suit your dashboard layout",
+    "Cleaner installation with less visible wiring",
+  ],
+};
+
+export interface VehicleCategoryData {
+  category: Category;
+  vehicle: VehicleSelection;
+  model: VehicleModel;
+  /** Vehicle/make-specific products in this category that fit. */
+  specific: Product[];
+  /** Universal-fit products in this category (shown after the specific ones). */
+  universal: Product[];
+  /** Other categories with products for this vehicle — for internal linking. */
+  otherCategories: { category: Category; count: number; path: string }[];
+  /** Other vehicles with products in this category — for internal linking. */
+  otherVehicles: { label: string; path: string }[];
+  /** Year-bounded fitment exists, so per-year pages add value. */
+  hasYearBounds: boolean;
+}
+
+export function vcTitle(d: VehicleCategoryData): string {
+  const v = d.vehicle;
+  const name = `${v.year ? `${v.year} ` : ""}${v.makeName} ${v.modelName}`;
+  return `${name} ${d.category.name} in Nigeria | CarAccessories.ng`;
+}
+
+export function vcFaqs(d: VehicleCategoryData): { q: string; a: string }[] {
+  const { category, vehicle: v, specific, universal } = d;
+  const name = `${v.year ? `${v.year} ` : ""}${v.makeName} ${v.modelName}`;
+  const all = [...specific, ...universal];
+  const prices = all.map((p) => effectivePrice(p));
+  const min = Math.min(...prices);
+  const max = Math.max(...prices);
+  const faqs: { q: string; a: string }[] = [
+    {
+      q: `What ${category.name.toLowerCase()} fit a ${name}?`,
+      a: `We list ${specific.length} ${v.makeName}-specific ${specific.length === 1 ? "option" : "options"}${universal.length ? ` plus ${universal.length} universal-fit ${universal.length === 1 ? "product" : "products"}` : ""} for the ${name}. Every fitment claim on this page comes from our compatibility database — if an item is not listed for your car, we say so.`,
+    },
+    {
+      q: `How much are ${name} ${category.name.toLowerCase()} in Nigeria?`,
+      a: `Prices on this page currently range from ${formatNaira(min)} to ${formatNaira(max)}. All prices are in Naira and confirmed on WhatsApp before you pay.`,
+    },
+    {
+      q: `Can I pick up my order in Ikeja?`,
+      a: `Yes. Order online and choose store pickup at Carfanzy Accessories, 98 Awolowo Way, Ikeja, Lagos. Home delivery is available within Lagos, and we waybill orders outside Lagos.`,
+    },
+    {
+      q: `Can I confirm fitment before ordering?`,
+      a: `Yes. Message us on WhatsApp with your ${v.makeName} ${v.modelName}${v.year ? ` ${v.year}` : ""} details and our team confirms fitment against the catalogue before you pay.`,
+    },
+  ];
+  return faqs;
+}
+
+export function whySpecific(categorySlug: string): string[] {
+  return WHY_SPECIFIC[categorySlug] ?? [];
+}
