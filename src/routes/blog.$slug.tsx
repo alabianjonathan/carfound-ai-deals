@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import { getBlogPost } from "@/lib/blog.functions";
@@ -8,6 +8,13 @@ import { Button } from "@/components/ui/button";
 import { PostMeta } from "./blog.index";
 
 const postQuery = (slug: string) => queryOptions({ queryKey: ["blog-post", slug], queryFn: () => getBlogPost({ data: { slug } }), staleTime: 60_000 });
+
+const RETIRED_TYRE_ARTICLES = new Set([
+  "5-best-car-tyres-in-nigeria-prices-and-why-we-rate-them",
+  "how-to-use-a-portable-tyre-inflator",
+  "tokunbo-tyres-prices-in-nigeria-how-to-buy-quality-used-tyres",
+  "tyre-prices-in-nigeria-by-size",
+]);
 
 /** Pull "### Question" + answer pairs out of a "## Frequently asked questions" section so FAQ markup always matches visible content. */
 function extractFaqs(markdown: string): { q: string; a: string }[] {
@@ -27,6 +34,7 @@ function extractFaqs(markdown: string): { q: string; a: string }[] {
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ context, params }) => {
+    if (RETIRED_TYRE_ARTICLES.has(params.slug)) throw redirect({ to: "/shop", statusCode: 301 });
     const data = await context.queryClient.ensureQueryData(postQuery(params.slug));
     if (!data) throw notFound();
     return data;

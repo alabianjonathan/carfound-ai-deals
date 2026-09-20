@@ -25,6 +25,15 @@ const SLUG_REDIRECTS: Record<string, string> = {
   "carfanzy-shiny-bling-rhinestone-license-plate-cover-frame-classic": "shiny-bling-rhinestone-license-plate-cover-frame-classic",
 };
 
+const RETIRED_TYRE_PRODUCTS = new Set([
+  "12v-portable-tyre-inflator",
+  "adexin-dashboard-polish",
+  "adexin-tyre-polish",
+  "caltucus-aluminium-tyre-valve-caps-4pcs",
+  "digital-lcd-tyre-pressure-gauge",
+  "kashemano-70pc-tubeless-tyre-repair-kit",
+]);
+
 const SAFETY_CATEGORIES = new Set(["emergency-kits", "safety-accessories"]);
 
 /** First sentence of a description, trimmed to a max length for meta descriptions. */
@@ -37,6 +46,7 @@ export const Route = createFileRoute("/product/$slug")({
   loader: async ({ context, params }) => {
     const target = SLUG_REDIRECTS[params.slug];
     if (target) throw redirect({ to: "/product/$slug", params: { slug: target }, statusCode: 301 });
+    if (RETIRED_TYRE_PRODUCTS.has(params.slug)) throw redirect({ to: "/shop", statusCode: 301 });
     const data = await context.queryClient.ensureQueryData(productQuery(params.slug));
     if (!data) throw notFound();
     return { product: data.product, reviews: data.reviews, reviewSummary: data.reviewSummary };
