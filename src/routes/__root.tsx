@@ -27,7 +27,6 @@ import { Toaster } from "@/components/ui/sonner";
 const NOT_FOUND_LINKS: { label: string; to: string }[] = [
   { label: "Shop all accessories", to: "/shop" },
   { label: "Seat covers", to: "/seat-covers-by-colors" },
-  { label: "Car tyres", to: "/car-tyres" },
   { label: "Find parts for my car", to: "/vehicles" },
   { label: "Ask the AI shopper", to: "/assistant" },
   { label: "Guides & advice", to: "/blog" },

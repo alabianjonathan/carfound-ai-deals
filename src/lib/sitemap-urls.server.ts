@@ -101,16 +101,3 @@ export async function blogUrls(): Promise<SitemapUrl[]> {
   return urls;
 }
 
-/** Tyre hub, size, brand, make and model pages. */
-export async function tyreUrls(): Promise<SitemapUrl[]> {
-  const { getTyres } = await import("@/lib/tyres.server");
-  const { groupModels, makesFrom, tyreUrlSlug } = await import("@/lib/tyres");
-  const snap = await getTyres();
-  const urls: SitemapUrl[] = [{ loc: "/car-tyres", priority: "0.9", changefreq: "weekly" }];
-  for (const s of snap.sizes) urls.push({ loc: `/car-tyres/${tyreUrlSlug(s.slug)}`, priority: "0.8", changefreq: "weekly" });
-  for (const b of snap.brands) urls.push({ loc: `/car-tyres/${tyreUrlSlug(b.slug)}`, priority: "0.8", changefreq: "weekly" });
-  for (const m of makesFrom(snap.fitments)) urls.push({ loc: `/car-tyres/${tyreUrlSlug(m.slug)}`, priority: "0.7", changefreq: "weekly" });
-  for (const m of groupModels(snap.fitments)) urls.push({ loc: `/car-tyres/${tyreUrlSlug(m.makeSlug)}/${m.modelSlug}`, priority: "0.8", changefreq: "weekly" });
-  for (const t of snap.listings) urls.push({ loc: `/car-tyres/${tyreUrlSlug(t.brandSlug)}/${t.sizeSlug}`, priority: "0.7", changefreq: "weekly" });
-  return urls;
-}
