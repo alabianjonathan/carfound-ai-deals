@@ -433,6 +433,7 @@ export type Database = {
           installation_price: number | null
           is_active: boolean
           name: string
+          pickup_today_available: boolean
           price: number
           product_priority: number
           sale_price: number | null
@@ -460,6 +461,7 @@ export type Database = {
           installation_price?: number | null
           is_active?: boolean
           name: string
+          pickup_today_available?: boolean
           price: number
           product_priority?: number
           sale_price?: number | null
@@ -487,6 +489,7 @@ export type Database = {
           installation_price?: number | null
           is_active?: boolean
           name?: string
+          pickup_today_available?: boolean
           price?: number
           product_priority?: number
           sale_price?: number | null
@@ -644,6 +647,62 @@ export type Database = {
           value?: string
         }
         Relationships: []
+      }
+      store_reservations: {
+        Row: {
+          created_at: string
+          customer_name: string
+          email: string | null
+          id: string
+          intended_visit_date: string
+          phone: string
+          product_id: string
+          quantity: number
+          reference: string
+          source_page: string | null
+          status: string
+          updated_at: string
+          vehicle_note: string | null
+        }
+        Insert: {
+          created_at?: string
+          customer_name: string
+          email?: string | null
+          id?: string
+          intended_visit_date: string
+          phone: string
+          product_id: string
+          quantity?: number
+          reference: string
+          source_page?: string | null
+          status?: string
+          updated_at?: string
+          vehicle_note?: string | null
+        }
+        Update: {
+          created_at?: string
+          customer_name?: string
+          email?: string | null
+          id?: string
+          intended_visit_date?: string
+          phone?: string
+          product_id?: string
+          quantity?: number
+          reference?: string
+          source_page?: string | null
+          status?: string
+          updated_at?: string
+          vehicle_note?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_reservations_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
