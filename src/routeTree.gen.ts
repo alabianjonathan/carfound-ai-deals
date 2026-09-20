@@ -16,6 +16,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BudgetRouteImport } from './routes/budget'
+import { Route as CarTyresRouteImport } from './routes/car-tyres'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -40,6 +41,7 @@ import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CarAccessoriesIndexRouteImport } from './routes/car-accessories.index'
 import { Route as CarAccessoriesCityRouteImport } from './routes/car-accessories.$city'
 import { Route as CarTyresIndexRouteImport } from './routes/car-tyres.index'
+import { Route as CarTyresSplatRouteImport } from './routes/car-tyres.$'
 import { Route as CarTyresSlugRouteImport } from './routes/car-tyres.$slug'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
@@ -103,6 +105,11 @@ const AuthRoute = AuthRouteImport.update({
 const BudgetRoute = BudgetRouteImport.update({
   id: '/budget',
   path: '/budget',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarTyresRoute = CarTyresRouteImport.update({
+  id: '/car-tyres',
+  path: '/car-tyres',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CartRoute = CartRouteImport.update({
@@ -221,14 +228,19 @@ const CarAccessoriesCityRoute = CarAccessoriesCityRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const CarTyresIndexRoute = CarTyresIndexRouteImport.update({
-  id: '/car-tyres/',
-  path: '/car-tyres/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => CarTyresRoute,
+} as any)
+const CarTyresSplatRoute = CarTyresSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => CarTyresRoute,
 } as any)
 const CarTyresSlugRoute = CarTyresSlugRouteImport.update({
-  id: '/car-tyres/$slug',
-  path: '/car-tyres/$slug',
-  getParentRoute: () => rootRouteImport,
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => CarTyresRoute,
 } as any)
 const CategorySlugRoute = CategorySlugRouteImport.update({
   id: '/category/$slug',
@@ -397,6 +409,7 @@ export interface FileRoutesByFullPath {
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
   '/budget': typeof BudgetRoute
+  '/car-tyres': typeof CarTyresRouteWithChildren
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -418,6 +431,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/car-accessories/$city': typeof CarAccessoriesCityRoute
+  '/car-tyres/$': typeof CarTyresSplatRoute
   '/car-tyres/$slug': typeof CarTyresSlugRouteWithChildren
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
@@ -479,6 +493,7 @@ export interface FileRoutesByTo {
   '/vehicles': typeof VehiclesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/car-accessories/$city': typeof CarAccessoriesCityRoute
+  '/car-tyres/$': typeof CarTyresSplatRoute
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/delivery/$city': typeof DeliveryCityRoute
@@ -521,6 +536,7 @@ export interface FileRoutesById {
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
   '/budget': typeof BudgetRoute
+  '/car-tyres': typeof CarTyresRouteWithChildren
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -542,6 +558,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/car-accessories/$city': typeof CarAccessoriesCityRoute
+  '/car-tyres/$': typeof CarTyresSplatRoute
   '/car-tyres/$slug': typeof CarTyresSlugRouteWithChildren
   '/category/$slug': typeof CategorySlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
@@ -585,6 +602,7 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/auth'
     | '/budget'
+    | '/car-tyres'
     | '/cart'
     | '/checkout'
     | '/contact'
@@ -606,6 +624,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/blog/$slug'
     | '/car-accessories/$city'
+    | '/car-tyres/$'
     | '/car-tyres/$slug'
     | '/category/$slug'
     | '/collections/$slug'
@@ -667,6 +686,7 @@ export interface FileRouteTypes {
     | '/vehicles'
     | '/blog/$slug'
     | '/car-accessories/$city'
+    | '/car-tyres/$'
     | '/category/$slug'
     | '/collections/$slug'
     | '/delivery/$city'
@@ -708,6 +728,7 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/auth'
     | '/budget'
+    | '/car-tyres'
     | '/cart'
     | '/checkout'
     | '/contact'
@@ -729,6 +750,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/blog/$slug'
     | '/car-accessories/$city'
+    | '/car-tyres/$'
     | '/car-tyres/$slug'
     | '/category/$slug'
     | '/collections/$slug'
@@ -772,6 +794,7 @@ export interface RootRouteChildren {
   AssistantRoute: typeof AssistantRoute
   AuthRoute: typeof AuthRoute
   BudgetRoute: typeof BudgetRoute
+  CarTyresRoute: typeof CarTyresRouteWithChildren
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
@@ -792,7 +815,6 @@ export interface RootRouteChildren {
   VehiclesRoute: typeof VehiclesRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CarAccessoriesCityRoute: typeof CarAccessoriesCityRoute
-  CarTyresSlugRoute: typeof CarTyresSlugRouteWithChildren
   CategorySlugRoute: typeof CategorySlugRoute
   CollectionsSlugRoute: typeof CollectionsSlugRoute
   DeliveryCityRoute: typeof DeliveryCityRoute
@@ -800,7 +822,6 @@ export interface RootRouteChildren {
   SeatCoversByColorsColorRoute: typeof SeatCoversByColorsColorRoute
   BlogIndexRoute: typeof BlogIndexRoute
   CarAccessoriesIndexRoute: typeof CarAccessoriesIndexRoute
-  CarTyresIndexRoute: typeof CarTyresIndexRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
   DeliveryIndexRoute: typeof DeliveryIndexRoute
   SeatCoversByColorsIndexRoute: typeof SeatCoversByColorsIndexRoute
@@ -858,6 +879,13 @@ declare module '@tanstack/react-router' {
       path: '/budget'
       fullPath: '/budget'
       preLoaderRoute: typeof BudgetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/car-tyres': {
+      id: '/car-tyres'
+      path: '/car-tyres'
+      fullPath: '/car-tyres'
+      preLoaderRoute: typeof CarTyresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cart': {
@@ -1023,17 +1051,24 @@ declare module '@tanstack/react-router' {
     }
     '/car-tyres/': {
       id: '/car-tyres/'
-      path: '/car-tyres'
+      path: '/'
       fullPath: '/car-tyres/'
       preLoaderRoute: typeof CarTyresIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof CarTyresRoute
+    }
+    '/car-tyres/$': {
+      id: '/car-tyres/$'
+      path: '/$'
+      fullPath: '/car-tyres/$'
+      preLoaderRoute: typeof CarTyresSplatRouteImport
+      parentRoute: typeof CarTyresRoute
     }
     '/car-tyres/$slug': {
       id: '/car-tyres/$slug'
-      path: '/car-tyres/$slug'
+      path: '/$slug'
       fullPath: '/car-tyres/$slug'
       preLoaderRoute: typeof CarTyresSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof CarTyresRoute
     }
     '/category/$slug': {
       id: '/category/$slug'
@@ -1310,6 +1345,22 @@ const CarTyresSlugRouteWithChildren = CarTyresSlugRoute._addFileChildren(
   CarTyresSlugRouteChildren,
 )
 
+interface CarTyresRouteChildren {
+  CarTyresSplatRoute: typeof CarTyresSplatRoute
+  CarTyresSlugRoute: typeof CarTyresSlugRouteWithChildren
+  CarTyresIndexRoute: typeof CarTyresIndexRoute
+}
+
+const CarTyresRouteChildren: CarTyresRouteChildren = {
+  CarTyresSplatRoute: CarTyresSplatRoute,
+  CarTyresSlugRoute: CarTyresSlugRouteWithChildren,
+  CarTyresIndexRoute: CarTyresIndexRoute,
+}
+
+const CarTyresRouteWithChildren = CarTyresRoute._addFileChildren(
+  CarTyresRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -1318,6 +1369,7 @@ const rootRouteChildren: RootRouteChildren = {
   AssistantRoute: AssistantRoute,
   AuthRoute: AuthRoute,
   BudgetRoute: BudgetRoute,
+  CarTyresRoute: CarTyresRouteWithChildren,
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
@@ -1338,7 +1390,6 @@ const rootRouteChildren: RootRouteChildren = {
   VehiclesRoute: VehiclesRoute,
   BlogSlugRoute: BlogSlugRoute,
   CarAccessoriesCityRoute: CarAccessoriesCityRoute,
-  CarTyresSlugRoute: CarTyresSlugRouteWithChildren,
   CategorySlugRoute: CategorySlugRoute,
   CollectionsSlugRoute: CollectionsSlugRoute,
   DeliveryCityRoute: DeliveryCityRoute,
@@ -1346,7 +1397,6 @@ const rootRouteChildren: RootRouteChildren = {
   SeatCoversByColorsColorRoute: SeatCoversByColorsColorRoute,
   BlogIndexRoute: BlogIndexRoute,
   CarAccessoriesIndexRoute: CarAccessoriesIndexRoute,
-  CarTyresIndexRoute: CarTyresIndexRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,
   DeliveryIndexRoute: DeliveryIndexRoute,
   SeatCoversByColorsIndexRoute: SeatCoversByColorsIndexRoute,
