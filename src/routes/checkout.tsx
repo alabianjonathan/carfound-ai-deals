@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, ChevronLeft, Home, LockKeyhole, MapPin, Minus, Plus, ShieldCheck, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -273,7 +273,7 @@ function CheckoutPage() {
   );
 }
 
-function CheckoutSection({ number, title, description, children }: { number: string; title: string; description: string; children: React.ReactNode }) {
+function CheckoutSection({ number, title, description, children }: { number: string; title: string; description: string; children: ReactNode }) {
   return (
     <section className="surface-card p-4 sm:p-5">
       <div className="mb-5 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
@@ -288,7 +288,7 @@ function CheckoutSection({ number, title, description, children }: { number: str
   );
 }
 
-function Field({ label, required, invalid, className, children }: { label: string; required?: boolean; invalid?: boolean; className?: string; children: React.ReactNode }) {
+function Field({ label, required, invalid, className, children }: { label: string; required?: boolean; invalid?: boolean; className?: string; children: ReactNode }) {
   return (
     <label className={cn("block", className)}>
       <span className="mb-1.5 block text-xs font-bold">
@@ -299,14 +299,15 @@ function Field({ label, required, invalid, className, children }: { label: strin
   );
 }
 
-function DeliveryOption({ selected, title, description, icon, onClick }: { selected: boolean; title: string; description: string; icon: React.ReactNode; onClick: () => void }) {
+function DeliveryOption({ selected, title, description, icon, onClick }: { selected: boolean; title: string; description: string; icon: ReactNode; onClick: () => void }) {
   return (
-    <button
+    <Button
       type="button"
+      variant="outline"
       aria-pressed={selected}
       onClick={onClick}
       className={cn(
-        "grid min-h-28 grid-cols-[auto_minmax(0,1fr)] items-start gap-3 rounded-lg border p-4 text-left transition",
+        "grid h-auto min-h-28 grid-cols-[auto_minmax(0,1fr)] items-start gap-3 whitespace-normal rounded-lg border p-4 text-left transition",
         selected ? "border-primary bg-primary-soft ring-1 ring-primary" : "border-border bg-background hover:border-foreground/25",
       )}
     >
@@ -317,6 +318,6 @@ function DeliveryOption({ selected, title, description, icon, onClick }: { selec
         </span>
         <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{description}</span>
       </span>
-    </button>
+    </Button>
   );
 }
