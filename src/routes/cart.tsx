@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Minus, Plus, Trash2 } from "lucide-react";
-import { pageMeta, SITE_URL } from "@/lib/seo";
+import { ArrowRight, Minus, Plus, Trash2 } from "lucide-react";
+import { pageMeta } from "@/lib/seo";
 import { effectivePrice, formatNaira } from "@/lib/format";
 import { useCart } from "@/lib/session";
 import { Button } from "@/components/ui/button";
-import { WhatsAppCheckoutButton } from "@/components/site/WhatsAppCheckoutButton";
 import { Breadcrumbs, EmptyState, SectionHeading, Skeleton } from "@/components/site/Shared";
 
 export const Route = createFileRoute("/cart")({
@@ -107,15 +106,11 @@ function CartPage() {
                 <dd className="font-extrabold">{formatNaira(cart.subtotal)}</dd>
               </div>
             </dl>
-            <WhatsAppCheckoutButton
-              href={`https://wa.me/2348167386753?text=${encodeURIComponent(
-                `Hello CarAccessories.ng, I'd like to order:\n${cart.items
-                  .map((i) => `• ${i.product.name} x${i.quantity} — ${formatNaira(effectivePrice(i.product) * i.quantity)}\n  ${SITE_URL}/product/${i.product.slug}`)
-                  .join("\n")}\nTotal: ${formatNaira(cart.subtotal)}`,
-              )}`}
-              source="cart"
-              className="mt-5 w-full"
-            />
+            <Button asChild size="xl" className="mt-5 w-full">
+              <Link to="/checkout">
+                Proceed to checkout <ArrowRight className="size-4" />
+              </Link>
+            </Button>
             <button type="button" onClick={() => clear()} className="mt-3 w-full text-center text-xs text-muted-foreground underline-offset-2 hover:underline">
               Clear cart
             </button>
