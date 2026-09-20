@@ -16,18 +16,15 @@ const createSchema = z.object({
   sourcePage: z.string().trim().max(300).optional(),
 });
 
-function dateOnly(date: Date) {
-  return date.toISOString().slice(0, 10);
+function lagosDate(offsetDays = 0) {
+  const date = new Date(Date.now() + offsetDays * 86_400_000);
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
 }
 
 export const createStoreReservation = createServerFn({ method: "POST" })
   .inputValidator((value: unknown) => createSchema.parse(value))
   .handler(async ({ data }) => {
-    const today = new Date();
-    today.setUTCHours(0, 0, 0, 0);
-    const latest = new Date(today);
-    latest.setUTCDate(latest.getUTCDate() + 14);
-    if (data.intendedVisitDate < dateOnly(today) || data.intendedVisitDate > dateOnly(latest)) {
+    if (data.intendedVisitDate < lagosDate() || data.intendedVisitDate > lagosDate(14)) {
       throw new Error("Choose a visit date within the next 14 days.");
     }
 

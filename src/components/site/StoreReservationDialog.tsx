@@ -14,18 +14,19 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 
 const field = "mt-1 rounded-lg";
 
+function lagosDate(offsetDays = 0) {
+  const date = new Date(Date.now() + offsetDays * 86_400_000);
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
+}
+
 export function StoreReservationDialog({ product, vehicle }: { product: Product; vehicle: VehicleSelection | null }) {
   const reserve = useServerFn(createStoreReservation);
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [result, setResult] = useState<{ reference: string; productName: string } | null>(null);
   const [form, setForm] = useState({ name: "", phone: "", email: "", quantity: 1, date: "", note: vehicle ? `${vehicle.year ?? ""} ${vehicle.makeName} ${vehicle.modelName}`.trim() : "" });
-  const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
-  const maxDate = useMemo(() => {
-    const d = new Date();
-    d.setDate(d.getDate() + 14);
-    return d.toISOString().slice(0, 10);
-  }, []);
+  const today = useMemo(() => lagosDate(), []);
+  const maxDate = useMemo(() => lagosDate(14), []);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();

@@ -17,7 +17,7 @@
 - Internal links: category pages "Shop by car", vehicle page category tiles → combo pages
 - Combo URLs in sitemap-categories.xml (836 URLs total)
 - Seat-cover pages cover popular cars and SUVs using clearly labelled universal-fit stock when no exact-fit cover exists
-## In progress
-- [ ] Add Ikeja same-day pickup filtering and captured Reserve, Inspect & Pay at Store workflow
+## Completed 2026-09-20
+- [x] Add Ikeja same-day pickup filtering and captured Reserve, Inspect & Pay at Store workflow
 ## Remaining from the blueprint (not requested yet)
 - Bundles, photo fitment upload, SEO admin dashboard

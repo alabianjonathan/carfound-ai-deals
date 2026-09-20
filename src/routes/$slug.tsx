@@ -138,7 +138,11 @@ function CategoryPage({ slug }: { slug: string }) {
         </Button>
       </div>
       {products.length === 0 ? (
-        <EmptyState title="Nothing here yet" description="No products in this category fit the selected car." />
+        <EmptyState
+          title={pickup ? "No products marked for pickup today" : "Nothing here yet"}
+          description={pickup ? "Same-day Ikeja availability is updated by our store team. Turn off the filter to browse every product in this category." : "No products in this category fit the selected car."}
+          action={pickup ? <Button type="button" variant="outline" onClick={() => void navigate({ search: (prev) => ({ ...prev, pickup: undefined, page: undefined }) })}>Show all products</Button> : undefined}
+        />
       ) : (
         <>
           <ProductGrid>

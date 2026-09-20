@@ -129,7 +129,11 @@ function ShopPage() {
         ))}
       </div>
       {products.length === 0 ? (
-        <EmptyState title="No products found" description="Try a different search term or category." />
+        <EmptyState
+          title={search.pickup ? "No products marked for pickup today" : "No products found"}
+          description={search.pickup ? "Same-day Ikeja availability is updated by our store team. Turn off the filter to browse every product." : "Try a different search term or category."}
+          action={search.pickup ? <Button type="button" variant="outline" onClick={() => void navigate({ search: (prev) => ({ ...prev, pickup: undefined, page: undefined }) })}>Show all products</Button> : undefined}
+        />
       ) : (
         <>
           <ProductGrid>
