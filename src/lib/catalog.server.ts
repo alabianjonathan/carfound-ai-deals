@@ -52,7 +52,15 @@ export function invalidateCatalog(): void {
 export async function getCatalog(): Promise<CatalogSnapshot> {
   if (snapshot && Date.now() - snapshot.loadedAt < TTL_MS) return snapshot;
   if (inflight) return inflight;
-  inflight = loadCatalog().finally(() => (inflight = null));
+  const previous = snapshot;
+  inflight = loadCatalog()
+    .catch((error) => {
+      // Stale-while-error: a brief database hiccup must not 500 whole pages.
+      console.error("[catalog] load failed", error);
+      if (previous) return previous;
+      throw error;
+    })
+    .finally(() => (inflight = null));
   return inflight;
 }
 
