@@ -25,9 +25,9 @@ export const SEO_PAGES: SeoPage[] = [
     key: "home",
     label: "Homepage",
     path: "/",
-    title: "Buy Car Accessories That Fit Your Car | CarAccessories.ng",
+    title: "Car Accessories That Fit Your Car | CarAccessories.ng",
     description:
-      "AI-powered car accessories shopping for Nigeria. Select your make, model and year to get accessories that actually fit — seat covers, mats, safety kits and more, within your budget.",
+      "Shop car accessories in Nigeria that fit your car — seat covers, mats, dash cams, safety kits and more. Fitment checked, real prices, same-day Lagos delivery.",
   },
   {
     key: "shop",
