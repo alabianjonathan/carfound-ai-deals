@@ -150,6 +150,8 @@ export interface VehicleCategoryData {
   otherVehicles: { label: string; path: string }[];
   /** Year-bounded fitment exists, so per-year pages add value. */
   hasYearBounds: boolean;
+  /** Years we actually have products for — the only years linked as chips. */
+  availableYears: number[];
 }
 
 export function vcTitle(d: VehicleCategoryData): string {

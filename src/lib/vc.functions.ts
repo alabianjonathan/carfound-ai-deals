@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { CATEGORY_ALIASES, parseVehicleParam, vcPath, categoryHasYearBounds, categorySupportsUniversalVehiclePage, type VehicleCategoryData } from "./vc";
+import { CATEGORY_ALIASES, parseVehicleParam, vcPath, categoryHasYearBounds, categorySupportsUniversalVehiclePage, eligibleYears, type VehicleCategoryData } from "./vc";
 import type { CatalogSnapshot } from "./catalog.server";
 
 /**
@@ -121,6 +121,13 @@ function buildData(
     otherCategories,
     otherVehicles,
     hasYearBounds: categoryHasYearBounds(inCategory, model.id, make.id),
+    availableYears: eligibleYears(inCategory, {
+      makeId: make.id,
+      modelId: model.id,
+      yearStart: model.year_start,
+      yearEnd: model.year_end,
+      supportsUniversal: categorySupportsUniversalVehiclePage(categorySlug),
+    }),
   };
 }
 

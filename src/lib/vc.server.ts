@@ -1,4 +1,4 @@
-import { vcPath, categoryHasYearBounds, categorySupportsUniversalVehiclePage } from "./vc";
+import { vcPath, categorySupportsUniversalVehiclePage, eligibleYears } from "./vc";
 import type { SitemapUrl } from "./sitemap-urls.server";
 
 /** All indexable vehicle × category combo URLs for the sitemap (server-side). */
@@ -19,11 +19,16 @@ export async function vehicleCategoryComboUrls(): Promise<SitemapUrl[]> {
       const base = vcPath(category.slug, { makeSlug: make.slug, modelSlug: model.slug });
       if (!base) continue;
       urls.push({ loc: base, priority: model.is_featured ? "0.8" : "0.6", changefreq: "weekly" });
-      // Year pages only when fitment actually varies by year — avoids duplicate sitemap entries.
-      if (model.is_featured && categoryHasYearBounds(inCategory, model.id, make.id)) {
-        for (let y = model.year_end; y >= Math.max(model.year_start, model.year_end - 11); y--) {
-          urls.push({ loc: `${base}-${y}`, priority: "0.5", changefreq: "monthly" });
-        }
+      // Year pages only for years that actually have products — no dead-end URLs.
+      if (model.is_featured) {
+        const years = eligibleYears(inCategory, {
+          makeId: make.id,
+          modelId: model.id,
+          yearStart: Math.max(model.year_start, model.year_end - 11),
+          yearEnd: model.year_end,
+          supportsUniversal: categorySupportsUniversalVehiclePage(category.slug),
+        });
+        for (const y of years) urls.push({ loc: `${base}-${y}`, priority: "0.5", changefreq: "monthly" });
       }
     }
   }
