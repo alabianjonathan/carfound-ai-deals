@@ -16,8 +16,9 @@ let _client: SupabaseClient<Database> | undefined;
 /** Publishable-key client: respects the public read-only RLS policies. */
 export function publicClient(): SupabaseClient<Database> {
   if (_client) return _client;
-  const url = process.env["SUPABASE_URL"]!;
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
+  const url = process.env["SUPABASE_URL"];
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  if (!url || !key) throw new Error("Catalog client misconfigured: SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY missing");
   _client = createClient<Database>(url, key, {
     auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
     global: {
@@ -52,7 +53,15 @@ export function invalidateCatalog(): void {
 export async function getCatalog(): Promise<CatalogSnapshot> {
   if (snapshot && Date.now() - snapshot.loadedAt < TTL_MS) return snapshot;
   if (inflight) return inflight;
-  inflight = loadCatalog().finally(() => (inflight = null));
+  const previous = snapshot;
+  inflight = loadCatalog()
+    .catch((error) => {
+      // Stale-while-error: a brief database hiccup must not 500 whole pages.
+      console.error("[catalog] load failed", error);
+      if (previous) return previous;
+      throw error;
+    })
+    .finally(() => (inflight = null));
   return inflight;
 }
 

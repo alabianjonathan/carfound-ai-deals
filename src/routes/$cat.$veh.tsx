@@ -66,14 +66,14 @@ function VehicleCategoryPage() {
   const { data: res } = useSuspenseQuery(vcQuery(cat, veh));
   if (!res || !("data" in res)) return null;
   const d = res.data;
-  const { category, vehicle: v, model, specific, universal, otherCategories, otherVehicles, hasYearBounds } = d;
+  const { category, vehicle: v, specific, universal, otherCategories, otherVehicles, availableYears } = d;
   const name = `${v.year ? `${v.year} ` : ""}${v.makeName} ${v.modelName}`;
   const faqs = vcFaqs(d);
   const why = whySpecific(category.slug);
   const waText = encodeURIComponent(`Hello CarAccessories.ng, I drive a ${name}. I'm looking at ${category.name.toLowerCase()} — please confirm fitment and availability.`);
 
-  const years: number[] = [];
-  if (hasYearBounds) for (let y = model.year_end; y >= model.year_start; y--) years.push(y);
+  // Only years with real stock — every chip leads to a page with products.
+  const years = availableYears;
 
   return (
     <div className="container-page py-8">

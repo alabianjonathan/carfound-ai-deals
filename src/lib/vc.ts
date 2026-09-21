@@ -83,6 +83,40 @@ export function categorySupportsUniversalVehiclePage(categorySlug: string): bool
   return categorySlug === "seat-covers";
 }
 
+/** Does this product's stored compatibility cover make/model (and year, when given)? */
+export function productFitsVehicle(p: Product, makeId: string, modelId: string, year: number | null): boolean {
+  if (p.fitment_status === "confirm_before_ordering") return false;
+  if (p.fitment_status === "universal" || p.fitment_type === "universal") return false;
+  const rows = p.compatibility;
+  if (rows.length === 0) return false;
+  const makeRows = rows.filter((r) => r.make_id === makeId);
+  if (makeRows.length === 0) return false;
+  if (p.fitment_type === "make_specific") return true;
+  const modelRows = makeRows.filter((r) => r.model_id == null || r.model_id === modelId);
+  if (modelRows.length === 0) return false;
+  if (year == null) return true;
+  return modelRows.some((r) => (r.year_start == null || year >= r.year_start) && (r.year_end == null || year <= r.year_end));
+}
+
+/**
+ * Years within the model range that actually have something to show — so year
+ * chips and sitemap entries never point at a dead "no page" combination.
+ */
+export function eligibleYears(
+  productsInCategory: Product[],
+  opts: { makeId: string; modelId: string; yearStart: number; yearEnd: number; supportsUniversal: boolean },
+): number[] {
+  if (!categoryHasYearBounds(productsInCategory, opts.modelId, opts.makeId)) return [];
+  const hasUniversal =
+    opts.supportsUniversal &&
+    productsInCategory.some((p) => p.fitment_status === "universal" || p.fitment_type === "universal");
+  const years: number[] = [];
+  for (let y = opts.yearEnd; y >= opts.yearStart; y--) {
+    if (hasUniversal || productsInCategory.some((p) => productFitsVehicle(p, opts.makeId, opts.modelId, y))) years.push(y);
+  }
+  return years;
+}
+
 /** Practical benefit copy per category — factual, no unsupported safety claims. */
 const WHY_SPECIFIC: Record<string, string[]> = {
   "car-mats": [
@@ -116,6 +150,8 @@ export interface VehicleCategoryData {
   otherVehicles: { label: string; path: string }[];
   /** Year-bounded fitment exists, so per-year pages add value. */
   hasYearBounds: boolean;
+  /** Years we actually have products for — the only years linked as chips. */
+  availableYears: number[];
 }
 
 export function vcTitle(d: VehicleCategoryData): string {

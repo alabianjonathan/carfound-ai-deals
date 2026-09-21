@@ -19,13 +19,20 @@ const COLS = "id,title,slug,excerpt,content,cover_image,seo_title,seo_descriptio
 
 export async function listPublishedPosts(limit = 50): Promise<BlogPost[]> {
   const { data, error } = await publicClient().from("blog_posts").select(COLS).eq("status", "published").order("published_at", { ascending: false }).limit(limit);
-  if (error) throw new Error(error.message);
+  if (error) {
+    // A blog read hiccup must not 500 the page — show an empty list instead.
+    console.error("[blog] list failed", error);
+    return [];
+  }
   return (data ?? []) as BlogPost[];
 }
 
 export async function getPublishedPost(slug: string): Promise<BlogPost | null> {
   const { data, error } = await publicClient().from("blog_posts").select(COLS).eq("status", "published").eq("slug", slug).maybeSingle();
-  if (error) throw new Error(error.message);
+  if (error) {
+    console.error("[blog] post read failed", slug, error);
+    throw new Error(`Blog post read failed: ${error.message}`);
+  }
   return (data as BlogPost | null) ?? null;
 }
 
