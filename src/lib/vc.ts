@@ -8,23 +8,29 @@ import { effectivePrice, formatNaira } from "./format";
  * Category prefixes are short aliases; each maps to a real category slug.
  */
 
-/** Short URL prefix per category slug (first = canonical). */
+/**
+ * URL prefix per category slug. The prefix always equals the parent category
+ * slug so a vehicle page sits under its real category (e.g.
+ * /car-electronics/toyota-camry). Short legacy prefixes live in
+ * CATEGORY_ALIASES below and 301-redirect here.
+ */
 export const CATEGORY_PREFIX: Record<string, string> = {
-  "car-floor-mats": "mats",
+  "car-floor-mats": "car-floor-mats",
   "seat-covers": "seat-covers",
   "steering-covers": "steering-covers",
-  "car-electronics": "dash-cams",
+  "car-electronics": "car-electronics",
   "emergency-kits": "emergency-kits",
-  "safety-accessories": "safety",
+  "safety-accessories": "safety-accessories",
   "air-fresheners": "air-fresheners",
   "phone-holders": "phone-holders",
   "car-care": "car-care",
-  "cleaning-products": "cleaning",
-  "car-organizers": "organizers",
-  "interior-accessories": "interior",
-  "exterior-accessories": "exterior",
-  "comfort-accessories": "comfort",
+  "cleaning-products": "cleaning-products",
+  "car-organizers": "car-organizers",
+  "interior-accessories": "interior-accessories",
+  "exterior-accessories": "exterior-accessories",
+  "comfort-accessories": "comfort-accessories",
 };
+
 
 /** Extra accepted prefixes (aliases) that 301-redirect to the canonical prefix. */
 export const CATEGORY_ALIASES: Record<string, string> = {
