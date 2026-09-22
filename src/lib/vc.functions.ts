@@ -4,7 +4,7 @@ import { CATEGORY_ALIASES, parseVehicleParam, vcPath, categoryHasYearBounds, cat
 import type { CatalogSnapshot } from "./catalog.server";
 
 /**
- * Vehicle × category SEO pages: /mats/lexus-rx350-2010 etc.
+ * Vehicle × category SEO pages: /car-floor-mats/lexus-rx350-2010 etc.
  * A page is only indexable when at least one vehicle-specific product in the
  * category actually fits — empty combinations are notFound, never thin pages.
  */

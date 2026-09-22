@@ -4,27 +4,33 @@ import { effectivePrice, formatNaira } from "./format";
 /**
  * Vehicle × category programmatic SEO engine — shared, browser-safe helpers.
  *
- * URLs: /{cat-prefix}/{make}-{model}[-{year}]  e.g. /mats/lexus-rx350-2010
+ * URLs: /{cat-prefix}/{make}-{model}[-{year}]  e.g. /car-floor-mats/lexus-rx350-2010
  * Category prefixes are short aliases; each maps to a real category slug.
  */
 
-/** Short URL prefix per category slug (first = canonical). */
+/**
+ * URL prefix per category slug. The prefix always equals the parent category
+ * slug so a vehicle page sits under its real category (e.g.
+ * /car-electronics/toyota-camry). Short legacy prefixes live in
+ * CATEGORY_ALIASES below and 301-redirect here.
+ */
 export const CATEGORY_PREFIX: Record<string, string> = {
-  "car-floor-mats": "mats",
+  "car-floor-mats": "car-floor-mats",
   "seat-covers": "seat-covers",
   "steering-covers": "steering-covers",
-  "car-electronics": "dash-cams",
+  "car-electronics": "car-electronics",
   "emergency-kits": "emergency-kits",
-  "safety-accessories": "safety",
+  "safety-accessories": "safety-accessories",
   "air-fresheners": "air-fresheners",
   "phone-holders": "phone-holders",
   "car-care": "car-care",
-  "cleaning-products": "cleaning",
-  "car-organizers": "organizers",
-  "interior-accessories": "interior",
-  "exterior-accessories": "exterior",
-  "comfort-accessories": "comfort",
+  "cleaning-products": "cleaning-products",
+  "car-organizers": "car-organizers",
+  "interior-accessories": "interior-accessories",
+  "exterior-accessories": "exterior-accessories",
+  "comfort-accessories": "comfort-accessories",
 };
+
 
 /** Extra accepted prefixes (aliases) that 301-redirect to the canonical prefix. */
 export const CATEGORY_ALIASES: Record<string, string> = {
@@ -194,3 +200,44 @@ export function vcFaqs(d: VehicleCategoryData): { q: string; a: string }[] {
 export function whySpecific(categorySlug: string): string[] {
   return WHY_SPECIFIC[categorySlug] ?? [];
 }
+
+/**
+ * What a buyer should confirm before ordering, written per category.
+ * Never reuse seat-cover wording (seat layout/sizing) outside seat covers.
+ */
+const CONFIRM_BEFORE_ORDERING: Record<string, string> = {
+  "seat-covers": "confirm your seat layout and sizing before ordering",
+  "car-floor-mats": "confirm your body style and footwell layout before ordering",
+  "car-electronics":
+    "confirm your vehicle year and trim, dashboard opening and screen size, and the wiring harness or connector type before ordering",
+  "steering-covers": "confirm your steering wheel diameter before ordering",
+  "phone-holders": "confirm your mounting position — vent, dashboard or windscreen — before ordering",
+  "emergency-kits": "confirm boot space and the kit contents you need before ordering",
+  "safety-accessories": "confirm the size and mounting point you need before ordering",
+  "interior-accessories": "confirm your interior trim and 12V socket type before ordering",
+  "exterior-accessories": "confirm your exact body style and year before ordering",
+  "car-organizers": "confirm boot or seat-back dimensions before ordering",
+  "comfort-accessories": "confirm dimensions and 12V power requirements before ordering",
+};
+
+/** Sentence fragment for "compare prices and …". */
+export function confirmBeforeOrdering(categorySlug: string): string {
+  return CONFIRM_BEFORE_ORDERING[categorySlug] ?? "confirm the details with us before ordering";
+}
+
+/** Description under the universal-fit section, per category. */
+export function universalFitNote(categorySlug: string): string {
+  switch (categorySlug) {
+    case "seat-covers":
+      return "Designed for most cars and SUVs — confirm your seat layout and sizing with us before ordering.";
+    case "car-electronics":
+      return "Fits most 12V vehicles — confirm dashboard space, screen dimensions, wiring or connector type, bulb and socket type and installation needs with us before ordering.";
+    case "car-floor-mats":
+      return "Designed for most cars and SUVs — confirm your footwell shape and mat sizes with us before ordering.";
+    case "steering-covers":
+      return "Fits most standard steering wheels — confirm your wheel diameter with us before ordering.";
+    default:
+      return `Designed to suit most vehicles — ${confirmBeforeOrdering(categorySlug)}.`;
+  }
+}
+
