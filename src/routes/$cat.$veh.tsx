@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-route
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, MapPin, MessageCircle, Sparkles } from "lucide-react";
 import { getVehicleCategoryPage } from "@/lib/vc.functions";
-import { vcFaqs, vcTitle, whySpecific } from "@/lib/vc";
+import { confirmBeforeOrdering, universalFitNote, vcFaqs, vcTitle, whySpecific } from "@/lib/vc";
 import { breadcrumbLd, faqLd, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
 import { formatNaira, effectivePrice } from "@/lib/format";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
@@ -85,7 +85,7 @@ function VehicleCategoryPage() {
         <p className="mt-3 text-muted-foreground">
           Find {category.name.toLowerCase()} suitable for the {name}. {specific.length > 0
             ? `Browse ${specific.length} vehicle-specific option${specific.length === 1 ? "" : "s"}${universal.length ? ` and ${universal.length} universal-fit product${universal.length === 1 ? "" : "s"}` : ""}`
-            : `Browse ${universal.length} universal-fit product${universal.length === 1 ? "" : "s"} designed for most cars and SUVs`}, compare prices and confirm your seat layout and sizing before ordering.
+            : `Browse ${universal.length} universal-fit product${universal.length === 1 ? "" : "s"} designed for most cars and SUVs`}, compare prices and {confirmBeforeOrdering(category.slug)}.
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           <Button asChild>
@@ -141,7 +141,7 @@ function VehicleCategoryPage() {
 
       {universal.length > 0 && (
         <section className={specific.length > 0 ? "mt-14" : "mt-10"}>
-          <SectionHeading eyebrow="Universal fit" title={`Universal ${category.name.toLowerCase()} for the ${v.makeName} ${v.modelName}`} description="Designed for most cars and SUVs — confirm your seat layout and sizing with us before ordering." />
+          <SectionHeading eyebrow="Universal fit" title={`Universal ${category.name.toLowerCase()} for the ${v.makeName} ${v.modelName}`} description={universalFitNote(category.slug)} />
           <ProductGrid>
             {universal.map((p) => (
               <ProductCard key={p.id} product={p} fit="universal" />
