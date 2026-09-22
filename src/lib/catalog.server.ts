@@ -54,7 +54,7 @@ export async function getCatalog(): Promise<CatalogSnapshot> {
   if (snapshot && Date.now() - snapshot.loadedAt < TTL_MS) return snapshot;
   if (inflight) return inflight;
   const previous = snapshot;
-  inflight = loadCatalog()
+  inflight = loadCatalogWithRetry()
     .catch((error) => {
       // Stale-while-error: a brief database hiccup must not 500 whole pages.
       console.error("[catalog] load failed", error);
@@ -63,6 +63,24 @@ export async function getCatalog(): Promise<CatalogSnapshot> {
     })
     .finally(() => (inflight = null));
   return inflight;
+}
+
+/**
+ * Upstream Cloudflare/PostgREST timeouts (522/504) are usually momentary, and a
+ * cold isolate has no stale snapshot to fall back on — so retry briefly before
+ * letting the failure surface.
+ */
+async function loadCatalogWithRetry(attempts = 3): Promise<CatalogSnapshot> {
+  let lastError: unknown;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await loadCatalog();
+    } catch (error) {
+      lastError = error;
+      if (i < attempts - 1) await new Promise((r) => setTimeout(r, 250 * (i + 1)));
+    }
+  }
+  throw lastError;
 }
 
 async function loadCatalog(): Promise<CatalogSnapshot> {
