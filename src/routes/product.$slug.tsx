@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { Check, ShieldAlert, ShoppingBag, Sparkles, Wrench } from "lucide-react";
+import { Check, MapPin, ShieldAlert, ShoppingBag, Sparkles, Wrench } from "lucide-react";
 import { getProduct } from "@/lib/catalog.functions";
 import { breadcrumbLd, faqLd, FRSC_URL, jsonLd, pageMeta, productFaqs, productLd, SITE_URL } from "@/lib/seo";
 import { effectivePrice, formatNaira, stockLabel } from "@/lib/format";
@@ -181,6 +181,22 @@ function ProductPage() {
             <div className="mt-3">
               <StoreReservationDialog product={p} vehicle={vehicle} />
               <p className="mt-2 text-center text-xs text-muted-foreground">No online payment. We’ll confirm the item is held before you travel.</p>
+              <div className="mt-3 rounded-xl border border-border p-4 text-sm">
+                <p className="flex items-start gap-2">
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <span>
+                    <b>Carfanzy Accessories</b>
+                    <br />
+                    98 Obafemi Awolowo Way, Allen, Ikeja, Lagos
+                  </span>
+                </p>
+                <p className="mt-2">
+                  WhatsApp / call:{" "}
+                  <a href="https://wa.me/2348167386753" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
+                    0816 738 6753
+                  </a>
+                </p>
+              </div>
             </div>
           ) : null}
 
