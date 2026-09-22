@@ -30,6 +30,7 @@ export const CATEGORY_PREFIX: Record<string, string> = {
 export const CATEGORY_ALIASES: Record<string, string> = {
   "floor-mats": "car-floor-mats",
   mats: "car-floor-mats",
+  "car-mats": "car-floor-mats",
   "car-floor-mats": "car-floor-mats",
   "dash-cams": "car-electronics",
   "car-electronics": "car-electronics",

@@ -24,6 +24,12 @@ const catVehicleLinksQuery = (slug: string) => queryOptions({ queryKey: ["catego
 
 const isVehicleSlug = (slug: string) => /-accessories$/.test(slug);
 
+/** Renamed category slugs — old URLs keep their rankings via a permanent redirect. */
+const LEGACY_CATEGORY_SLUGS: Record<string, string> = {
+  "car-mats": "car-floor-mats",
+  "floor-mats": "car-floor-mats",
+};
+
 /** Stable, count-free SEO titles per category (counts drift and go stale in the SERP). */
 const CATEGORY_TITLE_SUFFIX: Record<string, string> = {
   "seat-covers": "Leather & Custom-Fit Covers",
