@@ -4,7 +4,7 @@ import { effectivePrice, formatNaira } from "./format";
 /**
  * Vehicle × category programmatic SEO engine — shared, browser-safe helpers.
  *
- * URLs: /{cat-prefix}/{make}-{model}[-{year}]  e.g. /mats/lexus-rx350-2010
+ * URLs: /{cat-prefix}/{make}-{model}[-{year}]  e.g. /car-floor-mats/lexus-rx350-2010
  * Category prefixes are short aliases; each maps to a real category slug.
  */
 

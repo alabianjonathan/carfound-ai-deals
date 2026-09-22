@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 
 /**
  * Programmatic vehicle × category landing pages:
- *   /mats/lexus-rx350-2010, /seat-covers/toyota-camry, /dash-cams/honda-accord …
+ *   /car-floor-mats/lexus-rx350-2010, /seat-covers/toyota-camry, /car-electronics/honda-accord …
  * Most pages require a vehicle-specific product. Seat-cover pages can also
  * show stocked universal-fit options, clearly labelled for confirmation.
  */
