@@ -42,7 +42,7 @@ export interface RecommendInput {
 /** Keyword → category slug map used to detect an explicit product request in a prompt. */
 const FOCUS_KEYWORDS: [RegExp, string][] = [
   [/seat\s?covers?/, "seat-covers"],
-  [/(floor|foot|car)\s?mats?|\bmats?\b/, "car-mats"],
+  [/(floor|foot|car)\s?mats?|\bmats?\b/, "car-floor-mats"],
   [/steering\s?(wheel\s?)?covers?/, "steering-covers"],
   [/air\s?fresh|perfume|scent/, "air-fresheners"],
   [/phone\s?(holder|mount)/, "phone-holders"],
@@ -183,7 +183,7 @@ const GOAL_WEIGHTS: Record<Goal, Record<string, number>> = {
 
 const GROUP_BY_CATEGORY: Record<string, RecommendationGroup> = {
   "seat-covers": "Interior",
-  "car-mats": "Interior",
+  "car-floor-mats": "Interior",
   "steering-covers": "Interior",
   "interior-accessories": "Interior",
   "car-organizers": "Interior",
@@ -222,7 +222,7 @@ const SINGLE_CATEGORIES = new Set([
  */
 const VARIETY_CATEGORIES = new Set([
   "seat-covers",
-  "car-mats",
+  "car-floor-mats",
   "steering-covers",
   "air-fresheners",
   "car-electronics",
@@ -263,7 +263,7 @@ const NEW_CAR_CATEGORY_BONUS: Record<string, number> = {
   "emergency-kits": 3.5,
   "safety-accessories": 3.2,
   "seat-covers": 2.2,
-  "car-mats": 2.0,
+  "car-floor-mats": 2.0,
   "air-fresheners": 1.8,
   "phone-holders": 1.6,
   "steering-covers": 1.2,
@@ -277,7 +277,7 @@ const NEW_CAR_CATEGORY_BONUS: Record<string, number> = {
  */
 const NG_CATEGORY_BASELINE: Record<string, number> = {
   "seat-covers": 3.0,
-  "car-mats": 2.6,
+  "car-floor-mats": 2.6,
   "emergency-kits": 2.6,
   "air-fresheners": 2.3,
   "safety-accessories": 2.0,
@@ -370,7 +370,7 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     // named at all we still show one example per material type (TPE, double layer, leather);
     // the model is in the product name and the shopper is asked to confirm their car.
     if (!exact && p.fitment_type !== "universal" && p.compatibility.length > 0 && fit !== "fits") {
-      const matBrowse = p.category_slug === "car-mats" && !carNamed;
+      const matBrowse = p.category_slug === "car-floor-mats" && !carNamed;
       if (!matBrowse) continue;
     }
     if (p.stock_status === "out_of_stock") continue;
@@ -420,7 +420,7 @@ export function scoreProducts(cat: CatalogSnapshot, input: RecommendInput): Scor
     // Generic bundles: rotate which seat covers / mats / steering covers / fresheners /
     // electronics surface so repeat visits see variety in design and price.
     if (!focus && !exact && wantedColors.size === 0 && VARIETY_CATEGORIES.has(p.category_slug ?? "")) {
-      score += Math.random() * (p.category_slug === "car-mats" ? 2.5 : 0.8);
+      score += Math.random() * (p.category_slug === "car-floor-mats" ? 2.5 : 0.8);
     }
     out.push({ product: p, score, fit });
   }
@@ -492,7 +492,7 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
       if (usedSteeringDesigns.has(sig)) return false;
       return true;
     }
-    if (cat === "car-mats") {
+    if (cat === "car-floor-mats") {
       const sig = matTypeSignature(s.product.name);
       if (usedMatTypes.has(sig)) return false;
       return true;
@@ -520,7 +520,7 @@ export function buildBundle(scored: Scored[], budget: number | null, limit: numb
     usedNames.add(s.product.name.toLowerCase());
     if (s.product.category_slug === "seat-covers") usedColours.add(colourSignature(s.product.name));
     if (s.product.category_slug === "steering-covers") usedSteeringDesigns.add(colourSignature(s.product.name));
-    if (s.product.category_slug === "car-mats") usedMatTypes.add(matTypeSignature(s.product.name));
+    if (s.product.category_slug === "car-floor-mats") usedMatTypes.add(matTypeSignature(s.product.name));
     if (s.product.category_slug === "air-fresheners") usedFreshenerBrands.add(freshenerBrand(s.product));
   };
 

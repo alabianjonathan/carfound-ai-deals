@@ -10,7 +10,7 @@ import { effectivePrice, formatNaira } from "./format";
 
 /** Short URL prefix per category slug (first = canonical). */
 export const CATEGORY_PREFIX: Record<string, string> = {
-  "car-mats": "mats",
+  "car-floor-mats": "mats",
   "seat-covers": "seat-covers",
   "steering-covers": "steering-covers",
   "car-electronics": "dash-cams",
@@ -28,9 +28,9 @@ export const CATEGORY_PREFIX: Record<string, string> = {
 
 /** Extra accepted prefixes (aliases) that 301-redirect to the canonical prefix. */
 export const CATEGORY_ALIASES: Record<string, string> = {
-  "floor-mats": "car-mats",
-  mats: "car-mats",
-  "car-mats": "car-mats",
+  "floor-mats": "car-floor-mats",
+  mats: "car-floor-mats",
+  "car-floor-mats": "car-floor-mats",
   "dash-cams": "car-electronics",
   "car-electronics": "car-electronics",
   safety: "safety-accessories",
@@ -119,7 +119,7 @@ export function eligibleYears(
 
 /** Practical benefit copy per category — factual, no unsupported safety claims. */
 const WHY_SPECIFIC: Record<string, string[]> = {
-  "car-mats": [
+  "car-floor-mats": [
     "Coverage shaped to the footwells of your exact model, not a one-size mat that slides around",
     "Raised edges and retention points stay in place and protect the original carpet",
     "Easier installation — no trimming or forcing a universal mat to fit",

@@ -14,7 +14,7 @@ export function vehicleFaqs(d: VehiclePageData) {
   const name = `${vehicle.makeName} ${vehicle.modelName}`;
   const cheapest = [...specific, ...universal].sort((a, b) => effectivePrice(a) - effectivePrice(b))[0];
   const seat = categoryCounts.find((c) => c.category.slug === "seat-covers");
-  const mats = specific.filter((p) => p.category_slug === "car-mats");
+  const mats = specific.filter((p) => p.category_slug === "car-floor-mats");
   const faqs: { q: string; a: string }[] = [
     {
       q: `What accessories are available for the ${name}?`,

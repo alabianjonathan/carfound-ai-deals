@@ -27,7 +27,7 @@ const isVehicleSlug = (slug: string) => /-accessories$/.test(slug);
 /** Stable, count-free SEO titles per category (counts drift and go stale in the SERP). */
 const CATEGORY_TITLE_SUFFIX: Record<string, string> = {
   "seat-covers": "Leather & Custom-Fit Covers",
-  "car-mats": "Floor Mats & Boot Liners",
+  "car-floor-mats": "Floor Mats & Boot Liners",
   "emergency-kits": "Roadside & Breakdown Kits",
   "safety-accessories": "Road Safety Essentials",
   "air-fresheners": "Ikeda & Long-Lasting Scents",
