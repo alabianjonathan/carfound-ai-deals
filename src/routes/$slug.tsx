@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { ArrowRight, MapPin } from "lucide-react";
@@ -50,6 +50,8 @@ export const Route = createFileRoute("/$slug")({
   validateSearch: z.object({ year: z.coerce.number().int().optional(), page: z.number().int().min(1).optional(), pickup: z.boolean().optional() }),
   loaderDeps: ({ search }) => ({ year: search.year ?? null, pickup: search.pickup ?? false }),
   loader: async ({ context, params, deps }) => {
+    const renamed = LEGACY_CATEGORY_SLUGS[params.slug];
+    if (renamed) throw redirect({ to: "/$slug", params: { slug: renamed }, statusCode: 301 });
     // Categories win over the vehicle pattern: slugs like "safety-accessories" are categories, not "{make}-{model}-accessories".
     const data = await context.queryClient.ensureQueryData(catQuery(params.slug, deps.pickup));
     const category = data.categories.find((c) => c.slug === params.slug);
