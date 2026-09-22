@@ -44,7 +44,7 @@ export const CITIES: CityMeta[] = [
       "Lagos runs on our own dispatch riders, not couriers. Once you confirm on WhatsApp before 2:00 PM, the rider leaves Ikeja the same afternoon — mainland addresses usually the same day, island addresses same day or first thing the next morning depending on traffic on Third Mainland and Lekki-Epe. Rider fees are quoted by area before you pay, and you can pay on delivery for most Lagos addresses. Seat cover fitting is free at the Ikeja shop if you prefer to bring the car.",
     eta: "Same day on orders confirmed before 2:00 PM",
     dispatch: "Own dispatch riders from Ikeja",
-    popular: ["seat-covers", "car-mats", "car-electronics"],
+    popular: ["seat-covers", "car-floor-mats", "car-electronics"],
     seatCoverNote:
       "Lagos buyers mostly want dark sets — the dust and traffic hours are hard on cream. If you can bring the car to Ikeja we fit the set for free.",
     areas: ["Ikeja", "Lekki", "Victoria Island", "Ikoyi", "Surulere", "Yaba", "Ajah", "Ikorodu", "Festac", "Magodo", "Gbagada", "Agege"],
@@ -109,7 +109,7 @@ export const CITIES: CityMeta[] = [
       "Port Harcourt orders are dispatched within 24 hours of confirmation and usually arrive in 2–3 working days. We confirm stock, the total cost, and payment with you on WhatsApp before dispatch, so there are no surprises at the door. Parcels travel by road courier on the Lagos–Port Harcourt route, and you can either have them delivered to your address or pick them up at the courier's office off Aba Road if that is easier for your working hours.",
     eta: "2–3 working days by road courier",
     dispatch: "Road courier on the Lagos–Port Harcourt route",
-    popular: ["car-mats", "seat-covers", "car-care"],
+    popular: ["car-floor-mats", "seat-covers", "car-care"],
     seatCoverNote:
       "Port Harcourt's rain and red mud are the reason mats and dark covers move fastest here — waterproof TPE mats are the most requested item in the city.",
     areas: ["GRA Phase 1", "GRA Phase 2", "Trans Amadi", "Woji", "Rumuokoro", "Rumuola", "Eliozu", "Ada George", "Peter Odili Road", "Rumuokwuta", "Elelenwo"],
@@ -205,7 +205,7 @@ export const CITIES: CityMeta[] = [
       "Benin City is the first major stop on the eastbound run, so parcels often arrive at the shorter end of the 2–3 working day window. We dispatch within 24 hours of payment and share the waybill on WhatsApp. Ring Road and Sapele Road addresses are easiest to reach before 4:00 PM — give us a landmark with the address and the courier will not call you three times for directions.",
     eta: "2–3 working days, often 2 by courier",
     dispatch: "Eastbound courier, first major stop after Lagos",
-    popular: ["car-mats", "safety-accessories", "emergency-kits"],
+    popular: ["car-floor-mats", "safety-accessories", "emergency-kits"],
     seatCoverNote:
       "Benin drivers cover long highway distances, so full-coverage leather sets with proper headrest and armrest pieces are what we send here most.",
     areas: ["Ugbowo", "GRA", "Sapele Road", "Airport Road", "Ekenwan", "Ring Road", "Ikpoba Hill", "Ugbor", "Sakponba"],
@@ -237,7 +237,7 @@ export const CITIES: CityMeta[] = [
       "Enugu orders join the eastbound courier and reach the city in 2–4 working days, with Nsukka usually a day behind the city centre. The hills matter for what people buy here: shock-absorbing boot kits and reliable jacks sell more than they do on the coast. We confirm the total, including the courier fee to your exact area, before you send any money.",
     eta: "2–4 working days by courier",
     dispatch: "Eastbound courier from Lagos",
-    popular: ["emergency-kits", "seat-covers", "car-mats"],
+    popular: ["emergency-kits", "seat-covers", "car-floor-mats"],
     seatCoverNote:
       "Harmattan dust is heavy in Enugu, so wipe-clean leather sets in black or black-and-grey are the practical pick over fabric.",
     areas: ["Independence Layout", "New Haven", "GRA", "Trans-Ekulu", "Achara Layout", "Abakpa", "Emene", "Nsukka"],
@@ -301,7 +301,7 @@ export const CITIES: CityMeta[] = [
       "Abeokuta is a short run from Ikeja, so orders confirmed in the morning usually arrive the next working day and rarely take more than two. For customers along the Sagamu–Abeokuta corridor we sometimes send a Lagos rider straight out rather than booking a courier, which is quicker and often cheaper — we will tell you which option we are using when we quote the fee.",
     eta: "1–2 working days",
     dispatch: "Short-run courier or Lagos dispatch rider",
-    popular: ["seat-covers", "car-mats", "phone-holders"],
+    popular: ["seat-covers", "car-floor-mats", "phone-holders"],
     seatCoverNote:
       "Plenty of Abeokuta orders are for Corolla, Camry and Highlander sets — we confirm the year before packing because the rear bench splits differ between generations.",
     areas: ["Oke-Ilewo", "Ibara", "Panseke", "Kuto", "Asero", "Obantoko", "Camp", "Adigbe", "FUNAAB area"],
@@ -333,7 +333,7 @@ export const CITIES: CityMeta[] = [
       "Uyo is at the far end of the eastbound run, so we quote 3–4 working days and dispatch within 24 hours of payment. Uyo's roads are good but the rain is constant for much of the year, so we push waterproof TPE mats over carpet ones and tell customers plainly which items will not last the season. The delivery fee is confirmed on WhatsApp with the item total before you pay.",
     eta: "3–4 working days by courier",
     dispatch: "Eastbound courier, final leg",
-    popular: ["car-mats", "car-care", "seat-covers"],
+    popular: ["car-floor-mats", "car-care", "seat-covers"],
     seatCoverNote:
       "Humidity is the enemy here: leatherette sets that wipe dry beat fabric, which holds damp and starts to smell after a wet season.",
     areas: ["Ewet Housing", "Shelter Afrique", "Oron Road", "Nwaniba Road", "Ikot Ekpene Road", "Abak Road", "Itam", "Four Lanes"],
@@ -397,7 +397,7 @@ export const CITIES: CityMeta[] = [
       "Warri and Effurun are served together on the Delta courier leg, typically 2–4 working days from dispatch. Salt-heavy air and constant rain are the local reality, so we steer Warri customers away from chrome-plated trim that pits and towards waterproof mats, sealed covers and proper cleaning products. We quote item total plus courier fee on WhatsApp, and nothing leaves Lagos until you approve it.",
     eta: "2–4 working days by courier",
     dispatch: "Delta courier leg, Warri and Effurun together",
-    popular: ["car-mats", "cleaning-products", "car-care"],
+    popular: ["car-floor-mats", "cleaning-products", "car-care"],
     seatCoverNote:
       "Damp is the issue in Warri. Sealed leatherette that wipes dry lasts; fabric and suede sets hold moisture and go musty within a rainy season.",
     areas: ["Effurun", "Airport Road", "Enerhen", "DSC Expressway", "Ekpan", "Warri GRA", "Okumagba Avenue", "Jakpa Road"],

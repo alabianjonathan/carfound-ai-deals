@@ -45,7 +45,7 @@ const GUIDE_LINKS = [
 
 const CATEGORY_LINKS = [
   ["seat-covers", "Seat Covers"],
-  ["car-mats", "Car Mats"],
+  ["car-floor-mats", "Car Mats"],
   ["steering-covers", "Steering Covers"],
   ["car-electronics", "Car Electronics"],
   ["safety-accessories", "Safety Accessories"],
