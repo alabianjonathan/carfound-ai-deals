@@ -26,6 +26,17 @@ export interface CollectionMeta {
 
 export const COLLECTIONS: CollectionMeta[] = [
   {
+    slug: "leather-car-seat-covers",
+    label: "Leather Car Seat Covers",
+    title: "Leather Car Seat Covers in Nigeria",
+    seoTitle: "Leather Car Seat Covers in Nigeria — Prices in Naira | CarAccessories.ng",
+    description: "Shop leather car seat covers in Nigeria: universal 5-seater sets, Nappa leather and custom-fit covers for Camry, Corolla, Lexus and more — real Naira prices.",
+    intro: "Leather seat covers protect your original upholstery, are easy to wipe clean in Nigerian heat and dust, and instantly make any cabin look premium. Everything below is a real product from our catalogue with a confirmed Naira price — universal sets fit most 5-seater cars and SUVs, and vehicle-specific options are marked with a fitment badge.",
+    icon: "Car",
+    spec: { kind: "keywords", keywords: ["leather", "nappa"], categories: ["seat-covers"] },
+    limit: 32,
+  },
+  {
     slug: "frsc-must-have-car-accessories",
     label: "FRSC Must-Have Accessories",
     title: "FRSC Must-Have Car Accessories in Nigeria",
