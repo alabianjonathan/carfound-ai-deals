@@ -185,11 +185,12 @@ export const getCategoryVehicleLinks = createServerFn({ method: "GET" })
       .filter((x): x is NonNullable<typeof x> => x != null && x.count > 0)
       .sort((a, b) => b.count - a.count)
       .slice(0, 8)
-      .map((x) => ({
-        label: `${x.mk.name} ${x.m.name} ${category.name}`,
-        path: vcPath(data.categorySlug, { makeSlug: x.mk.slug, modelSlug: x.m.slug })!,
-        count: x.count,
-      }));
+      // vcPath returns null for categories without a vehicle-page prefix —
+      // drop those links instead of letting a null path reach the render.
+      .flatMap((x) => {
+        const path = vcPath(data.categorySlug, { makeSlug: x.mk.slug, modelSlug: x.m.slug });
+        return path ? [{ label: `${x.mk.name} ${x.m.name} ${category.name}`, path, count: x.count }] : [];
+      });
   });
 
 /** All eligible combo URLs (model level + year pages where year-bounded) for the sitemap. */
