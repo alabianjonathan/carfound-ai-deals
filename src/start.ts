@@ -25,7 +25,23 @@ const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
 });
 
+// Geo-block: reject visitors from regions we don't serve (bot/spam traffic).
+// Cloudflare sets the cf-ipcountry header on every request at the edge.
+const BLOCKED_COUNTRIES = new Set(["CN", "HK"]);
+const geoBlockMiddleware = createMiddleware().server(async ({ next, request }) => {
+  const country =
+    request.headers.get("cf-ipcountry") ??
+    (request as unknown as { cf?: { country?: string } }).cf?.country;
+  if (country && BLOCKED_COUNTRIES.has(country.toUpperCase())) {
+    return new Response("Access denied in your region.", {
+      status: 403,
+      headers: { "content-type": "text/plain; charset=utf-8" },
+    });
+  }
+  return next();
+});
+
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [geoBlockMiddleware, errorMiddleware, csrfMiddleware],
 }));
