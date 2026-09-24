@@ -3,7 +3,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ShieldAlert, Sparkles } from "lucide-react";
 import { z } from "zod";
 import { getCollection, type CollectionData } from "@/lib/collections.functions";
-import { breadcrumbLd, faqLd, FRSC_URL, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
+import { absUrl, breadcrumbLd, faqLd, FRSC_URL, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
 import { effectivePrice, formatNaira } from "@/lib/format";
 import { useVehicle } from "@/lib/session";
 import { clientFit, sevenSeaterVisible } from "@/lib/fit";
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/collections/$slug")({
     const page = match.search.page ?? 1;
     return {
       ...pageMeta({
-        title: meta.seoTitle.length > 60 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
+        title: meta.seoTitle.includes("CarAccessories.ng") || meta.seoTitle.length > 48 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
         description: `${meta.description} ${total} products from ${formatNaira(minPrice)}.`.slice(0, 160),
         // Self-referencing canonical per page — page 2+ is never folded back into page 1.
         path: page > 1 ? `${path}?page=${page}` : path,
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/collections/$slug")({
       }),
       scripts: [
         jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Recommendations", path: "/collections" }, { name: meta.label, path }])),
-        jsonLd(itemListLd(products, meta.title)),
+        jsonLd(collectionProductListLd(products, meta.title, path)),
         jsonLd(faqLd(faqs)),
       ],
     };
@@ -48,6 +48,34 @@ export const Route = createFileRoute("/collections/$slug")({
   ),
   component: CollectionPage,
 });
+
+function collectionProductListLd(products: CollectionData["products"], name: string, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    url: absUrl(path),
+    numberOfItems: products.length,
+    itemListElement: products.slice(0, 20).map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Product",
+        name: p.name,
+        url: absUrl(`/product/${p.slug}`),
+        ...(p.image && p.image.startsWith("http") ? { image: p.image } : {}),
+        offers: {
+          "@type": "Offer",
+          price: effectivePrice(p),
+          priceCurrency: "NGN",
+          availability: p.stock_status === "out_of_stock" ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+          url: absUrl(`/product/${p.slug}`),
+          seller: { "@type": "Organization", name: "Carfanzy Accessories" },
+        },
+      },
+    })),
+  };
+}
 
 function collectionFaqs(d: CollectionData) {
   const { meta, products, total, categoryCounts, minPrice, maxPrice, specificCount } = d;
@@ -62,6 +90,11 @@ function collectionFaqs(d: CollectionData) {
   if (meta.spec.kind === "categories") faqs.push({ q: "Which safety items does the FRSC expect in a car?", a: "Commonly checked items include a fire extinguisher, C-caution warning triangle, spare tyre, jack and wheel spanner, plus a first-aid kit. Emergency kits and safety accessories are generally recommended for every car owner in Nigeria — carry them even when no one is checking." });
   if (meta.spec.kind === "budget") faqs.push({ q: `Can I get a full bundle within ${formatNaira(meta.spec.max)}?`, a: `Yes. The budget shopper builds a prioritised bundle (safety first, then protection, comfort and tech) that stays within your figure using only these real prices.` });
   if (meta.spec.kind === "make" || meta.spec.kind === "body") faqs.push({ q: "How do you know an accessory fits?", a: `${specificCount} items on this page are marked “Fits” because our compatibility database lists them for these vehicles. “Universal fit” items work across most cars but you should confirm sizing. We never claim compatibility we can't back with data.` });
+  faqs.push(
+    { q: `How much is delivery for ${meta.label.toLowerCase()} in Nigeria?`, a: "Home delivery is available within Lagos, and we send orders outside Lagos by waybill (GIG, park or bus services). The exact delivery cost depends on your location and is confirmed on WhatsApp before you pay." },
+    { q: "How do I pay — is it pay on delivery?", a: "No payment is taken on the website. After you place your order, Carfanzy Accessories confirms stock, fitment and delivery cost on WhatsApp (0816 738 6753) and shares payment details, usually bank transfer." },
+    { q: "Can I see the item before buying?", a: "Yes. Use “Reserve online, inspect & pay at store” to hold an item and check it at our Ikeja store: 98 Obafemi Awolowo Way, Allen, Ikeja, Lagos." },
+  );
   faqs.push({ q: "Are these prices real?", a: "Yes. Every product and price on CarAccessories.ng comes from our live catalogue — nothing is estimated or invented. Availability may vary, so confirm before ordering." });
   return faqs;
 }
