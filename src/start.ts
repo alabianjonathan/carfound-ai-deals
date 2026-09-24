@@ -41,7 +41,65 @@ const geoBlockMiddleware = createMiddleware().server(async ({ next, request }) =
   return next();
 });
 
+// Bot protection: allow real browsers + good crawlers, block obvious scrapers,
+// and rate-limit per IP (per edge isolate, best-effort). Nigerian visitors get
+// a much higher allowance so shoppers are never throttled.
+const GOOD_BOTS =
+  /googlebot|google-inspectiontool|adsbot-google|mediapartners-google|googleother|bingbot|duckduckbot|yandexbot|applebot|facebookexternalhit|facebookcatalog|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|oai-searchbot|chatgpt-user|perplexitybot/i;
+const BAD_BOTS =
+  /python-requests|python-urllib|aiohttp|httpx|scrapy|go-http-client|java\/|okhttp|libwww|wget|curl\/|node-fetch|axios|headlesschrome|phantomjs|puppeteer|playwright|selenium|petalbot|bytespider|semrushbot|ahrefsbot|mj12bot|dotbot|blexbot|dataforseobot|serpstatbot|megaindex|sogou|baiduspider|360spider|yisouspider/i;
+
+const WINDOW_MS = 60_000;
+const LIMIT_DEFAULT = 120; // requests per minute per IP
+const LIMIT_NG = 600;
+const hits = new Map<string, { count: number; reset: number }>();
+
+function rateLimited(ip: string, limit: number): boolean {
+  const now = Date.now();
+  if (hits.size > 5000) {
+    for (const [k, v] of hits) if (v.reset < now) hits.delete(k);
+  }
+  const e = hits.get(ip);
+  if (!e || e.reset < now) {
+    hits.set(ip, { count: 1, reset: now + WINDOW_MS });
+    return false;
+  }
+  e.count++;
+  return e.count > limit;
+}
+
+const botProtectionMiddleware = createMiddleware().server(async ({ next, request }) => {
+  const ua = request.headers.get("user-agent") ?? "";
+  const url = new URL(request.url);
+  const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  if (isLocal || GOOD_BOTS.test(ua)) return next();
+
+  const path = url.pathname;
+  const isStatic = path.startsWith("/assets/") || /\.(js|css|png|jpe?g|webp|avif|svg|ico|woff2?)$/.test(path);
+
+  if (!ua || ua.length < 10 || BAD_BOTS.test(ua)) {
+    return new Response("Automated access is not allowed.", {
+      status: 403,
+      headers: { "content-type": "text/plain; charset=utf-8" },
+    });
+  }
+  if (isStatic) return next();
+
+  const ip =
+    request.headers.get("cf-connecting-ip") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    "";
+  const country = (request.headers.get("cf-ipcountry") ?? "").toUpperCase();
+  if (ip && rateLimited(ip, country === "NG" ? LIMIT_NG : LIMIT_DEFAULT)) {
+    return new Response("Too many requests. Please slow down.", {
+      status: 429,
+      headers: { "content-type": "text/plain; charset=utf-8", "retry-after": "60" },
+    });
+  }
+  return next();
+});
+
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
-  requestMiddleware: [geoBlockMiddleware, errorMiddleware, csrfMiddleware],
+  requestMiddleware: [geoBlockMiddleware, botProtectionMiddleware, errorMiddleware, csrfMiddleware],
 }));
