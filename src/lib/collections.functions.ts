@@ -84,7 +84,9 @@ export const getCollection = createServerFn({ method: "GET" })
       picked = cat.products
         .filter((p) => kwScore(p) < 999 || inCat(p) || false)
         .sort((a, b) => kwScore(a) - kwScore(b) || (hasTag(a) ? 0 : 1) - (hasTag(b) ? 0 : 1) || mustHave(a) - mustHave(b))
-        .filter((p, i, arr) => arr.filter((q, j) => j < i && q.category_id === p.category_id).length < 5)
+        // Cap per category only to spread multi-category lists; a single-category
+        // list (e.g. leather seat covers) must keep every match up to `limit`.
+        .filter((p, i, arr) => new Set(arr.map((q) => q.category_id)).size <= 1 || arr.filter((q, j) => j < i && q.category_id === p.category_id).length < 5)
         .map((p) => ({ ...p, fit: p.fitment_type === "universal" ? "universal" : "unknown" }));
     }
 
