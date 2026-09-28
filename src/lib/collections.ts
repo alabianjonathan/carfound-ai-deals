@@ -5,6 +5,7 @@
 export type CollectionSpec =
   | { kind: "categories"; categories: string[]; boost?: string[] }
   | { kind: "tpe-mats" }
+  | { kind: "leather-mats" }
   | { kind: "tag"; tag: string }
   | { kind: "budget"; max: number }
   | { kind: "make"; makeSlug: string }
@@ -45,10 +46,10 @@ export const COLLECTIONS: CollectionMeta[] = [
     label: "Leather Floor Mats",
     title: "Leather Car Floor Mats in Nigeria",
     seoTitle: "Leather Car Floor Mats in Nigeria | CarAccessories.ng",
-    description: "Shop leather car floor mats in Nigeria — double-layer leather and TPE mats for Camry, Lexus, Mercedes-Benz and more. Real Naira prices, fitment checked.",
-    intro: "Leather and double-layer floor mats give a premium finish and are easy to wipe clean in Nigerian dust and rain. Everything below is a real product from our catalogue with a confirmed Naira price — check each mat's vehicle details and confirm the exact year and floor layout before ordering.",
+    description: "Shop double-layer leather car floor mats in Nigeria for Camry, Lexus, Mercedes-Benz, Honda and more — ₦75,000 per set. Confirm your vehicle before ordering.",
+    intro: "Double-layer leather floor mats give a premium finish and are easy to wipe clean in Nigerian dust and rain. Every set is ₦75,000 — check each mat's vehicle details and confirm the exact year and floor layout before ordering.",
     icon: "Car",
-    spec: { kind: "keywords", keywords: ["leather", "double layer", "double-layer"], categories: ["car-floor-mats"] },
+    spec: { kind: "leather-mats" },
     limit: 48,
     topLevel: true,
   },
