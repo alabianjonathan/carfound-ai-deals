@@ -50,6 +50,7 @@ export const Route = createFileRoute("/$slug")({
   validateSearch: z.object({ year: z.coerce.number().int().optional(), page: z.number().int().min(1).optional(), pickup: z.boolean().optional() }),
   loaderDeps: ({ search }) => ({ year: search.year ?? null, pickup: search.pickup ?? false }),
   loader: async ({ context, params, deps }) => {
+    if (params.slug === "tpe-floor-mats") throw redirect({ to: "/collections/$slug", params: { slug: "tpe-floor-mats" }, statusCode: 301 });
     const renamed = LEGACY_CATEGORY_SLUGS[params.slug];
     if (renamed) throw redirect({ to: "/$slug", params: { slug: renamed }, statusCode: 301 });
     // Categories win over the vehicle pattern: slugs like "safety-accessories" are categories, not "{make}-{model}-accessories".

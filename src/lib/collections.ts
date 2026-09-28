@@ -4,6 +4,7 @@
  */
 export type CollectionSpec =
   | { kind: "categories"; categories: string[]; boost?: string[] }
+  | { kind: "tpe-mats" }
   | { kind: "tag"; tag: string }
   | { kind: "budget"; max: number }
   | { kind: "make"; makeSlug: string }
@@ -25,6 +26,17 @@ export interface CollectionMeta {
 }
 
 export const COLLECTIONS: CollectionMeta[] = [
+  {
+    slug: "tpe-floor-mats",
+    label: "TPE Floor Mats",
+    title: "TPE Floor Mats in Nigeria",
+    seoTitle: "TPE Car Floor Mats in Nigeria | CarAccessories.ng",
+    description: "Shop TPE floor mats for cars and SUVs in Nigeria. Single-layer sets are ₦45,000 and double-layer sets are ₦70,000; confirm your vehicle and availability before ordering.",
+    intro: "Browse TPE floor mats for cars and SUVs. Single-layer sets are ₦45,000 and double-layer sets are ₦70,000. Check each mat's vehicle details and confirm the exact year, floor layout and availability before ordering.",
+    icon: "Car",
+    spec: { kind: "tpe-mats" },
+    limit: 48,
+  },
   {
     slug: "leather-car-seat-covers",
     label: "Leather Car Seat Covers",
