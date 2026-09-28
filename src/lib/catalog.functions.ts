@@ -43,9 +43,10 @@ export const listProducts = createServerFn({ method: "GET" })
     const vehicle = data.makeSlug && data.modelSlug ? resolveVehicle(cat, { makeSlug: data.makeSlug, modelSlug: data.modelSlug, year: data.year ?? null }) : null;
     const v = vehicle ? { makeId: vehicle.makeId, modelId: vehicle.modelId, year: vehicle.year } : null;
     const q = data.q?.trim().toLowerCase();
-    let products = cat.products
+    const { smartSearch } = await import("./smart-search");
+    const base = q ? smartSearch(cat.products, q, cat.makes, cat.models) : cat.products;
+    let products = base
       .filter((p) => !data.category || p.category_slug === data.category)
-      .filter((p) => !q || `${p.name} ${p.brand ?? ""} ${p.category_name ?? ""} ${p.description ?? ""}`.toLowerCase().includes(q))
       .filter((p) => data.maxPrice == null || effectivePrice(p) <= data.maxPrice)
       .filter((p) => !data.pickupToday || p.pickup_today_available)
       .map((p) => ({ ...p, fit: fitVerdict(p, v) }))
@@ -54,7 +55,7 @@ export const listProducts = createServerFn({ method: "GET" })
     if (sort === "price_asc") products = products.sort((a, b) => effectivePrice(a) - effectivePrice(b));
     else if (sort === "price_desc") products = products.sort((a, b) => effectivePrice(b) - effectivePrice(a));
     else if (sort === "name") products = products.sort((a, b) => a.name.localeCompare(b.name));
-    else products = products.sort((a, b) => (a.fit === b.fit ? 0 : a.fit === "fits" ? -1 : 1));
+    else products = products.sort((a, b) => (a.fit === b.fit ? 0 : a.fit === "fits" ? -1 : b.fit === "fits" ? 1 : 0));
     return { products, categories: cat.categories, total: products.length, vehicle };
   });
 
