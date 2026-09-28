@@ -66,7 +66,11 @@ export function smartSearch<P extends Product>(products: P[], query: string, mak
     .filter((p) => {
       if (!vehicleMakeId) return true;
       if (p.fitment_type === "universal") return true;
-      return p.compatibility.some((c) => c.make_id === vehicleMakeId && (!model || c.model_id == null || c.model_id === model.id));
+      if (p.compatibility.some((c) => c.make_id === vehicleMakeId && (!model || c.model_id == null || c.model_id === model.id))) return true;
+      // Products without fitment rows still match when the car is named in their title.
+      const title = norm(p.name);
+      const carName = model ? norm(model.name) : make ? norm(make.name) : "";
+      return !!carName && (new RegExp(`\\b${carName}\\b`).test(title) || compact(title).includes(compact(carName)));
     })
     .map((p) => {
       const name = doc(`${p.name} ${p.brand ?? ""}`);
