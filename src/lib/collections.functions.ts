@@ -39,6 +39,11 @@ export const getCollection = createServerFn({ method: "GET" })
         .filter((p) => p.category_slug === "car-floor-mats" && /\btpe\b/i.test(p.name))
         .sort((a, b) => a.name.localeCompare(b.name))
         .map((p) => ({ ...p, fit: "unknown" as FitVerdict }));
+    } else if (spec.kind === "leather-mats") {
+      picked = cat.products
+        .filter((p) => p.category_slug === "car-floor-mats" && /double/i.test(p.name) && !/\btpe\b/i.test(p.name))
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map((p) => ({ ...p, fit: "unknown" as FitVerdict }));
     } else if (spec.kind === "categories") {
       picked = cat.products
         .filter((p) => spec.categories.includes(p.category_slug ?? ""))
