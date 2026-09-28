@@ -23,6 +23,8 @@ export interface CollectionMeta {
   icon: "Siren" | "Flower2" | "Wrench" | "Car" | "Wallet" | "BadgeCheck" | "Truck" | "CarFront" | "Users";
   spec: CollectionSpec;
   limit: number;
+  /** When true, the canonical URL is /{slug} (top-level) and /collections/{slug} 301-redirects to it. */
+  topLevel?: boolean;
 }
 
 export const COLLECTIONS: CollectionMeta[] = [
@@ -36,6 +38,19 @@ export const COLLECTIONS: CollectionMeta[] = [
     icon: "Car",
     spec: { kind: "tpe-mats" },
     limit: 48,
+    topLevel: true,
+  },
+  {
+    slug: "leather-floor-mats",
+    label: "Leather Floor Mats",
+    title: "Leather Car Floor Mats in Nigeria",
+    seoTitle: "Leather Car Floor Mats in Nigeria | CarAccessories.ng",
+    description: "Shop leather car floor mats in Nigeria — double-layer leather and TPE mats for Camry, Lexus, Mercedes-Benz and more. Real Naira prices, fitment checked.",
+    intro: "Leather and double-layer floor mats give a premium finish and are easy to wipe clean in Nigerian dust and rain. Everything below is a real product from our catalogue with a confirmed Naira price — check each mat's vehicle details and confirm the exact year and floor layout before ordering.",
+    icon: "Car",
+    spec: { kind: "keywords", keywords: ["leather", "double layer", "double-layer"], categories: ["car-floor-mats"] },
+    limit: 48,
+    topLevel: true,
   },
   {
     slug: "leather-car-seat-covers",

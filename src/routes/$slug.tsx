@@ -12,6 +12,8 @@ import { VehicleChip } from "@/components/site/Header";
 import { useVehicle } from "@/lib/session";
 import { clientFit, sevenSeaterVisible } from "@/lib/fit";
 import { Button } from "@/components/ui/button";
+import { findCollection } from "@/lib/collections";
+import { colQuery, collectionFaqs, collectionHead, CollectionView } from "./collections.$slug";
 
 /**
  * Top-level slug route serving two SEO page types:
@@ -50,9 +52,15 @@ export const Route = createFileRoute("/$slug")({
   validateSearch: z.object({ year: z.coerce.number().int().optional(), page: z.number().int().min(1).optional(), pickup: z.boolean().optional() }),
   loaderDeps: ({ search }) => ({ year: search.year ?? null, pickup: search.pickup ?? false }),
   loader: async ({ context, params, deps }) => {
-    if (params.slug === "tpe-floor-mats") throw redirect({ to: "/collections/$slug", params: { slug: "tpe-floor-mats" }, statusCode: 301 });
     const renamed = LEGACY_CATEGORY_SLUGS[params.slug];
     if (renamed) throw redirect({ to: "/$slug", params: { slug: renamed }, statusCode: 301 });
+    // Top-level collections (e.g. /tpe-floor-mats) are canonical here; /collections/{slug} 301s back.
+    const col = findCollection(params.slug);
+    if (col?.topLevel) {
+      const data = await context.queryClient.ensureQueryData(colQuery(params.slug));
+      if (!data) throw notFound();
+      return { kind: "collection" as const, meta: data.meta, total: data.total, products: data.products.slice(0, 20), minPrice: data.minPrice, image: data.products[0]?.image ?? null, faqs: collectionFaqs(data) };
+    }
     // Categories win over the vehicle pattern: slugs like "safety-accessories" are categories, not "{make}-{model}-accessories".
     const data = await context.queryClient.ensureQueryData(catQuery(params.slug, deps.pickup));
     const category = data.categories.find((c) => c.slug === params.slug);
@@ -70,6 +78,7 @@ export const Route = createFileRoute("/$slug")({
   head: ({ loaderData, params, match }) => {
     if (!loaderData) return { meta: [{ title: "Page not found" }, { name: "robots", content: "noindex" }] };
     const path = `/${params.slug}`;
+    if (loaderData.kind === "collection") return collectionHead(loaderData, match.search.page ?? 1);
     if (loaderData.kind === "category") {
       const { category, products } = loaderData;
       const page = match.search.page ?? 1;
@@ -112,7 +121,9 @@ export const Route = createFileRoute("/$slug")({
 
 function SlugPage() {
   const { slug } = Route.useParams();
+  const { page = 1 } = Route.useSearch();
   const data = Route.useLoaderData();
+  if (data.kind === "collection") return <CollectionView slug={slug} page={page} />;
   return data.kind === "vehicle" ? <VehicleSlugPage slug={slug} /> : <CategoryPage slug={slug} />;
 }
 

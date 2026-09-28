@@ -1,9 +1,9 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ShieldAlert, Sparkles } from "lucide-react";
 import { z } from "zod";
 import { getCollection, type CollectionData } from "@/lib/collections.functions";
-import { absUrl, breadcrumbLd, faqLd, FRSC_URL, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
+import { absUrl, breadcrumbLd, faqLd, FRSC_URL, jsonLd, pageMeta } from "@/lib/seo";
 import { effectivePrice, formatNaira } from "@/lib/format";
 import { useVehicle } from "@/lib/session";
 import { clientFit, sevenSeaterVisible } from "@/lib/fit";
@@ -12,35 +12,42 @@ import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
 import { CollectionLinks } from "@/components/site/CollectionLinks";
 import { Breadcrumbs, EmptyState, Pagination, paginate, SectionHeading } from "@/components/site/Shared";
 
-const colQuery = (slug: string) => queryOptions({ queryKey: ["collection", slug], queryFn: () => getCollection({ data: { slug } }), staleTime: 60_000 });
+export const colQuery = (slug: string) => queryOptions({ queryKey: ["collection", slug], queryFn: () => getCollection({ data: { slug } }), staleTime: 60_000 });
+
+/** Canonical public path for a collection — top-level collections live at /{slug}. */
+export const collectionPath = (meta: { slug: string; topLevel?: boolean }) => (meta.topLevel ? `/${meta.slug}` : `/collections/${meta.slug}`);
+
+/** Shared head() builder so /collections/$slug and the top-level /$slug variant emit identical tags. */
+export function collectionHead(loaderData: { meta: CollectionData["meta"]; total: number; products: CollectionData["products"]; minPrice: number; image: string | null; faqs: { q: string; a: string }[] } | undefined, page: number) {
+  if (!loaderData) return { meta: [{ title: "Collection not found" }, { name: "robots", content: "noindex" }] };
+  const { meta, total, products, minPrice, image, faqs } = loaderData;
+  const path = collectionPath(meta);
+  return {
+    ...pageMeta({
+      title: meta.seoTitle.includes("CarAccessories.ng") || meta.seoTitle.length > 48 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
+      description: `${meta.description} ${total} products from ${formatNaira(minPrice)}.`.slice(0, 160),
+      // Self-referencing canonical per page — page 2+ is never folded back into page 1.
+      path: page > 1 ? `${path}?page=${page}` : path,
+      ...(image && image.startsWith("http") ? { image } : {}),
+    }),
+    scripts: [
+      jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Recommendations", path: "/collections" }, { name: meta.label, path }])),
+      jsonLd(collectionProductListLd(products, meta.title, path)),
+      jsonLd(faqLd(faqs)),
+    ],
+  };
+}
 
 export const Route = createFileRoute("/collections/$slug")({
   validateSearch: z.object({ page: z.number().int().min(1).optional() }),
   loader: async ({ context, params }) => {
     const data = await context.queryClient.ensureQueryData(colQuery(params.slug));
     if (!data) throw notFound();
+    // Top-level collections are canonical at /{slug}; keep one indexable URL.
+    if (data.meta.topLevel) throw redirect({ to: "/$slug", params: { slug: params.slug }, statusCode: 301 });
     return { meta: data.meta, total: data.total, products: data.products.slice(0, 20), minPrice: data.minPrice, image: data.products[0]?.image ?? null, faqs: collectionFaqs(data) };
   },
-  head: ({ loaderData, params, match }) => {
-    if (!loaderData) return { meta: [{ title: "Collection not found" }, { name: "robots", content: "noindex" }] };
-    const { meta, total, products, minPrice, image, faqs } = loaderData;
-    const path = `/collections/${params.slug}`;
-    const page = match.search.page ?? 1;
-    return {
-      ...pageMeta({
-        title: meta.seoTitle.includes("CarAccessories.ng") || meta.seoTitle.length > 48 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
-        description: `${meta.description} ${total} products from ${formatNaira(minPrice)}.`.slice(0, 160),
-        // Self-referencing canonical per page — page 2+ is never folded back into page 1.
-        path: page > 1 ? `${path}?page=${page}` : path,
-        ...(image && image.startsWith("http") ? { image } : {}),
-      }),
-      scripts: [
-        jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Recommendations", path: "/collections" }, { name: meta.label, path }])),
-        jsonLd(collectionProductListLd(products, meta.title, path)),
-        jsonLd(faqLd(faqs)),
-      ],
-    };
-  },
+  head: ({ loaderData, match }) => collectionHead(loaderData, match.search.page ?? 1),
   notFoundComponent: () => (
     <div className="container-page py-16">
       <EmptyState title="Collection not found" description="This recommendation list doesn't exist." />
@@ -49,7 +56,7 @@ export const Route = createFileRoute("/collections/$slug")({
   component: CollectionPage,
 });
 
-function collectionProductListLd(products: CollectionData["products"], name: string, path: string) {
+export function collectionProductListLd(products: CollectionData["products"], name: string, path: string) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -77,7 +84,7 @@ function collectionProductListLd(products: CollectionData["products"], name: str
   };
 }
 
-function collectionFaqs(d: CollectionData) {
+export function collectionFaqs(d: CollectionData) {
   const { meta, products, total, categoryCounts, minPrice, maxPrice, specificCount } = d;
   const cheapest = [...products].sort((a, b) => effectivePrice(a) - effectivePrice(b))[0];
   const faqs: { q: string; a: string }[] = [
@@ -102,7 +109,12 @@ function collectionFaqs(d: CollectionData) {
 function CollectionPage() {
   const { slug } = Route.useParams();
   const { page = 1 } = Route.useSearch();
-  const navigate = Route.useNavigate();
+  return <CollectionView slug={slug} page={page} />;
+}
+
+/** Shared collection body — also rendered by the top-level /$slug route for topLevel collections. */
+export function CollectionView({ slug, page = 1 }: { slug: string; page?: number }) {
+  const navigate = useNavigate();
   const { data } = useSuspenseQuery(colQuery(slug));
   const { vehicle } = useVehicle();
   if (!data) return null;

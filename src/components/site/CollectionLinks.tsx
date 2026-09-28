@@ -12,7 +12,7 @@ export function CollectionLinks({ exclude, className, compact }: { exclude?: str
       {items.map((c) => {
         const Icon = ICONS[c.icon];
         return (
-          <Link key={c.slug} to="/collections/$slug" params={{ slug: c.slug }} className="surface-card surface-card-hover group flex items-center gap-3 p-4">
+          <Link key={c.slug} to={c.topLevel ? "/$slug" : "/collections/$slug"} params={{ slug: c.slug }} className="surface-card surface-card-hover group flex items-center gap-3 p-4">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
               <Icon className="size-5" />
             </span>
