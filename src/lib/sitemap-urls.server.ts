@@ -65,7 +65,7 @@ export async function categoryUrls(): Promise<SitemapUrl[]> {
   const urls: SitemapUrl[] = [];
   for (const c of cat.categories) urls.push({ loc: `/${c.slug}`, priority: "0.8", changefreq: "weekly" });
   urls.push({ loc: "/collections", priority: "0.8", changefreq: "weekly" });
-  for (const c of COLLECTIONS) urls.push({ loc: `/collections/${c.slug}`, priority: "0.9", changefreq: "weekly" });
+  for (const c of COLLECTIONS) urls.push({ loc: c.topLevel ? `/${c.slug}` : `/collections/${c.slug}`, priority: "0.9", changefreq: "weekly" });
   urls.push({ loc: "/seat-covers-by-colors", priority: "0.9", changefreq: "weekly" });
   for (const c of SEAT_COLORS) urls.push({ loc: `/seat-covers-by-colors/${c.slug}`, priority: "0.8", changefreq: "weekly" });
   urls.push({ loc: "/delivery", priority: "0.7", changefreq: "monthly" });

@@ -78,6 +78,7 @@ export const Route = createFileRoute("/$slug")({
   head: ({ loaderData, params, match }) => {
     if (!loaderData) return { meta: [{ title: "Page not found" }, { name: "robots", content: "noindex" }] };
     const path = `/${params.slug}`;
+    if (loaderData.kind === "collection") return collectionHead(loaderData, match.search.page ?? 1);
     if (loaderData.kind === "category") {
       const { category, products } = loaderData;
       const page = match.search.page ?? 1;
@@ -120,7 +121,9 @@ export const Route = createFileRoute("/$slug")({
 
 function SlugPage() {
   const { slug } = Route.useParams();
+  const { page = 1 } = Route.useSearch();
   const data = Route.useLoaderData();
+  if (data.kind === "collection") return <CollectionView slug={slug} page={page} />;
   return data.kind === "vehicle" ? <VehicleSlugPage slug={slug} /> : <CategoryPage slug={slug} />;
 }
 
