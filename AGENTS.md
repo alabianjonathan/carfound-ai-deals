@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-mats` redirects permanently to avoid duplicate indexable pages and accidental category-slug collisions.

@@ -34,7 +34,12 @@ export const getCollection = createServerFn({ method: "GET" })
 
     let picked: (Product & { fit: FitVerdict })[] = [];
 
-    if (spec.kind === "categories") {
+    if (spec.kind === "tpe-mats") {
+      picked = cat.products
+        .filter((p) => p.category_slug === "car-floor-mats" && /\btpe\b/i.test(p.name))
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map((p) => ({ ...p, fit: "unknown" as FitVerdict }));
+    } else if (spec.kind === "categories") {
       picked = cat.products
         .filter((p) => spec.categories.includes(p.category_slug ?? ""))
         .sort((a, b) => nameHas(a, spec.boost ?? []) - nameHas(b, spec.boost ?? []) || mustHave(a) - mustHave(b))
