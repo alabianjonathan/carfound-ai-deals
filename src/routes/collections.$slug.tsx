@@ -56,7 +56,7 @@ export const Route = createFileRoute("/collections/$slug")({
   component: CollectionPage,
 });
 
-function collectionProductListLd(products: CollectionData["products"], name: string, path: string) {
+export function collectionProductListLd(products: CollectionData["products"], name: string, path: string) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -84,7 +84,7 @@ function collectionProductListLd(products: CollectionData["products"], name: str
   };
 }
 
-function collectionFaqs(d: CollectionData) {
+export function collectionFaqs(d: CollectionData) {
   const { meta, products, total, categoryCounts, minPrice, maxPrice, specificCount } = d;
   const cheapest = [...products].sort((a, b) => effectivePrice(a) - effectivePrice(b))[0];
   const faqs: { q: string; a: string }[] = [
@@ -109,7 +109,12 @@ function collectionFaqs(d: CollectionData) {
 function CollectionPage() {
   const { slug } = Route.useParams();
   const { page = 1 } = Route.useSearch();
-  const navigate = Route.useNavigate();
+  return <CollectionView slug={slug} page={page} />;
+}
+
+/** Shared collection body — also rendered by the top-level /$slug route for topLevel collections. */
+export function CollectionView({ slug, page = 1 }: { slug: string; page?: number }) {
+  const navigate = useNavigate();
   const { data } = useSuspenseQuery(colQuery(slug));
   const { vehicle } = useVehicle();
   if (!data) return null;
