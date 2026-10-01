@@ -6,6 +6,7 @@ export type CollectionSpec =
   | { kind: "categories"; categories: string[]; boost?: string[] }
   | { kind: "tpe-mats" }
   | { kind: "leather-mats" }
+  | { kind: "name"; pattern: string }
   | { kind: "tag"; tag: string }
   | { kind: "budget"; max: number }
   | { kind: "make"; makeSlug: string }
@@ -29,6 +30,30 @@ export interface CollectionMeta {
 }
 
 export const COLLECTIONS: CollectionMeta[] = [
+  {
+    slug: "car-dashboard-covers",
+    label: "Dashboard Covers",
+    title: "Leather Car Dashboard Covers in Nigeria",
+    seoTitle: "Car Dashboard Covers in Nigeria — ₦15,000 | CarAccessories.ng",
+    description: "Leather dashboard covers for Toyota Camry, Corolla, Highlander, RAV4, Lexus ES 350, RX 350, Honda Accord and Hyundai Sonata — ₦15,000. Pick up in Ikeja or get delivery.",
+    intro: "A leather dashboard cover protects your dashboard from Nigerian sun, stops cracking and fading, and cuts windscreen glare. Each cover is shaped for a specific car — confirm your exact model year before ordering, as dashboard shapes change between generations.",
+    icon: "Car",
+    spec: { kind: "name", pattern: "dashboard cover" },
+    limit: 48,
+    topLevel: true,
+  },
+  {
+    slug: "android-car-stereo",
+    label: "Android Car Stereos",
+    title: "Android Car Stereos & Screens in Nigeria",
+    seoTitle: "Android Car Stereo & Screen Prices in Nigeria | CarAccessories.ng",
+    description: "Android car screens for Toyota, Lexus, Honda, Hyundai and Mercedes-Benz, from ₦95,000. Vehicle-specific frames, Ikeja installation available. Order on WhatsApp.",
+    intro: "Upgrade your car radio to an Android screen with maps, Bluetooth, reverse camera support and music apps. Each unit comes with a frame for a specific car and year range — confirm your model year, dashboard opening and wiring connector before ordering.",
+    icon: "Car",
+    spec: { kind: "name", pattern: "android" },
+    limit: 48,
+    topLevel: true,
+  },
   {
     slug: "tpe-floor-mats",
     label: "TPE Floor Mats",

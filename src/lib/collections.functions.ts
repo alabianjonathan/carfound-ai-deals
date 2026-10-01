@@ -44,6 +44,12 @@ export const getCollection = createServerFn({ method: "GET" })
         .filter((p) => p.category_slug === "car-floor-mats" && /double/i.test(p.name) && !/\btpe\b/i.test(p.name))
         .sort((a, b) => a.name.localeCompare(b.name))
         .map((p) => ({ ...p, fit: "unknown" as FitVerdict }));
+    } else if (spec.kind === "name") {
+      const re = new RegExp(spec.pattern, "i");
+      picked = cat.products
+        .filter((p) => re.test(p.name))
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map((p) => ({ ...p, fit: (p.fitment_type === "universal" ? "universal" : "unknown") as FitVerdict }));
     } else if (spec.kind === "categories") {
       picked = cat.products
         .filter((p) => spec.categories.includes(p.category_slug ?? ""))

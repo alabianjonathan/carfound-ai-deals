@@ -43,6 +43,23 @@ const CATEGORY_TITLE_SUFFIX: Record<string, string> = {
   "phone-holders": "Dashboard & Vent Mounts",
   "steering-covers": "Leather & Grip Covers",
 };
+/** Click-focused meta descriptions for categories that show in Google but get few clicks. */
+const CATEGORY_DESCRIPTION: Record<string, string> = {
+  "car-floor-mats": "Car floor mats in Nigeria for Camry, Corolla, Lexus, Highlander & more — TPE from ₦45,000, leather from ₦75,000. Same-day Lagos delivery or Ikeja pickup.",
+  "emergency-kits": "Car emergency kits in Nigeria: jump starters, electric jacks, fire extinguishers, warning triangles & tow ropes. FRSC-ready, same-day Lagos delivery.",
+  "seat-covers": "Leather car seat covers in Nigeria for most cars and SUVs, in many colours. Real Naira prices, same-day Lagos delivery or pick up today in Ikeja.",
+  "car-electronics": "Dash cams, Android car screens, LED headlights & chargers in Nigeria. Vehicle-specific fit, real Naira prices, Ikeja installation available.",
+  "safety-accessories": "Car safety accessories in Nigeria — fire extinguishers, C-caution triangles, first aid & more for FRSC checks. Same-day Lagos delivery.",
+};
+
+const EMERGENCY_GUIDE: { q: string; a: string }[] = [
+  { q: "What emergency items does the FRSC check for?", a: "FRSC officers commonly check for a fire extinguisher, a C-caution (warning) triangle, a spare tyre, a jack and a wheel spanner. Keep all five in the car at all times." },
+  { q: "What should a complete car emergency kit in Nigeria include?", a: "Beyond the FRSC basics, a practical kit adds a jump starter or booster cables, a tow rope, a torch, a first aid kit and a tyre inflator — covering flat batteries, breakdowns and night-time stops on highways." },
+  { q: "Electric jack or manual jack — which is better?", a: "An electric 12V jack lifts the car from the cigarette-lighter socket with a button, which is easier on the roadside and for drivers who struggle with a manual jack. A hydraulic or scissor jack needs no power and is a reliable backup." },
+  { q: "Where should I keep a fire extinguisher in my car?", a: "Mount it within reach of the driver — under the front passenger seat with a bracket is the most common spot. Avoid loose storage in the boot, where it can roll and be hard to reach quickly." },
+  { q: "How fast can I get an emergency kit?", a: "Same-day delivery within Lagos, waybill to other states in 2–3 working days, or pick up today at our store at 98 Obafemi Awolowo Way, Allen, Ikeja. Orders are confirmed on WhatsApp (0816 738 6753)." },
+];
+
 const categoryTitle = (c: { name: string; slug: string }) => {
   const base = /\bcar\b/i.test(c.name) ? c.name : `Car ${c.name}`;
   return `${base} in Nigeria | ${CATEGORY_TITLE_SUFFIX[c.slug] ?? "CarAccessories.ng"}`;
@@ -84,7 +101,7 @@ export const Route = createFileRoute("/$slug")({
       const page = match.search.page ?? 1;
       const meta = pageMeta({
           title: `${categoryTitle(category)}${page > 1 ? ` — Page ${page}` : ""}`,
-          description: `${category.description ?? `Shop ${category.name.toLowerCase()} in Nigeria.`} Real prices in Naira, same-day delivery in Lagos. Check fitment for your car before you buy.`,
+          description: CATEGORY_DESCRIPTION[category.slug] ?? `${category.description ?? `Shop ${category.name.toLowerCase()} in Nigeria.`} Real prices in Naira, same-day delivery in Lagos. Check fitment for your car before you buy.`,
           path: page > 1 ? `${path}?page=${page}` : path,
           ...(products[0]?.image ? { image: products[0].image } : {}),
         });
@@ -172,6 +189,25 @@ function CategoryPage({ slug }: { slug: string }) {
           </ProductGrid>
           <Pagination page={paged.page} pages={paged.pages} />
         </>
+      )}
+      {slug === "emergency-kits" && (
+        <section className="mt-14 max-w-3xl">
+          <SectionHeading as="h2" title="Car emergency kit guide for Nigerian drivers" description="What to carry, what the FRSC checks, and how to choose." />
+          <dl className="space-y-4">
+            {EMERGENCY_GUIDE.map((f) => (
+              <div key={f.q} className="rounded-xl border border-border p-4">
+                <dt className="font-semibold">{f.q}</dt>
+                <dd className="mt-1 text-sm text-muted-foreground">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-sm">
+            Read more:{" "}
+            <Link to="/blog/$slug" params={{ slug: "where-to-keep-a-fire-extinguisher-in-your-car" }} className="font-semibold text-primary hover:underline">Where to keep a fire extinguisher in your car</Link>
+            {" · "}
+            <Link to="/collections/$slug" params={{ slug: "frsc-must-have-car-accessories" }} className="font-semibold text-primary hover:underline">FRSC must-have accessories</Link>
+          </p>
+        </section>
       )}
       {vehicleLinks.length > 0 && (
         <section className="mt-14">
