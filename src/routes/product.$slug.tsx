@@ -23,6 +23,7 @@ const productQuery = (slug: string) => queryOptions({ queryKey: ["product", slug
 /** Old slugs that were replaced — permanently redirect so links/rankings carry over. */
 const SLUG_REDIRECTS: Record<string, string> = {
   "scissor-jack-3-ton-heavy-duty-steel-lifting-jack": "big-red-10-ton-hydraulic-jack",
+  "wash-sponge": "car-wash-sponge",
   "carfanzy-shiny-bling-rhinestone-license-plate-cover-frame-classic": "shiny-bling-rhinestone-license-plate-cover-frame-classic",
 };
 
