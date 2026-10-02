@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-mats` redirects permanently to avoid duplicate indexable pages and accidental category-slug collisions.
+- Catalogue snapshot is cached in memory 5 min fresh, then served stale while one background refresh runs (up to 30 min); why: full-catalogue reloads were the top database load.
