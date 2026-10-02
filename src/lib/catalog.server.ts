@@ -43,7 +43,10 @@ export interface CatalogSnapshot {
 
 let snapshot: CatalogSnapshot | null = null;
 let inflight: Promise<CatalogSnapshot> | null = null;
-const TTL_MS = 60_000;
+/** Fresh window: serve from memory with no database reads. */
+const TTL_MS = 5 * 60_000;
+/** After TTL, keep serving the old snapshot instantly while one background refresh runs. */
+const STALE_MS = 30 * 60_000;
 
 /** Drop the cached snapshot so the next read reflects admin edits immediately. */
 export function invalidateCatalog(): void {
@@ -51,9 +54,18 @@ export function invalidateCatalog(): void {
 }
 
 export async function getCatalog(): Promise<CatalogSnapshot> {
-  if (snapshot && Date.now() - snapshot.loadedAt < TTL_MS) return snapshot;
+  const age = snapshot ? Date.now() - snapshot.loadedAt : Infinity;
+  if (snapshot && age < TTL_MS) return snapshot;
+  if (snapshot && age < STALE_MS) {
+    // Stale-while-revalidate: visitors never wait for (or multiply) catalogue reloads.
+    if (!inflight) void refresh(snapshot).catch(() => {});
+    return snapshot;
+  }
   if (inflight) return inflight;
-  const previous = snapshot;
+  return refresh(snapshot);
+}
+
+function refresh(previous: CatalogSnapshot | null): Promise<CatalogSnapshot> {
   inflight = loadCatalogWithRetry()
     .catch((error) => {
       // Stale-while-error: a brief database hiccup must not 500 whole pages.
