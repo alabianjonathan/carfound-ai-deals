@@ -70,7 +70,7 @@ export function collectionProductListLd(products: CollectionData["products"], na
         "@type": "Product",
         name: p.name,
         url: absUrl(`/product/${p.slug}`),
-        ...(p.image && p.image.startsWith("http") ? { image: p.image } : {}),
+        ...(p.image ? { image: p.image.startsWith("http") ? p.image : absUrl(p.image) } : {}),
         offers: {
           "@type": "Offer",
           price: effectivePrice(p),
