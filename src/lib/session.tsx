@@ -21,12 +21,14 @@ interface SessionCtx {
 const Ctx = createContext<SessionCtx | null>(null);
 
 function uuid() {
-  if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
+  const c: Crypto | undefined = typeof globalThis === "undefined" ? undefined : globalThis.crypto;
+  if (c && typeof c.randomUUID === "function") return c.randomUUID();
   // Fallback still uses a cryptographically secure source (never Math.random).
+  if (!c) throw new Error("Secure random source unavailable");
   const b = new Uint8Array(16);
-  crypto.getRandomValues(b);
-  b[6] = (b[6] & 0x0f) | 0x40;
-  b[8] = (b[8] & 0x3f) | 0x80;
+  c.getRandomValues(b);
+  b[6] = ((b[6] ?? 0) & 0x0f) | 0x40;
+  b[8] = ((b[8] ?? 0) & 0x3f) | 0x80;
   const h = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }
