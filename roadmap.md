@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Adapt all 40 uploaded blog topics for Nigerian readers, consolidate overlapping articles, use real catalogue photos and prices, and verify publication
 - [x] Publish or consolidate all 50 requested SEO guides with real catalogue facts, relevant visuals, internal links, FAQs, and verification
 - [x] AI: colour-aware ranking (exact "all black" before mixed-black seat covers)
 - [x] Admin: auth + super-admin role, admin dashboard to create/edit/delete products
