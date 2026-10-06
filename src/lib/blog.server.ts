@@ -18,7 +18,7 @@ export interface BlogPost {
 const COLS = "id,title,slug,excerpt,content,cover_image,seo_title,seo_description,tags,published_at,author_name,updated_at";
 
 export async function listPublishedPosts(limit = 50): Promise<BlogPost[]> {
-  const { data, error } = await publicClient().from("blog_posts").select(COLS).eq("status", "published").order("published_at", { ascending: false }).limit(limit);
+  const { data, error } = await publicClient().from("blog_posts").select(COLS).eq("status", "published").order("published_at", { ascending: false, nullsFirst: false }).limit(limit);
   if (error) {
     // A blog read hiccup must not 500 the page — show an empty list instead.
     console.error("[blog] list failed", error);

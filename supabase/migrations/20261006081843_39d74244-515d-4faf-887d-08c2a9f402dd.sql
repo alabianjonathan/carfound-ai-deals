@@ -1,0 +1,1 @@
+update public.blog_posts set published_at = created_at where status = 'published' and published_at is null;

@@ -3,7 +3,7 @@ import { z } from "zod";
 
 export const getBlogIndex = createServerFn({ method: "GET" }).handler(async () => {
   const { listPublishedPosts } = await import("./blog.server");
-  const posts = await listPublishedPosts();
+  const posts = await listPublishedPosts(500);
   return posts.map(({ content: _c, ...p }) => p);
 });
 
