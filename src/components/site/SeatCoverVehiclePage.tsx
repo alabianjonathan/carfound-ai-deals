@@ -111,9 +111,12 @@ export function SeatCoverVehiclePage({ data: d }: { data: VehicleCategoryData })
             <Select value={filters.sort} onValueChange={(value) => update("sort", value)}><SelectTrigger className="w-44" aria-label="Sort seat covers"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="recommended">Vehicle-listed first</SelectItem><SelectItem value="price-low">Price: low to high</SelectItem><SelectItem value="price-high">Price: high to low</SelectItem></SelectContent></Select>
           </div>
           {!visible.length ? <EmptyState title="No covers match these choices" description={`Try another colour or budget for your ${v.modelName}.`} action={<Button variant="outline" onClick={() => setFilters(defaults)}>Clear filters</Button>} /> : (
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-              {visible.map(({ product, fit }, i) => <div key={product.id} className="flex min-w-0 flex-col gap-2"><FitBadge fit={fit} vehicleSelected className="self-start" /><ProductCard product={product} fit={fit} priority={i === 0} className="flex-1" /></div>)}
-            </div>
+            <>
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+                {paged.items.map(({ product, fit }, i) => <div key={product.id} className="flex min-w-0 flex-col gap-2"><FitBadge fit={fit} vehicleSelected className="self-start" /><ProductCard product={product} fit={fit} priority={paged.page === 1 && i === 0} className="flex-1" /></div>)}
+              </div>
+              <Pagination page={paged.page} pages={paged.pages} onPage={setPage} />
+            </>
           )}
         </section>
       </div>
