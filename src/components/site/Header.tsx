@@ -80,12 +80,15 @@ export function Header() {
         <Link to="/" className="min-w-0 shrink overflow-hidden" aria-label="CarAccessories.ng home">
           <Logo />
         </Link>
-        <nav className="hidden items-center gap-1 md:flex">
-          {NAV.map((n) => (
+        <nav className="hidden shrink-0 items-center gap-1 md:flex">
+          {NAV.map((n, i) => (
             <Link
               key={n.to}
               to={n.to}
-              className="rounded-lg px-3 py-2 text-sm font-semibold text-foreground/70 transition-colors hover:bg-accent hover:text-foreground"
+              className={cn(
+                "whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-foreground/70 transition-colors hover:bg-accent hover:text-foreground",
+                i > 1 && "hidden lg:inline-flex",
+              )}
               activeProps={{ className: "text-foreground bg-accent" }}
             >
               {n.label}
