@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Check, MapPin, MessageCircle, RotateCcw, ShieldCheck } from "lucide-react";
 import type { VehicleCategoryData } from "@/lib/vc";
@@ -11,13 +11,16 @@ import { Breadcrumbs, EmptyState } from "./Shared";
 import { ProductCard } from "./ProductCard";
 import { FitBadge } from "./FitBadge";
 import { VehicleChip } from "./Header";
+import { useVehicle } from "@/lib/session";
 
 const defaults = { colour: "all", fit: "all", budget: "all", sort: "recommended" };
 
 export function SeatCoverVehiclePage({ data: d }: { data: VehicleCategoryData }) {
   const { vehicle: v, model } = d;
   const navigate = useNavigate();
+  const { setVehicle } = useVehicle();
   const [filters, setFilters] = useState(defaults);
+  useEffect(() => { setVehicle(v); }, [v, setVehicle]);
   const name = `${v.year ? `${v.year} ` : ""}${v.makeName} ${v.modelName}`;
   const options = seatCoverOptions(d);
   const visible = filterSeatCovers(options, filters);
@@ -63,7 +66,10 @@ export function SeatCoverVehiclePage({ data: d }: { data: VehicleCategoryData })
       </div>
 
       <div className="mt-7 grid gap-7 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <aside aria-label="Seat cover filters" className="space-y-5">
+        <aside aria-label="Seat cover filters">
+          <details className="group">
+          <summary className="cursor-pointer border-b border-border pb-3 text-sm font-bold lg:hidden">Colour, budget & fitment filters</summary>
+          <div className="hidden space-y-5 pt-4 group-open:block lg:block lg:pt-0">
           <div className="flex items-center justify-between"><h2 className="font-extrabold">Refine your options</h2><Button variant="ghost" size="icon" aria-label="Reset seat cover filters" title="Reset filters" onClick={() => setFilters(defaults)}><RotateCcw className="size-4" /></Button></div>
           <div>
             <p className="mb-2 text-xs font-bold">Colour</p>
@@ -93,6 +99,8 @@ export function SeatCoverVehiclePage({ data: d }: { data: VehicleCategoryData })
             </ul>
             <Button asChild className="mt-4 h-auto w-full whitespace-normal py-2.5 text-xs"><a href={`https://wa.me/2348167386753?text=${message}`} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4 shrink-0" /> Check my {v.modelName} seats</a></Button>
           </div>
+          </div>
+          </details>
         </aside>
 
         <section aria-label={`${name} seat cover products`} className="min-w-0">
