@@ -185,7 +185,7 @@ export function CollectionView({ slug, page = 1 }: { slug: string; page?: number
       )}
 
       <section className="mt-10">
-        <SectionHeading title={`${meta.label}: our picks`} description={vehicle ? `Filtered for your ${vehicle.makeName} ${vehicle.modelName}. Items that don't fit are hidden.` : "Select your car in the header to hide anything that doesn't fit."} />
+        <SectionHeading title={`${meta.label}: our picks`} description={vehicle ? `Filtered for your ${vehicle.makeName} ${vehicle.modelName}. Items that don't fit are hidden.` : "Tap Seat covers in the header to hide anything that doesn't fit."} />
         {visible.length === 0 ? (
           <EmptyState title="Nothing fits yet" description="None of these products match the selected car. Try clearing your vehicle." />
         ) : (

@@ -109,7 +109,7 @@ function AssistantPage() {
         <AiPromptBox key={search.q ?? ""} initial={search.q ?? ""} compact />
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <VehicleChip />
-          {!search.q && !vehicle && hydrated && <span className="text-xs text-muted-foreground">Select your car or ask a question to begin.</span>}
+          {!search.q && !vehicle && hydrated && <span className="text-xs text-muted-foreground">Pick your car or ask a question to begin.</span>}
         </div>
       </div>
 
