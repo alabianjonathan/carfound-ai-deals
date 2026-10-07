@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Personalise seat-cover pages by brand/model with practical selection controls, real photos and clear fitment; verify shopping flows
 - [x] Adapt all 40 uploaded blog topics into 22 new and 10 expanded Nigerian guides with real catalogue photos/prices; verify all articles, images, blog listing and sitemap in preview
 - [ ] Verify the 32 Nigerian guides on the custom domain — blocked because site traffic protection returns 403 to the verification browser
 - [x] Publish or consolidate all 50 requested SEO guides with real catalogue facts, relevant visuals, internal links, FAQs, and verification
