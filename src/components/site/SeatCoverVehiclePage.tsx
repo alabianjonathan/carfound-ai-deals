@@ -7,7 +7,7 @@ import { SEAT_COLORS, matchesSeatColor } from "@/lib/seat-colors";
 import { filterSeatCovers, seatCoverFaqs, seatCoverOptions } from "@/lib/seat-cover-shopping";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Breadcrumbs, EmptyState } from "./Shared";
+import { Breadcrumbs, EmptyState, Pagination, paginate } from "./Shared";
 import { ProductCard } from "./ProductCard";
 import { FitBadge } from "./FitBadge";
 import { VehicleChip } from "./Header";
