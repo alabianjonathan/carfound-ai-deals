@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
-export function VehicleDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
+export function VehicleDialog({ open, onOpenChange, destination = "accessories" }: { open: boolean; onOpenChange: (o: boolean) => void; destination?: "accessories" | "seat-covers" }) {
   const navigate = useNavigate();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -22,10 +22,14 @@ export function VehicleDialog({ open, onOpenChange }: { open: boolean; onOpenCha
         </DialogHeader>
         <VehicleSelector
           layout="stack"
-          submitLabel="Save my car"
+           submitLabel={destination === "seat-covers" ? "Show seat covers" : "Save my car"}
           onSelect={(v) => {
             onOpenChange(false);
-            void navigate({ to: "/$slug", params: { slug: `${v.makeSlug}-${v.modelSlug}-accessories` }, search: v.year ? { year: v.year } : {} });
+             if (destination === "seat-covers") {
+               void navigate({ to: "/$cat/$veh", params: { cat: "seat-covers", veh: `${v.makeSlug}-${v.modelSlug}${v.year ? `-${v.year}` : ""}` } });
+             } else {
+               void navigate({ to: "/$slug", params: { slug: `${v.makeSlug}-${v.modelSlug}-accessories` }, search: v.year ? { year: v.year } : {} });
+             }
           }}
         />
       </DialogContent>
@@ -33,13 +37,14 @@ export function VehicleDialog({ open, onOpenChange }: { open: boolean; onOpenCha
   );
 }
 
-export function VehicleChip({ className }: { className?: string }) {
+export function VehicleChip({ className, destination = "accessories" }: { className?: string; destination?: "accessories" | "seat-covers" }) {
   const { vehicle, setVehicle, hydrated } = useVehicle();
   const [open, setOpen] = useState(false);
   if (!hydrated) return <span className={cn("h-9 w-40 rounded-full bg-secondary", className)} />;
   return (
     <>
-      <button
+       <Button
+         variant="outline"
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
@@ -51,20 +56,19 @@ export function VehicleChip({ className }: { className?: string }) {
         <Car className={cn("size-4", vehicle ? "text-primary" : "")} />
         {vehicle ? (
           <span className="inline-block max-w-[34vw] truncate align-middle sm:max-w-none">
-            <span className="hidden text-muted-foreground sm:inline">Shopping for: </span>
             {vehicleLabel(vehicle)}
           </span>
         ) : (
           <span>Seat covers</span>
         )}
         <ChevronRight className="size-3.5 opacity-60" />
-      </button>
+       </Button>
       {vehicle && (
-        <button type="button" onClick={() => setVehicle(null)} className="hidden text-xs text-muted-foreground underline-offset-2 hover:underline sm:inline" aria-label="Clear vehicle">
+         <Button variant="ghost" size="sm" type="button" onClick={() => setVehicle(null)} className="hidden h-auto px-0 text-xs text-muted-foreground underline-offset-2 hover:underline sm:inline" aria-label="Clear vehicle">
           Clear
-        </button>
+         </Button>
       )}
-      <VehicleDialog open={open} onOpenChange={setOpen} />
+       <VehicleDialog open={open} onOpenChange={setOpen} destination={destination} />
     </>
   );
 }
@@ -97,7 +101,7 @@ export function Header() {
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-2">
           <div className="flex items-center gap-2">
-            <VehicleChip />
+             <VehicleChip destination="seat-covers" />
           </div>
           <Button asChild variant="soft" size="sm" className="hidden h-9 rounded-full sm:inline-flex">
             <Link to="/assistant">
