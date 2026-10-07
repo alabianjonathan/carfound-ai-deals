@@ -149,7 +149,7 @@ export const getVehicleCategoryPage = createServerFn({ method: "GET" })
     if (!built) return null;
     // Year page only adds value when fitment is year-bounded; otherwise canonical
     // is the model-level page (avoids dozens of duplicate year pages).
-    if (built.vehicle.year != null && !built.hasYearBounds) {
+    if (built.vehicle.year != null && !built.hasYearBounds && categorySlug !== "seat-covers") {
       return { redirect: vcPath(categorySlug, { makeSlug: built.vehicle.makeSlug, modelSlug: built.vehicle.modelSlug })! };
     }
     return { data: built, canonicalPrefix };

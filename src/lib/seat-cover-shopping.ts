@@ -5,8 +5,16 @@ import type { VehicleCategoryData } from "./vc";
 
 export type SeatCoverOption = { product: Product; fit: "fits" | "universal" };
 
+function hash(s: string) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
+
+/** Stable per-car order so each make/model/year page shows a different mix first. */
+function rotate(products: Product[], seed: string) {
+  return [...products].sort((a, b) => hash(seed + a.id) - hash(seed + b.id));
+}
+
 export function seatCoverOptions(d: VehicleCategoryData): SeatCoverOption[] {
-  return [...d.specific.map((product) => ({ product, fit: "fits" as const })), ...d.universal.map((product) => ({ product, fit: "universal" as const }))];
+  const seed = `${d.vehicle.makeSlug}-${d.vehicle.modelSlug}-${d.vehicle.year ?? ""}`;
+  return [...rotate(d.specific, seed).map((product) => ({ product, fit: "fits" as const })), ...rotate(d.universal, seed).map((product) => ({ product, fit: "universal" as const }))];
 }
 
 export function filterSeatCovers(options: SeatCoverOption[], filters: { colour: string; fit: string; budget: string; sort: string }) {
@@ -16,7 +24,7 @@ export function filterSeatCovers(options: SeatCoverOption[], filters: { colour: 
     (filters.budget === "all" || effectivePrice(product) <= Number(filters.budget)))
     .sort((a, b) => filters.sort === "price-low" ? effectivePrice(a.product) - effectivePrice(b.product) :
       filters.sort === "price-high" ? effectivePrice(b.product) - effectivePrice(a.product) :
-      a.fit === b.fit ? (b.product.product_priority ?? 0) - (a.product.product_priority ?? 0) : a.fit === "fits" ? -1 : 1);
+      a.fit === b.fit ? 0 : a.fit === "fits" ? -1 : 1);
 }
 
 export function seatCoverDescription(d: VehicleCategoryData) {

@@ -31,7 +31,7 @@ export const Route = createFileRoute("/$cat/$veh")({
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Page not found" }, { name: "robots", content: "noindex" }] };
     const d = loaderData;
-    const path = `/${params.cat}/${params.veh}`;
+    const path = d.category.slug === "seat-covers" && d.vehicle.year != null && !d.hasYearBounds ? `/${params.cat}/${d.vehicle.makeSlug}-${d.vehicle.modelSlug}` : `/${params.cat}/${params.veh}`;
     const name = `${d.vehicle.year ? `${d.vehicle.year} ` : ""}${d.vehicle.makeName} ${d.vehicle.modelName}`;
     const hero = d.specific[0]?.image ?? d.universal[0]?.image;
     return {
