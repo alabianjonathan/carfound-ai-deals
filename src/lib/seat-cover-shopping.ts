@@ -1,5 +1,6 @@
 import { effectivePrice, formatNaira } from "./format";
 import { matchesSeatColor, SEAT_COLORS } from "./seat-colors";
+import { isSevenSeaterOnly } from "./fit";
 import type { Product } from "./types";
 import type { VehicleCategoryData } from "./vc";
 
@@ -8,13 +9,16 @@ export type SeatCoverOption = { product: Product; fit: "fits" | "universal" };
 function hash(s: string) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
 
 /** Stable per-car order so each make/model/year page shows a different mix first. */
-function rotate(products: Product[], seed: string) {
-  return [...products].sort((a, b) => hash(seed + a.id) - hash(seed + b.id));
+function rotate(products: Product[], seed: string, preferSevenSeater: boolean) {
+  return [...products].sort((a, b) =>
+    (preferSevenSeater ? Number(isSevenSeaterOnly(b)) - Number(isSevenSeaterOnly(a)) : 0) ||
+    hash(seed + a.id) - hash(seed + b.id));
 }
 
 export function seatCoverOptions(d: VehicleCategoryData): SeatCoverOption[] {
   const seed = `${d.vehicle.makeSlug}-${d.vehicle.modelSlug}-${d.vehicle.year ?? ""}`;
-  return [...rotate(d.specific, seed).map((product) => ({ product, fit: "fits" as const })), ...rotate(d.universal, seed).map((product) => ({ product, fit: "universal" as const }))];
+  const preferSevenSeater = d.model.seats >= 7;
+  return [...rotate(d.specific, seed, preferSevenSeater).map((product) => ({ product, fit: "fits" as const })), ...rotate(d.universal, seed, preferSevenSeater).map((product) => ({ product, fit: "universal" as const }))];
 }
 
 export function filterSeatCovers(options: SeatCoverOption[], filters: { colour: string; fit: string; budget: string; sort: string }) {
