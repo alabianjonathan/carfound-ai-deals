@@ -11,3 +11,4 @@
 
 TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-mats` redirects permanently to avoid duplicate indexable pages and accidental category-slug collisions.
 - Catalogue snapshot is cached in memory 5 min fresh, then served stale while one background refresh runs (up to 30 min); why: full-catalogue reloads were the top database load.
+- Render vehicle seat-cover shopping through a dedicated view on the existing category×vehicle route, with shared browser-safe filtering and FAQ helpers; why: personalise shopping without duplicate URLs or changes to stored fitment.

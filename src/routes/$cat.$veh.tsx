@@ -9,6 +9,8 @@ import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
 import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Shared";
 import { VehicleChip } from "@/components/site/Header";
 import { Button } from "@/components/ui/button";
+import { SeatCoverVehiclePage } from "@/components/site/SeatCoverVehiclePage";
+import { seatCoverDescription, seatCoverFaqs } from "@/lib/seat-cover-shopping";
 
 /**
  * Programmatic vehicle × category landing pages:
@@ -35,7 +37,7 @@ export const Route = createFileRoute("/$cat/$veh")({
     return {
       ...pageMeta({
         title: vcTitle(d),
-        description: `Shop ${d.category.name.toLowerCase()} for the ${name} in Nigeria. ${d.specific.length ? `${d.specific.length} vehicle-specific option${d.specific.length === 1 ? "" : "s"}${d.universal.length ? ` plus ${d.universal.length} universal-fit` : ""}` : `${d.universal.length} universal-fit options`}, real Naira prices, fitment checked before you order.`,
+        description: d.category.slug === "seat-covers" ? seatCoverDescription(d) : `Shop ${d.category.name.toLowerCase()} for the ${name} in Nigeria. ${d.specific.length ? `${d.specific.length} vehicle-specific option${d.specific.length === 1 ? "" : "s"}${d.universal.length ? ` plus ${d.universal.length} universal-fit` : ""}` : `${d.universal.length} universal-fit options`}, real Naira prices, fitment checked before you order.`,
         path,
         type: "website",
         ...(hero ? { image: hero } : {}),
@@ -48,7 +50,7 @@ export const Route = createFileRoute("/$cat/$veh")({
             { name: `${name} ${d.category.name}`, path },
           ]),
         ),
-        jsonLd(faqLd(vcFaqs(d))),
+        jsonLd(faqLd(d.category.slug === "seat-covers" ? seatCoverFaqs(d) : vcFaqs(d))),
         jsonLd(itemListLd([...d.specific, ...d.universal].slice(0, 20), `${name} ${d.category.name}`)),
       ],
     };
@@ -74,6 +76,8 @@ function VehicleCategoryPage() {
 
   // Only years with real stock — every chip leads to a page with products.
   const years = availableYears;
+
+  if (category.slug === "seat-covers") return <SeatCoverVehiclePage key={`${v.modelId}-${v.year}`} data={d} />;
 
   return (
     <div className="container-page py-8">
