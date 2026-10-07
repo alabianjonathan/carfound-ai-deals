@@ -43,19 +43,19 @@ export function VehicleChip({ className }: { className?: string }) {
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "inline-flex h-11 items-center gap-2 rounded-full border px-4 text-xs font-semibold transition-colors sm:h-9 sm:px-3",
+          "inline-flex h-9 min-w-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition-colors sm:h-9 sm:gap-2 sm:px-3",
           vehicle ? "border-primary/30 bg-primary-soft text-foreground hover:border-primary" : "border-border bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground",
           className,
         )}
       >
         <Car className={cn("size-4", vehicle ? "text-primary" : "")} />
         {vehicle ? (
-          <span>
+          <span className="inline-block max-w-[34vw] truncate align-middle sm:max-w-none">
             <span className="hidden text-muted-foreground sm:inline">Shopping for: </span>
             {vehicleLabel(vehicle)}
           </span>
         ) : (
-          <span>Select your car</span>
+          <span>Seat covers</span>
         )}
         <ChevronRight className="size-3.5 opacity-60" />
       </button>
@@ -96,7 +96,7 @@ export function Header() {
           ))}
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-2">
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="flex items-center gap-2">
             <VehicleChip />
           </div>
           <Button asChild variant="soft" size="sm" className="hidden h-9 rounded-full sm:inline-flex">
@@ -104,7 +104,7 @@ export function Header() {
               <Sparkles className="size-4" /> AI shopper
             </Link>
           </Button>
-          <Button asChild variant="ghost" size="icon" className="rounded-full" aria-label="Search">
+          <Button asChild variant="ghost" size="icon" className="hidden rounded-full sm:inline-flex" aria-label="Search">
             <Link to="/shop">
               <Search className="size-5" />
             </Link>
@@ -125,9 +125,6 @@ export function Header() {
       {menu && (
         <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background md:hidden">
           <div className="container-page flex flex-col gap-1 py-3">
-            <div className="flex items-center gap-2 pb-2 md:hidden">
-              <VehicleChip />
-            </div>
             {NAV.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setMenu(false)} className="flex min-h-12 items-center rounded-lg px-3 text-base font-semibold hover:bg-accent">
                 {n.label}
