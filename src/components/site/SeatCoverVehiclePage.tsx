@@ -21,10 +21,13 @@ export function SeatCoverVehiclePage({ data: d }: { data: VehicleCategoryData })
   const { setVehicle } = useVehicle();
   const [filters, setFilters] = useState(defaults);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [page, setPage] = useState(1);
   useEffect(() => { setVehicle(v); }, [v, setVehicle]);
+  useEffect(() => { setPage(1); }, [filters]);
   const name = `${v.year ? `${v.year} ` : ""}${v.makeName} ${v.modelName}`;
   const options = seatCoverOptions(d);
   const visible = filterSeatCovers(options, filters);
+  const paged = paginate(visible, page, 12);
   const colours = SEAT_COLORS.filter((c) => options.some(({ product }) => matchesSeatColor(product.name, c)));
   const min = Math.min(...options.map(({ product }) => effectivePrice(product)));
   const faqs = seatCoverFaqs(d);
