@@ -7,7 +7,7 @@ import { SEAT_COLORS, matchesSeatColor } from "@/lib/seat-colors";
 import { filterSeatCovers, seatCoverFaqs, seatCoverOptions } from "@/lib/seat-cover-shopping";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Breadcrumbs, EmptyState } from "./Shared";
+import { Breadcrumbs, EmptyState, Pagination, paginate } from "./Shared";
 import { ProductCard } from "./ProductCard";
 import { FitBadge } from "./FitBadge";
 import { VehicleChip } from "./Header";
@@ -21,10 +21,13 @@ export function SeatCoverVehiclePage({ data: d }: { data: VehicleCategoryData })
   const { setVehicle } = useVehicle();
   const [filters, setFilters] = useState(defaults);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [page, setPage] = useState(1);
   useEffect(() => { setVehicle(v); }, [v, setVehicle]);
+  useEffect(() => { setPage(1); }, [filters]);
   const name = `${v.year ? `${v.year} ` : ""}${v.makeName} ${v.modelName}`;
   const options = seatCoverOptions(d);
   const visible = filterSeatCovers(options, filters);
+  const paged = paginate(visible, page, 12);
   const colours = SEAT_COLORS.filter((c) => options.some(({ product }) => matchesSeatColor(product.name, c)));
   const min = Math.min(...options.map(({ product }) => effectivePrice(product)));
   const faqs = seatCoverFaqs(d);
@@ -108,9 +111,12 @@ export function SeatCoverVehiclePage({ data: d }: { data: VehicleCategoryData })
             <Select value={filters.sort} onValueChange={(value) => update("sort", value)}><SelectTrigger className="w-44" aria-label="Sort seat covers"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="recommended">Vehicle-listed first</SelectItem><SelectItem value="price-low">Price: low to high</SelectItem><SelectItem value="price-high">Price: high to low</SelectItem></SelectContent></Select>
           </div>
           {!visible.length ? <EmptyState title="No covers match these choices" description={`Try another colour or budget for your ${v.modelName}.`} action={<Button variant="outline" onClick={() => setFilters(defaults)}>Clear filters</Button>} /> : (
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-              {visible.map(({ product, fit }, i) => <div key={product.id} className="flex min-w-0 flex-col gap-2"><FitBadge fit={fit} vehicleSelected className="self-start" /><ProductCard product={product} fit={fit} priority={i === 0} className="flex-1" /></div>)}
-            </div>
+            <>
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+                {paged.items.map(({ product, fit }, i) => <div key={product.id} className="flex min-w-0 flex-col gap-2"><FitBadge fit={fit} vehicleSelected className="self-start" /><ProductCard product={product} fit={fit} priority={paged.page === 1 && i === 0} className="flex-1" /></div>)}
+              </div>
+              <Pagination page={paged.page} pages={paged.pages} onPage={setPage} />
+            </>
           )}
         </section>
       </div>
