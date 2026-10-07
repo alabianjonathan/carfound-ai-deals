@@ -169,6 +169,15 @@ function CategoryPage({ slug }: { slug: string }) {
     <div className="container-page py-8">
       <Breadcrumbs items={[{ name: "Shop", to: "/shop" }, { name: category.name }]} />
       <SectionHeading as="h1" title={category.name} description={`${category.description ?? ""}${paged.pages > 1 ? ` ${products.length} products · page ${paged.page} of ${paged.pages}.` : ""}`.trim() || undefined} action={<VehicleChip />} />
+      {slug === "seat-covers" && vehicleLinks.length > 0 && (
+        <section className="mb-7 border-y border-border py-5">
+          <h2 className="text-lg font-extrabold">Find seat covers for your car</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Choose your brand and model, then compare colours, prices and seat-layout checks.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {vehicleLinks.map((l) => { const [, cat, veh] = l.path.split("/"); return cat && veh ? <Button key={l.path} asChild variant="outline"><Link to="/$cat/$veh" params={{ cat, veh }}>{l.label}<ArrowRight className="size-3.5" /></Link></Button> : null; })}
+          </div>
+        </section>
+      )}
       <div className="mb-6">
         <Button type="button" variant={pickup ? "default" : "outline"} aria-pressed={pickup} onClick={() => void navigate({ search: (prev) => ({ ...prev, pickup: prev.pickup ? undefined : true, page: undefined }) })}>
           <MapPin className="size-4" /> Pick Up Today in Ikeja
