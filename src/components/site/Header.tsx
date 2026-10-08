@@ -59,7 +59,7 @@ export function VehicleChip({ className, destination = "accessories" }: { classN
             {vehicleLabel(vehicle)}
           </span>
         ) : (
-          <span>Seat covers</span>
+          <span>{destination === "seat-covers" ? "Seat covers" : "Select your car"}</span>
         )}
         <ChevronRight className="size-3.5 opacity-60" />
        </Button>
@@ -121,13 +121,13 @@ export function Header() {
               )}
             </Link>
           </Button>
-          <Button variant="ghost" size="icon" className="rounded-full md:hidden" onClick={() => setMenu((m) => !m)} aria-label="Menu">
+          <Button variant="ghost" size="icon" className={cn("rounded-full", NAV.length > 2 ? "lg:hidden" : "md:hidden")} onClick={() => setMenu((m) => !m)} aria-label="Menu">
             {menu ? <X className="size-5" /> : <Menu className="size-5" />}
           </Button>
         </div>
       </div>
       {menu && (
-        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background md:hidden">
+        <div className={cn("max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background", NAV.length > 2 ? "lg:hidden" : "md:hidden")}>
           <div className="container-page flex flex-col gap-1 py-3">
             {NAV.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setMenu(false)} className="flex min-h-12 items-center rounded-lg px-3 text-base font-semibold hover:bg-accent">

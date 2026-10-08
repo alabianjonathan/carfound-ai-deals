@@ -55,7 +55,7 @@ export function SeatCoverVehiclePage({ data: d }: { data: VehicleCategoryData })
       <div className="flex flex-wrap items-end gap-4 border-b border-border py-5">
         <div className="min-w-0 flex-1 sm:flex-none">
           <p className="mb-2 text-xs font-bold">Your car</p>
-          <VehicleChip />
+          <VehicleChip destination="seat-covers" />
         </div>
         {d.availableYears.length > 0 && (
           <div className="w-40">
