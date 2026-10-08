@@ -168,7 +168,7 @@ function CategoryPage({ slug }: { slug: string }) {
   return (
     <div className="container-page py-8">
       <Breadcrumbs items={[{ name: "Shop", to: "/shop" }, { name: category.name }]} />
-      <SectionHeading as="h1" title={category.name} description={`${category.description ?? ""}${paged.pages > 1 ? ` ${products.length} products · page ${paged.page} of ${paged.pages}.` : ""}`.trim() || undefined} action={<VehicleChip />} />
+      <SectionHeading as="h1" title={category.name} description={`${category.description ?? ""}${paged.pages > 1 ? ` ${products.length} products · page ${paged.page} of ${paged.pages}.` : ""}`.trim() || undefined} action={<VehicleChip destination={slug === "seat-covers" ? "seat-covers" : "accessories"} />} />
       {slug === "seat-covers" && vehicleLinks.length > 0 && (
         <section className="mb-7 border-y border-border py-5">
           <h2 className="text-lg font-extrabold">Find seat covers for your car</h2>
