@@ -15,3 +15,4 @@ TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-
 - Keep the shared car picker destination configurable, with the header targeting existing seat-cover vehicle routes; why: open personalised seat-cover shopping without changing general accessory pickers.
 - Rank seat-cover options by stored vehicle seating capacity within each fitment group before deterministic per-car ordering; why: surface relevant row coverage without changing compatibility claims.
 - Keep structured store address and regular opening hours in the shared BUSINESS SEO constant; why: avoid conflicting search-visible contact details across pages.
+- Derive Android-stereo collection search prices from its existing loader data in the shared collection head helper; why: keep both URL variants consistent without stale price claims or duplicate metadata plumbing.

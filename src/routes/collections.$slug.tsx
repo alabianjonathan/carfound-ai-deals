@@ -22,10 +22,12 @@ export function collectionHead(loaderData: { meta: CollectionData["meta"]; total
   if (!loaderData) return { meta: [{ title: "Collection not found" }, { name: "robots", content: "noindex" }] };
   const { meta, total, products, minPrice, image, faqs } = loaderData;
   const path = collectionPath(meta);
+  const isAndroid = meta.slug === "android-car-stereo";
+  const hasAndroidPrice = isAndroid && products.length > 0 && minPrice > 0;
   return {
     ...pageMeta({
-      title: meta.seoTitle.includes("CarAccessories.ng") || meta.seoTitle.length > 48 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
-      description: `${meta.description} ${total} products from ${formatNaira(minPrice)}.`.slice(0, 160),
+      title: hasAndroidPrice ? `Android Car Stereo from ${formatNaira(minPrice)} in Nigeria | CarAccessories.ng` : meta.seoTitle.includes("CarAccessories.ng") || meta.seoTitle.length > 48 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
+      description: isAndroid ? hasAndroidPrice ? `Shop Android car screens from ${formatNaira(minPrice)} in Nigeria. Confirm car year, dashboard size, wiring and installation with our Ikeja store on WhatsApp.` : meta.description : `${meta.description} ${total} products from ${formatNaira(minPrice)}.`.slice(0, 160),
       // Self-referencing canonical per page — page 2+ is never folded back into page 1.
       path: page > 1 ? `${path}?page=${page}` : path,
       ...(image && image.startsWith("http") ? { image } : {}),
@@ -94,6 +96,11 @@ export function collectionFaqs(d: CollectionData) {
     },
   ];
   if (cheapest) faqs.push({ q: `What is the cheapest item in this list?`, a: `${cheapest.name} at ${formatNaira(effectivePrice(cheapest))}.` });
+  if (meta.slug === "android-car-stereo") faqs.push(
+    { q: "Will an Android screen fit my car?", a: "Confirm your make, model, year and trim, plus the dashboard configuration and opening dimensions. Compare the product's stored vehicle compatibility and confirm any required fascia or mounting frame with Carfanzy before ordering. A matching model name is not a fit guarantee." },
+    { q: "What wiring and installation checks are needed?", a: "Confirm the power supply voltage, wiring harness and connector compatibility, including any adapter or CAN-bus interface your car needs. Ask whether the factory amplifier, steering-wheel controls and reverse camera can be retained, which parts are included, and the installation cost before payment." },
+    { q: "Do all these screens include Android Auto or Apple CarPlay?", a: "No. An Android operating system does not automatically mean Android Auto or Apple CarPlay support. Check the individual product details and confirm wired or wireless support, reverse-camera connections and included accessories on WhatsApp." },
+  );
   if (meta.spec.kind === "categories") faqs.push({ q: "Which safety items does the FRSC expect in a car?", a: "Commonly checked items include a fire extinguisher, C-caution warning triangle, spare tyre, jack and wheel spanner, plus a first-aid kit. Emergency kits and safety accessories are generally recommended for every car owner in Nigeria — carry them even when no one is checking." });
   if (meta.spec.kind === "budget") faqs.push({ q: `Can I get a full bundle within ${formatNaira(meta.spec.max)}?`, a: `Yes. The budget shopper builds a prioritised bundle (safety first, then protection, comfort and tech) that stays within your figure using only these real prices.` });
   if (meta.spec.kind === "make" || meta.spec.kind === "body") faqs.push({ q: "How do you know an accessory fits?", a: `${specificCount} items on this page are marked “Fits” because our compatibility database lists them for these vehicles. “Universal fit” items work across most cars but you should confirm sizing. We never claim compatibility we can't back with data.` });
@@ -128,6 +135,7 @@ export function CollectionView({ slug, page = 1 }: { slug: string; page?: number
   const paged = paginate(visible, page);
   const faqs = collectionFaqs(data);
   const isFrsc = meta.spec.kind === "categories";
+  const isAndroid = meta.slug === "android-car-stereo";
 
   return (
     <div className="container-page py-8">
@@ -184,8 +192,20 @@ export function CollectionView({ slug, page = 1 }: { slug: string; page?: number
         </div>
       )}
 
+      {isAndroid && (
+        <section className="mt-8 border-y border-border py-6">
+          <h2 className="text-xl font-extrabold">Check your screen fit before ordering</h2>
+          <ul className="mt-4 grid gap-4 text-sm leading-relaxed text-muted-foreground sm:grid-cols-2">
+            <li><strong className="text-foreground">Car and dashboard:</strong> Confirm make, model, year, trim, dashboard layout, opening dimensions and mounting frame.</li>
+            <li><strong className="text-foreground">Wiring and power:</strong> Check connector type, harness or adapter needs, supply voltage and any required CAN-bus interface.</li>
+            <li><strong className="text-foreground">Existing equipment:</strong> Confirm factory amplifier, steering-wheel controls and reverse-camera connections before replacing the radio.</li>
+            <li><strong className="text-foreground">Installation:</strong> Confirm included parts, any extra adapters, screen clearance and the installation cost with Carfanzy before payment.</li>
+          </ul>
+        </section>
+      )}
+
       <section className="mt-10">
-        <SectionHeading title={`${meta.label}: our picks`} description={vehicle ? `Filtered for your ${vehicle.makeName} ${vehicle.modelName}. Items that don't fit are hidden.` : "Tap Seat covers in the header to hide anything that doesn't fit."} />
+        <SectionHeading title={`${meta.label}: our picks`} description={isAndroid ? vehicle ? `Catalogue matches for your ${vehicle.year ? `${vehicle.year} ` : ""}${vehicle.makeName} ${vehicle.modelName}. Confirm trim, dashboard dimensions, wiring and installation before ordering.` : "Compare each screen's vehicle details, dimensions and connectors. Confirm compatibility and installation before ordering." : vehicle ? `Filtered for your ${vehicle.makeName} ${vehicle.modelName}. Items that don't fit are hidden.` : "Tap Seat covers in the header to hide anything that doesn't fit."} />
         {visible.length === 0 ? (
           <EmptyState title="Nothing fits yet" description="None of these products match the selected car. Try clearing your vehicle." />
         ) : (
