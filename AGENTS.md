@@ -14,3 +14,4 @@ TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-
 - Render vehicle seat-cover shopping through a dedicated view on the existing category×vehicle route, with shared browser-safe filtering and FAQ helpers; why: personalise shopping without duplicate URLs or changes to stored fitment.
 - Keep the shared car picker destination configurable, with the header targeting existing seat-cover vehicle routes; why: open personalised seat-cover shopping without changing general accessory pickers.
 - Rank seat-cover options by stored vehicle seating capacity within each fitment group before deterministic per-car ordering; why: surface relevant row coverage without changing compatibility claims.
+- Keep structured store address and regular opening hours in the shared BUSINESS SEO constant; why: avoid conflicting search-visible contact details across pages.
