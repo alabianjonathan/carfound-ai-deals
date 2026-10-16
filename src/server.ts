@@ -44,12 +44,49 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// Short-lived edge cache for busy public pages so visitors get ready-made HTML
+// instead of waiting for a fresh render. Only plain GETs with no query string.
+const EDGE_TTL = 120;
+const EDGE_CACHE_PATHS = new Set(["/", "/shop"]);
+function isEdgeCacheable(request: Request): boolean {
+  if (request.method !== "GET") return false;
+  const url = new URL(request.url);
+  if (url.search || !EDGE_CACHE_PATHS.has(url.pathname)) return false;
+  if (url.hostname === "localhost" || url.hostname.includes("preview")) return false;
+  const country = (request.headers.get("cf-ipcountry") ?? "").toUpperCase();
+  if (country === "CN" || country === "HK") return false; // keep geo-block in charge
+  return !request.headers.has("authorization");
+}
+function getEdgeCache(): Cache | null {
+  try {
+    return (globalThis as unknown as { caches?: { default?: Cache } }).caches?.default ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const cacheable = isEdgeCacheable(request);
+      const edgeCache = cacheable ? getEdgeCache() : null;
+      if (edgeCache) {
+        const hit = await edgeCache.match(request).catch(() => undefined);
+        if (hit) return hit;
+      }
       const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const response = await normalizeCatastrophicSsrResponse(await handler.fetch(request, env, ctx));
+      if (cacheable && response.status === 200 && !response.headers.has("set-cookie") && (response.headers.get("content-type") ?? "").includes("text/html")) {
+        const out = new Response(response.body, response);
+        out.headers.set("cache-control", `public, max-age=0, s-maxage=${EDGE_TTL}, stale-while-revalidate=600`);
+        if (edgeCache) {
+          const waitUntil = (ctx as { waitUntil?: (p: Promise<unknown>) => void } | undefined)?.waitUntil;
+          const put = edgeCache.put(request, out.clone()).catch(() => undefined);
+          if (waitUntil) waitUntil.call(ctx, put);
+        }
+        return out;
+      }
+      return response;
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
