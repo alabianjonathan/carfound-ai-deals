@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Improve and verify Android-stereo collection search metadata and electronics-specific fit guidance without changing products or compatibility data
+- [x] Improve Android-stereo metadata with loader-derived prices and electronics fit checks/FAQs; verify search/social tags, canonical redirect, real product link and phone layout without changing catalogue data
 - [x] Match website store address/landmarks, phone and Mon–Sat 9am–6pm hours; verify contact/about/FAQ/home pages
 - [x] Correct selected CarAccessories.ng Google listing hours; website and phone already correct
 - [ ] Correct Google listing street address — await confirmation of street and postal code because Google currently shows 96/98 and 300001
