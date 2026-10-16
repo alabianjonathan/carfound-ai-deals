@@ -63,7 +63,7 @@ function CheckoutPage() {
 
     const delivery =
       deliveryMethod === "pickup"
-        ? "Store pickup from Carfanzy Accessories, 98 Awolowo Way, Ikeja, Lagos"
+        ? "Store pickup from Carfanzy Accessories, 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos"
         : deliveryMethod === "delivery"
           ? `Home delivery within Lagos: ${details.address}, ${details.city}, Lagos`
           : `Waybill outside Lagos: ${details.address}, ${details.city}, ${details.state}`;
@@ -196,7 +196,7 @@ function CheckoutPage() {
                     <MapPin className="mt-0.5 size-5 shrink-0 text-primary" />
                     <div>
                       <p className="font-bold">Carfanzy Accessories</p>
-                      <p className="mt-1 text-muted-foreground">98 Awolowo Way, Ikeja, Lagos. We will confirm when your order is ready for collection.</p>
+                      <p className="mt-1 text-muted-foreground">98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos. We will confirm when your order is ready for collection.</p>
                     </div>
                   </div>
                 )}

@@ -92,7 +92,7 @@ export const SEO_PAGES: SeoPage[] = [
     label: "Contact",
     path: "/contact",
     title: "Contact Us — CarAccessories.ng",
-    description: "Contact CarAccessories.ng by WhatsApp, phone or in person. Visit us at 98 Obafemi Awolowo Way, Allen, Ikeja, Lagos. Same-day delivery in Lagos, 2–3 days nationwide.",
+    description: "Contact CarAccessories.ng by WhatsApp, phone or in person. Visit us at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos. Same-day delivery in Lagos, 2–3 days nationwide.",
   },
   {
     key: "faq",

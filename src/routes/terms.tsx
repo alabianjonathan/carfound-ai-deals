@@ -34,7 +34,7 @@ function TermsPage() {
         <TermSection title="8. Intellectual property" text="All content on CarAccessories.ng, including product images, descriptions, logos and software, is the property of Carfanzy Accessories or its licensors and may not be reused without permission." />
         <TermSection title="9. Limitation of liability" text="Carfanzy Accessories is not liable for indirect, incidental or consequential damages arising from your use of the site or purchase of products beyond the amount paid for the relevant item." />
         <TermSection title="10. Changes to terms" text="We may update these terms at any time. Continued use of the website after changes means you accept the updated terms." />
-        <TermSection title="11. Contact" text="For questions about these terms, contact us via WhatsApp or phone at 0816 738 6753, or visit our office at 98 Obafemi Awolowo Way, Allen, Ikeja, Lagos 100001." />
+        <TermSection title="11. Contact" text="For questions about these terms, contact us via WhatsApp or phone at 0816 738 6753, or visit our office at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos." />
       </div>
     </div>
   );

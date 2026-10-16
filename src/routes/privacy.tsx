@@ -32,7 +32,7 @@ function PrivacyPage() {
         <PrivacySection title="6. Data security" text="We use industry-standard security measures to protect your data. However, no online service is completely secure, so we encourage you to keep your account details confidential." />
         <PrivacySection title="7. Your rights" text="You can request access to, correction of or deletion of your personal data by contacting us on WhatsApp at 0816 738 6753." />
         <PrivacySection title="8. Changes to this policy" text="We may update this Privacy Policy from time to time. The latest version will always be available on this page." />
-        <PrivacySection title="9. Contact us" text="If you have any questions about this policy, contact Carfanzy Accessories at 98 Obafemi Awolowo Way, Allen, Ikeja, Lagos 100001, or via WhatsApp at 0816 738 6753." />
+        <PrivacySection title="9. Contact us" text="If you have any questions about this policy, contact Carfanzy Accessories at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos, or via WhatsApp at 0816 738 6753." />
       </div>
     </div>
   );

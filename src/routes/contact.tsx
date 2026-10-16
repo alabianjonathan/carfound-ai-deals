@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { breadcrumbLd, jsonLd, SITE_NAME } from "@/lib/seo";
+import { breadcrumbLd, BUSINESS, jsonLd, SITE_NAME } from "@/lib/seo";
 import { loadSeo, seoMeta, seoTextFor } from "@/lib/seo-pages";
 import { Breadcrumbs } from "@/components/site/Shared";
 import { MapPin, Phone, Clock, MessageCircle, Mail } from "lucide-react";
@@ -21,14 +21,7 @@ export const Route = createFileRoute("/contact")({
           name: "Carfanzy Accessories",
           telephone: "+2348167386753",
           url: "https://caraccessories.ng",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "98 Obafemi Awolowo Way, Allen",
-            addressLocality: "Ikeja",
-            addressRegion: "Lagos",
-            postalCode: "100001",
-            addressCountry: "NG",
-          },
+          address: BUSINESS.address,
           contactPoint: {
             "@type": "ContactPoint",
             telephone: "+2348167386753",
@@ -58,13 +51,13 @@ function ContactPage() {
           <ContactCard icon={MessageCircle} title="WhatsApp" value="0816 738 6753" href="https://wa.me/2348167386753" label="Chat now" />
           <ContactCard icon={Phone} title="Phone" value="0816 738 6753" href="tel:+2348167386753" label="Call us" />
           <ContactCard icon={Mail} title="Email" value="support@caraccessories.ng" href="mailto:support@caraccessories.ng" label="Send email" />
-          <ContactCard icon={Clock} title="Hours" value="Mon – Sat, 9am – 6pm" href="#" label="Lagos time (WAT)" />
+          <ContactCard icon={Clock} title="Hours" value="Mon–Sat, 9am–6pm · Sunday closed" href="#" label="Lagos time (WAT)" />
         </div>
 
         <aside className="surface-panel h-fit p-6 sm:p-8">
           <h2 className="text-lg font-extrabold tracking-tight">Visit our office</h2>
           <address className="mt-4 not-italic text-sm leading-relaxed text-muted-foreground">
-            <span className="flex items-start gap-3"><MapPin className="size-5 shrink-0 text-primary" /> Carfanzy Accessories<br />98 Obafemi Awolowo Way, Allen<br />Ikeja, Lagos 100001<br />Nigeria</span>
+            <span className="flex items-start gap-3"><MapPin className="size-5 shrink-0 text-primary" /> Carfanzy Accessories<br />98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos<br />Nigeria</span>
           </address>
           <div className="mt-6 border-t border-border pt-6">
             <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Delivery coverage</h3>

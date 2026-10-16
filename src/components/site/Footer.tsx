@@ -212,6 +212,8 @@ export function Footer() {
               Visit us at 98 Awolowo Way, Ikeja <span className="hidden sm:inline"><br /></span>
               <span className="text-[11px] text-muted-foreground/80">(Opposite MAN House, Adjacent SLOT HQ), Lagos, Nigeria.</span>
             </address>
+            <p className="text-xs text-muted-foreground">Mon–Sat, 9am–6pm WAT · Sunday closed</p>
+            <a href="https://wa.me/2348167386753" className="inline-block text-sm font-semibold text-primary">Call or WhatsApp: 0816 738 6753</a>
           </div>
         </div>
       </div>
