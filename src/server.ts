@@ -53,6 +53,8 @@ function isEdgeCacheable(request: Request): boolean {
   const url = new URL(request.url);
   if (url.search || !EDGE_CACHE_PATHS.has(url.pathname)) return false;
   if (url.hostname === "localhost" || url.hostname.includes("preview")) return false;
+  const country = (request.headers.get("cf-ipcountry") ?? "").toUpperCase();
+  if (country === "CN" || country === "HK") return false; // keep geo-block in charge
   return !request.headers.has("authorization");
 }
 function getEdgeCache(): Cache | null {
