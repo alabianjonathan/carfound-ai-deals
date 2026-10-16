@@ -12,7 +12,7 @@ const FAQS = [
   { q: "How do I know a product will fit my car?", a: "Use the vehicle selector or tell the AI assistant your car details. We only recommend products marked compatible with your make, model and year." },
   { q: "Are the products really in stock?", a: "We confirm availability during WhatsApp checkout before you pay. Catalogue availability is updated regularly." },
   { q: "Do you install accessories?", a: "We focus on supply and delivery. Some products are plug-and-play; others may need a local auto electrician or upholsterer. We can advise during checkout." },
-  { q: "Where is your office?", a: "Carfanzy Accessories is located at 98 Obafemi Awolowo Way, Allen, Ikeja, Lagos 100001, Nigeria." },
+  { q: "Where is your office?", a: "Carfanzy Accessories is located at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos, Nigeria." },
 ];
 
 export const Route = createFileRoute("/faq")({
@@ -53,8 +53,7 @@ function FaqPage() {
           <a href="https://wa.me/2348167386753" className="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Chat on WhatsApp</a>
           <div className="mt-6 border-t border-border pt-6 text-sm text-muted-foreground">
             <p className="font-semibold text-foreground">Carfanzy Accessories</p>
-            <p className="mt-1">98 Obafemi Awolowo Way, Allen</p>
-            <p>Ikeja, Lagos 100001</p>
+            <p className="mt-1">98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos</p>
             <p className="mt-2">0816 738 6753</p>
           </div>
         </aside>

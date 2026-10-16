@@ -66,12 +66,17 @@ export const BUSINESS = {
   telephone: "+2348167386753",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "98 Obafemi Awolowo Way, Allen",
+    streetAddress: "98 Awolowo Way",
     addressLocality: "Ikeja",
     addressRegion: "Lagos",
-    postalCode: "100001",
     addressCountry: "NG",
   },
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "09:00",
+    closes: "18:00",
+  }],
   /** Official profiles — same handles as the footer. Used as sameAs so Google/AI can tie them to this business. */
   sameAs: [
     "https://www.instagram.com/caraccessories_ng/",
@@ -106,6 +111,7 @@ export function organizationLd() {
       image: BUSINESS.storeImage,
       address: BUSINESS.address,
       telephone: BUSINESS.telephone,
+      openingHoursSpecification: BUSINESS.openingHoursSpecification,
       sameAs: [...BUSINESS.sameAs],
     },
     contactPoint: [{ "@type": "ContactPoint", telephone: BUSINESS.telephone, contactType: "sales", areaServed: "NG", availableLanguage: "en" }],

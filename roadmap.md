@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Match confirmed store details across website and Google listing — website updates underway; choose the Google profile before applying changes
 - [x] Remove the header’s “Shopping for:” prefix and verify its car picker opens personalised seat-cover pages
 - [x] Personalise seat-cover pages by brand/model with colour/budget/fitment controls, real photos, year selection, model FAQs and verified shopping flows
 - [x] Adapt all 40 uploaded blog topics into 22 new and 10 expanded Nigerian guides with real catalogue photos/prices; verify all articles, images, blog listing and sitemap in preview

@@ -243,7 +243,7 @@ function HomePage() {
           <figure className="min-h-[320px] overflow-hidden rounded-lg border border-border bg-muted sm:min-h-[440px] lg:min-h-[560px]">
             <img
               src={storeAsset.url}
-              alt="Carfanzy Accessories physical store at 98 Obafemi Awolowo Way, Ikeja, Lagos"
+              alt="Carfanzy Accessories physical store at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos"
               width={1448}
               height={1086}
               loading="lazy"
@@ -264,7 +264,7 @@ function HomePage() {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               <div className="rounded-lg border border-border bg-background p-5">
                 <h3 className="text-lg font-extrabold">Physical Store</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Inspect products at 98 Obafemi Awolowo Way, Ikeja.</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Inspect products at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos.</p>
               </div>
               <div className="rounded-lg border border-border bg-background p-5">
                 <h3 className="text-lg font-extrabold">Fitment Support</h3>

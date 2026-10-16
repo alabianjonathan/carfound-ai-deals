@@ -50,14 +50,14 @@ function AboutPage() {
           <figure className="overflow-hidden rounded-2xl border border-border">
             <img
               src={storeAsset.url}
-              alt="Carfanzy Accessories shop front at 98 Obafemi Awolowo Way, Ikeja, Lagos — seat covers, floor mats, car electronics and safety accessories"
+              alt="Carfanzy Accessories shop front at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos — seat covers, floor mats, car electronics and safety accessories"
               width={1448}
               height={1086}
               loading="lazy"
               decoding="async"
               className="aspect-[4/3] w-full object-cover"
             />
-            <figcaption className="px-4 py-2 text-xs text-muted-foreground">Our physical store on Obafemi Awolowo Way, Ikeja, Lagos.</figcaption>
+            <figcaption className="px-4 py-2 text-xs text-muted-foreground">Our physical store at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos.</figcaption>
           </figure>
 
           <section className="surface-card p-6 sm:p-8">
@@ -91,12 +91,13 @@ function AboutPage() {
         <aside className="surface-panel h-fit p-6 sm:p-8">
           <h2 className="text-lg font-extrabold tracking-tight">Carfanzy Accessories</h2>
           <address className="mt-4 not-italic text-sm leading-relaxed text-muted-foreground">
-            <span className="flex items-start gap-3"><MapPin className="size-5 shrink-0 text-primary" /> 98 Obafemi Awolowo Way, Allen,<br />Ikeja, Lagos 100001, Nigeria</span>
+            <span className="flex items-start gap-3"><MapPin className="size-5 shrink-0 text-primary" /> 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos, Nigeria</span>
           </address>
           <div className="mt-4 flex items-center gap-3 text-sm text-muted-foreground">
             <Phone className="size-5 shrink-0 text-primary" />
             <a href="tel:+2348167386753" className="font-semibold hover:text-primary">0816 738 6753</a>
           </div>
+          <p className="mt-4 text-sm text-muted-foreground">Mon–Sat, 9am–6pm WAT. Sunday closed.</p>
           <div className="mt-6 space-y-3 border-t border-border pt-6 text-sm text-muted-foreground">
             <p><strong>Same-day delivery</strong> within Lagos</p>
             <p><strong>2–3 day delivery</strong> outside Lagos</p>

@@ -63,7 +63,7 @@ export function StoreReservationDialog({ product, vehicle }: { product: Product;
             <DialogTitle className="mt-4 text-xl">Reservation received</DialogTitle>
             <DialogDescription className="mt-2">Your reference is <b className="text-foreground">{result.reference}</b>.</DialogDescription>
             <div className="mt-5 rounded-lg bg-secondary p-4 text-left text-sm">
-              <p className="flex items-start gap-2 font-bold"><MapPin className="mt-0.5 size-4 shrink-0 text-primary" /> Carfanzy Accessories, 98 Awolowo Way, Ikeja, Lagos</p>
+              <p className="flex items-start gap-2 font-bold"><MapPin className="mt-0.5 size-4 shrink-0 text-primary" /> Carfanzy Accessories, 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos</p>
               <p className="mt-2 text-muted-foreground">Please wait for our confirmation that the item is held before travelling. Inspect it at the store and pay only when satisfied.</p>
             </div>
             <Button asChild className="mt-5 w-full"><a href={whatsapp} target="_blank" rel="noopener noreferrer">Follow up on WhatsApp</a></Button>

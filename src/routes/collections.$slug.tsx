@@ -100,7 +100,7 @@ export function collectionFaqs(d: CollectionData) {
   faqs.push(
     { q: `How much is delivery for ${meta.label.toLowerCase()} in Nigeria?`, a: "Home delivery is available within Lagos, and we send orders outside Lagos by waybill (GIG, park or bus services). The exact delivery cost depends on your location and is confirmed on WhatsApp before you pay." },
     { q: "How do I pay — is it pay on delivery?", a: "No payment is taken on the website. After you place your order, Carfanzy Accessories confirms stock, fitment and delivery cost on WhatsApp (0816 738 6753) and shares payment details, usually bank transfer." },
-    { q: "Can I see the item before buying?", a: "Yes. Use “Reserve online, inspect & pay at store” to hold an item and check it at our Ikeja store: 98 Obafemi Awolowo Way, Allen, Ikeja, Lagos." },
+    { q: "Can I see the item before buying?", a: "Yes. Use “Reserve online, inspect & pay at store” to hold an item and check it at our Ikeja store: 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos." },
   );
   faqs.push({ q: "Are these prices real?", a: "Yes. Every product and price on CarAccessories.ng comes from our live catalogue — nothing is estimated or invented. Availability may vary, so confirm before ordering." });
   return faqs;

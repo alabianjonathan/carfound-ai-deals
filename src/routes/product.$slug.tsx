@@ -188,7 +188,7 @@ function ProductPage() {
                   <span>
                     <b>Carfanzy Accessories</b>
                     <br />
-                    98 Obafemi Awolowo Way, Allen, Ikeja, Lagos
+                    98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos
                   </span>
                 </p>
                 <p className="mt-2">
