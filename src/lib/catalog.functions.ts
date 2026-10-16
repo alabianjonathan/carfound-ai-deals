@@ -149,6 +149,10 @@ export const getVehiclePage = createServerFn({ method: "GET" })
     return { vehicle, model, specific, universal, essentials, popular, relatedModels, categoryCounts };
   });
 
+function slimProduct<T extends { description: string | null; images: string[]; features: string[]; compatibility: unknown[]; fitment_notes?: string | null }>(p: T): T {
+  return { ...p, description: null, images: [], features: [], compatibility: [], fitment_notes: null };
+}
+
 export const getHomeData = createServerFn({ method: "GET" }).handler(async () => {
   const { getCatalog } = await import("./catalog.server");
   const cat = await getCatalog();
@@ -196,10 +200,12 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
     makes: cat.makes,
     models: cat.models,
     categories: cat.categories,
-    featured,
+    // Cards only need summary fields; dropping descriptions/fitment lists keeps
+    // the homepage payload small for slow mobile networks.
+    featured: featured.map(slimProduct),
     featuredModels,
-    seatCovers,
-    roadSafety,
+    seatCovers: seatCovers.map(slimProduct),
+    roadSafety: roadSafety.map(slimProduct),
     // Same rule as the default /shop listing (7-seater-only covers hidden until a vehicle is chosen)
     // so the homepage and shop never disagree on the catalogue size.
     productCount: cat.products.filter((p) => sevenSeaterVisible(p, false)).length,
