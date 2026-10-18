@@ -24,6 +24,7 @@ export function InstallBanner() {
     let dismissed = false;
     try { dismissed = localStorage.getItem(DISMISSED_KEY) === "1"; } catch { /* Storage can be unavailable in private browsing. */ }
     const update = () => {
+      try { dismissed = dismissed || localStorage.getItem(DISMISSED_KEY) === "1"; } catch { /* Retain the current dismissal state. */ }
       const show = mobile.matches && !standalone.matches && !appleStandalone && !dismissed;
       setVisible(show);
       if (!show) setInstructions(false);
