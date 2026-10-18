@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add iOS and Android home-screen installation with existing branding; verified manifest, icons, iOS head links and no preview service worker (physical-device installation requires publishing)
 - [x] Improve Android-stereo metadata with loader-derived prices and electronics fit checks/FAQs; verify search/social tags, canonical redirect, real product link and phone layout without changing catalogue data
 - [x] Match website store address/landmarks, phone and Mon–Sat 9am–6pm hours; verify contact/about/FAQ/home pages
 - [x] Correct selected CarAccessories.ng Google listing hours; website and phone already correct
