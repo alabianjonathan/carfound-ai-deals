@@ -73,7 +73,7 @@ export function InstallBanner() {
         <div className="container-page flex items-center gap-2 py-3">
           <img src="/icons/app-192.png" alt="" width={40} height={40} className="size-10 shrink-0 rounded-md object-contain" />
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold leading-5 text-foreground">CarAccessories.ng on your phone</p>
+            <p className="text-[10px] font-bold leading-4 text-foreground"><span className="block whitespace-nowrap">CarAccessories.ng</span><span className="block text-xs">on your phone</span></p>
             <p className="text-xs leading-4 text-muted-foreground">Your car. Your style. One tap away.</p>
           </div>
           <Button size="sm" onClick={() => void install()}><Smartphone />Install</Button>
