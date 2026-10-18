@@ -23,6 +23,7 @@ import { Footer } from "@/components/site/Footer";
 import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { WhatsAppChatButton } from "@/components/site/WhatsAppChatButton";
 import { Toaster } from "@/components/ui/sonner";
+import { InstallBanner } from "@/components/site/InstallBanner";
 
 
 const NOT_FOUND_LINKS: { label: string; to: string }[] = [
@@ -195,6 +196,7 @@ function RootComponent() {
           <Outlet />
         ) : (
           <div className="flex min-h-dvh flex-col pb-16 md:pb-0">
+            <InstallBanner />
             <Header />
             <main className="flex-1">
               <Outlet />
