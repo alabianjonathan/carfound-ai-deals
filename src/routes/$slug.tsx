@@ -45,7 +45,7 @@ const CATEGORY_TITLE_SUFFIX: Record<string, string> = {
 };
 /** Click-focused meta descriptions for categories that show in Google but get few clicks. */
 const CATEGORY_DESCRIPTION: Record<string, string> = {
-  "car-floor-mats": "Car floor mats in Nigeria for Camry, Corolla, Lexus, Highlander & more — TPE from ₦45,000, leather from ₦75,000. Same-day Lagos delivery or Ikeja pickup.",
+  "car-floor-mats": "Car foot mats and floor mats in Nigeria for Camry, Corolla, Lexus, Highlander & more — TPE from ₦45,000, leather from ₦75,000. Same-day Lagos delivery or Ikeja pickup.",
   "emergency-kits": "Car emergency kits in Nigeria: jump starters, electric jacks, fire extinguishers, warning triangles & tow ropes. FRSC-ready, same-day Lagos delivery.",
   "seat-covers": "Leather car seat covers in Nigeria for most cars and SUVs, in many colours. Real Naira prices, same-day Lagos delivery or pick up today in Ikeja.",
   "car-electronics": "Dash cams, Android car screens, LED headlights & chargers in Nigeria. Vehicle-specific fit, real Naira prices, Ikeja installation available.",
@@ -75,6 +75,7 @@ const SEAT_COVER_GUIDE: { q: string; a: string }[] = [
 
 const categoryTitle = (c: { name: string; slug: string }) => {
   const base = /\bcar\b/i.test(c.name) ? c.name : `Car ${c.name}`;
+  if (c.slug === "car-floor-mats") return "Car Foot Mats Price in Nigeria | TPE & Leather Floor Mats";
   return `${base} in Nigeria | ${CATEGORY_TITLE_SUFFIX[c.slug] ?? "CarAccessories.ng"}`;
 };
 
