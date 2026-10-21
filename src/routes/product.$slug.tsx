@@ -43,6 +43,13 @@ function firstSentence(text: string, max: number) {
   return s.length <= max ? s : `${s.slice(0, max).replace(/\s+\S*$/, "")}…`;
 }
 
+/** Search-term-led titles for products whose Search Console queries differ from the product name; price stays live. */
+const PRODUCT_SEO_TITLE: Record<string, (price: string) => string> = {
+  "4-way-universal-cross-wheel-spanner": (price) => `Wheel Spanner Price in Nigeria — 4-Way Cross Wrench, ${price}`,
+  "3-ton-12v-electric-jack-kit-with-built-in": (price) => `Electric Car Jack Kit Price in Nigeria — 3-Ton 12V, ${price}`,
+  "c-caution-warning-triangle-sign": (price) => `C-Caution Sign Price in Nigeria — Warning Triangle, ${price}`,
+};
+
 export const Route = createFileRoute("/product/$slug")({
   loader: async ({ context, params }) => {
     const target = SLUG_REDIRECTS[params.slug];
@@ -59,7 +66,7 @@ export const Route = createFileRoute("/product/$slug")({
     const price = formatNaira(effectivePrice(p));
     return {
       ...pageMeta({
-        title: `${p.name} — ${price} | CarAccessories.ng`.slice(0, 70),
+        title: PRODUCT_SEO_TITLE[p.slug] ? PRODUCT_SEO_TITLE[p.slug]!(price) : `${p.name} — ${price} | CarAccessories.ng`.slice(0, 70),
         description: `${firstSentence(p.description ?? p.name, 105)} Buy in Nigeria for ${price}. ${p.fitment_type === "universal" ? "Universal fit." : "Check if it fits your car."}`.slice(0, 160),
         path,
         type: "product",
