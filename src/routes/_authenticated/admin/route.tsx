@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { CalendarCheck, Car, ExternalLink, FileText, Globe, LayoutDashboard, LogOut, Menu, MessageCircle, Package, Plus, Search, Settings, ShieldAlert, Sparkles, Star, Tags, X } from "lucide-react";
+import { CalendarCheck, Car, ExternalLink, FileText, Globe, LayoutDashboard, LogOut, Menu, MessageCircle, Package, Plus, Smartphone, Search, Settings, ShieldAlert, Sparkles, Star, Tags, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { getAdminStatus } from "@/lib/admin.functions";
 import { Button } from "@/components/ui/button";
@@ -29,7 +29,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
   },
   { group: "Sales", items: [{ label: "Reservations", to: "/admin/reservations", icon: CalendarCheck }] },
   { group: "Content", items: [{ label: "Blog posts", to: "/admin/posts", icon: FileText, children: [{ label: "All posts", to: "/admin/posts" }, { label: "Add new", to: "/admin/posts/new" }] }] },
-  { group: "Insights", items: [{ label: "Searches", to: "/admin/searches", icon: Search }, { label: "WhatsApp", to: "/admin/whatsapp", icon: MessageCircle }, { label: "Missing pages", to: "/admin/not-found", icon: ShieldAlert }, { label: "Reviews", to: "/admin/reviews", icon: Star }] },
+  { group: "Insights", items: [{ label: "Searches", to: "/admin/searches", icon: Search }, { label: "WhatsApp", to: "/admin/whatsapp", icon: MessageCircle }, { label: "Install banner", to: "/admin/install-banner", icon: Smartphone }, { label: "Missing pages", to: "/admin/not-found", icon: ShieldAlert }, { label: "Reviews", to: "/admin/reviews", icon: Star }] },
   { group: "Site", items: [{ label: "SEO", to: "/admin/seo", icon: Globe }, { label: "Settings", to: "/admin/settings", icon: Settings }] },
 ];
 
@@ -46,6 +46,7 @@ const TITLES: [string, string][] = [
   ["/admin/posts", "Blog posts"],
   ["/admin/searches", "What people search for"],
   ["/admin/whatsapp", "WhatsApp enquiries"],
+  ["/admin/install-banner", "Phone install banner"],
   ["/admin/not-found", "Missing pages (404s)"],
   ["/admin/reviews", "Customer reviews"],
   ["/admin/settings", "Site settings"],

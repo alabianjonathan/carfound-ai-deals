@@ -51,6 +51,7 @@ import { Route as SeatCoversByColorsIndexRouteImport } from './routes/seat-cover
 import { Route as SeatCoversByColorsColorRouteImport } from './routes/seat-covers-by-colors.$color'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin/categories'
+import { Route as AuthenticatedAdminInstallBannerRouteImport } from './routes/_authenticated/admin/install-banner'
 import { Route as AuthenticatedAdminNotFoundRouteImport } from './routes/_authenticated/admin/not-found'
 import { Route as AuthenticatedAdminReservationsRouteImport } from './routes/_authenticated/admin/reservations'
 import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin/reviews'
@@ -60,6 +61,7 @@ import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminTagsRouteImport } from './routes/_authenticated/admin/tags'
 import { Route as AuthenticatedAdminVehiclesRouteImport } from './routes/_authenticated/admin/vehicles'
 import { Route as AuthenticatedAdminWhatsappRouteImport } from './routes/_authenticated/admin/whatsapp'
+import { Route as ApiPublicInstallEventRouteImport } from './routes/api/public/install-event'
 import { Route as ApiPublicNotFoundRouteImport } from './routes/api/public/not-found'
 import { Route as ApiPublicWhatsappClickRouteImport } from './routes/api/public/whatsapp-click'
 import { Route as MakeModelYearAccessoriesRouteImport } from './routes/$make.$model.$year.accessories'
@@ -280,6 +282,12 @@ const AuthenticatedAdminCategoriesRoute =
     path: '/categories',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const AuthenticatedAdminInstallBannerRoute =
+  AuthenticatedAdminInstallBannerRouteImport.update({
+    id: '/install-banner',
+    path: '/install-banner',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedAdminNotFoundRoute =
   AuthenticatedAdminNotFoundRouteImport.update({
     id: '/not-found',
@@ -332,6 +340,11 @@ const AuthenticatedAdminWhatsappRoute =
     path: '/whatsapp',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const ApiPublicInstallEventRoute = ApiPublicInstallEventRouteImport.update({
+  id: '/api/public/install-event',
+  path: '/api/public/install-event',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicNotFoundRoute = ApiPublicNotFoundRouteImport.update({
   id: '/api/public/not-found',
   path: '/api/public/not-found',
@@ -426,6 +439,7 @@ export interface FileRoutesByFullPath {
   '/delivery/': typeof DeliveryIndexRoute
   '/seat-covers-by-colors/': typeof SeatCoversByColorsIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
+  '/admin/install-banner': typeof AuthenticatedAdminInstallBannerRoute
   '/admin/not-found': typeof AuthenticatedAdminNotFoundRoute
   '/admin/reservations': typeof AuthenticatedAdminReservationsRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
@@ -435,6 +449,7 @@ export interface FileRoutesByFullPath {
   '/admin/tags': typeof AuthenticatedAdminTagsRoute
   '/admin/vehicles': typeof AuthenticatedAdminVehiclesRoute
   '/admin/whatsapp': typeof AuthenticatedAdminWhatsappRoute
+  '/api/public/install-event': typeof ApiPublicInstallEventRoute
   '/api/public/not-found': typeof ApiPublicNotFoundRoute
   '/api/public/whatsapp-click': typeof ApiPublicWhatsappClickRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
@@ -486,6 +501,7 @@ export interface FileRoutesByTo {
   '/delivery': typeof DeliveryIndexRoute
   '/seat-covers-by-colors': typeof SeatCoversByColorsIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
+  '/admin/install-banner': typeof AuthenticatedAdminInstallBannerRoute
   '/admin/not-found': typeof AuthenticatedAdminNotFoundRoute
   '/admin/reservations': typeof AuthenticatedAdminReservationsRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
@@ -495,6 +511,7 @@ export interface FileRoutesByTo {
   '/admin/tags': typeof AuthenticatedAdminTagsRoute
   '/admin/vehicles': typeof AuthenticatedAdminVehiclesRoute
   '/admin/whatsapp': typeof AuthenticatedAdminWhatsappRoute
+  '/api/public/install-event': typeof ApiPublicInstallEventRoute
   '/api/public/not-found': typeof ApiPublicNotFoundRoute
   '/api/public/whatsapp-click': typeof ApiPublicWhatsappClickRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
@@ -549,6 +566,7 @@ export interface FileRoutesById {
   '/delivery/': typeof DeliveryIndexRoute
   '/seat-covers-by-colors/': typeof SeatCoversByColorsIndexRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
+  '/_authenticated/admin/install-banner': typeof AuthenticatedAdminInstallBannerRoute
   '/_authenticated/admin/not-found': typeof AuthenticatedAdminNotFoundRoute
   '/_authenticated/admin/reservations': typeof AuthenticatedAdminReservationsRoute
   '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute
@@ -558,6 +576,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/tags': typeof AuthenticatedAdminTagsRoute
   '/_authenticated/admin/vehicles': typeof AuthenticatedAdminVehiclesRoute
   '/_authenticated/admin/whatsapp': typeof AuthenticatedAdminWhatsappRoute
+  '/api/public/install-event': typeof ApiPublicInstallEventRoute
   '/api/public/not-found': typeof ApiPublicNotFoundRoute
   '/api/public/whatsapp-click': typeof ApiPublicWhatsappClickRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
@@ -612,6 +631,7 @@ export interface FileRouteTypes {
     | '/delivery/'
     | '/seat-covers-by-colors/'
     | '/admin/categories'
+    | '/admin/install-banner'
     | '/admin/not-found'
     | '/admin/reservations'
     | '/admin/reviews'
@@ -621,6 +641,7 @@ export interface FileRouteTypes {
     | '/admin/tags'
     | '/admin/vehicles'
     | '/admin/whatsapp'
+    | '/api/public/install-event'
     | '/api/public/not-found'
     | '/api/public/whatsapp-click'
     | '/admin/'
@@ -672,6 +693,7 @@ export interface FileRouteTypes {
     | '/delivery'
     | '/seat-covers-by-colors'
     | '/admin/categories'
+    | '/admin/install-banner'
     | '/admin/not-found'
     | '/admin/reservations'
     | '/admin/reviews'
@@ -681,6 +703,7 @@ export interface FileRouteTypes {
     | '/admin/tags'
     | '/admin/vehicles'
     | '/admin/whatsapp'
+    | '/api/public/install-event'
     | '/api/public/not-found'
     | '/api/public/whatsapp-click'
     | '/admin'
@@ -734,6 +757,7 @@ export interface FileRouteTypes {
     | '/delivery/'
     | '/seat-covers-by-colors/'
     | '/_authenticated/admin/categories'
+    | '/_authenticated/admin/install-banner'
     | '/_authenticated/admin/not-found'
     | '/_authenticated/admin/reservations'
     | '/_authenticated/admin/reviews'
@@ -743,6 +767,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/tags'
     | '/_authenticated/admin/vehicles'
     | '/_authenticated/admin/whatsapp'
+    | '/api/public/install-event'
     | '/api/public/not-found'
     | '/api/public/whatsapp-click'
     | '/_authenticated/admin/'
@@ -794,6 +819,7 @@ export interface RootRouteChildren {
   CollectionsIndexRoute: typeof CollectionsIndexRoute
   DeliveryIndexRoute: typeof DeliveryIndexRoute
   SeatCoversByColorsIndexRoute: typeof SeatCoversByColorsIndexRoute
+  ApiPublicInstallEventRoute: typeof ApiPublicInstallEventRoute
   ApiPublicNotFoundRoute: typeof ApiPublicNotFoundRoute
   ApiPublicWhatsappClickRoute: typeof ApiPublicWhatsappClickRoute
   MakeModelYearAccessoriesRoute: typeof MakeModelYearAccessoriesRoute
@@ -1095,6 +1121,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminCategoriesRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/install-banner': {
+      id: '/_authenticated/admin/install-banner'
+      path: '/install-banner'
+      fullPath: '/admin/install-banner'
+      preLoaderRoute: typeof AuthenticatedAdminInstallBannerRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/not-found': {
       id: '/_authenticated/admin/not-found'
       path: '/not-found'
@@ -1157,6 +1190,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/whatsapp'
       preLoaderRoute: typeof AuthenticatedAdminWhatsappRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/api/public/install-event': {
+      id: '/api/public/install-event'
+      path: '/api/public/install-event'
+      fullPath: '/api/public/install-event'
+      preLoaderRoute: typeof ApiPublicInstallEventRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/not-found': {
       id: '/api/public/not-found'
@@ -1226,6 +1266,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminCategoriesRoute: typeof AuthenticatedAdminCategoriesRoute
+  AuthenticatedAdminInstallBannerRoute: typeof AuthenticatedAdminInstallBannerRoute
   AuthenticatedAdminNotFoundRoute: typeof AuthenticatedAdminNotFoundRoute
   AuthenticatedAdminReservationsRoute: typeof AuthenticatedAdminReservationsRoute
   AuthenticatedAdminReviewsRoute: typeof AuthenticatedAdminReviewsRoute
@@ -1247,6 +1288,7 @@ interface AuthenticatedAdminRouteRouteChildren {
 const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
   {
     AuthenticatedAdminCategoriesRoute: AuthenticatedAdminCategoriesRoute,
+    AuthenticatedAdminInstallBannerRoute: AuthenticatedAdminInstallBannerRoute,
     AuthenticatedAdminNotFoundRoute: AuthenticatedAdminNotFoundRoute,
     AuthenticatedAdminReservationsRoute: AuthenticatedAdminReservationsRoute,
     AuthenticatedAdminReviewsRoute: AuthenticatedAdminReviewsRoute,
@@ -1332,6 +1374,7 @@ const rootRouteChildren: RootRouteChildren = {
   CollectionsIndexRoute: CollectionsIndexRoute,
   DeliveryIndexRoute: DeliveryIndexRoute,
   SeatCoversByColorsIndexRoute: SeatCoversByColorsIndexRoute,
+  ApiPublicInstallEventRoute: ApiPublicInstallEventRoute,
   ApiPublicNotFoundRoute: ApiPublicNotFoundRoute,
   ApiPublicWhatsappClickRoute: ApiPublicWhatsappClickRoute,
   MakeModelYearAccessoriesRoute: MakeModelYearAccessoriesRoute,

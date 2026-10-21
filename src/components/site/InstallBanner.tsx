@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Smartphone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { trackInstallEvent } from "@/lib/install-track";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 type InstallPrompt = Event & {
@@ -15,6 +16,12 @@ export function InstallBanner() {
   const [ios, setIos] = useState(false);
   const [prompt, setPrompt] = useState<InstallPrompt | null>(null);
   const [instructions, setInstructions] = useState(false);
+
+  const platform = ios ? "ios" : typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent) ? "android" : "other";
+
+  useEffect(() => {
+    if (visible) trackInstallEvent("shown", platform);
+  }, [visible, platform]);
 
   useEffect(() => {
     const mobile = window.matchMedia("(max-width: 767px)");
@@ -33,7 +40,7 @@ export function InstallBanner() {
       event.preventDefault();
       setPrompt(event as InstallPrompt);
     };
-    const installed = () => { dismissed = true; setVisible(false); setInstructions(false); setPrompt(null); };
+    const installed = () => { trackInstallEvent("installed", /iPad|iPhone|iPod/.test(navigator.userAgent) ? "ios" : /Android/i.test(navigator.userAgent) ? "android" : "other"); dismissed = true; setVisible(false); setInstructions(false); setPrompt(null); };
     update();
     mobile.addEventListener("change", update);
     standalone.addEventListener("change", update);
@@ -48,18 +55,22 @@ export function InstallBanner() {
   }, []);
 
   const dismiss = () => {
+    trackInstallEvent("dismissed", platform);
     setVisible(false);
     try { localStorage.setItem(DISMISSED_KEY, "1"); } catch { /* Dismiss for this visit if storage is unavailable. */ }
   };
 
   const install = async () => {
-    if (!prompt) { setInstructions(true); return; }
+    trackInstallEvent("install_click", platform);
+    if (!prompt) { setInstructions(true); trackInstallEvent("instructions_shown", platform); return; }
     try {
       await prompt.prompt();
       const choice = await prompt.userChoice;
+      trackInstallEvent(choice.outcome === "accepted" ? "prompt_accepted" : "prompt_declined", platform);
       if (choice.outcome === "accepted") setVisible(false);
     } catch {
       setInstructions(true);
+      trackInstallEvent("instructions_shown", platform);
     } finally {
       setPrompt(null);
     }
