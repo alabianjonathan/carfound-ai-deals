@@ -60,6 +60,19 @@ const EMERGENCY_GUIDE: { q: string; a: string }[] = [
   { q: "How fast can I get an emergency kit?", a: "Same-day delivery within Lagos, waybill to other states in 2–3 working days, or pick up today at our store at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos. Orders are confirmed on WhatsApp (0816 738 6753)." },
 ];
 
+const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
+/** Seat-cover SEO copy targets the Nigerian price/location queries from Search Console; price comes from live catalogue data. */
+const seatCoverTitle = (min: number) => (min > 0 ? `Car Seat Covers Price in Nigeria — Leather from ${naira(min)} | Lagos` : "Car Seat Covers Price in Nigeria — Leather Seat Covers | Lagos");
+const seatCoverDescription = (min: number) =>
+  `Buy leather car seat covers in Nigeria${min > 0 ? ` from ${naira(min)}` : ""} for Toyota, Lexus, Honda & more. Choose your car and colour, inspect in Ikeja or get same-day Lagos delivery.`;
+const SEAT_COVER_GUIDE: { q: string; a: string }[] = [
+  { q: "How much is a car seat cover in Nigeria?", a: "Prices are listed in Naira on every product. Our leather car seat covers start from the lowest price shown on this page, and 7-seater SUV and minivan sets cost more because they cover the third row. Check the product page for the exact price of your cover." },
+  { q: "Which seat cover fits my car?", a: "Use “Find seat covers for your car” above to pick your brand and model. Covers recorded as fitting your car show first; universal covers are labelled so you can confirm the fit on WhatsApp before ordering." },
+  { q: "Do you have seat covers for 7-seater cars?", a: "Yes. 7-seater leather sets for SUVs and minivans such as the Toyota Sienna are available — open your car’s seat-cover page to see the covers that match its seating." },
+  { q: "Where can I buy car seat covers in Lagos?", a: "Visit our store at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos, Monday to Saturday, 9am–6pm, to see and feel the leather before you pay. You can also order online for same-day delivery within Lagos or waybill to other states." },
+  { q: "Can I see the colours before buying?", a: "Yes. Each cover lists its colour, and you can reserve online and inspect it at the Ikeja store, or ask for more photos on WhatsApp (0816 738 6753)." },
+];
+
 const categoryTitle = (c: { name: string; slug: string }) => {
   const base = /\bcar\b/i.test(c.name) ? c.name : `Car ${c.name}`;
   return `${base} in Nigeria | ${CATEGORY_TITLE_SUFFIX[c.slug] ?? "CarAccessories.ng"}`;
@@ -83,7 +96,9 @@ export const Route = createFileRoute("/$slug")({
     const category = data.categories.find((c) => c.slug === params.slug);
     if (category) {
       const vehicleLinks = await context.queryClient.ensureQueryData(catVehicleLinksQuery(params.slug));
-      return { kind: "category" as const, category, count: data.total, products: data.products.slice(0, 20), vehicleLinks };
+      const prices = data.products.map((p) => Number(p.sale_price ?? p.price)).filter((n) => n > 0);
+      const minPrice = prices.length ? Math.min(...prices) : 0;
+      return { kind: "category" as const, category, count: data.total, products: data.products.slice(0, 20), vehicleLinks, minPrice };
     }
     if (isVehicleSlug(params.slug)) {
       const vehicle = await context.queryClient.ensureQueryData(vehicleQuery(params.slug, deps.year));
@@ -100,8 +115,8 @@ export const Route = createFileRoute("/$slug")({
       const { category, products } = loaderData;
       const page = match.search.page ?? 1;
       const meta = pageMeta({
-          title: `${categoryTitle(category)}${page > 1 ? ` — Page ${page}` : ""}`,
-          description: CATEGORY_DESCRIPTION[category.slug] ?? `${category.description ?? `Shop ${category.name.toLowerCase()} in Nigeria.`} Real prices in Naira, same-day delivery in Lagos. Check fitment for your car before you buy.`,
+          title: `${category.slug === "seat-covers" ? seatCoverTitle(loaderData.minPrice) : categoryTitle(category)}${page > 1 ? ` — Page ${page}` : ""}`,
+          description: category.slug === "seat-covers" ? seatCoverDescription(loaderData.minPrice) : CATEGORY_DESCRIPTION[category.slug] ?? `${category.description ?? `Shop ${category.name.toLowerCase()} in Nigeria.`} Real prices in Naira, same-day delivery in Lagos. Check fitment for your car before you buy.`,
           path: page > 1 ? `${path}?page=${page}` : path,
           ...(products[0]?.image ? { image: products[0].image } : {}),
         });
@@ -168,7 +183,7 @@ function CategoryPage({ slug }: { slug: string }) {
   return (
     <div className="container-page py-8">
       <Breadcrumbs items={[{ name: "Shop", to: "/shop" }, { name: category.name }]} />
-      <SectionHeading as="h1" title={category.name} description={`${category.description ?? ""}${paged.pages > 1 ? ` ${products.length} products · page ${paged.page} of ${paged.pages}.` : ""}`.trim() || undefined} action={<VehicleChip destination={slug === "seat-covers" ? "seat-covers" : "accessories"} />} />
+      <SectionHeading as="h1" title={slug === "seat-covers" ? "Car Seat Covers in Nigeria" : category.name} description={`${slug === "seat-covers" ? "Leather car seat covers for Toyota, Lexus, Honda, Hyundai and more — real Naira prices, same-day Lagos delivery or pick up today in Ikeja." : category.description ?? ""}${paged.pages > 1 ? ` ${products.length} products · page ${paged.page} of ${paged.pages}.` : ""}`.trim() || undefined} action={<VehicleChip destination={slug === "seat-covers" ? "seat-covers" : "accessories"} />} />
       {slug === "seat-covers" && vehicleLinks.length > 0 && (
         <section className="mb-7 border-y border-border py-5">
           <h2 className="text-lg font-extrabold">Find seat covers for your car</h2>
@@ -198,6 +213,25 @@ function CategoryPage({ slug }: { slug: string }) {
           </ProductGrid>
           <Pagination page={paged.page} pages={paged.pages} />
         </>
+      )}
+      {slug === "seat-covers" && (
+        <section className="mt-14 max-w-3xl">
+          <SectionHeading as="h2" title="Car seat cover prices and buying guide in Nigeria" description="Prices, fit, 7-seater sets and where to buy in Lagos." />
+          <dl className="space-y-4">
+            {SEAT_COVER_GUIDE.map((f) => (
+              <div key={f.q} className="rounded-xl border border-border p-4">
+                <dt className="font-semibold">{f.q}</dt>
+                <dd className="mt-1 text-sm text-muted-foreground">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-sm">
+            Shop by colour:{" "}
+            <Link to="/seat-covers-by-colors" className="font-semibold text-primary hover:underline">Seat covers by colour</Link>
+            {" · "}
+            <Link to="/collections/$slug" params={{ slug: "leather-car-seat-covers" }} className="font-semibold text-primary hover:underline">Leather car seat covers</Link>
+          </p>
+        </section>
       )}
       {slug === "emergency-kits" && (
         <section className="mt-14 max-w-3xl">
