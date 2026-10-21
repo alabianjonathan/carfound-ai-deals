@@ -156,7 +156,7 @@ function RootComponent() {
   const isAdmin = useRouterState({ select: (s) => s.location.pathname.startsWith("/admin") });
   // Log every missing-page view, including product/category "not found" screens.
   const notFoundHref = useRouterState({
-    select: (s) => (s.matches.some((m) => m.status === "notFound" || m.globalNotFound) ? s.location.href : null),
+    select: (s) => (s.matches.some((m) => m.status === "notFound" || (m as { globalNotFound?: boolean }).globalNotFound) ? s.location.href : null),
   });
   useEffect(() => {
     if (!notFoundHref) return;
