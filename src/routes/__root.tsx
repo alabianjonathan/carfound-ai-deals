@@ -35,19 +35,6 @@ const NOT_FOUND_LINKS: { label: string; to: string }[] = [
 ];
 
 function NotFoundComponent() {
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    void fetch("/api/public/not-found", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      keepalive: true,
-      body: JSON.stringify({
-        path: `${window.location.pathname}${window.location.search}`.slice(0, 400),
-        referrer: document.referrer ? document.referrer.slice(0, 400) : undefined,
-      }),
-    }).catch(() => {});
-  }, []);
-
   return (
     <div className="flex min-h-[60vh] items-center justify-center bg-background px-4 py-12">
       <div className="max-w-lg text-center">
@@ -167,6 +154,22 @@ function RootComponent() {
   const settings = (Route.useLoaderData() as { settings: SiteSettingsMap } | undefined)?.settings ?? {};
   const router = useRouter();
   const isAdmin = useRouterState({ select: (s) => s.location.pathname.startsWith("/admin") });
+  // Log every missing-page view, including product/category "not found" screens.
+  const notFoundHref = useRouterState({
+    select: (s) => (s.matches.some((m) => m.status === "notFound" || m.globalNotFound) ? s.location.href : null),
+  });
+  useEffect(() => {
+    if (!notFoundHref) return;
+    void fetch("/api/public/not-found", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        path: `${window.location.pathname}${window.location.search}`.slice(0, 400),
+        referrer: document.referrer ? document.referrer.slice(0, 400) : undefined,
+      }),
+    }).catch(() => {});
+  }, [notFoundHref]);
 
   useEffect(() => {
     // Load the auth client lazily so public pages don't pay for it on first paint.
