@@ -256,6 +256,30 @@ export type Database = {
         }
         Relationships: []
       }
+      install_banner_events: {
+        Row: {
+          created_at: string
+          event: string
+          id: string
+          page_path: string | null
+          platform: string | null
+        }
+        Insert: {
+          created_at?: string
+          event: string
+          id?: string
+          page_path?: string | null
+          platform?: string | null
+        }
+        Update: {
+          created_at?: string
+          event?: string
+          id?: string
+          page_path?: string | null
+          platform?: string | null
+        }
+        Relationships: []
+      }
       not_found_hits: {
         Row: {
           created_at: string
