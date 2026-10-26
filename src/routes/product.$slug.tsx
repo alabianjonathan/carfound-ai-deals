@@ -18,15 +18,9 @@ import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Share
 import { cn } from "@/lib/utils";
 import { StoreReservationDialog } from "@/components/site/StoreReservationDialog";
 import { RETIRED_TYRE_PRODUCTS } from "@/lib/retired-content";
+import { PRODUCT_SLUG_REDIRECTS } from "@/lib/product-redirects";
 
 const productQuery = (slug: string) => queryOptions({ queryKey: ["product", slug], queryFn: () => getProduct({ data: { slug } }), staleTime: 60_000 });
-
-/** Old slugs that were replaced — permanently redirect so links/rankings carry over. */
-const SLUG_REDIRECTS: Record<string, string> = {
-  "scissor-jack-3-ton-heavy-duty-steel-lifting-jack": "big-red-10-ton-hydraulic-jack",
-  "wash-sponge": "car-wash-sponge",
-  "carfanzy-shiny-bling-rhinestone-license-plate-cover-frame-classic": "shiny-bling-rhinestone-license-plate-cover-frame-classic",
-};
 
 const SAFETY_CATEGORIES = new Set(["emergency-kits", "safety-accessories"]);
 
@@ -45,7 +39,7 @@ const PRODUCT_SEO_TITLE: Record<string, (price: string) => string> = {
 
 export const Route = createFileRoute("/product/$slug")({
   loader: async ({ context, params }) => {
-    const target = SLUG_REDIRECTS[params.slug];
+    const target = PRODUCT_SLUG_REDIRECTS[params.slug];
     if (target) throw redirect({ to: "/product/$slug", params: { slug: target }, statusCode: 301 });
     if (RETIRED_TYRE_PRODUCTS.has(params.slug)) throw redirect({ to: "/shop", statusCode: 301 });
     const data = await context.queryClient.ensureQueryData(productQuery(params.slug));
