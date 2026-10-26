@@ -17,6 +17,7 @@ import { WhatsAppCheckoutButton } from "@/components/site/WhatsAppCheckoutButton
 import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Shared";
 import { cn } from "@/lib/utils";
 import { StoreReservationDialog } from "@/components/site/StoreReservationDialog";
+import { RETIRED_TYRE_PRODUCTS } from "@/lib/retired-content";
 
 const productQuery = (slug: string) => queryOptions({ queryKey: ["product", slug], queryFn: () => getProduct({ data: { slug } }), staleTime: 60_000 });
 
@@ -26,14 +27,6 @@ const SLUG_REDIRECTS: Record<string, string> = {
   "wash-sponge": "car-wash-sponge",
   "carfanzy-shiny-bling-rhinestone-license-plate-cover-frame-classic": "shiny-bling-rhinestone-license-plate-cover-frame-classic",
 };
-
-const RETIRED_TYRE_PRODUCTS = new Set([
-  "12v-portable-tyre-inflator",
-  "adexin-tyre-polish",
-  "caltucus-aluminium-tyre-valve-caps-4pcs",
-  "digital-lcd-tyre-pressure-gauge",
-  "kashemano-70pc-tubeless-tyre-repair-kit",
-]);
 
 const SAFETY_CATEGORIES = new Set(["emergency-kits", "safety-accessories"]);
 
