@@ -6,15 +6,9 @@ import { absUrl, breadcrumbLd, faqLd, jsonLd, pageMeta, SITE_NAME } from "@/lib/
 import { Markdown } from "@/components/site/Markdown";
 import { Button } from "@/components/ui/button";
 import { PostMeta } from "./blog.index";
+import { RETIRED_TYRE_ARTICLES } from "@/lib/retired-content";
 
 const postQuery = (slug: string) => queryOptions({ queryKey: ["blog-post", slug], queryFn: () => getBlogPost({ data: { slug } }), staleTime: 60_000 });
-
-const RETIRED_TYRE_ARTICLES = new Set([
-  "5-best-car-tyres-in-nigeria-prices-and-why-we-rate-them",
-  "how-to-use-a-portable-tyre-inflator",
-  "tokunbo-tyres-prices-in-nigeria-how-to-buy-quality-used-tyres",
-  "tyre-prices-in-nigeria-by-size",
-]);
 
 /** Pull "### Question" + answer pairs out of a "## Frequently asked questions" section so FAQ markup always matches visible content. */
 function extractFaqs(markdown: string): { q: string; a: string }[] {

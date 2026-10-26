@@ -3,6 +3,8 @@
  * plus the sitemap index at /sitemap.xml.
  * Always uses the canonical project domain so preview hosts never leak into search engines.
  */
+import { indexableBlogEntries, indexableProductEntries } from "./retired-content";
+
 export const SITEMAP_BASE_URL = "https://caraccessories.ng";
 
 export type SitemapUrl = { loc: string; priority: string; changefreq: string; lastmod?: string | undefined };
@@ -92,13 +94,13 @@ export async function categoryUrls(): Promise<SitemapUrl[]> {
 export async function productUrls(): Promise<SitemapUrl[]> {
   const { getCatalog } = await import("@/lib/catalog.server");
   const cat = await getCatalog();
-  return cat.products.map((p) => ({ loc: `/product/${p.slug}`, priority: "0.7", changefreq: "weekly", lastmod: lastmodDate(p.updated_at) }));
+  return indexableProductEntries(cat.products).map((p) => ({ loc: `/product/${p.slug}`, priority: "0.7", changefreq: "weekly", lastmod: lastmodDate(p.updated_at) }));
 }
 
 /** Blog index + published posts. */
 export async function blogUrls(): Promise<SitemapUrl[]> {
   const { listPublishedPosts } = await import("@/lib/blog.server");
-  const posts = await listPublishedPosts(500).catch(() => []);
+  const posts = indexableBlogEntries(await listPublishedPosts(500));
   const urls: SitemapUrl[] = [];
   if (posts.length) urls.push({ loc: "/blog", priority: "0.8", changefreq: "weekly" });
   for (const b of posts) urls.push({ loc: `/blog/${b.slug}`, priority: "0.7", changefreq: "monthly", lastmod: lastmodDate(b.updated_at ?? b.published_at) });
