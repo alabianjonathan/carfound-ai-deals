@@ -1,11 +1,12 @@
-import { describe, expect, test } from "bun:test";
+import { describe, it as test } from "node:test";
+import { deepStrictEqual } from "node:assert/strict";
 import { indexableBlogEntries, indexableProductEntries } from "./retired-content";
 
 describe("sitemap retirement exclusions", () => {
   test("redirected adexin tyre polish is excluded while an active jack remains", () => {
-    expect(indexableProductEntries([{ slug: "adexin-tyre-polish" }, { slug: "big-red-10-ton-hydraulic-jack" }])).toEqual([{ slug: "big-red-10-ton-hydraulic-jack" }]);
+    deepStrictEqual(indexableProductEntries([{ slug: "adexin-tyre-polish" }, { slug: "big-red-10-ton-hydraulic-jack" }]), [{ slug: "big-red-10-ton-hydraulic-jack" }]);
   });
   test("retired tyre articles are excluded while the tinted permit guide remains", () => {
-    expect(indexableBlogEntries([{ slug: "5-best-car-tyres-in-nigeria-prices-and-why-we-rate-them" }, { slug: "tinted-glass-permit-nigeria-guide" }])).toEqual([{ slug: "tinted-glass-permit-nigeria-guide" }]);
+    deepStrictEqual(indexableBlogEntries([{ slug: "5-best-car-tyres-in-nigeria-prices-and-why-we-rate-them" }, { slug: "tinted-glass-permit-nigeria-guide" }]), [{ slug: "tinted-glass-permit-nigeria-guide" }]);
   });
 });

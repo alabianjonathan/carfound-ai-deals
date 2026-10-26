@@ -1,5 +1,6 @@
 # Roadmap
-- [ ] Inspect Google indexing and correct confirmed sitemap mismatches; full affected-URL audit awaits Search Console exports
+- [x] Inspect Google homepage/seat-cover indexing and sitemap reports; remove redirected retired detail URLs from sitemaps and verify preview responses
+- [ ] Audit all screenshot-affected URLs — awaits Page indexing CSV exports (Google’s API does not expose those report lists)
 - [x] Add and verify a mobile-only dismissible install banner with native Android prompt when available and iOS instructions; checked 320px fit, dismissal persistence and desktop hiding (native prompt simulated; real installation requires published site)
 - [x] Add iOS and Android home-screen installation with existing branding; verified manifest, icons, iOS head links and no preview service worker (physical-device installation requires publishing)
 - [x] Improve Android-stereo metadata with loader-derived prices and electronics fit checks/FAQs; verify search/social tags, canonical redirect, real product link and phone layout without changing catalogue data
