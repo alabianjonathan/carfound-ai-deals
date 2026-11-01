@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Sharpen seat-cover and floor-mat category/collection search titles and descriptions; verify rendered metadata without changing products or URLs
 - [x] Pull October 1–28 Search Console performance (449 clicks / 22,041 impressions), update six existing shopping pages with real query phrases, verify metadata, product navigation and phone display; awaiting publication
 - [x] Inspect Google homepage/seat-cover indexing and sitemap reports; remove redirected retired detail URLs from sitemaps and verify preview responses
 - [ ] Audit all screenshot-affected URLs — awaits Page indexing CSV exports (Google’s API does not expose those report lists)

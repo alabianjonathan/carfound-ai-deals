@@ -45,7 +45,7 @@ const CATEGORY_TITLE_SUFFIX: Record<string, string> = {
 };
 /** Click-focused meta descriptions for categories that show in Google but get few clicks. */
 const CATEGORY_DESCRIPTION: Record<string, string> = {
-  "car-floor-mats": "Compare car foot mat prices in Nigeria: TPE and double-layer leather floor mats. Check your model, year and floor layout; inspect in Ikeja or arrange Lagos delivery.",
+  "car-floor-mats": "Compare car floor mat prices in Nigeria. Browse TPE and double-layer leather foot mats, check your model and year, then inspect before paying in Ikeja, Lagos.",
   "air-fresheners": "Buy car air fresheners in Nigeria, including Ikeda scents. Compare current Naira prices and product photos; inspect in Ikeja or confirm Lagos delivery on WhatsApp.",
   "emergency-kits": "Car emergency kits in Nigeria: jump starters, electric jacks, fire extinguishers, warning triangles & tow ropes. FRSC-ready, same-day Lagos delivery.",
   "seat-covers": "Leather car seat covers in Nigeria for most cars and SUVs, in many colours. Real Naira prices, same-day Lagos delivery or pick up today in Ikeja.",
@@ -63,9 +63,9 @@ const EMERGENCY_GUIDE: { q: string; a: string }[] = [
 
 const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 /** Seat-cover SEO copy targets the Nigerian price/location queries from Search Console; price comes from live catalogue data. */
-const seatCoverTitle = (min: number) => (min > 0 ? `Car Seat Cover Price in Nigeria — From ${naira(min)} | Lagos` : "Car Seat Cover Price in Nigeria | Leather Covers in Lagos");
+const seatCoverTitle = (min: number) => (min > 0 ? `Car Seat Covers in Nigeria | Prices from ${naira(min)}` : "Car Seat Covers in Nigeria | Leather Covers & Prices");
 const seatCoverDescription = (min: number) =>
-  `Compare car seat cover prices in Nigeria${min > 0 ? ` from ${naira(min)}` : ""}. Shop leather covers by car and colour, confirm seat layout and inspect before paying in Ikeja, Lagos.`;
+  `Shop car seat covers in Nigeria${min > 0 ? ` from ${naira(min)}` : ""}. Compare leather covers by car and colour, confirm your seat layout and inspect before paying in Ikeja, Lagos.`;
 const SEAT_COVER_GUIDE: { q: string; a: string }[] = [
   { q: "How much is a car seat cover in Nigeria?", a: "Prices are listed in Naira on every product. Our leather car seat covers start from the lowest price shown on this page, and 7-seater SUV and minivan sets cost more because they cover the third row. Check the product page for the exact price of your cover." },
   { q: "Which seat cover fits my car?", a: "Use “Find seat covers for your car” above to pick your brand and model. Covers recorded as fitting your car show first; universal covers are labelled so you can confirm the fit on WhatsApp before ordering." },
@@ -76,7 +76,7 @@ const SEAT_COVER_GUIDE: { q: string; a: string }[] = [
 
 const categoryTitle = (c: { name: string; slug: string }) => {
   const base = /\bcar\b/i.test(c.name) ? c.name : `Car ${c.name}`;
-  if (c.slug === "car-floor-mats") return "Car Foot Mat Price in Nigeria | TPE & Leather Floor Mats";
+  if (c.slug === "car-floor-mats") return "Car Floor Mats & Prices in Nigeria | TPE & Leather";
   if (c.slug === "air-fresheners") return "Car Air Fresheners in Nigeria | Ikeda Scents & Prices";
   return `${base} in Nigeria | ${CATEGORY_TITLE_SUFFIX[c.slug] ?? "CarAccessories.ng"}`;
 };
