@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Pull recent Search Console performance, match opportunities to existing pages, update grounded keywords and verify page output
 - [x] Inspect Google homepage/seat-cover indexing and sitemap reports; remove redirected retired detail URLs from sitemaps and verify preview responses
 - [ ] Audit all screenshot-affected URLs — awaits Page indexing CSV exports (Google’s API does not expose those report lists)
 - [x] Check the visible redirect, missing tracker and discovered-article examples; preserve working redirects/410s and reconnect the verified TK303H tracker slug (pending publication)
