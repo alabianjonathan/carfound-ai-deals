@@ -26,8 +26,8 @@ export function collectionHead(loaderData: { meta: CollectionData["meta"]; total
   const hasAndroidPrice = isAndroid && products.length > 0 && minPrice > 0;
   return {
     ...pageMeta({
-      title: hasAndroidPrice ? `Android Car Stereo from ${formatNaira(minPrice)} in Nigeria | CarAccessories.ng` : meta.seoTitle.includes("CarAccessories.ng") || meta.seoTitle.length > 48 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
-      description: isAndroid ? hasAndroidPrice ? `Shop Android car screens from ${formatNaira(minPrice)} in Nigeria. Confirm car year, dashboard size, wiring and installation with our Ikeja store on WhatsApp.` : meta.description : `${meta.description} ${total} products from ${formatNaira(minPrice)}.`.slice(0, 160),
+      title: hasAndroidPrice ? `Android Car Screen & Stereo Prices from ${formatNaira(minPrice)} | Nigeria` : meta.seoTitle.includes("CarAccessories.ng") || meta.seoTitle.length > 48 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
+      description: isAndroid ? hasAndroidPrice ? `Compare Android car screen and stereo prices in Nigeria from ${formatNaira(minPrice)}. Check dashboard, wiring and included parts with our Ikeja store before buying.` : meta.description : `${meta.description} ${total} products from ${formatNaira(minPrice)}.`.slice(0, 160),
       // Self-referencing canonical per page — page 2+ is never folded back into page 1.
       path: page > 1 ? `${path}?page=${page}` : path,
       ...(image && image.startsWith("http") ? { image } : {}),
@@ -97,6 +97,7 @@ export function collectionFaqs(d: CollectionData) {
   ];
   if (cheapest) faqs.push({ q: `What is the cheapest item in this list?`, a: `${cheapest.name} at ${formatNaira(effectivePrice(cheapest))}.` });
   if (meta.slug === "android-car-stereo") faqs.push(
+    { q: "How much is an Android car screen in Nigeria?", a: products.length > 0 && minPrice > 0 ? `The Android car screens and stereos in this catalogue range from ${formatNaira(minPrice)} to ${formatNaira(maxPrice)}. Check the individual product price and confirm any extra mounting frame, wiring adapter and installation charges before paying.` : "Check the current product listings and confirm availability, included parts and installation charges with our Ikeja store before paying." },
     { q: "Will an Android screen fit my car?", a: "Confirm your make, model, year and trim, plus the dashboard configuration and opening dimensions. Compare the product's stored vehicle compatibility and confirm any required fascia or mounting frame with Carfanzy before ordering. A matching model name is not a fit guarantee." },
     { q: "What wiring and installation checks are needed?", a: "Confirm the power supply voltage, wiring harness and connector compatibility, including any adapter or CAN-bus interface your car needs. Ask whether the factory amplifier, steering-wheel controls and reverse camera can be retained, which parts are included, and the installation cost before payment." },
     { q: "Do all these screens include Android Auto or Apple CarPlay?", a: "No. An Android operating system does not automatically mean Android Auto or Apple CarPlay support. Check the individual product details and confirm wired or wireless support, reverse-camera connections and included accessories on WhatsApp." },
