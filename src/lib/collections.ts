@@ -35,7 +35,7 @@ export const COLLECTIONS: CollectionMeta[] = [
     label: "Dashboard Covers",
     title: "Leather Car Dashboard Covers in Nigeria",
     seoTitle: "Leather Dashboard Cover Price in Nigeria — ₦15,000",
-    description: "Leather dashboard covers for Toyota Camry, Corolla, Highlander, RAV4, Lexus ES 350, RX 350, Honda Accord and Hyundai Sonata — ₦15,000. Pick up in Ikeja or get delivery.",
+    description: "Compare leather car dashboard covers at ₦15,000 for Toyota, Lexus, Honda and Hyundai. Confirm your model and year; inspect in Ikeja or arrange Lagos delivery.",
     intro: "Compare leather car dashboard covers at ₦15,000 for Toyota, Lexus, Honda and Hyundai. Check the listed model and year, dashboard shape, vents and airbag openings before ordering. Reserve a cover to inspect at our Ikeja store or confirm availability and delivery on WhatsApp.",
     icon: "Car",
     spec: { kind: "name", pattern: "dashboard cover" },

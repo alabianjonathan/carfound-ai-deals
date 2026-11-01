@@ -27,7 +27,7 @@ export function collectionHead(loaderData: { meta: CollectionData["meta"]; total
   return {
     ...pageMeta({
       title: hasAndroidPrice ? `Android Car Screen & Stereo Prices from ${formatNaira(minPrice)} | Nigeria` : meta.seoTitle.includes("CarAccessories.ng") || meta.seoTitle.length > 48 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
-      description: isAndroid ? hasAndroidPrice ? `Compare Android car screen and stereo prices in Nigeria from ${formatNaira(minPrice)}. Check dashboard, wiring and included parts with our Ikeja store before buying.` : meta.description : `${meta.description} ${total} products from ${formatNaira(minPrice)}.`.slice(0, 160),
+      description: isAndroid ? hasAndroidPrice ? `Compare Android car screen and stereo prices in Nigeria from ${formatNaira(minPrice)}. Check dashboard, wiring and included parts with our Ikeja store before buying.` : meta.description : meta.description,
       // Self-referencing canonical per page — page 2+ is never folded back into page 1.
       path: page > 1 ? `${path}?page=${page}` : path,
       ...(image && image.startsWith("http") ? { image } : {}),
