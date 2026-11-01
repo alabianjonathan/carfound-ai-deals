@@ -38,14 +38,15 @@ const CATEGORY_TITLE_SUFFIX: Record<string, string> = {
   "car-floor-mats": "Floor Mats & Boot Liners",
   "emergency-kits": "Roadside & Breakdown Kits",
   "safety-accessories": "Road Safety Essentials",
-  "air-fresheners": "Ikeda & Long-Lasting Scents",
+  "air-fresheners": "Ikeda Scents & Prices",
   "car-electronics": "Dash Cams, Chargers & Gadgets",
   "phone-holders": "Dashboard & Vent Mounts",
   "steering-covers": "Leather & Grip Covers",
 };
 /** Click-focused meta descriptions for categories that show in Google but get few clicks. */
 const CATEGORY_DESCRIPTION: Record<string, string> = {
-  "car-floor-mats": "Car foot mats and floor mats in Nigeria for Camry, Corolla, Lexus, Highlander & more — TPE from ₦45,000, leather from ₦75,000. Same-day Lagos delivery or Ikeja pickup.",
+  "car-floor-mats": "Compare car foot mat prices in Nigeria: TPE and double-layer leather floor mats. Check your model, year and floor layout; inspect in Ikeja or arrange Lagos delivery.",
+  "air-fresheners": "Buy car air fresheners in Nigeria, including Ikeda scents. Compare current Naira prices and product photos; inspect in Ikeja or confirm Lagos delivery on WhatsApp.",
   "emergency-kits": "Car emergency kits in Nigeria: jump starters, electric jacks, fire extinguishers, warning triangles & tow ropes. FRSC-ready, same-day Lagos delivery.",
   "seat-covers": "Leather car seat covers in Nigeria for most cars and SUVs, in many colours. Real Naira prices, same-day Lagos delivery or pick up today in Ikeja.",
   "car-electronics": "Dash cams, Android car screens, LED headlights & chargers in Nigeria. Vehicle-specific fit, real Naira prices, Ikeja installation available.",
@@ -62,9 +63,9 @@ const EMERGENCY_GUIDE: { q: string; a: string }[] = [
 
 const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 /** Seat-cover SEO copy targets the Nigerian price/location queries from Search Console; price comes from live catalogue data. */
-const seatCoverTitle = (min: number) => (min > 0 ? `Car Seat Covers Price in Nigeria — Leather from ${naira(min)} | Lagos` : "Car Seat Covers Price in Nigeria — Leather Seat Covers | Lagos");
+const seatCoverTitle = (min: number) => (min > 0 ? `Car Seat Cover Price in Nigeria — From ${naira(min)} | Lagos` : "Car Seat Cover Price in Nigeria | Leather Covers in Lagos");
 const seatCoverDescription = (min: number) =>
-  `Buy leather car seat covers in Nigeria${min > 0 ? ` from ${naira(min)}` : ""} for Toyota, Lexus, Honda & more. Choose your car and colour, inspect in Ikeja or get same-day Lagos delivery.`;
+  `Compare car seat cover prices in Nigeria${min > 0 ? ` from ${naira(min)}` : ""}. Shop leather covers by car and colour, confirm seat layout and inspect before paying in Ikeja, Lagos.`;
 const SEAT_COVER_GUIDE: { q: string; a: string }[] = [
   { q: "How much is a car seat cover in Nigeria?", a: "Prices are listed in Naira on every product. Our leather car seat covers start from the lowest price shown on this page, and 7-seater SUV and minivan sets cost more because they cover the third row. Check the product page for the exact price of your cover." },
   { q: "Which seat cover fits my car?", a: "Use “Find seat covers for your car” above to pick your brand and model. Covers recorded as fitting your car show first; universal covers are labelled so you can confirm the fit on WhatsApp before ordering." },
@@ -75,7 +76,8 @@ const SEAT_COVER_GUIDE: { q: string; a: string }[] = [
 
 const categoryTitle = (c: { name: string; slug: string }) => {
   const base = /\bcar\b/i.test(c.name) ? c.name : `Car ${c.name}`;
-  if (c.slug === "car-floor-mats") return "Car Foot Mats Price in Nigeria | TPE & Leather Floor Mats";
+  if (c.slug === "car-floor-mats") return "Car Foot Mat Price in Nigeria | TPE & Leather Floor Mats";
+  if (c.slug === "air-fresheners") return "Car Air Fresheners in Nigeria | Ikeda Scents & Prices";
   return `${base} in Nigeria | ${CATEGORY_TITLE_SUFFIX[c.slug] ?? "CarAccessories.ng"}`;
 };
 
@@ -184,7 +186,7 @@ function CategoryPage({ slug }: { slug: string }) {
   return (
     <div className="container-page py-8">
       <Breadcrumbs items={[{ name: "Shop", to: "/shop" }, { name: category.name }]} />
-      <SectionHeading as="h1" title={slug === "seat-covers" ? "Car Seat Covers in Nigeria" : category.name} description={`${slug === "seat-covers" ? "Leather car seat covers for Toyota, Lexus, Honda, Hyundai and more — real Naira prices, same-day Lagos delivery or pick up today in Ikeja." : category.description ?? ""}${paged.pages > 1 ? ` ${products.length} products · page ${paged.page} of ${paged.pages}.` : ""}`.trim() || undefined} action={<VehicleChip destination={slug === "seat-covers" ? "seat-covers" : "accessories"} />} />
+      <SectionHeading as="h1" title={slug === "seat-covers" ? "Car Seat Covers & Prices in Nigeria" : slug === "car-floor-mats" ? "Car Foot Mats & Floor Mat Prices in Nigeria" : slug === "air-fresheners" ? "Car Air Fresheners in Nigeria" : category.name} description={`${slug === "seat-covers" ? "Compare leather car seat cover prices for Toyota, Lexus, Honda and more. Check your seat layout and colour, then reserve to inspect and pay at our Ikeja store in Lagos." : slug === "car-floor-mats" || slug === "air-fresheners" ? CATEGORY_DESCRIPTION[slug] : category.description ?? ""}${paged.pages > 1 ? ` ${products.length} products · page ${paged.page} of ${paged.pages}.` : ""}`.trim() || undefined} action={<VehicleChip destination={slug === "seat-covers" ? "seat-covers" : "accessories"} />} />
       {slug === "seat-covers" && vehicleLinks.length > 0 && (
         <section className="mb-7 border-y border-border py-5">
           <h2 className="text-lg font-extrabold">Find seat covers for your car</h2>
