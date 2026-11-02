@@ -1,7 +1,7 @@
 // OneSignal Web Push integration (v16 SDK).
 // The App ID is a public identifier shipped to every browser — not a secret.
 // Set it here once your OneSignal app is created.
-export const ONESIGNAL_APP_ID = "";
+export const ONESIGNAL_APP_ID = "f82bd73a-5306-410c-abbe-a85904d08f22";
 
 const SDK_URL = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";
 
