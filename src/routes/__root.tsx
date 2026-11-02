@@ -24,6 +24,7 @@ import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { WhatsAppChatButton } from "@/components/site/WhatsAppChatButton";
 import { Toaster } from "@/components/ui/sonner";
 import { InstallBanner } from "@/components/site/InstallBanner";
+import { PushOptIn } from "@/components/site/PushOptIn";
 
 
 const NOT_FOUND_LINKS: { label: string; to: string }[] = [
@@ -207,6 +208,7 @@ function RootComponent() {
             <Footer />
             <MobileTabBar />
             <WhatsAppChatButton />
+            <PushOptIn />
           </div>
 
         )}
