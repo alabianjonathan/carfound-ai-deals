@@ -1,6 +1,6 @@
 # Roadmap
 - [x] Connect Google Ads: now Carfanzy Accessories (9362650994), USD, Africa/Lagos; account access verified and billing active on 2026-11-08
-- [ ] Prepare first seat-cover campaign for Lagos shop visits — Google Search, keywords, English and copy approved; awaiting bidding-outcome, tracking and creation approvals
+- [ ] Prepare first seat-cover campaign for Lagos shop visits — Google Search, keywords, English, copy and WhatsApp-tap bidding proxy approved; awaiting tracking consent/verification and creation approvals
 - [x] Improve Camry seat-cover/mat comparisons, core shopping links, Android-screen and contact/Ikeja booking; verified desktop/mobile, 2011/2012 fitment, URL pagination, WhatsApp payload privacy, product prices/NGN/stock, TPE canonical/redirect and sitemap; no other URL consolidation; awaiting publication
 - [x] Review Oct 24–Nov 6 versus Oct 10–23 Search Console trends; preserve improving seat-cover metadata (2→10 clicks), refine mats/screens/fresheners titles and descriptions, add buying FAQs and mat collection links; verify real products, shopping links, canonicals and phone layout; awaiting publication
 - [x] Sharpen seat-cover and floor-mat category/collection search titles and descriptions; verified all five rendered titles, descriptions, social tags and unchanged canonicals; awaiting publication
