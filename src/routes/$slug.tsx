@@ -98,6 +98,7 @@ export const Route = createFileRoute("/$slug")({
   validateSearch: z.object({ year: z.coerce.number().int().optional(), page: z.number().int().min(1).optional(), pickup: z.boolean().optional() }),
   loaderDeps: ({ search }) => ({ year: search.year ?? null, pickup: search.pickup ?? false }),
   loader: async ({ context, params, deps }) => {
+    if (params.slug === "tpe-floor-mats") throw redirect({ to: "/collections/$slug", params: { slug: "tpe-floor-mats" }, statusCode: 301 });
     const renamed = LEGACY_CATEGORY_SLUGS[params.slug];
     if (renamed) throw redirect({ to: "/$slug", params: { slug: renamed }, statusCode: 301 });
     // Top-level collections (e.g. /tpe-floor-mats) are canonical here; /collections/{slug} 301s back.
@@ -200,15 +201,17 @@ function CategoryPage({ slug }: { slug: string }) {
     <div className="container-page py-8">
       <Breadcrumbs items={[{ name: "Shop", to: "/shop" }, { name: category.name }]} />
       <SectionHeading as="h1" title={slug === "seat-covers" ? "Car Seat Covers & Prices in Nigeria" : slug === "car-floor-mats" ? "Car Foot Mats & Floor Mat Prices in Nigeria" : slug === "air-fresheners" ? "Car Air Fresheners in Nigeria" : category.name} description={`${slug === "seat-covers" ? "Compare leather car seat cover prices for Toyota, Lexus, Honda and more. Check your seat layout and colour, then reserve to inspect and pay at our Ikeja store in Lagos." : slug === "car-floor-mats" || slug === "air-fresheners" ? CATEGORY_DESCRIPTION[slug] : category.description ?? ""}${paged.pages > 1 ? ` ${products.length} products · page ${paged.page} of ${paged.pages}.` : ""}`.trim() || undefined} action={<VehicleChip destination={slug === "seat-covers" ? "seat-covers" : "accessories"} />} />
-      {slug === "seat-covers" && vehicleLinks.length > 0 && (
+      {(slug === "seat-covers" || slug === "car-floor-mats") && vehicleLinks.length > 0 && (
         <section className="mb-7 border-y border-border py-5">
-          <h2 className="text-lg font-extrabold">Find seat covers for your car</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Choose your brand and model, then compare colours, prices and seat-layout checks.</p>
+          <h2 className="text-lg font-extrabold">Find {slug === "seat-covers" ? "seat covers" : "floor mats"} for your car</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Choose your brand and model, then compare prices and verified fitment details.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {vehicleLinks.map((l) => { const [, cat, veh] = l.path.split("/"); return cat && veh ? <Button key={l.path} asChild variant="outline"><Link to="/$cat/$veh" params={{ cat, veh }}>{l.label}<ArrowRight className="size-3.5" /></Link></Button> : null; })}
           </div>
         </section>
       )}
+      {slug === "car-electronics" && <nav className="mb-6 flex flex-wrap gap-3" aria-label="Car screen shopping"><Button asChild variant="outline"><Link to="/$slug" params={{ slug: "android-car-stereo" }}>Shop Android car screens <ArrowRight className="size-4" /></Link></Button><Button asChild variant="outline"><Link to="/contact">Check installation in Ikeja</Link></Button></nav>}
+      {slug === "car-floor-mats" && <nav className="mb-6 flex flex-wrap gap-3" aria-label="Floor mat materials"><Button asChild variant="outline"><Link to="/collections/$slug" params={{ slug: "tpe-floor-mats" }}>Shop TPE floor mats</Link></Button><Button asChild variant="outline"><Link to="/$slug" params={{ slug: "leather-floor-mats" }}>Shop double-layer leather mats</Link></Button></nav>}
       <div className="mb-6">
         <Button type="button" variant={pickup ? "default" : "outline"} aria-pressed={pickup} onClick={() => void navigate({ search: (prev) => ({ ...prev, pickup: prev.pickup ? undefined : true, page: undefined }) })}>
           <MapPin className="size-4" /> Pick Up Today in Ikeja
@@ -282,7 +285,7 @@ function CategoryPage({ slug }: { slug: string }) {
           {slug === "car-floor-mats" && (
             <p className="mt-4 text-sm">
               Compare materials:{" "}
-              <Link to="/$slug" params={{ slug: "tpe-floor-mats" }} className="font-semibold text-primary hover:underline">TPE floor mats</Link>
+              <Link to="/collections/$slug" params={{ slug: "tpe-floor-mats" }} className="font-semibold text-primary hover:underline">TPE floor mats</Link>
               {" · "}
               <Link to="/$slug" params={{ slug: "leather-floor-mats" }} className="font-semibold text-primary hover:underline">Double-layer leather floor mats</Link>
             </p>

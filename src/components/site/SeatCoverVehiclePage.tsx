@@ -12,18 +12,18 @@ import { ProductCard } from "./ProductCard";
 import { FitBadge } from "./FitBadge";
 import { VehicleChip } from "./Header";
 import { useVehicle } from "@/lib/session";
+import { ProductComparison } from "./ProductComparison";
+import { trackWhatsAppClick } from "@/lib/whatsapp-track";
 
 const defaults = { colour: "all", fit: "all", budget: "all", sort: "recommended" };
 
-export function SeatCoverVehiclePage({ data: d }: { data: VehicleCategoryData }) {
+export function SeatCoverVehiclePage({ data: d, page = 1 }: { data: VehicleCategoryData; page?: number }) {
   const { vehicle: v, model } = d;
   const navigate = useNavigate();
   const { setVehicle } = useVehicle();
   const [filters, setFilters] = useState(defaults);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [page, setPage] = useState(1);
   useEffect(() => { setVehicle(v); }, [v, setVehicle]);
-  useEffect(() => { setPage(1); }, [filters]);
   const name = `${v.year ? `${v.year} ` : ""}${v.makeName} ${v.modelName}`;
   const options = seatCoverOptions(d);
   const visible = filterSeatCovers(options, filters);
@@ -31,9 +31,11 @@ export function SeatCoverVehiclePage({ data: d }: { data: VehicleCategoryData })
   const colours = SEAT_COLORS.filter((c) => options.some(({ product }) => matchesSeatColor(product.name, c)));
   const min = Math.min(...options.map(({ product }) => effectivePrice(product)));
   const faqs = seatCoverFaqs(d);
-  const message = encodeURIComponent(`Hello Carfanzy, I’m looking for seat covers for my ${name}. Please check my year, trim, seat layout and airbag compatibility. My colour preference is ${colours.find((c) => c.slug === filters.colour)?.label ?? "not decided"}. Please confirm stock, price and fitting options.`);
+  const message = encodeURIComponent(`Hello Carfanzy, I’m looking for seat covers for my ${name}. Please ask me for my year and trim, plus front and rear seat photos, to check fit, headrests and airbag compatibility. My colour preference is ${colours.find((c) => c.slug === filters.colour)?.label ?? "not decided"}. Please confirm stock, price and fitting options.`);
   const related = [...d.otherVehicles].sort((a, b) => Number(b.label.startsWith(v.makeName)) - Number(a.label.startsWith(v.makeName)));
-  const update = (key: keyof typeof defaults, value: string) => setFilters((previous) => ({ ...previous, [key]: value }));
+  const update = (key: keyof typeof defaults, value: string) => { setFilters((previous) => ({ ...previous, [key]: value })); void navigate({ to: "/$cat/$veh", params: { cat: "seat-covers", veh: `${v.makeSlug}-${v.modelSlug}${v.year ? `-${v.year}` : ""}` }, search: { page: undefined } }); };
+  const isCamry = v.makeSlug === "toyota" && v.modelSlug === "camry";
+  const trackFit = () => trackWhatsAppClick({ source: "vehicle_fit_check", label: "seat-covers" });
 
   return (
     <div className="container-page py-8">
@@ -50,6 +52,8 @@ export function SeatCoverVehiclePage({ data: d }: { data: VehicleCategoryData })
           <span className="flex items-center gap-1.5"><ShieldCheck className="size-4 text-primary" /> Confirm seat & airbag compatibility</span>
           <span className="flex items-center gap-1.5"><MapPin className="size-4 text-primary" /> Inspect & pay in Ikeja</span>
         </div>
+        {isCamry && d.specific.some((product) => product.compatibility.some((row) => /non-removable rear headrests/i.test(row.note ?? ""))) && <p className="mt-4 max-w-3xl border-l-2 border-primary pl-3 text-sm font-semibold">The listed 2012–2017 Camry custom sets are designed for fixed (non-removable) rear headrests. Confirm your trim and seat layout; this does not establish fit for other years or removable rear headrests.</p>}
+        <Button asChild className="mt-4"><a href={`https://wa.me/2348167386753?text=${message}`} onClick={trackFit} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4" /> Check fit on WhatsApp</a></Button>
       </header>
 
       <div className="flex flex-wrap items-end gap-4 border-b border-border py-5">
@@ -68,6 +72,8 @@ export function SeatCoverVehiclePage({ data: d }: { data: VehicleCategoryData })
         )}
         <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">{model.seats} seats in our vehicle record · Confirm your trim, headrests and rear-seat layout before ordering.</p>
       </div>
+
+      {d.specific.length > 0 && <section className="mt-7"><h2 className="text-xl font-extrabold">Compare vehicle-listed sets</h2><ProductComparison products={d.specific} vehicle={v} /></section>}
 
       <div className="mt-7 grid gap-7 lg:grid-cols-[220px_minmax(0,1fr)]">
         <aside aria-label="Seat cover filters">
@@ -100,7 +106,7 @@ export function SeatCoverVehiclePage({ data: d }: { data: VehicleCategoryData })
             <ul className="mt-3 space-y-2 text-xs leading-relaxed text-muted-foreground">
               <li>Year, trim and actual seating rows</li><li>Headrests, rear split and armrest</li><li>Side airbags and child-seat anchors</li><li>Seat belts and adjustment controls</li>
             </ul>
-            <Button asChild className="mt-4 h-auto w-full whitespace-normal py-2.5 text-xs"><a href={`https://wa.me/2348167386753?text=${message}`} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4 shrink-0" /> Check my {v.modelName} seats</a></Button>
+            <Button asChild className="mt-4 h-auto w-full whitespace-normal py-2.5 text-xs"><a href={`https://wa.me/2348167386753?text=${message}`} onClick={trackFit} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4 shrink-0" /> Check my {v.modelName} seats</a></Button>
           </div>
           </div>
         </aside>
@@ -112,10 +118,16 @@ export function SeatCoverVehiclePage({ data: d }: { data: VehicleCategoryData })
           </div>
           {!visible.length ? <EmptyState title="No covers match these choices" description={`Try another colour or budget for your ${v.modelName}.`} action={<Button variant="outline" onClick={() => setFilters(defaults)}>Clear filters</Button>} /> : (
             <>
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-                {paged.items.map(({ product, fit }, i) => <div key={product.id} className="flex min-w-0 flex-col gap-2"><FitBadge fit={fit} vehicleSelected className="self-start" /><ProductCard product={product} fit={fit} priority={paged.page === 1 && i === 0} className="flex-1" /></div>)}
-              </div>
-              <Pagination page={paged.page} pages={paged.pages} onPage={setPage} />
+              {(["fits", "universal"] as const).map((group) => {
+                const items = paged.items.filter((item) => item.fit === group);
+                if (!items.length) return null;
+                return <section key={group} className="mb-8">
+                  <h3 className="mb-2 text-base font-extrabold">{group === "fits" ? "Vehicle-listed sets" : "Universal options — confirm your seats"}</h3>
+                  {group === "universal" && <p className="mb-4 text-xs leading-relaxed text-muted-foreground">These are not custom-made {v.modelName} patterns. Confirm year, trim, headrests, rear bench, seat belts and airbag openings using front and rear seat photos before ordering.</p>}
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">{items.map(({ product, fit }, i) => <div key={product.id} className="flex min-w-0 flex-col gap-2"><FitBadge fit={fit} vehicleSelected className="self-start" /><ProductCard product={product} fit={fit} priority={paged.page === 1 && i === 0} className="flex-1" /></div>)}</div>
+                </section>;
+              })}
+              <Pagination page={paged.page} pages={paged.pages} />
             </>
           )}
         </section>

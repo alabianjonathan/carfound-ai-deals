@@ -20,3 +20,5 @@ TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-
 - Derive Android-stereo collection search prices from its existing loader data in the shared collection head helper; why: keep both URL variants consistent without stale price claims or duplicate metadata plumbing.
 - Keep phone installation manifest-only with shared head metadata and local icons, without an app-shell service worker; why: support iOS and Android home-screen launches without stale preview caches or unrequested offline behavior.
 - Render the install banner only below the tablet breakpoint and outside installed standalone mode, using browser install prompts when available and platform-specific instructions otherwise; why: offer phone installation without desktop clutter or false automatic-install claims.
+
+- Render shopping comparisons through browser-safe catalogue fact extraction, with URL-backed vehicle seat-cover pagination; why: keep prices/fitment current and deeper products crawlable without inventing missing details.

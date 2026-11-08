@@ -1,12 +1,14 @@
 import { createFileRoute, Link, notFound, redirect, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { ShieldAlert, Sparkles } from "lucide-react";
+import { ShieldAlert, Sparkles, MessageCircle } from "lucide-react";
 import { z } from "zod";
 import { getCollection, type CollectionData } from "@/lib/collections.functions";
 import { absUrl, breadcrumbLd, faqLd, FRSC_URL, jsonLd, pageMeta } from "@/lib/seo";
 import { effectivePrice, formatNaira } from "@/lib/format";
 import { useVehicle } from "@/lib/session";
 import { clientFit, sevenSeaterVisible } from "@/lib/fit";
+import { ProductComparison } from "@/components/site/ProductComparison";
+import { trackWhatsAppClick } from "@/lib/whatsapp-track";
 import { Button } from "@/components/ui/button";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
 import { CollectionLinks } from "@/components/site/CollectionLinks";
@@ -206,6 +208,7 @@ export function CollectionView({ slug, page = 1 }: { slug: string; page?: number
         </section>
       )}
 
+      {isAndroid && <section className="mt-8"><h2 className="text-xl font-extrabold">Compare screens, included features & fitted cost</h2><p className="mt-2 text-sm text-muted-foreground">Phone support and camera inclusion are separate checks. Where the catalogue does not confirm a feature or fitting fee, ask before paying.</p><div className="mt-4 flex flex-wrap gap-3"><Button asChild><a href={`https://wa.me/2348167386753?text=${encodeURIComponent("Hello CarAccessories.ng, please check an Android screen for my car. Ask for my make, model, year, trim and dashboard photo. Please confirm Apple CarPlay, Android Auto, reverse camera inclusion, wiring adapters and installation fee.")}`} onClick={() => trackWhatsAppClick({ source: "screen_fit_check", label: "android-car-stereo" })} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4" /> Check screen on WhatsApp</a></Button><Button asChild variant="outline"><Link to="/contact">Installation in Ikeja</Link></Button></div><ProductComparison products={paged.items} electronics /></section>}
       <section className="mt-10">
         <SectionHeading title={`${meta.label}: our picks`} description={isAndroid ? vehicle ? `Catalogue matches for your ${vehicle.year ? `${vehicle.year} ` : ""}${vehicle.makeName} ${vehicle.modelName}. Confirm trim, dashboard dimensions, wiring and installation before ordering.` : "Compare each screen's vehicle details, dimensions and connectors. Confirm compatibility and installation before ordering." : vehicle ? `Filtered for your ${vehicle.makeName} ${vehicle.modelName}. Items that don't fit are hidden.` : "Tap Seat covers in the header to hide anything that doesn't fit."} />
         {visible.length === 0 ? (

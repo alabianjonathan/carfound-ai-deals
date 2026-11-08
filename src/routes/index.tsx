@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
     return { seo: await loadSeo(context) };
   },
   head: ({ loaderData }) => ({
-    ...seoMeta(loaderData?.seo, "home"),
+    ...seoMeta({ ...loaderData?.seo, seo_home_title: "Car Accessories in Nigeria | Seat Covers, Floor Mats & More" }, "home"),
     scripts: [
       jsonLd({
         "@context": "https://schema.org",
@@ -89,6 +89,11 @@ function HomePage() {
                 </div>
               )}
               <AiPromptBox />
+              <nav aria-label="Shop popular accessories" className="mt-5 flex flex-wrap justify-center gap-3 border-t border-border pt-4">
+                <Button asChild variant="outline"><Link to="/$slug" params={{ slug: "seat-covers" }}>Shop Seat Covers <ArrowRight className="size-4" /></Link></Button>
+                <Button asChild variant="outline"><Link to="/$slug" params={{ slug: "car-floor-mats" }}>Shop Floor Mats <ArrowRight className="size-4" /></Link></Button>
+                <Button asChild variant="outline"><Link to="/vehicles">Shop by Vehicle <ArrowRight className="size-4" /></Link></Button>
+              </nav>
             </div>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5"><Database className="size-3.5 text-primary" /> {data.productCount} real products in stock catalogue</span>

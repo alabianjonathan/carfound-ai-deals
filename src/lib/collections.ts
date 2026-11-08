@@ -64,7 +64,7 @@ export const COLLECTIONS: CollectionMeta[] = [
     icon: "Car",
     spec: { kind: "tpe-mats" },
     limit: 48,
-    topLevel: true,
+    topLevel: false,
   },
   {
     slug: "leather-floor-mats",

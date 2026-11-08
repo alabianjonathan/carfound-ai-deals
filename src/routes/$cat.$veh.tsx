@@ -10,6 +10,9 @@ import { Breadcrumbs, EmptyState, SectionHeading } from "@/components/site/Share
 import { VehicleChip } from "@/components/site/Header";
 import { Button } from "@/components/ui/button";
 import { SeatCoverVehiclePage } from "@/components/site/SeatCoverVehiclePage";
+import { z } from "zod";
+import { ProductComparison } from "@/components/site/ProductComparison";
+import { trackWhatsAppClick } from "@/lib/whatsapp-track";
 import { seatCoverDescription, seatCoverFaqs } from "@/lib/seat-cover-shopping";
 
 /**
@@ -22,13 +25,14 @@ const vcQuery = (prefix: string, vehicleParam: string) =>
   queryOptions({ queryKey: ["vc-page", prefix, vehicleParam], queryFn: () => getVehicleCategoryPage({ data: { prefix, vehicleParam } }), staleTime: 60_000 });
 
 export const Route = createFileRoute("/$cat/$veh")({
+  validateSearch: z.object({ page: z.number().int().min(1).optional() }),
   loader: async ({ context, params }) => {
     const res = await context.queryClient.ensureQueryData(vcQuery(params.cat, params.veh));
     if (res && "redirect" in res) throw redirect({ href: res.redirect, statusCode: 301 });
     if (!res || !("data" in res)) throw notFound();
     return res.data;
   },
-  head: ({ loaderData, params }) => {
+  head: ({ loaderData, params, match }) => {
     if (!loaderData) return { meta: [{ title: "Page not found" }, { name: "robots", content: "noindex" }] };
     const d = loaderData;
     const path = d.category.slug === "seat-covers" && d.vehicle.year != null && !d.hasYearBounds ? `/${params.cat}/${d.vehicle.makeSlug}-${d.vehicle.modelSlug}` : `/${params.cat}/${params.veh}`;
@@ -36,9 +40,9 @@ export const Route = createFileRoute("/$cat/$veh")({
     const hero = d.specific[0]?.image ?? d.universal[0]?.image;
     return {
       ...pageMeta({
-        title: vcTitle(d),
+        title: `${vcTitle(d)}${(match.search.page ?? 1) > 1 ? ` — Page ${match.search.page}` : ""}`,
         description: d.category.slug === "seat-covers" ? seatCoverDescription(d) : `Shop ${d.category.name.toLowerCase()} for the ${name} in Nigeria. ${d.specific.length ? `${d.specific.length} vehicle-specific option${d.specific.length === 1 ? "" : "s"}${d.universal.length ? ` plus ${d.universal.length} universal-fit` : ""}` : `${d.universal.length} universal-fit options`}, real Naira prices, fitment checked before you order.`,
-        path,
+        path: (match.search.page ?? 1) > 1 ? `${path}?page=${match.search.page}` : path,
         type: "website",
         ...(hero ? { image: hero } : {}),
       }),
@@ -65,6 +69,7 @@ export const Route = createFileRoute("/$cat/$veh")({
 
 function VehicleCategoryPage() {
   const { cat, veh } = Route.useParams();
+  const { page = 1 } = Route.useSearch();
   const { data: res } = useSuspenseQuery(vcQuery(cat, veh));
   if (!res || !("data" in res)) return null;
   const d = res.data;
@@ -77,7 +82,7 @@ function VehicleCategoryPage() {
   // Only years with real stock — every chip leads to a page with products.
   const years = availableYears;
 
-  if (category.slug === "seat-covers") return <SeatCoverVehiclePage key={`${v.modelId}-${v.year}`} data={d} />;
+  if (category.slug === "seat-covers") return <SeatCoverVehiclePage key={`${v.modelId}-${v.year}`} data={d} page={page} />;
 
   return (
     <div className="container-page py-8">
@@ -93,7 +98,7 @@ function VehicleCategoryPage() {
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           <Button asChild>
-            <a href={`https://wa.me/2348167386753?text=${waText}`} target="_blank" rel="noopener noreferrer">
+            <a href={`https://wa.me/2348167386753?text=${waText}`} onClick={() => trackWhatsAppClick({ source: "vehicle_fit_check", label: category.slug })} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="size-4" /> Ask about {category.name.toLowerCase()} for my {v.makeName} {v.modelName}
             </a>
           </Button>
@@ -131,6 +136,8 @@ function VehicleCategoryPage() {
           ))}
         </div>
       )}
+
+      {category.slug === "car-floor-mats" && <section className="mt-8"><h2 className="text-xl font-extrabold">Compare {v.modelName} floor mats</h2><p className="mt-2 text-sm text-muted-foreground">Vehicle-listed mats and universal alternatives are shown separately below. Check listed year ranges, floor shape, retention points and pedal clearance; an unspecified year range needs confirmation.</p><ProductComparison products={[...specific, ...universal]} vehicle={v} /></section>}
 
       {specific.length > 0 && (
         <section className="mt-10">
