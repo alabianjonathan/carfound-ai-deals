@@ -24,9 +24,11 @@ const productQuery = (slug: string) => queryOptions({ queryKey: ["product", slug
 
 const SAFETY_CATEGORIES = new Set(["emergency-kits", "safety-accessories"]);
 
-/** First sentence of a description, trimmed to a max length for meta descriptions. */
-function firstSentence(text: string, max: number) {
-  const s = text.split(/(?<=[.!?])\s/)[0] ?? text;
+/** First sentence of a description, trimmed to a max length for meta descriptions.
+ * No lookbehind: Safari before 16.4 can't parse it and would reject the whole client bundle. */
+export function firstSentence(text: string, max: number) {
+  const m = text.match(/^[\s\S]*?[.!?](?=\s|$)/);
+  const s = m ? m[0] : text;
   return s.length <= max ? s : `${s.slice(0, max).replace(/\s+\S*$/, "")}…`;
 }
 
