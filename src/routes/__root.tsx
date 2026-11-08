@@ -120,7 +120,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
-    scripts: [jsonLd(organizationLd())],
+    scripts: [
+      // Google tag (Tag Manager container GTM-NDCV8S4J) — loads on every page.
+      {
+        children:
+          "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());",
+      },
+      { src: "https://www.googletagmanager.com/gtm.js?id=GTM-NDCV8S4J", async: true },
+      jsonLd(organizationLd()),
+    ],
   }),
   loader: async ({ context }): Promise<{ settings: SiteSettingsMap }> => {
     const settings = await context.queryClient
