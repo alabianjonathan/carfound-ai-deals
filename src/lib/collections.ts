@@ -45,10 +45,10 @@ export const COLLECTIONS: CollectionMeta[] = [
   {
     slug: "android-car-stereo",
     label: "Android Car Stereos",
-    title: "Android Car Screens & Stereo Prices in Nigeria",
-    seoTitle: "Android Car Screen & Stereo Prices in Nigeria",
+    title: "Android Car Screen & Stereo Prices in Nigeria",
+    seoTitle: "Android Car Stereo Price in Nigeria | Screens & Radios",
     description: "Shop Android car stereos and screens in Nigeria. Check your car year, dashboard and connectors; confirm installation and availability on WhatsApp.",
-    intro: "Compare Android car screen and stereo prices in Nigeria using the current Naira price on each product. Features and included parts vary: confirm your car's model, year and trim, dashboard opening, screen dimensions and wiring before ordering. An Android car radio is not automatically compatible with your car or equipped with Android Auto or Apple CarPlay.",
+    intro: "Looking for an Android car stereo price in Nigeria or an Android screen for your car? Compare the current Naira prices below for screens, stereos and radios. Confirm your model, year, trim, dashboard opening and wiring before ordering: included parts and features vary, and Android does not automatically mean Android Auto or Apple CarPlay support. Inspect at our Ikeja store and confirm installation charges before payment.",
     icon: "Car",
     spec: { kind: "name", pattern: "android" },
     limit: 48,

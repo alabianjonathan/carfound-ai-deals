@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Review Oct 24–Nov 6 versus Oct 10–23 Search Console trends; preserve improving seat-cover metadata (2→10 clicks), refine mats/screens/fresheners titles and descriptions, add buying FAQs and mat collection links; verify real products, shopping links, canonicals and phone layout; awaiting publication
 - [x] Sharpen seat-cover and floor-mat category/collection search titles and descriptions; verified all five rendered titles, descriptions, social tags and unchanged canonicals; awaiting publication
 - [x] Pull October 1–28 Search Console performance (449 clicks / 22,041 impressions), update six existing shopping pages with real query phrases, verify metadata, product navigation and phone display; awaiting publication
 - [x] Inspect Google homepage/seat-cover indexing and sitemap reports; remove redirected retired detail URLs from sitemaps and verify preview responses

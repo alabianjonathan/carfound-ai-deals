@@ -45,8 +45,8 @@ const CATEGORY_TITLE_SUFFIX: Record<string, string> = {
 };
 /** Click-focused meta descriptions for categories that show in Google but get few clicks. */
 const CATEGORY_DESCRIPTION: Record<string, string> = {
-  "car-floor-mats": "Compare car floor mat prices in Nigeria. Browse TPE and double-layer leather foot mats, check your model and year, then inspect before paying in Ikeja, Lagos.",
-  "air-fresheners": "Buy car air fresheners in Nigeria, including Ikeda scents. Compare current Naira prices and product photos; inspect in Ikeja or confirm Lagos delivery on WhatsApp.",
+  "car-floor-mats": "Compare car foot mat prices in Nigeria: TPE sets and double-layer leather floor mats. Check your model and year; inspect before paying in Ikeja, Lagos.",
+  "air-fresheners": "Shop car air fresheners and car perfumes in Nigeria, including Ikeda scents. Compare prices and photos; pick up in Ikeja or confirm Lagos delivery on WhatsApp.",
   "emergency-kits": "Car emergency kits in Nigeria: jump starters, electric jacks, fire extinguishers, warning triangles & tow ropes. FRSC-ready, same-day Lagos delivery.",
   "seat-covers": "Leather car seat covers in Nigeria for most cars and SUVs, in many colours. Real Naira prices, same-day Lagos delivery or pick up today in Ikeja.",
   "car-electronics": "Dash cams, Android car screens, LED headlights & chargers in Nigeria. Vehicle-specific fit, real Naira prices, Ikeja installation available.",
@@ -74,10 +74,23 @@ const SEAT_COVER_GUIDE: { q: string; a: string }[] = [
   { q: "Can I see the colours before buying?", a: "Yes. Each cover lists its colour, and you can reserve online and inspect it at the Ikeja store, or ask for more photos on WhatsApp (0816 738 6753)." },
 ];
 
+const FLOOR_MAT_GUIDE: { q: string; a: string }[] = [
+  { q: "How much is a car foot mat in Nigeria?", a: "Compare the current Naira price on each product below. TPE and double-layer leather sets are listed separately, so check the material, included pieces and vehicle details before choosing a set." },
+  { q: "Is a car carpet the same as a removable floor mat?", a: "People sometimes call removable car foot mats ‘car carpets’, but these listings are floor mat sets, not replacement fitted upholstery. Compare the product photos and included pieces before ordering." },
+  { q: "Should I choose TPE or double-layer leather mats?", a: "Compare the material, layers, coverage and cleaning instructions on the individual product page. Choose for your car's floor layout, not appearance alone: check retention points and keep the driver's pedals clear." },
+  { q: "How do I check that a floor mat fits my car?", a: "Confirm your make, model, year and floor layout against the listed vehicle details. Check the driver's pedal clearance and fastening points. A similar-looking car or a matching brand name alone does not confirm fit." },
+];
+
+const AIR_FRESHENER_GUIDE: { q: string; a: string }[] = [
+  { q: "Where can I buy a car air freshener in Lagos?", a: "Compare the scents, photos and current prices here, including the listed Ikeda options. Visit Carfanzy Accessories at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Monday–Saturday, 9am–6pm, or confirm delivery on WhatsApp." },
+  { q: "How do I choose a car perfume or air freshener?", a: "Check the scent and product format in the listing, then confirm the mounting instructions before ordering. Keep it secure and away from controls. Scent strength and duration depend on the product and conditions; we do not promise a fixed lifespan." },
+  { q: "Will an air freshener remove a persistent smell?", a: "Fragrance does not replace cleaning or fixing the source of an odour. Remove rubbish, dry damp mats and clean spills first. Have persistent unexplained smells checked before adding fragrance." },
+];
+
 const categoryTitle = (c: { name: string; slug: string }) => {
   const base = /\bcar\b/i.test(c.name) ? c.name : `Car ${c.name}`;
-  if (c.slug === "car-floor-mats") return "Car Floor Mats & Prices in Nigeria | TPE & Leather";
-  if (c.slug === "air-fresheners") return "Car Air Fresheners in Nigeria | Ikeda Scents & Prices";
+  if (c.slug === "car-floor-mats") return "Car Foot Mat Prices in Nigeria | TPE & Leather Floor Mats";
+  if (c.slug === "air-fresheners") return "Car Air Fresheners & Perfumes in Nigeria | Ikeda & Prices";
   return `${base} in Nigeria | ${CATEGORY_TITLE_SUFFIX[c.slug] ?? "CarAccessories.ng"}`;
 };
 
@@ -253,6 +266,27 @@ function CategoryPage({ slug }: { slug: string }) {
             {" · "}
             <Link to="/collections/$slug" params={{ slug: "frsc-must-have-car-accessories" }} className="font-semibold text-primary hover:underline">FRSC must-have accessories</Link>
           </p>
+        </section>
+      )}
+      {(slug === "car-floor-mats" || slug === "air-fresheners") && (
+        <section className="mt-14 max-w-3xl">
+          <SectionHeading as="h2" title={slug === "car-floor-mats" ? "Car foot mat prices, materials and fit checks" : "Choosing a car air freshener in Nigeria"} />
+          <dl className="divide-y divide-border">
+            {(slug === "car-floor-mats" ? FLOOR_MAT_GUIDE : AIR_FRESHENER_GUIDE).map((f) => (
+              <div key={f.q} className="py-4">
+                <dt className="font-semibold">{f.q}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+          {slug === "car-floor-mats" && (
+            <p className="mt-4 text-sm">
+              Compare materials:{" "}
+              <Link to="/$slug" params={{ slug: "tpe-floor-mats" }} className="font-semibold text-primary hover:underline">TPE floor mats</Link>
+              {" · "}
+              <Link to="/$slug" params={{ slug: "leather-floor-mats" }} className="font-semibold text-primary hover:underline">Double-layer leather floor mats</Link>
+            </p>
+          )}
         </section>
       )}
       {vehicleLinks.length > 0 && (
