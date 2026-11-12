@@ -1,23 +1,23 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { Gift, SlidersHorizontal, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { ProductCard, ProductGrid } from '@/components/site/ProductCard';
+import { GiftComboCard } from '@/components/site/GiftComboCard';
 import { Breadcrumbs, EmptyState } from '@/components/site/Shared';
 import { CorporateGiftDialog, GiftFinder } from '@/components/site/GiftFinder';
-import { GIFT_BUDGETS, GIFT_OCCASIONS, filterGifts, giftGuidance } from '@/lib/gifts';
+import { GIFT_BUDGETS, GIFT_OCCASIONS, filterGifts, buildGiftCombos, giftBudgetLimit } from '@/lib/gifts';
 import { getGiftCatalog } from '@/lib/gift-requests.functions';
 import type { VehicleSelection } from '@/lib/types';
 import { useSiteSettings } from '@/lib/site-settings';
 import { breadcrumbLd, jsonLd, SITE_URL } from '@/lib/seo';
 const giftsQuery = queryOptions({ queryKey: ['gift-catalog'], queryFn: () => getGiftCatalog(), staleTime: 60000 });
-const description = 'Shop car accessories gifts in Nigeria. Explore cleaning kits, everyday essentials and interior upgrades by budget and occasion.';
+const description = 'Shop car accessories gift combos in Nigeria. Combine real car-care and everyday essentials within your budget, from ₦20,000, with Ikeja pickup.';
 export const Route = createFileRoute('/car-accessories-gifts')({
-  validateSearch: (s: Record<string, unknown>) => ({ budget: typeof s['budget'] === 'string' ? s['budget'] : 'all', occasion: typeof s['occasion'] === 'string' ? s['occasion'] : 'all', group: typeof s['group'] === 'string' ? s['group'] : 'all' }),
+  validateSearch: (s: Record<string, unknown>) => ({ budget: typeof s['budget'] === 'string' || typeof s['budget'] === 'number' ? String(s['budget']) : 'all', occasion: typeof s['occasion'] === 'string' ? s['occasion'] : 'all', group: typeof s['group'] === 'string' ? s['group'] : 'all' }),
   loader: ({ context }) => context.queryClient.ensureQueryData(giftsQuery),
   head: ({ loaderData }) => {
-    const title = 'Car Accessories Gifts in Nigeria | CarAccessories.ng';
+    const title = 'Car Accessories Gift Combos by Budget | CarAccessories.ng';
     const image = loaderData?.products.find(p => p.image && p.stock_status !== 'out_of_stock')?.image;
     return { meta: [{ title }, { name: 'description', content: description }, { property: 'og:title', content: title }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }, ...(image?.startsWith('https://') ? [{ property: 'og:image', content: image }, { name: 'twitter:image', content: image }] : [])], links: [{ rel: 'canonical', href: `${SITE_URL}/car-accessories-gifts/` }], scripts: [jsonLd(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Car Gifts', path: '/car-accessories-gifts/' }])), jsonLd({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Car Accessories Gifts in Nigeria', description, url: `${SITE_URL}/car-accessories-gifts/` })] };
   },
@@ -32,10 +32,15 @@ function GiftsPage() {
   const settings = useSiteSettings();
   const digits = (settings['whatsapp_number'] ?? '').replace(/\D/g, '');
   const whatsapp = /^0\d{10}$/.test(digits) ? `234${digits.slice(1)}` : /^234\d{10}$/.test(digits) ? digits : null;
-  const budget = GIFT_BUDGETS.some(b => b.value === search.budget) ? search.budget : 'all';
+  const budget = giftBudgetLimit(search.budget)?.toString() ?? 'all';
+  const [customBudget, setCustomBudget] = useState('20000');
   const occasion = GIFT_OCCASIONS.some(o => o === search.occasion) ? search.occasion : 'all';
   const group = ['care', 'everyday', 'interior'].includes(search.group) ? search.group : 'all';
-  const products = filterGifts(data.products, { budget, occasion, group, vehicle, simple });
+  const combos = useMemo(() => {
+    const products = filterGifts(data.products, { budget: 'all', occasion, group, vehicle, simple });
+    const budgets = giftBudgetLimit(budget) ? [Number(budget)] : [20000, 50000, 100000];
+    return budgets.flatMap(amount => buildGiftCombos(products, amount, budget === 'all' ? 3 : 6));
+  }, [data.products, budget, occasion, group, vehicle, simple]);
   const photo = data.products.find(p => p.image && p.stock_status !== 'out_of_stock');
   const update = (values: Partial<typeof search>) => { void navigate({ search: prev => ({ ...prev, ...values }), replace: true }); };
   const scroll = () => document.getElementById('gift-products')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
@@ -44,19 +49,20 @@ function GiftsPage() {
     <section className="relative mb-7 overflow-hidden border-b border-border pb-7">
       {photo?.image && <img src={photo.image} alt={photo.name} width={180} height={180} className="float-right mb-3 ml-3 size-24 object-contain sm:size-40" fetchPriority="high" />}
       <p className="eyebrow flex items-center gap-2"><Gift className="size-4" />A thoughtful upgrade</p>
-      <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">Car Accessories Gifts in Nigeria</h1>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">Find a thoughtful gift for someone who loves their car. Explore cleaning essentials, everyday accessories and interior upgrades for birthdays, new car celebrations and special occasions.</p>
-      <div className="mt-5 flex flex-wrap gap-3"><Button onClick={scroll}>Shop Gifts</Button><Button variant="outline" onClick={() => setFinder(true)}>Help Me Choose</Button></div>
+      <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">Car Accessories Gift Combos</h1>
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">Thoughtful car-care and everyday essentials, together in one gift combo. Choose a budget for birthdays, new car celebrations and special occasions.</p>
+      <div className="mt-5 flex flex-wrap gap-3"><Button onClick={scroll}>Shop Combos</Button><Button variant="outline" onClick={() => setFinder(true)}>Help Me Choose</Button></div>
     </section>
-    <section className="mb-6"><h2 className="text-lg font-bold">Shop by budget</h2><div className="mt-3 flex flex-wrap gap-2">{GIFT_BUDGETS.map(b => <Button key={b.value} size="sm" variant={budget === b.value ? 'ink' : 'outline'} aria-pressed={budget === b.value} onClick={() => update({ budget: b.value })}>{b.label}</Button>)}</div></section>
+    <section className="mb-6"><h2 className="text-lg font-bold">Shop by budget</h2><div className="mt-3 flex flex-wrap gap-2">{GIFT_BUDGETS.map(b => <Button key={b.value} size="sm" variant={budget === b.value ? 'ink' : 'outline'} aria-pressed={budget === b.value} onClick={() => update({ budget: b.value })}>{b.label}</Button>)}</div><form className="mt-4 flex flex-wrap items-end gap-2" onSubmit={e => { e.preventDefault(); if (giftBudgetLimit(customBudget)) update({ budget: customBudget }); }}><label className="text-sm font-semibold" htmlFor="combo-budget">Your budget (₦)<input id="combo-budget" type="number" min={1} max={1000000} step={1} required value={customBudget} onChange={e => setCustomBudget(e.target.value)} className="mt-1 block h-10 w-44 rounded-md border border-input bg-background px-3 text-sm" /></label><Button type="submit" variant="outline">Find combos</Button></form></section>
     <section className="mb-6"><h2 className="text-lg font-bold">Shop by occasion</h2><div className="mt-3 flex flex-wrap gap-2"><Button size="sm" variant={occasion === 'all' ? 'ink' : 'outline'} aria-pressed={occasion === 'all'} onClick={() => update({ occasion: 'all' })}>All occasions</Button>{GIFT_OCCASIONS.map(o => <Button key={o} size="sm" variant={occasion === o ? 'ink' : 'outline'} aria-pressed={occasion === o} onClick={() => update({ occasion: o })}>{o} Gifts</Button>)}<Button size="sm" variant="outline" onClick={() => setCorporate(true)}>Corporate Gifts</Button></div></section>
-    <section className="mb-7 border-y border-border py-5"><h2 className="text-lg font-bold">Build Your Gift</h2><p className="mt-1 text-sm text-muted-foreground">Choose individual accessories. Each item is priced separately; these are not packaged gift boxes.</p><div className="mt-3 flex flex-wrap gap-2">{[{ value: 'care', label: 'Car Care Gift Box ideas' }, { value: 'everyday', label: 'Everyday Drive Gift Set ideas' }, { value: 'interior', label: 'Interior Upgrade Gift ideas' }].map(g => <Button key={g.value} variant={group === g.value ? 'ink' : 'outline'} size="sm" aria-pressed={group === g.value} onClick={() => update({ group: group === g.value ? 'all' : g.value })}>{g.label}</Button>)}</div></section>
-    <section id="gift-products" className="scroll-mt-24"><div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-extrabold">Gift ideas <span className="text-sm font-normal text-muted-foreground">({products.length})</span></h2><Button variant="ghost" size="sm" onClick={() => { update({ budget: 'all', occasion: 'all', group: 'all' }); setVehicle(null); setSimple(false); }}><SlidersHorizontal className="size-4" />Reset filters</Button></div>
+    <section className="mb-7 border-y border-border py-5"><h2 className="text-lg font-bold">Choose your combo style</h2><p className="mt-1 text-sm text-muted-foreground">Combo totals are the sum of the included items. Delivery and any gift packaging are confirmed separately.</p><div className="mt-3 flex flex-wrap gap-2">{[{ value: 'care', label: 'Car care' }, { value: 'everyday', label: 'Everyday drive' }, { value: 'interior', label: 'Interior upgrades' }].map(g => <Button key={g.value} variant={group === g.value ? 'ink' : 'outline'} size="sm" aria-pressed={group === g.value} onClick={() => update({ group: group === g.value ? 'all' : g.value })}>{g.label}</Button>)}</div></section>
+    <section id="gift-products" className="scroll-mt-24"><div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-extrabold">Gift combos <span className="text-sm font-normal text-muted-foreground">({combos.length})</span></h2><Button variant="ghost" size="sm" onClick={() => { update({ budget: 'all', occasion: 'all', group: 'all' }); setVehicle(null); setSimple(false); }}><SlidersHorizontal className="size-4" />Reset filters</Button></div>
       {(vehicle || simple) && <div className="mb-4 flex items-center gap-3 text-sm"><span>{vehicle ? `Gift ideas for ${vehicle.makeName} ${vehicle.modelName} ${vehicle.year ?? '— confirm year'}` : 'Fewer vehicle-specific checks first'}</span><Button variant="ghost" size="icon" aria-label="Clear gift finder selection" onClick={() => { setVehicle(null); setSimple(false); }}><X className="size-4" /></Button></div>}
-      {products.length ? <ProductGrid>{products.map((p, i) => <ProductCard key={p.id} product={p} priority={i === 0} reason={giftGuidance(p, vehicle)} />)}</ProductGrid> : <EmptyState title="No gifts match these filters" description="Try another budget or occasion, or ask us for help." action={<Button onClick={() => setFinder(true)}>Help Me Choose</Button>} />}
+      {combos.length ? <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{combos.map((combo, i) => <GiftComboCard key={`${combo.budget}:${combo.id}`} combo={combo} vehicle={vehicle} priority={i === 0} />)}</div> : <EmptyState title="No multi-item combos within this budget" description="Try a higher budget or another style. We won’t add items above your budget." action={<Button onClick={() => setFinder(true)}>Help Me Choose</Button>} />}
     </section>
     <section className="mt-10 border-t border-border pt-6"><h2 className="text-xl font-extrabold">Gift shopping questions</h2><div className="mt-4 divide-y divide-border">{[
       ['What can I buy if I don’t know the recipient’s car model?', 'Start with car-care products. Check surface-use instructions; phone accessories still need device and charging checks. The gift finder puts products requiring fewer vehicle details first.'],
+      ['Will my combo total equal my budget?', 'We choose two or more different available accessories as close to your budget as possible, without exceeding it. If prices do not add up exactly, you pay the lower displayed total. Delivery and any packaging are separate.'],
       ['Can I add a gift message?', 'Yes. Select “This is a gift” in your cart or checkout and add a message of up to 250 characters. Your message is saved with the order request.'],
       ['Can I send the gift directly to the recipient?', 'Use the recipient’s delivery address at checkout and choose who we should contact. Purchaser contact details stay separate. We confirm stock, delivery costs and fulfilment before payment; surprise or scheduled delivery is not guaranteed.'],
       ['How do I confirm that seat covers or floor mats will fit?', 'Provide the car make, model and year. Check the product’s listed compatibility and fitment notes, and ask the store to confirm before ordering.'],

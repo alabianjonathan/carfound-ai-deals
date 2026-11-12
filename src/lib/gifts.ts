@@ -4,10 +4,10 @@ import { clientFit } from './fit';
 
 export const GIFT_BUDGETS = [
   { value: 'all', label: 'All budgets' },
-  { value: 'under20', label: 'Under ₦20,000' },
-  { value: '20to50', label: '₦20,000–₦50,000' },
-  { value: '50to100', label: '₦50,000–₦100,000' },
-  { value: '100plus', label: '₦100,000 and above' },
+  { value: '20000', label: 'Up to ₦20,000' },
+  { value: '50000', label: 'Up to ₦50,000' },
+  { value: '100000', label: 'Up to ₦100,000' },
+  { value: '200000', label: 'Up to ₦200,000' },
 ] as const;
 export const GIFT_OCCASIONS = ['Birthday', 'New Car', 'Christmas'] as const;
 export type GiftDetails = { isGift: boolean; recipientName: string; recipientPhone: string; message: string; hidePrices: boolean; contact: 'purchaser' | 'recipient' };
@@ -65,4 +65,55 @@ export function packingSlipItems<T extends { name: string; quantity: number; uni
 }
 export function canPurchase(product: { is_active?: boolean; stock_status: string }) {
   return product.is_active !== false && product.stock_status !== 'out_of_stock';
+}
+
+export type GiftCombo = { id: string; products: Product[]; total: number; budget: number; name: string };
+export function giftBudgetLimit(value: string): number | null {
+  const legacy: Record<string, number> = { under20: 20000, '20to50': 50000, '50to100': 100000, '100plus': 200000 };
+  if (legacy[value]) return legacy[value];
+  const amount = Number(value);
+  return Number.isFinite(amount) && amount > 0 && amount <= 1000000 ? amount : null;
+}
+
+/** Distinct catalogue items, no made-up bundle prices or discounts. */
+export function buildGiftCombos(products: Product[], budget: number, limit = 6): GiftCombo[] {
+  if (!Number.isFinite(budget) || budget <= 0) return [];
+  const seen = new Set<string>();
+  const eligible = products.filter(p => {
+    if (seen.has(p.id) || !canPurchase(p) || p.stock_status === 'preorder' || effectivePrice(p) <= 0 || effectivePrice(p) >= budget) return false;
+    seen.add(p.id); return true;
+  });
+  // Bound enumeration while retaining both low-price essentials and higher-price upgrades.
+  const candidates = eligible.length <= 40 ? eligible : Array.from({ length: 40 }, (_, i) => eligible[Math.floor(i * (eligible.length - 1) / 39)]).filter((p): p is Product => p != null);
+  let best: GiftCombo[] = [];
+  const rank = (a: GiftCombo, b: GiftCombo) => b.total - a.total || b.products.length - a.products.length || a.id.localeCompare(b.id);
+  const visit = (start: number, selected: Product[], total: number) => {
+    if (selected.length >= 2) {
+      const groups = new Set(selected.map(giftGroup));
+      const name = groups.size !== 1 ? 'Everyday car gift combo' : giftGroup(selected[0] as Product) === 'care' ? 'Car care gift combo' : giftGroup(selected[0] as Product) === 'interior' ? 'Interior upgrade combo' : 'Daily drive gift combo';
+      best.push({ id: selected.map(p => p.id).sort().join(':'), products: selected, total, budget, name });
+      if (best.length >= 240) best = best.sort(rank).slice(0, 120);
+    }
+    if (selected.length === 4) return;
+    for (let i = start; i < candidates.length; i++) {
+      const p = candidates[i];
+      if (!p) continue;
+      const next = total + effectivePrice(p);
+      if (next <= budget) visit(i + 1, [...selected, p], next);
+    }
+  };
+  visit(0, [], 0);
+  const ranked = best.sort(rank);
+  const results: GiftCombo[] = [];
+  for (const combo of ranked) {
+    if (results.some(other => combo.products.filter(p => other.products.some(o => o.id === p.id)).length >= Math.min(combo.products.length, other.products.length) - 1)) continue;
+    results.push(combo);
+    if (results.length === limit) break;
+  }
+  // Small catalogues can still offer useful alternative combinations.
+  for (const combo of ranked) {
+    if (results.length >= limit) break;
+    if (!results.some(other => other.id === combo.id)) results.push(combo);
+  }
+  return results;
 }
