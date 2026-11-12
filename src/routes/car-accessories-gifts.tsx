@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { GiftComboCard } from '@/components/site/GiftComboCard';
 import { Breadcrumbs, EmptyState } from '@/components/site/Shared';
 import { CorporateGiftDialog, GiftFinder } from '@/components/site/GiftFinder';
-import { GIFT_BUDGETS, GIFT_OCCASIONS, filterGifts, buildGiftCombos, giftBudgetLimit } from '@/lib/gifts';
+import { GIFT_BUDGETS, GIFT_OCCASIONS, filterGifts, buildGiftCombos, giftBudgetLimit, giftItemKind } from '@/lib/gifts';
 import { getGiftCatalog } from '@/lib/gift-requests.functions';
 import type { VehicleSelection } from '@/lib/types';
 import { useSiteSettings } from '@/lib/site-settings';
@@ -38,8 +38,15 @@ function GiftsPage() {
   const group = ['care', 'everyday', 'interior'].includes(search.group) ? search.group : 'all';
   const combos = useMemo(() => {
     const products = filterGifts(data.products, { budget: 'all', occasion, group, vehicle, simple });
-    const budgets = giftBudgetLimit(budget) ? [Number(budget)] : [20000, 50000, 100000];
-    return budgets.flatMap(amount => buildGiftCombos(products, amount, budget === 'all' ? 3 : 6));
+    const budgets = giftBudgetLimit(budget) ? [Number(budget)] : [20000, 50000, 100000, 150000, 200000];
+    const used = new Set<string>();
+    const covers = filterGifts(data.products, { budget: 'all', occasion: 'all', group: 'all', vehicle }).filter(p => giftItemKind(p) === 'seat-cover');
+    return budgets.flatMap(amount => {
+      const pool = amount === 150000 || amount === 200000 ? [...products, ...covers] : products;
+      const result = buildGiftCombos(pool.filter(p => !used.has(p.id)), amount, budget === 'all' ? 1 : 6);
+      result.forEach(combo => combo.products.forEach(p => used.add(p.id)));
+      return result;
+    });
   }, [data.products, budget, occasion, group, vehicle, simple]);
   const photo = data.products.find(p => p.image && p.stock_status !== 'out_of_stock');
   const update = (values: Partial<typeof search>) => { void navigate({ search: prev => ({ ...prev, ...values }), replace: true }); };

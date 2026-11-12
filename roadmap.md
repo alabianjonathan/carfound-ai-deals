@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Remove repeated products across displayed combos and repeated accessory types inside combos; add ₦150,000 and seat-cover combos at ₦150,000/₦200,000; verified 21 tests, real catalogue results, cart read-back and mobile layout; awaiting publication
 - [x] Replace individual gift listings with real-price, multi-item budget combos; verified exact ₦20,000 combos, all included items in cart, custom ₦50,000 budget, phone layout and 15 gift tests; awaiting publication
 - [x] Add Car Gifts shopping, combined budget/occasion filters and fit-aware finder using real catalogue products; navigation, canonical and sitemap included
 - [x] Save corporate gift enquiries and gift checkout details; expose private requests and recipient packing slips in admin; purchaser totals preserved

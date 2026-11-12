@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import { strictEqual, deepStrictEqual } from 'node:assert/strict';
-import { budgetMatches, giftChecks, filterGifts, packingSlipItems, giftWhatsAppMessage, canPurchase, buildGiftCombos } from './gifts';
+import { budgetMatches, giftChecks, filterGifts, packingSlipItems, giftWhatsAppMessage, canPurchase, buildGiftCombos, giftItemKind } from './gifts';
 import { giftSchema } from './gift-validation';
 import type { Product } from './types';
 const p = { name: 'Car Wash Cleaner', slug: 'wash', price: 25000, sale_price: 19000, category_slug: 'cleaning-products', fitment_type: 'universal', stock_status: 'in_stock', features: [], tags: [], compatibility: [] } as unknown as Product;
@@ -32,4 +32,29 @@ test('combo totals use current sale prices without invented discounts', () => {
 });
 test('combos exclude unavailable products and cannot fall back to a single item', () => {
   strictEqual(buildGiftCombos([item('a', 12000), item('b', 8000, { stock_status: 'out_of_stock' }), item('c', 8000, { stock_status: 'preorder' })], 20000).length, 0);
+});
+test('no product is repeated across displayed combos', () => {
+  const combos = buildGiftCombos([item('a', 12000), item('b', 8000), item('c', 11000), item('d', 9000)], 20000);
+  strictEqual(combos.length, 2);
+  const ids = combos.flatMap(c => c.products.map(p => p.id));
+  strictEqual(new Set(ids).size, ids.length);
+});
+test('a combo never includes two air fresheners', () => {
+  const combos = buildGiftCombos([item('a', 5000, { name: 'Pink Air Freshener' }), item('b', 5000, { name: 'Green Air Freshener' }), item('c', 10000)], 20000);
+  strictEqual(combos.length > 0, true);
+  strictEqual(combos.every(c => c.products.filter(p => giftItemKind(p) === 'air-freshener').length <= 1), true);
+  strictEqual(combos[0]?.total, 15000);
+});
+test('a combo never includes two floor mat alternatives', () => {
+  const combos = buildGiftCombos([item('a', 45000, { name: 'Toyota Floor Mat' }), item('b', 45000, { name: 'Lexus Foot Mat' }), item('c', 5000)], 100000);
+  strictEqual(combos[0]?.total, 50000);
+  strictEqual(combos.every(c => c.products.filter(p => giftItemKind(p) === 'floor-mat').length <= 1), true);
+});
+for (const budget of [150000, 200000]) test(`${budget} combos must include exactly one seat cover within budget`, () => {
+  const combos = buildGiftCombos([item('cover', 110000, { name: 'Leather Seat Cover', category_slug: 'seat-covers' }), item('mat', 45000, { name: 'Floor Mat' }), item('a', 20000), item('b', 20000)], budget);
+  strictEqual(combos.length > 0, true);
+  strictEqual(combos.every(c => c.total <= budget && c.products.filter(p => giftItemKind(p) === 'seat-cover').length === 1), true);
+});
+test('150000 combos do not substitute other items when no seat cover is available', () => {
+  strictEqual(buildGiftCombos([item('a', 80000), item('b', 70000)], 150000).length, 0);
 });

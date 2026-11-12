@@ -7,6 +7,7 @@ export const GIFT_BUDGETS = [
   { value: '20000', label: 'Up to ₦20,000' },
   { value: '50000', label: 'Up to ₦50,000' },
   { value: '100000', label: 'Up to ₦100,000' },
+  { value: '150000', label: 'Up to ₦150,000' },
   { value: '200000', label: 'Up to ₦200,000' },
 ] as const;
 export const GIFT_OCCASIONS = ['Birthday', 'New Car', 'Christmas'] as const;
@@ -75,7 +76,18 @@ export function giftBudgetLimit(value: string): number | null {
   return Number.isFinite(amount) && amount > 0 && amount <= 1000000 ? amount : null;
 }
 
-/** Distinct catalogue items, no made-up bundle prices or discounts. */
+export function giftItemKind(p: Product): string {
+  const text = `${p.category_slug ?? ''} ${p.name}`;
+  if (/air.?freshener|fragrance|perfume/i.test(text)) return 'air-freshener';
+  if (/floor.?mat|foot.?mat|car.?mat/i.test(text)) return 'floor-mat';
+  if (/seat.?cover/i.test(text)) return 'seat-cover';
+  if (/steering.*cover/i.test(text)) return 'steering-cover';
+  if (/dashboard.*cover/i.test(text)) return 'dashboard-cover';
+  if (/phone.?holder/i.test(text)) return 'phone-holder';
+  return p.id;
+}
+
+/** No repeated products across results, or alternative versions of an accessory inside a combo. */
 export function buildGiftCombos(products: Product[], budget: number, limit = 6): GiftCombo[] {
   if (!Number.isFinite(budget) || budget <= 0) return [];
   const seen = new Set<string>();
@@ -83,37 +95,40 @@ export function buildGiftCombos(products: Product[], budget: number, limit = 6):
     if (seen.has(p.id) || !canPurchase(p) || p.stock_status === 'preorder' || effectivePrice(p) <= 0 || effectivePrice(p) >= budget) return false;
     seen.add(p.id); return true;
   });
-  // Bound enumeration while retaining both low-price essentials and higher-price upgrades.
-  const candidates = eligible.length <= 40 ? eligible : Array.from({ length: 40 }, (_, i) => eligible[Math.floor(i * (eligible.length - 1) / 39)]).filter((p): p is Product => p != null);
-  let best: GiftCombo[] = [];
+  const requiresSeatCover = budget === 150000 || budget === 200000;
   const rank = (a: GiftCombo, b: GiftCombo) => b.total - a.total || b.products.length - a.products.length || a.id.localeCompare(b.id);
-  const visit = (start: number, selected: Product[], total: number) => {
-    if (selected.length >= 2) {
-      const groups = new Set(selected.map(giftGroup));
-      const name = groups.size !== 1 ? 'Everyday car gift combo' : giftGroup(selected[0] as Product) === 'care' ? 'Car care gift combo' : giftGroup(selected[0] as Product) === 'interior' ? 'Interior upgrade combo' : 'Daily drive gift combo';
-      best.push({ id: selected.map(p => p.id).sort().join(':'), products: selected, total, budget, name });
-      if (best.length >= 240) best = best.sort(rank).slice(0, 120);
-    }
-    if (selected.length === 4) return;
-    for (let i = start; i < candidates.length; i++) {
-      const p = candidates[i];
-      if (!p) continue;
-      const next = total + effectivePrice(p);
-      if (next <= budget) visit(i + 1, [...selected, p], next);
-    }
-  };
-  visit(0, [], 0);
-  const ranked = best.sort(rank);
   const results: GiftCombo[] = [];
-  for (const combo of ranked) {
-    if (results.some(other => combo.products.filter(p => other.products.some(o => o.id === p.id)).length >= Math.min(combo.products.length, other.products.length) - 1)) continue;
-    results.push(combo);
-    if (results.length === limit) break;
-  }
-  // Small catalogues can still offer useful alternative combinations.
-  for (const combo of ranked) {
-    if (results.length >= limit) break;
-    if (!results.some(other => other.id === combo.id)) results.push(combo);
+  const used = new Set<string>();
+  while (results.length < limit) {
+    const available = eligible.filter(p => !used.has(p.id));
+    const covers = available.filter(p => giftItemKind(p) === 'seat-cover');
+    if (requiresSeatCover && covers.length === 0) break;
+    const extras = requiresSeatCover ? available.filter(p => giftItemKind(p) !== 'seat-cover') : available;
+    const candidates = extras.length <= 40 ? extras : Array.from({ length: 40 }, (_, i) => extras[Math.floor(i * (extras.length - 1) / 39)]).filter((p): p is Product => p != null);
+    const best: { value: GiftCombo | null } = { value: null };
+    const visit = (start: number, selected: Product[], total: number) => {
+      if (selected.length >= 2) {
+        const first = selected[0];
+        if (!first) return;
+        const groups = new Set(selected.map(giftGroup));
+        const name = requiresSeatCover ? 'Seat cover gift combo' : groups.size !== 1 ? 'Everyday car gift combo' : giftGroup(first) === 'care' ? 'Car care gift combo' : giftGroup(first) === 'interior' ? 'Interior upgrade combo' : 'Daily drive gift combo';
+        const combo = { id: selected.map(p => p.id).sort().join(':'), products: selected, total, budget, name };
+        if (!best.value || rank(combo, best.value) < 0) best.value = combo;
+      }
+      if (selected.length === 4) return;
+      for (let i = start; i < candidates.length; i++) {
+        const p = candidates[i];
+        if (!p || selected.some(other => giftItemKind(other) === giftItemKind(p))) continue;
+        const next = total + effectivePrice(p);
+        if (next <= budget) visit(i + 1, [...selected, p], next);
+      }
+    };
+    if (requiresSeatCover) covers.forEach(p => visit(0, [p], effectivePrice(p)));
+    else visit(0, [], 0);
+    const chosen = best.value;
+    if (!chosen) break;
+    results.push(chosen);
+    chosen.products.forEach(p => used.add(p.id));
   }
   return results;
 }
