@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { GiftComboCard } from '@/components/site/GiftComboCard';
 import { Breadcrumbs, EmptyState } from '@/components/site/Shared';
 import { CorporateGiftDialog, GiftFinder } from '@/components/site/GiftFinder';
-import { GIFT_BUDGETS, GIFT_OCCASIONS, filterGifts, buildGiftCombos, giftBudgetLimit, giftItemKind } from '@/lib/gifts';
+import { GIFT_BUDGETS, GIFT_OCCASIONS, filterGifts, buildGiftCombos, giftBudgetLimit, giftItemKind, swapGiftCombo, type GiftCombo } from '@/lib/gifts';
 import { getGiftCatalog } from '@/lib/gift-requests.functions';
 import type { VehicleSelection } from '@/lib/types';
 import { useSiteSettings } from '@/lib/site-settings';
@@ -52,6 +52,9 @@ function GiftsPage() {
       return result;
     });
   }, [data.products, budget, occasion, group, vehicle, simple]);
+  const [edited, setEdited] = useState<{ base: GiftCombo[]; values: GiftCombo[] } | null>(null);
+  const visibleCombos = edited?.base === combos ? edited.values : combos;
+  const swapCandidates = useMemo(() => filterGifts(data.products, { budget: 'all', occasion, group, vehicle, simple }), [data.products, occasion, group, vehicle, simple]);
   const photo = data.products.find(p => p.image && p.stock_status !== 'out_of_stock');
   const update = (values: Partial<typeof search>) => { void navigate({ search: prev => ({ ...prev, ...values }) }); };
   const scroll = () => document.getElementById('gift-products')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
@@ -69,7 +72,19 @@ function GiftsPage() {
     <section className="mb-7 border-y border-border py-5"><h2 className="text-lg font-bold">Choose your combo style</h2><p className="mt-1 text-sm text-muted-foreground">Combo totals are the sum of the included items. Delivery and any gift packaging are confirmed separately.</p><div className="mt-3 flex flex-wrap gap-2">{[{ value: 'care', label: 'Car care' }, { value: 'everyday', label: 'Everyday drive' }, { value: 'interior', label: 'Interior upgrades' }].map(g => <Button key={g.value} variant={group === g.value ? 'ink' : 'outline'} size="sm" aria-pressed={group === g.value} onClick={() => update({ group: group === g.value ? 'all' : g.value })}>{g.label}</Button>)}</div></section>
     <section id="gift-products" className="scroll-mt-24"><div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-extrabold">Explore Car Accessory Gift Combos <span className="text-sm font-normal text-muted-foreground">({combos.length})</span></h2><p className="mt-1 text-sm text-muted-foreground">Compare the products included in each combo, check the price and choose a gift that suits the recipient’s car.</p></div><Button variant="ghost" size="sm" onClick={() => { setCustomBudget(''); update({ budget: 'all', occasion: 'all', group: 'all' }); setVehicle(null); setSimple(false); }}><SlidersHorizontal className="size-4" />Reset filters</Button></div>
       {(vehicle || simple) && <div className="mb-4 flex items-center gap-3 text-sm"><span>{vehicle ? `Gift ideas for ${vehicle.makeName} ${vehicle.modelName} ${vehicle.year ?? '— confirm year'}` : 'Fewer vehicle-specific checks first'}</span><Button variant="ghost" size="icon" aria-label="Clear gift finder selection" onClick={() => { setVehicle(null); setSimple(false); }}><X className="size-4" /></Button></div>}
-      {combos.length ? <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{combos.map((combo, i) => <GiftComboCard key={`${combo.budget}:${combo.id}`} combo={combo} vehicle={vehicle} priority={i === 0} />)}</div> : <EmptyState title="No multi-item combos within this budget" description="Try a higher budget or another style. We won’t add items above your budget." action={<Button onClick={() => setFinder(true)}>Help Me Choose</Button>} />}
+      {visibleCombos.length ? <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{visibleCombos.map((combo, i) => {
+        const otherProducts = visibleCombos.filter((_, index) => index !== i).flatMap(c => c.products);
+        const candidates = combo.budget === 150000 || combo.budget === 200000 ? [...new Map([...swapCandidates, ...filterGifts(data.products, { budget: 'all', occasion: 'all', group: 'all', vehicle }).filter(p => giftItemKind(p) === 'seat-cover')].map(p => [p.id, p])).values()] : swapCandidates;
+        return <GiftComboCard key={`${combo.budget}:${combo.id}`} combo={combo} candidates={candidates} otherProducts={otherProducts} vehicle={vehicle} priority={i === 0} onSwap={(outgoingId, replacement) => {
+          setEdited(prev => {
+            const current = prev?.base === combos ? prev.values : combos;
+            const selected = current[i];
+            if (!selected || !candidates.some(p => p.id === replacement.id)) return prev;
+            const next = swapGiftCombo(selected, outgoingId, replacement, current.filter((_, index) => index !== i).flatMap(c => c.products), vehicle);
+            return next ? { base: combos, values: current.map((c, index) => index === i ? next : c) } : prev;
+          });
+        }} />;
+      })}</div> : <EmptyState title="No multi-item combos within this budget" description="Try a higher budget or another style. We won’t add items above your budget." action={<Button onClick={() => setFinder(true)}>Help Me Choose</Button>} />}
     </section>
     <section className="mt-10 border-t border-border pt-6"><h2 className="text-xl font-extrabold">Thoughtful Gift Ideas for Car Owners</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">A car accessory can make a thoughtful gift for someone who spends plenty of time behind the wheel. <Link className="font-semibold text-primary" to="/$slug" params={{ slug: 'cleaning-products' }}>Cleaning essentials</Link> help them care for their car, everyday accessories add convenience, and interior upgrades give their space a fresh look.</p><p className="mt-3 text-sm leading-relaxed text-muted-foreground">Start with your budget, then consider what the recipient would use most. Check each gift combo for its exact contents, available options and compatibility before ordering.</p></section>
     <section className="mt-7"><h2 className="text-xl font-extrabold">Gifts for Someone Who Just Bought a Car</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">Celebrate their new car with something useful for their first journeys. Car-care products and everyday essentials are good places to start. For fitted accessories such as <Link className="font-semibold text-primary" to="/$slug" params={{ slug: 'seat-covers' }}>seat covers</Link> and <Link className="font-semibold text-primary" to="/$slug" params={{ slug: 'car-floor-mats' }}>floor mats</Link>, confirm the car’s make, model and year before choosing.</p></section>

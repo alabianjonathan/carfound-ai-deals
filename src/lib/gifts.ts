@@ -87,6 +87,22 @@ export function giftItemKind(p: Product): string {
   return p.id;
 }
 
+/** Revalidate each replacement against the whole visible selection, not just its price. */
+export function swapGiftCombo(combo: GiftCombo, outgoingId: string, replacement: Product, otherProducts: Product[] = [], vehicle: VehicleSelection | null = null): GiftCombo | null {
+  if (!combo.products.some(p => p.id === outgoingId) || replacement.id === outgoingId || !giftGroup(replacement) || !canPurchase(replacement) || replacement.stock_status === 'preorder' || effectivePrice(replacement) <= 0) return null;
+  if (otherProducts.some(p => p.id === replacement.id) || (vehicle && clientFit(replacement, vehicle) === 'not_compatible')) return null;
+  const products = combo.products.map(p => p.id === outgoingId ? replacement : p);
+  if (new Set(products.map(p => p.id)).size !== products.length || new Set(products.map(giftItemKind)).size !== products.length) return null;
+  if ((combo.budget === 150000 || combo.budget === 200000) && products.filter(p => giftItemKind(p) === 'seat-cover').length !== 1) return null;
+  const total = products.reduce((sum, p) => sum + effectivePrice(p), 0);
+  if (!Number.isFinite(total) || total > combo.budget) return null;
+  const groups = new Set(products.map(giftGroup));
+  const first = products[0];
+  if (!first) return null;
+  const name = combo.budget === 150000 || combo.budget === 200000 ? 'Seat cover gift combo' : groups.size !== 1 ? 'Everyday car gift combo' : giftGroup(first) === 'care' ? 'Car care gift combo' : giftGroup(first) === 'interior' ? 'Interior upgrade combo' : 'Daily drive gift combo';
+  return { ...combo, products, total, name };
+}
+
 /** No repeated products across results, or alternative versions of an accessory inside a combo. */
 export function buildGiftCombos(products: Product[], budget: number, limit = 6): GiftCombo[] {
   if (!Number.isFinite(budget) || budget <= 0) return [];

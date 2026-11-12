@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import { strictEqual, deepStrictEqual } from 'node:assert/strict';
-import { budgetMatches, giftChecks, filterGifts, packingSlipItems, giftWhatsAppMessage, canPurchase, buildGiftCombos, giftItemKind, giftBudgetLimit } from './gifts';
+import { budgetMatches, giftChecks, filterGifts, packingSlipItems, giftWhatsAppMessage, canPurchase, buildGiftCombos, giftItemKind, giftBudgetLimit, swapGiftCombo } from './gifts';
 import { giftSchema } from './gift-validation';
 import type { Product } from './types';
 const p = { name: 'Car Wash Cleaner', slug: 'wash', price: 25000, sale_price: 19000, category_slug: 'cleaning-products', fitment_type: 'universal', stock_status: 'in_stock', features: [], tags: [], compatibility: [] } as unknown as Product;
@@ -60,3 +60,11 @@ for (const budget of [150000, 200000]) test(`${budget} combos must include exact
 test('150000 combos do not substitute other items when no seat cover is available', () => {
   strictEqual(buildGiftCombos([item('a', 80000), item('b', 70000)], 150000).length, 0);
 });
+const swapBase = { id: 'a:b', name: 'Car care gift combo', budget: 20000, total: 20000, products: [item('a', 12000), item('b', 8000)] };
+test('swap permits exactly 20000 but rejects a 20001 total', () => { strictEqual(swapGiftCombo(swapBase, 'a', item('c', 12000))?.total, 20000); strictEqual(swapGiftCombo(swapBase, 'a', item('c', 12001)), null); });
+test('swap uses current sale price and preserves other items', () => { const result = swapGiftCombo(swapBase, 'a', item('c', 16000, { sale_price: 10000 })); strictEqual(result?.total, 18000); deepStrictEqual(result?.products.map(p => p.id), ['c', 'b']); });
+test('swap rejects products already in this combo or another displayed combo', () => { strictEqual(swapGiftCombo(swapBase, 'a', item('b', 8000)), null); strictEqual(swapGiftCombo(swapBase, 'a', item('c', 8000), [item('c', 8000)]), null); });
+test('swap rejects unavailable and preorder stock', () => { for (const stock_status of ['out_of_stock', 'preorder'] as const) strictEqual(swapGiftCombo(swapBase, 'a', item('c', 8000, { stock_status })), null); });
+test('swap rejects a second air freshener or floor mat', () => { for (const name of ['Air Freshener', 'Floor Mat']) { const base = { ...swapBase, products: [item('a', 12000), item('b', 8000, { name })] }; strictEqual(swapGiftCombo(base, 'a', item('c', 5000, { name })), null); } });
+for (const budget of [150000, 200000]) test(`${budget} swaps preserve one seat cover`, () => { const base = { ...swapBase, budget, total: 130000, products: [item('cover', 110000, { name: 'Leather Seat Cover' }), item('extra', 20000)] }; strictEqual(swapGiftCombo(base, 'cover', item('c', 10000)), null); strictEqual(swapGiftCombo(base, 'cover', item('new-cover', 100000, { name: 'Seat Cover' }))?.total, 120000); });
+test('swap rejects known-incompatible vehicle accessories', () => { const vehicle = { makeId: 'toyota', modelId: 'camry', makeSlug: 'toyota', modelSlug: 'camry', makeName: 'Toyota', modelName: 'Camry', year: 2012 }; const replacement = item('c', 5000, { fitment_type: 'vehicle_specific', compatibility: [{ make_id: 'lexus', model_id: 'rx', year_start: 2010, year_end: 2020 }] as unknown as Product['compatibility'] }); strictEqual(swapGiftCombo(swapBase, 'a', replacement, [], vehicle), null); });
