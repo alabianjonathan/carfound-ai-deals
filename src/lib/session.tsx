@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
+import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import type { CartDTO, UseCase, VehicleSelection } from "./types";
 import { addToCart, clearCart, getCart, saveSessionVehicle, updateCartItem } from "./cart.functions";
@@ -91,6 +92,7 @@ const EMPTY: CartDTO = { items: [], subtotal: 0, count: 0 };
 
 export function useCart() {
   const { token } = useSession();
+  const navigate = useNavigate();
   const qc = useQueryClient();
   const fetchCart = useServerFn(getCart);
   const addFn = useServerFn(addToCart);
@@ -109,7 +111,12 @@ export function useCart() {
     mutationFn: (items: { productId: string; quantity: number }[]) => addFn({ data: { sessionToken: token!, items } }),
     onSuccess: (data, items) => {
       qc.setQueryData(key, data);
-      toast.success(items.length > 1 ? `${items.length} items added to cart` : "Added to cart");
+      toast.success(items.length > 1 ? `${items.length} items added to cart` : "Added to cart", {
+        action: {
+          label: "View Cart",
+          onClick: () => { void navigate({ to: "/cart" }); },
+        },
+      });
     },
     onError: () => toast.error("Couldn't add to cart. Please try again."),
   });
