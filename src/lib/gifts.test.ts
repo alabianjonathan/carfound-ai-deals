@@ -1,9 +1,11 @@
 import { test } from 'node:test';
 import { strictEqual, deepStrictEqual } from 'node:assert/strict';
-import { budgetMatches, giftChecks, filterGifts, packingSlipItems, giftWhatsAppMessage, canPurchase, buildGiftCombos, giftItemKind } from './gifts';
+import { budgetMatches, giftChecks, filterGifts, packingSlipItems, giftWhatsAppMessage, canPurchase, buildGiftCombos, giftItemKind, giftBudgetLimit } from './gifts';
 import { giftSchema } from './gift-validation';
 import type { Product } from './types';
 const p = { name: 'Car Wash Cleaner', slug: 'wash', price: 25000, sale_price: 19000, category_slug: 'cleaning-products', fitment_type: 'universal', stock_status: 'in_stock', features: [], tags: [], compatibility: [] } as unknown as Product;
+test('All budgets has no applied custom amount', () => strictEqual(giftBudgetLimit('all'), null));
+test('preset 20000 and custom 35000 resolve to their exact budget caps', () => { strictEqual(giftBudgetLimit('20000'), 20000); strictEqual(giftBudgetLimit('35000'), 35000); });
 test('under 20000 excludes exactly 20000', () => { strictEqual(budgetMatches(19999, 'under20'), true); strictEqual(budgetMatches(20000, 'under20'), false); });
 test('20000–50000 includes 20000 and excludes 50000', () => { strictEqual(budgetMatches(20000, '20to50'), true); strictEqual(budgetMatches(50000, '20to50'), false); });
 test('50000–100000 includes 50000 and excludes 100000', () => { strictEqual(budgetMatches(50000, '50to100'), true); strictEqual(budgetMatches(100000, '50to100'), false); });
