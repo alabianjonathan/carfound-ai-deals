@@ -23,7 +23,7 @@ test("fallback never uses Math.random", () => {
   const original = Math.random;
   Math.random = () => { throw new Error("Insecure randomness used"); };
   try {
-    const source = { getRandomValues: (bytes: Uint8Array) => globalThis.crypto.getRandomValues(bytes) } as unknown as Crypto;
+    const source = { getRandomValues: (bytes: Uint8Array<ArrayBuffer>) => globalThis.crypto.getRandomValues(bytes) } as unknown as Crypto;
     match(createSessionToken(source), /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
   } finally {
     Math.random = original;
