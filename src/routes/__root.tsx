@@ -121,10 +121,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
     scripts: [
-      // Google tag (Tag Manager container GTM-NDCV8S4J) — loads on every page.
+      // GTM's Page View trigger requires this event before the container loads.
       {
         children:
-          "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());",
+          "window.dataLayer = window.dataLayer || [];\nwindow.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});",
       },
       { src: "https://www.googletagmanager.com/gtm.js?id=GTM-NDCV8S4J", async: true },
       jsonLd(organizationLd()),
