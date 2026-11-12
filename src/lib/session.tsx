@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import type { CartDTO, UseCase, VehicleSelection } from "./types";
 import { addToCart, clearCart, getCart, saveSessionVehicle, updateCartItem } from "./cart.functions";
+import { createSessionToken } from "./session-token";
 
 const VEHICLE_KEY = "cang.vehicle.v1";
 const TOKEN_KEY = "cang.session.v1";
@@ -20,19 +21,6 @@ interface SessionCtx {
 
 const Ctx = createContext<SessionCtx | null>(null);
 
-function uuid() {
-  const c: Crypto | undefined = typeof globalThis === "undefined" ? undefined : globalThis.crypto;
-  if (c && typeof c.randomUUID === "function") return c.randomUUID();
-  // Fallback still uses a cryptographically secure source (never Math.random).
-  if (!c) throw new Error("Secure random source unavailable");
-  const b = new Uint8Array(16);
-  c.getRandomValues(b);
-  b[6] = ((b[6] ?? 0) & 0x0f) | 0x40;
-  b[8] = ((b[8] ?? 0) & 0x3f) | 0x80;
-  const h = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
-  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
-}
-
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const [token, setToken] = useState<string | null>(null);
@@ -44,7 +32,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     try {
       let t = localStorage.getItem(TOKEN_KEY);
       if (!t) {
-        t = uuid();
+        t = createSessionToken();
         localStorage.setItem(TOKEN_KEY, t);
       }
       setToken(t);
