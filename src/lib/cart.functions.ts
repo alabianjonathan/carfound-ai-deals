@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { CartDTO } from "./types";
+import { canPurchase } from './gifts';
 
 const token = z.string().uuid();
 
@@ -51,11 +52,10 @@ export const addToCart = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }): Promise<CartDTO> => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { getCatalog } = await import("./catalog.server");
-    const cat = await getCatalog();
     const cartId = await ensureCart(data.sessionToken);
     for (const it of data.items) {
-      if (!cat.products.some((p) => p.id === it.productId)) continue;
+      const { data: available, error: stockError } = await supabaseAdmin.from('products').select('is_active,stock_status').eq('id', it.productId).maybeSingle();
+      if (stockError || !available || !canPurchase(available)) throw new Error('This item is unavailable. Please update your cart.');
       const { data: existing } = await supabaseAdmin.from("cart_items").select("id,quantity").eq("cart_id", cartId).eq("product_id", it.productId).maybeSingle();
       if (existing) {
         await supabaseAdmin.from("cart_items").update({ quantity: Math.min(20, existing.quantity + it.quantity) }).eq("id", existing.id);

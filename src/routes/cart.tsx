@@ -5,6 +5,7 @@ import { effectivePrice, formatNaira } from "@/lib/format";
 import { useCart } from "@/lib/session";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs, EmptyState, SectionHeading, Skeleton } from "@/components/site/Shared";
+import { GiftOptions, useGiftDetails } from '@/components/site/GiftOptions';
 
 export const Route = createFileRoute("/cart")({
   head: () => {
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/cart")({
 
 function CartPage() {
   const { cart, loading, ready, setQuantity, remove, clear } = useCart();
+  const { gift, setGift } = useGiftDetails();
   return (
     <div className="container-page py-8">
       <Breadcrumbs items={[{ name: "Cart" }]} />
@@ -106,6 +108,7 @@ function CartPage() {
                 <dd className="font-extrabold">{formatNaira(cart.subtotal)}</dd>
               </div>
             </dl>
+            <GiftOptions gift={gift} onChange={setGift} />
             <Button asChild size="xl" className="mt-5 w-full">
               <Link to="/checkout">
                 Proceed to checkout <ArrowRight className="size-4" />

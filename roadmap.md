@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Add Car Gifts shopping, combined budget/occasion filters and fit-aware finder using real catalogue products; navigation, canonical and sitemap included
+- [x] Save corporate gift enquiries and gift checkout details; expose private requests and recipient packing slips in admin; purchaser totals preserved
+- [x] Verify gift/non-gift checkout, saved requests, stock rules, sitemap and mobile/desktop shopping; 16 tests pass, admin read-back and price-free slips verified, test requests removed; no configured bundles, packaging fees or variant system; emails unavailable until sender domain is verified and notification sending is requested; WhatsApp handoff checked, actual message delivery unverified; awaiting publication
 - [x] Connect Google Ads: now Carfanzy Accessories (9362650994), USD, Africa/Lagos; account access verified and billing active on 2026-11-08
 - [ ] Prepare first seat-cover campaign for Lagos shop visits — Google Search, keywords, English, copy, WhatsApp-tap bidding proxy and regional consent banner approved; next implement/verify tracking, then budget and creation approvals
 - [x] Improve Camry seat-cover/mat comparisons, core shopping links, Android-screen and contact/Ikeja booking; verified desktop/mobile, 2011/2012 fitment, URL pagination, WhatsApp payload privacy, product prices/NGN/stock, TPE canonical/redirect and sitemap; no other URL consolidation; awaiting publication

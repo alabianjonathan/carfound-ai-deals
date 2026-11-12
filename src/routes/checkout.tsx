@@ -1,14 +1,18 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from '@tanstack/react-start';
 import { Check, ChevronLeft, Home, LockKeyhole, MapPin, Minus, PackageCheck, Plus, ShieldCheck, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { EmptyState, Skeleton } from "@/components/site/Shared";
 import { effectivePrice, formatNaira } from "@/lib/format";
-import { useCart } from "@/lib/session";
+import { useCart, useSession } from "@/lib/session";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { trackWhatsAppClick } from "@/lib/whatsapp-track";
 import { cn } from "@/lib/utils";
+import { GiftOptions, useGiftDetails } from '@/components/site/GiftOptions';
+import { saveOrderRequest } from '@/lib/gift-requests.functions';
+import { BUSINESS } from '@/lib/seo';
 
 export const Route = createFileRoute("/checkout")({
   head: () => {
@@ -29,6 +33,12 @@ const inputClass =
 
 function CheckoutPage() {
   const { cart, loading, ready, setQuantity, remove } = useCart();
+  const { token } = useSession();
+  const { gift, setGift } = useGiftDetails();
+  const save = useServerFn(saveOrderRequest);
+  const navigate = useNavigate();
+  const [saving, setSaving] = useState(false);
+  const [requestKey, setRequestKey] = useState<string | null>(null);
   const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>("delivery");
   const [submitted, setSubmitted] = useState(false);
   const [details, setDetails] = useState({
@@ -53,7 +63,7 @@ function CheckoutPage() {
     setDetails((current) => ({ ...current, [name]: value }));
   };
 
-  const submitOrder = (event: FormEvent<HTMLFormElement>) => {
+  const submitOrder = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitted(true);
     if (requiredFields.some((value) => !value.trim())) {
@@ -61,6 +71,16 @@ function CheckoutPage() {
       return;
     }
 
+    if (!token || saving) return;
+    if (gift.isGift && gift.contact === 'recipient' && gift.recipientPhone.trim().length < 7) { toast.error('Add the recipient’s phone number.'); return; }
+    setSaving(true);
+    // Open during the user gesture so the browser does not block WhatsApp after saving.
+    const popup = window.open('about:blank', '_blank');
+    if (popup) popup.opener = null;
+    const key = requestKey ?? crypto.randomUUID();
+    setRequestKey(key);
+    try {
+    const order = await save({ data: { sessionToken: token, requestKey: key, purchaser: { firstName: details.firstName, lastName: details.lastName, email: details.email, phone: details.phone, referral: details.referral }, delivery: { method: deliveryMethod, address: details.address, city: details.city, state: deliveryMethod === 'delivery' ? 'Lagos' : details.state, instructions: details.instructions }, gift } });
     const delivery =
       deliveryMethod === "pickup"
         ? "Store pickup from Carfanzy Accessories, 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos"
@@ -69,24 +89,31 @@ function CheckoutPage() {
           : `Waybill outside Lagos: ${details.address}, ${details.city}, ${details.state}`;
     const message = [
       "Hello CarAccessories.ng, I'd like to place this order:",
+      `Saved request: ${order.reference}`,
       "",
-      ...cart.items.map(
-        (item) => `• ${item.product.name} x${item.quantity} — ${formatNaira(effectivePrice(item.product) * item.quantity)}\n  ${SITE_URL}/product/${item.product.slug}`,
+      ...order.items.map(
+        (item) => `• ${item.name} x${item.quantity} — ${formatNaira(item.unitPrice * item.quantity)}\n  ${SITE_URL}/product/${item.slug}`,
       ),
       "",
-      `Total: ${formatNaira(cart.subtotal)}`,
+      `Total: ${formatNaira(order.subtotal)}`,
       `Customer: ${details.firstName} ${details.lastName}`,
       `Phone: ${details.phone}`,
       `Email: ${details.email}`,
       `Fulfilment: ${delivery}`,
       details.instructions ? `Instructions: ${details.instructions}` : "",
       details.referral ? `How I found you: ${details.referral}` : "",
+      ...(order.gift ? [`Gift recipient: ${order.gift.recipientName || 'Not specified'}`, `Gift message: ${order.gift.message || 'None'}`, `Packing slip: ${order.gift.hidePrices ? 'Leave prices off' : 'Include prices'}`, `Delivery coordination: contact ${order.gift.contact}${order.gift.contact === 'recipient' ? ` — ${order.gift.recipientPhone}` : ''}`] : []),
     ]
       .filter(Boolean)
       .join("\n");
 
     trackWhatsAppClick({ source: "checkout", label: "Checkout order submitted" });
-    window.open(`https://wa.me/2348167386753?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    const url = `https://wa.me/${BUSINESS.telephone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
+    if (popup) popup.location.replace(url);
+    else toast.info('Your order is saved. Contact the store to complete the WhatsApp handoff.');
+    void navigate({ to: '/order-confirmation', search: { reference: order.reference } });
+    } catch (error) { popup?.close(); toast.error(error instanceof Error ? error.message : 'Unable to save your order.'); }
+    finally { setSaving(false); }
   };
 
   return (
@@ -221,6 +248,7 @@ function CheckoutPage() {
                   </Field>
                 </div>
               </CheckoutSection>
+              <GiftOptions gift={gift} onChange={setGift} />
             </div>
 
             <aside className="surface-panel overflow-hidden lg:sticky lg:top-24">
@@ -276,8 +304,8 @@ function CheckoutPage() {
                   </div>
                 </dl>
                 {invalid ? <p className="mt-3 text-xs font-semibold text-destructive">Complete all required fields to continue.</p> : null}
-                <Button type="submit" size="xl" className="mt-5 w-full">
-                  Confirm order on WhatsApp
+                <Button type="submit" size="xl" className="mt-5 w-full" disabled={saving || cart.items.some(i => i.product.stock_status === 'out_of_stock')}>
+                  {saving ? 'Saving order…' : 'Confirm order on WhatsApp'}
                 </Button>
                 <div className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
                   <Check className="mt-0.5 size-3.5 shrink-0 text-success" /> No payment is taken on this page. Carfanzy confirms your order before payment.

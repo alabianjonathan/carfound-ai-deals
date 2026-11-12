@@ -16,12 +16,14 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BudgetRouteImport } from './routes/budget'
+import { Route as CarAccessoriesGiftsRouteImport } from './routes/car-accessories-gifts'
 import { Route as CarTyresRouteImport } from './routes/car-tyres'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as NewCarRouteImport } from './routes/new-car'
+import { Route as OrderConfirmationRouteImport } from './routes/order-confirmation'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductFeedDotxmlRouteImport } from './routes/product-feed[.]xml'
 import { Route as ReturnPolicyRouteImport } from './routes/return-policy'
@@ -53,6 +55,7 @@ import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin/categories'
 import { Route as AuthenticatedAdminInstallBannerRouteImport } from './routes/_authenticated/admin/install-banner'
 import { Route as AuthenticatedAdminNotFoundRouteImport } from './routes/_authenticated/admin/not-found'
+import { Route as AuthenticatedAdminOrdersRouteImport } from './routes/_authenticated/admin/orders'
 import { Route as AuthenticatedAdminReservationsRouteImport } from './routes/_authenticated/admin/reservations'
 import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin/reviews'
 import { Route as AuthenticatedAdminSearchesRouteImport } from './routes/_authenticated/admin/searches'
@@ -106,6 +109,11 @@ const BudgetRoute = BudgetRouteImport.update({
   path: '/budget',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CarAccessoriesGiftsRoute = CarAccessoriesGiftsRouteImport.update({
+  id: '/car-accessories-gifts',
+  path: '/car-accessories-gifts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CarTyresRoute = CarTyresRouteImport.update({
   id: '/car-tyres',
   path: '/car-tyres',
@@ -134,6 +142,11 @@ const FaqRoute = FaqRouteImport.update({
 const NewCarRoute = NewCarRouteImport.update({
   id: '/new-car',
   path: '/new-car',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderConfirmationRoute = OrderConfirmationRouteImport.update({
+  id: '/order-confirmation',
+  path: '/order-confirmation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -294,6 +307,12 @@ const AuthenticatedAdminNotFoundRoute =
     path: '/not-found',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const AuthenticatedAdminOrdersRoute =
+  AuthenticatedAdminOrdersRouteImport.update({
+    id: '/orders',
+    path: '/orders',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedAdminReservationsRoute =
   AuthenticatedAdminReservationsRouteImport.update({
     id: '/reservations',
@@ -405,12 +424,14 @@ export interface FileRoutesByFullPath {
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
   '/budget': typeof BudgetRoute
+  '/car-accessories-gifts': typeof CarAccessoriesGiftsRoute
   '/car-tyres': typeof CarTyresRouteWithChildren
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/new-car': typeof NewCarRoute
+  '/order-confirmation': typeof OrderConfirmationRoute
   '/privacy': typeof PrivacyRoute
   '/product-feed.xml': typeof ProductFeedDotxmlRoute
   '/return-policy': typeof ReturnPolicyRoute
@@ -441,6 +462,7 @@ export interface FileRoutesByFullPath {
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/install-banner': typeof AuthenticatedAdminInstallBannerRoute
   '/admin/not-found': typeof AuthenticatedAdminNotFoundRoute
+  '/admin/orders': typeof AuthenticatedAdminOrdersRoute
   '/admin/reservations': typeof AuthenticatedAdminReservationsRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/searches': typeof AuthenticatedAdminSearchesRoute
@@ -468,12 +490,14 @@ export interface FileRoutesByTo {
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
   '/budget': typeof BudgetRoute
+  '/car-accessories-gifts': typeof CarAccessoriesGiftsRoute
   '/car-tyres': typeof CarTyresRouteWithChildren
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/new-car': typeof NewCarRoute
+  '/order-confirmation': typeof OrderConfirmationRoute
   '/privacy': typeof PrivacyRoute
   '/product-feed.xml': typeof ProductFeedDotxmlRoute
   '/return-policy': typeof ReturnPolicyRoute
@@ -503,6 +527,7 @@ export interface FileRoutesByTo {
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/install-banner': typeof AuthenticatedAdminInstallBannerRoute
   '/admin/not-found': typeof AuthenticatedAdminNotFoundRoute
+  '/admin/orders': typeof AuthenticatedAdminOrdersRoute
   '/admin/reservations': typeof AuthenticatedAdminReservationsRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/searches': typeof AuthenticatedAdminSearchesRoute
@@ -532,12 +557,14 @@ export interface FileRoutesById {
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
   '/budget': typeof BudgetRoute
+  '/car-accessories-gifts': typeof CarAccessoriesGiftsRoute
   '/car-tyres': typeof CarTyresRouteWithChildren
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/new-car': typeof NewCarRoute
+  '/order-confirmation': typeof OrderConfirmationRoute
   '/privacy': typeof PrivacyRoute
   '/product-feed.xml': typeof ProductFeedDotxmlRoute
   '/return-policy': typeof ReturnPolicyRoute
@@ -568,6 +595,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/_authenticated/admin/install-banner': typeof AuthenticatedAdminInstallBannerRoute
   '/_authenticated/admin/not-found': typeof AuthenticatedAdminNotFoundRoute
+  '/_authenticated/admin/orders': typeof AuthenticatedAdminOrdersRoute
   '/_authenticated/admin/reservations': typeof AuthenticatedAdminReservationsRoute
   '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/_authenticated/admin/searches': typeof AuthenticatedAdminSearchesRoute
@@ -597,12 +625,14 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/auth'
     | '/budget'
+    | '/car-accessories-gifts'
     | '/car-tyres'
     | '/cart'
     | '/checkout'
     | '/contact'
     | '/faq'
     | '/new-car'
+    | '/order-confirmation'
     | '/privacy'
     | '/product-feed.xml'
     | '/return-policy'
@@ -633,6 +663,7 @@ export interface FileRouteTypes {
     | '/admin/categories'
     | '/admin/install-banner'
     | '/admin/not-found'
+    | '/admin/orders'
     | '/admin/reservations'
     | '/admin/reviews'
     | '/admin/searches'
@@ -660,12 +691,14 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/auth'
     | '/budget'
+    | '/car-accessories-gifts'
     | '/car-tyres'
     | '/cart'
     | '/checkout'
     | '/contact'
     | '/faq'
     | '/new-car'
+    | '/order-confirmation'
     | '/privacy'
     | '/product-feed.xml'
     | '/return-policy'
@@ -695,6 +728,7 @@ export interface FileRouteTypes {
     | '/admin/categories'
     | '/admin/install-banner'
     | '/admin/not-found'
+    | '/admin/orders'
     | '/admin/reservations'
     | '/admin/reviews'
     | '/admin/searches'
@@ -723,12 +757,14 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/auth'
     | '/budget'
+    | '/car-accessories-gifts'
     | '/car-tyres'
     | '/cart'
     | '/checkout'
     | '/contact'
     | '/faq'
     | '/new-car'
+    | '/order-confirmation'
     | '/privacy'
     | '/product-feed.xml'
     | '/return-policy'
@@ -759,6 +795,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/categories'
     | '/_authenticated/admin/install-banner'
     | '/_authenticated/admin/not-found'
+    | '/_authenticated/admin/orders'
     | '/_authenticated/admin/reservations'
     | '/_authenticated/admin/reviews'
     | '/_authenticated/admin/searches'
@@ -788,12 +825,14 @@ export interface RootRouteChildren {
   AssistantRoute: typeof AssistantRoute
   AuthRoute: typeof AuthRoute
   BudgetRoute: typeof BudgetRoute
+  CarAccessoriesGiftsRoute: typeof CarAccessoriesGiftsRoute
   CarTyresRoute: typeof CarTyresRouteWithChildren
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   NewCarRoute: typeof NewCarRoute
+  OrderConfirmationRoute: typeof OrderConfirmationRoute
   PrivacyRoute: typeof PrivacyRoute
   ProductFeedDotxmlRoute: typeof ProductFeedDotxmlRoute
   ReturnPolicyRoute: typeof ReturnPolicyRoute
@@ -876,6 +915,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BudgetRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/car-accessories-gifts': {
+      id: '/car-accessories-gifts'
+      path: '/car-accessories-gifts'
+      fullPath: '/car-accessories-gifts'
+      preLoaderRoute: typeof CarAccessoriesGiftsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/car-tyres': {
       id: '/car-tyres'
       path: '/car-tyres'
@@ -916,6 +962,13 @@ declare module '@tanstack/react-router' {
       path: '/new-car'
       fullPath: '/new-car'
       preLoaderRoute: typeof NewCarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-confirmation': {
+      id: '/order-confirmation'
+      path: '/order-confirmation'
+      fullPath: '/order-confirmation'
+      preLoaderRoute: typeof OrderConfirmationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -1135,6 +1188,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminNotFoundRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/orders': {
+      id: '/_authenticated/admin/orders'
+      path: '/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AuthenticatedAdminOrdersRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/reservations': {
       id: '/_authenticated/admin/reservations'
       path: '/reservations'
@@ -1268,6 +1328,7 @@ interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminCategoriesRoute: typeof AuthenticatedAdminCategoriesRoute
   AuthenticatedAdminInstallBannerRoute: typeof AuthenticatedAdminInstallBannerRoute
   AuthenticatedAdminNotFoundRoute: typeof AuthenticatedAdminNotFoundRoute
+  AuthenticatedAdminOrdersRoute: typeof AuthenticatedAdminOrdersRoute
   AuthenticatedAdminReservationsRoute: typeof AuthenticatedAdminReservationsRoute
   AuthenticatedAdminReviewsRoute: typeof AuthenticatedAdminReviewsRoute
   AuthenticatedAdminSearchesRoute: typeof AuthenticatedAdminSearchesRoute
@@ -1290,6 +1351,7 @@ const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren
     AuthenticatedAdminCategoriesRoute: AuthenticatedAdminCategoriesRoute,
     AuthenticatedAdminInstallBannerRoute: AuthenticatedAdminInstallBannerRoute,
     AuthenticatedAdminNotFoundRoute: AuthenticatedAdminNotFoundRoute,
+    AuthenticatedAdminOrdersRoute: AuthenticatedAdminOrdersRoute,
     AuthenticatedAdminReservationsRoute: AuthenticatedAdminReservationsRoute,
     AuthenticatedAdminReviewsRoute: AuthenticatedAdminReviewsRoute,
     AuthenticatedAdminSearchesRoute: AuthenticatedAdminSearchesRoute,
@@ -1343,12 +1405,14 @@ const rootRouteChildren: RootRouteChildren = {
   AssistantRoute: AssistantRoute,
   AuthRoute: AuthRoute,
   BudgetRoute: BudgetRoute,
+  CarAccessoriesGiftsRoute: CarAccessoriesGiftsRoute,
   CarTyresRoute: CarTyresRouteWithChildren,
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   NewCarRoute: NewCarRoute,
+  OrderConfirmationRoute: OrderConfirmationRoute,
   PrivacyRoute: PrivacyRoute,
   ProductFeedDotxmlRoute: ProductFeedDotxmlRoute,
   ReturnPolicyRoute: ReturnPolicyRoute,

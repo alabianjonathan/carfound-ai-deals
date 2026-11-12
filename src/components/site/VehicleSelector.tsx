@@ -42,6 +42,7 @@ function SelectField({ label, value, onChange, disabled, children }: { label: st
 export function VehicleSelector({
   initial,
   onSelect,
+  onSelectionChange,
   submitLabel = "Find Accessories",
   layout = "row",
   autosave = true,
@@ -49,6 +50,7 @@ export function VehicleSelector({
 }: {
   initial?: { makes: VehicleMake[]; models: VehicleModel[] } | undefined;
   onSelect: (v: VehicleSelection) => void;
+  onSelectionChange?: (v: VehicleSelection | null) => void;
   submitLabel?: string;
   layout?: "row" | "stack";
   autosave?: boolean;
@@ -77,6 +79,12 @@ export function VehicleSelector({
     for (let y = model.year_end; y >= model.year_start; y--) ys.push(y);
     return ys;
   }, [model]);
+
+  useEffect(() => {
+    if (!onSelectionChange) return;
+    const make = makes.find(m => m.id === makeId);
+    onSelectionChange(make && model ? { makeId: make.id, makeName: make.name, makeSlug: make.slug, modelId: model.id, modelName: model.name, modelSlug: model.slug, year: year ? Number(year) : null } : null);
+  }, [makeId, model, year, makes, onSelectionChange]);
 
   const submit = () => {
     const make = makes.find((m) => m.id === makeId);

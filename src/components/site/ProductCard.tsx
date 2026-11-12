@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { MapPin, Plus, Wrench } from "lucide-react";
 import type { FitVerdict, Product } from "@/lib/types";
-import { effectivePrice, formatNaira } from "@/lib/format";
+import { effectivePrice, formatNaira, stockLabel } from "@/lib/format";
 import { useCart } from "@/lib/session";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -36,13 +36,14 @@ export function ProductCard({ product, fit, reason, className, priority }: { pro
         <Link to="/product/$slug" params={{ slug: product.slug }} className="line-clamp-2 text-sm font-semibold leading-snug hover:text-primary">
           {product.name}
         </Link>
-        {reason && <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground">{reason}</p>}
+        {reason && <p className="text-xs leading-relaxed text-muted-foreground">{reason}</p>}
+        {reason && <p className="text-xs font-semibold text-muted-foreground">{stockLabel(product.stock_status)}</p>}
         {product.installation_available && (
           <span className="inline-flex w-fit items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-[11px] font-semibold text-foreground/70">
             <Wrench className="size-3" /> Installation available
           </span>
         )}
-        {product.pickup_today_available && (
+        {product.pickup_today_available && product.stock_status !== 'out_of_stock' && (
           <span className="inline-flex w-fit items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-semibold text-success">
             <MapPin className="size-3" /> Pick up today in Ikeja
           </span>
@@ -52,7 +53,7 @@ export function ProductCard({ product, fit, reason, className, priority }: { pro
             <div className="text-base font-extrabold tracking-tight">{formatNaira(effectivePrice(product))}</div>
             {onSale && <div className="text-xs text-muted-foreground line-through">{formatNaira(product.price)}</div>}
           </div>
-          <Button size="sm" variant="ink" className="h-10 min-w-11 shrink-0 rounded-lg px-3 sm:h-9" disabled={adding} onClick={() => addOne(product.id)} aria-label={`Add ${product.name} to cart`}>
+          <Button size="sm" variant="ink" className="h-10 min-w-11 shrink-0 rounded-lg px-3 sm:h-9" disabled={adding || product.stock_status === 'out_of_stock'} onClick={() => addOne(product.id)} aria-label={`Add ${product.name} to cart`}>
             <Plus className="size-3.5" /> Add
           </Button>
         </div>

@@ -8,6 +8,13 @@
       "when": 1792570610337,
       "tag": "0000_install_banner_events",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794464052604,
+      "tag": "0001_gift_order_requests_and_corporate_enquiries",
+      "breakpoints": true
     }
   ]
 }

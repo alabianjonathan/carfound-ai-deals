@@ -256,6 +256,45 @@ export type Database = {
         }
         Relationships: []
       }
+      corporate_gift_enquiries: {
+        Row: {
+          budget_per_recipient: number
+          contact: string
+          created_at: string
+          id: string
+          message: string | null
+          name: string
+          quantity: number
+          reference: string
+          required_date: string
+          status: string
+        }
+        Insert: {
+          budget_per_recipient: number
+          contact: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          name: string
+          quantity: number
+          reference: string
+          required_date: string
+          status?: string
+        }
+        Update: {
+          budget_per_recipient?: number
+          contact?: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          name?: string
+          quantity?: number
+          reference?: string
+          required_date?: string
+          status?: string
+        }
+        Relationships: []
+      }
       install_banner_events: {
         Row: {
           created_at: string
@@ -303,6 +342,56 @@ export type Database = {
           user_agent?: string | null
         }
         Relationships: []
+      }
+      order_requests: {
+        Row: {
+          created_at: string
+          delivery: Json
+          gift: Json | null
+          id: string
+          items: Json
+          purchaser: Json
+          reference: string
+          request_key: string
+          session_id: string
+          status: string
+          subtotal: number
+        }
+        Insert: {
+          created_at?: string
+          delivery: Json
+          gift?: Json | null
+          id?: string
+          items: Json
+          purchaser: Json
+          reference: string
+          request_key: string
+          session_id: string
+          status?: string
+          subtotal: number
+        }
+        Update: {
+          created_at?: string
+          delivery?: Json
+          gift?: Json | null
+          id?: string
+          items?: Json
+          purchaser?: Json
+          reference?: string
+          request_key?: string
+          session_id?: string
+          status?: string
+          subtotal?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_requests_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "shopping_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       product_recommendation_tags: {
         Row: {
