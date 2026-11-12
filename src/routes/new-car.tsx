@@ -12,6 +12,7 @@ import { vehicleLabel } from "@/lib/format";
 import { RecommendationResults, RecommendationSkeleton } from "@/components/site/RecommendationResults";
 import { VehicleSelector } from "@/components/site/VehicleSelector";
 import { Breadcrumbs } from "@/components/site/Shared";
+import { RecommendationAccess } from '@/components/site/RecommendationAccess';
 
 const FAQS = [
   { q: "What should I buy first after buying a car in Nigeria?", a: "Start with safety essentials — a fire extinguisher, warning triangle and a jump starter or emergency kit — then protect the interior with floor mats and seat covers." },
@@ -25,8 +26,12 @@ export const Route = createFileRoute("/new-car")({
     ...seoMeta(loaderData?.seo, "newcar"),
     scripts: [jsonLd(faqLd(FAQS))],
   }),
-  component: NewCarPage,
+  component: NewCarAccess,
 });
+
+function NewCarAccess() {
+  return <RecommendationAccess next="/new-car"><NewCarPage /></RecommendationAccess>;
+}
 
 const GROUP_LABELS = {
   "Must Have": "Safety Essentials & Must-Haves",

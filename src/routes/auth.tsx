@@ -19,6 +19,8 @@ export const Route = createFileRoute("/auth")({
       { name: "robots", content: "noindex" },
       { property: "og:title", content: "Sign in — CarAccessories.ng" },
       { property: "og:description", content: "Sign in to manage the CarAccessories.ng catalogue." },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary' },
     ],
   }),
   component: AuthPage,
@@ -30,6 +32,7 @@ function safeNext(next: string | undefined): string {
 
 function AuthPage() {
   const { next } = Route.useSearch();
+  const shopping = Boolean(next && /^\/(assistant|budget|new-car)(\?|$)/.test(next));
   const navigate = useNavigate();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [name, setName] = useState("");
@@ -85,8 +88,8 @@ function AuthPage() {
         <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
           <ShieldCheck className="size-6" />
         </div>
-        <h1 className="text-center text-2xl font-extrabold tracking-tight">{mode === "signin" ? "Admin sign in" : "Create admin account"}</h1>
-        <p className="mt-2 text-center text-sm text-muted-foreground">Only approved super admins can manage the catalogue.</p>
+        <h1 className="text-center text-2xl font-extrabold tracking-tight">{shopping ? (mode === 'signin' ? 'Sign in for recommendations' : 'Create your shopping account') : (mode === "signin" ? "Admin sign in" : "Create admin account")}</h1>
+        <p className="mt-2 text-center text-sm text-muted-foreground">{shopping ? 'Get personalised recommendations using your email account.' : 'Only approved super admins can manage the catalogue.'}</p>
         <form onSubmit={submit} className="mt-6 space-y-4">
           {mode === "signup" && (
             <div className="space-y-1.5">

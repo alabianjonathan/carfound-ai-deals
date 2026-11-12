@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { RecommendationResult } from "./types";
+import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 
 const goalEnum = z.enum(["interior", "safety", "comfort", "cleaning", "technology", "new-car", "premium", "budget"]);
 const useCaseEnum = z.enum(["personal", "family", "ride-hailing", "business", "new-car", "long-distance", "luxury", "safety"]);
@@ -20,6 +21,7 @@ const schema = z.object({
 export type RecommendRequest = z.infer<typeof schema>;
 
 export const getRecommendations = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => schema.parse(d ?? {}))
   .handler(async ({ data }): Promise<RecommendationResult> => {
     const { getCatalog, resolveVehicle } = await import("./catalog.server");

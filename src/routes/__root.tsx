@@ -188,6 +188,7 @@ function RootComponent() {
       if (cancelled) return;
       const { data } = supabase.auth.onAuthStateChange((event) => {
         if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+        void queryClient.invalidateQueries({ queryKey: ['recommendation-user'] });
         void router.invalidate();
         if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
       });

@@ -14,13 +14,19 @@ import { BudgetPicker } from "@/components/site/BudgetPicker";
 import { Breadcrumbs } from "@/components/site/Shared";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { RecommendationAccess } from '@/components/site/RecommendationAccess';
 
 export const Route = createFileRoute("/budget")({
   validateSearch: z.object({ budget: z.coerce.number().optional(), goal: z.string().optional() }),
   loader: async ({ context }) => ({ seo: await loadSeo(context) }),
   head: ({ loaderData }) => ({ ...seoMeta(loaderData?.seo, "budget") }),
-  component: BudgetPage,
+  component: BudgetAccess,
 });
+
+function BudgetAccess() {
+  const search = Route.useSearch();
+  return <RecommendationAccess next={`/budget${search.budget ? `?budget=${search.budget}` : ''}`}><BudgetPage /></RecommendationAccess>;
+}
 
 function BudgetPage() {
   const search = Route.useSearch();

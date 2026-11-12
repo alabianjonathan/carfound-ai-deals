@@ -23,3 +23,4 @@ TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-
 
 - Render shopping comparisons through browser-safe catalogue fact extraction, with URL-backed vehicle seat-cover pagination; why: keep prices/fitment current and deeper products crawlable without inventing missing details.
 - Gift discovery uses browser-safe catalogue filters; checkout saves session-scoped order snapshots after fresh stock/price checks, with admin-only order/enquiry reads and separate recipient packing slips; why: preserve gift details without exposing purchaser information or promising unconfigured bundles.
+- Paid recommendations require server-verified user authentication; public recommendation pages mount their request-making children only after sign-in, while ordinary shopping remains public; why: prevent anonymous paid AI calls without breaking guest checkout.

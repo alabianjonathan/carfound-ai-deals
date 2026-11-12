@@ -15,6 +15,7 @@ import { VehicleChip } from "@/components/site/Header";
 import { Breadcrumbs } from "@/components/site/Shared";
 import { BudgetPicker } from "@/components/site/BudgetPicker";
 import { cn } from "@/lib/utils";
+import { RecommendationAccess } from '@/components/site/RecommendationAccess';
 
 const goalEnum = z.enum(["interior", "safety", "comfort", "cleaning", "technology", "new-car", "premium", "budget"]);
 const useCaseEnum = z.enum(["personal", "family", "ride-hailing", "business", "new-car", "long-distance", "luxury", "safety"]);
@@ -28,8 +29,14 @@ export const Route = createFileRoute("/assistant")({
   }),
   loader: async ({ context }) => ({ seo: await loadSeo(context) }),
   head: ({ loaderData }) => ({ ...seoMeta(loaderData?.seo, "assistant") }),
-  component: AssistantPage,
+  component: AssistantAccess,
 });
+
+function AssistantAccess() {
+  const search = Route.useSearch();
+  const params = new URLSearchParams(Object.entries(search).filter(([, v]) => v != null).map(([k, v]) => [k, String(v)]));
+  return <RecommendationAccess next={`/assistant${params.size ? `?${params}` : ''}`}><AssistantPage /></RecommendationAccess>;
+}
 
 const GOAL_LABELS: Record<Goal, string> = {
   interior: "Interior upgrade",
