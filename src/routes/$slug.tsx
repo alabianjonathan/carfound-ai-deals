@@ -45,7 +45,7 @@ const CATEGORY_TITLE_SUFFIX: Record<string, string> = {
 };
 /** Click-focused meta descriptions for categories that show in Google but get few clicks. */
 const CATEGORY_DESCRIPTION: Record<string, string> = {
-  "car-floor-mats": "Compare car foot mat prices in Nigeria: TPE sets and double-layer leather floor mats. Check your model and year; inspect before paying in Ikeja, Lagos.",
+  "car-floor-mats": "Compare car foot mat and removable car carpet prices in Nigeria. Shop TPE and double-layer leather sets; confirm fit and inspect before paying in Ikeja, Lagos.",
   "air-fresheners": "Shop car air fresheners and car perfumes in Nigeria, including Ikeda scents. Compare prices and photos; pick up in Ikeja or confirm Lagos delivery on WhatsApp.",
   "emergency-kits": "Car emergency kits in Nigeria: jump starters, electric jacks, fire extinguishers, warning triangles & tow ropes. FRSC-ready, same-day Lagos delivery.",
   "seat-covers": "Leather car seat covers in Nigeria for most cars and SUVs, in many colours. Real Naira prices, same-day Lagos delivery or pick up today in Ikeja.",
@@ -76,7 +76,7 @@ const SEAT_COVER_GUIDE: { q: string; a: string }[] = [
 
 const FLOOR_MAT_GUIDE: { q: string; a: string }[] = [
   { q: "How much is a car foot mat in Nigeria?", a: "Compare the current Naira price on each product below. TPE and double-layer leather sets are listed separately, so check the material, included pieces and vehicle details before choosing a set." },
-  { q: "Is a car carpet the same as a removable floor mat?", a: "People sometimes call removable car foot mats ‘car carpets’, but these listings are floor mat sets, not replacement fitted upholstery. Compare the product photos and included pieces before ordering." },
+  { q: "How much is a car carpet in Nigeria?", a: "If you mean removable car carpet mats, compare the current prices on the TPE and double-layer leather sets below. These are removable floor mats, not replacement fitted carpet upholstery. Check the product photos, included pieces and vehicle details before ordering." },
   { q: "Should I choose TPE or double-layer leather mats?", a: "Compare the material, layers, coverage and cleaning instructions on the individual product page. Choose for your car's floor layout, not appearance alone: check retention points and keep the driver's pedals clear." },
   { q: "How do I check that a floor mat fits my car?", a: "Confirm your make, model, year and floor layout against the listed vehicle details. Check the driver's pedal clearance and fastening points. A similar-looking car or a matching brand name alone does not confirm fit." },
 ];
@@ -89,7 +89,7 @@ const AIR_FRESHENER_GUIDE: { q: string; a: string }[] = [
 
 const categoryTitle = (c: { name: string; slug: string }) => {
   const base = /\bcar\b/i.test(c.name) ? c.name : `Car ${c.name}`;
-  if (c.slug === "car-floor-mats") return "Car Foot Mat Prices in Nigeria | TPE & Leather Floor Mats";
+  if (c.slug === "car-floor-mats") return "Car Foot Mat & Car Carpet Prices in Nigeria | TPE & Leather";
   if (c.slug === "air-fresheners") return "Car Air Fresheners & Perfumes in Nigeria | Ikeda & Prices";
   return `${base} in Nigeria | ${CATEGORY_TITLE_SUFFIX[c.slug] ?? "CarAccessories.ng"}`;
 };

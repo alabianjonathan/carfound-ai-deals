@@ -28,8 +28,8 @@ export function collectionHead(loaderData: { meta: CollectionData["meta"]; total
   const hasAndroidPrice = isAndroid && products.length > 0 && minPrice > 0;
   return {
     ...pageMeta({
-      title: hasAndroidPrice ? `Android Car Stereo Price in Nigeria | From ${formatNaira(minPrice)}` : meta.seoTitle.includes("CarAccessories.ng") || meta.seoTitle.length > 48 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
-      description: isAndroid ? hasAndroidPrice ? `Shop Android car screens, stereos and radios from ${formatNaira(minPrice)} in Nigeria. Compare prices; confirm dashboard fit, wiring and installation cost in Ikeja, Lagos.` : meta.description : meta.description,
+      title: hasAndroidPrice ? `Android Car Screen & Stereo Prices in Nigeria | From ${formatNaira(minPrice)}` : meta.seoTitle.includes("CarAccessories.ng") || meta.seoTitle.length > 48 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
+      description: isAndroid ? hasAndroidPrice ? `Compare Android car screen and stereo prices from ${formatNaira(minPrice)} in Nigeria. Check dashboard fit and wiring; confirm installation charges in Ikeja, Lagos.` : meta.description : meta.description,
       // Self-referencing canonical per page — page 2+ is never folded back into page 1.
       path: page > 1 ? `${path}?page=${page}` : path,
       ...(image && image.startsWith("http") ? { image } : {}),
