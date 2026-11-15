@@ -1,18 +1,13 @@
-import { describe, expect, it } from "bun:test";
+import { test } from "node:test";
+import assert from "node:assert/strict";
 import { INSTALLATION_SERVICES, matchesService, serviceBySlug } from "./installation-services";
-describe("installation services", () => {
-  it("seat-cover page states the confirmed ₦5,000 fitting fee", () => {
-    expect(serviceBySlug("seat-cover-installation").cost).toContain("₦5,000");
-  });
-  it("floor-mat page does not state a fitting price", () => {
-    expect(serviceBySlug("floor-mat-installation").cost).not.toMatch(/₦\d/);
-  });
-  it("titles and descriptions are unique", () => {
-    expect(new Set(INSTALLATION_SERVICES.map(s => s.title)).size).toBe(INSTALLATION_SERVICES.length);
-    expect(new Set(INSTALLATION_SERVICES.map(s => s.description)).size).toBe(INSTALLATION_SERVICES.length);
-  });
-  it("matches only its own video categories", () => {
-    expect(matchesService(serviceBySlug("floor-mat-installation"), "Seat covers")).toBe(false);
-    expect(matchesService(serviceBySlug("seat-cover-installation"), "Seat covers")).toBe(true);
-  });
+test("seat-cover page states the confirmed ₦5,000 fitting fee", () => { assert.ok(serviceBySlug("seat-cover-installation").cost.includes("₦5,000")); });
+test("floor-mat page does not state a fitting price", () => { assert.doesNotMatch(serviceBySlug("floor-mat-installation").cost, /₦\d/); });
+test("titles and descriptions are unique", () => {
+  assert.equal(new Set(INSTALLATION_SERVICES.map(s => s.title)).size, INSTALLATION_SERVICES.length);
+  assert.equal(new Set(INSTALLATION_SERVICES.map(s => s.description)).size, INSTALLATION_SERVICES.length);
+});
+test("matches only its own video categories", () => {
+  assert.equal(matchesService(serviceBySlug("floor-mat-installation"), "Seat covers"), false);
+  assert.equal(matchesService(serviceBySlug("seat-cover-installation"), "Seat covers"), true);
 });
