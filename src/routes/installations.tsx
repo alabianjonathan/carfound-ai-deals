@@ -1,18 +1,30 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { installationsQuery } from "@/lib/installations-query";
 import { InstallationGallery } from "@/components/site/InstallationGallery";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { InstallationHero, InstallationServiceLinks, InstallationFAQs, InstallationFinalBooking } from "@/components/site/InstallationLayout";
+import { installationHero } from "@/lib/installation-presentation";
+import { INSTALLATION_SERVICES } from "@/lib/installation-services";
+
+const bookingMessage = "Hello Carfanzy, I'd like to book an installation at your Ikeja store.\nMy car model: ___\nYear: ___\nUpgrade I want: ___\nPreferred day: ___";
+const galleryFAQs = [
+  { q: "Which installation services can I book?", a: "Explore our seat-cover installation and floor-mat fitting pages for product options, preparation and fitting details. For another upgrade shown here, send the original video to our team on WhatsApp so we can confirm what is available." },
+  { q: "Where can I see the products and have them fitted?", a: "Visit Carfanzy Accessories at 98 Awolowo Way, Ikeja, Lagos, opposite MAN House and adjacent SLOT HQ. Send your make, model and year before visiting so we can confirm a suitable product." },
+  { q: "How much does fitting cost and how long does it take?", a: "Seat-cover fitting for sets bought from us is ₦5,000 in addition to the product price. Other fitting charges and appointment durations are confirmed on WhatsApp before your visit." },
+  { q: "Does a video mean the same upgrade fits my car?", a: "No. The videos show real examples, but your model, year, trim and interior layout may differ. Check the matching product page and ask our team to confirm before ordering." },
+];
 
 export const Route = createFileRoute("/installations")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(installationsQuery),
-  head: () => ({ meta: [
+  loader: async ({ context }) => { const rows = await context.queryClient.ensureQueryData(installationsQuery); return { hero: installationHero(rows)?.cover_image }; },
+  head: ({ loaderData }) => ({ meta: [
     { title: "Car Accessory Installations in Lagos | Carfanzy — CarAccessories.ng" },
     { name: "description", content: "See real Carfanzy seat-cover and interior installations in Lagos. Watch our videos and enquire about suitable upgrades for your car at our Ikeja store." },
     { property: "og:title", content: "Real Carfanzy Installations in Lagos" },
     { property: "og:description", content: "Real cars, real upgrades. Explore Carfanzy installation videos and ask about products and fitting for your vehicle." },
     { property: "og:type", content: "website" }, { property: "og:url", content: "https://caraccessories.ng/installations" }, { name: "twitter:card", content: "summary_large_image" },
+    ...(loaderData?.hero?.startsWith("https://") ? [{ property: "og:image", content: loaderData.hero }, { name: "twitter:image", content: loaderData.hero }] : []),
   ], links: [{ rel: "canonical", href: "https://caraccessories.ng/installations" }] }),
   component: InstallationsPage,
 });
@@ -20,5 +32,15 @@ function InstallationsPage() {
   const { data } = useSuspenseQuery(installationsQuery);
   const [category, setCategory] = useState<string | null>(null);
   const categories = [...new Set(data.map(r => r.category).filter((value): value is string => !!value))];
-  return <main className="container-page py-10 sm:py-14"><div className="mb-8 max-w-2xl"><p className="eyebrow mb-3">Real Carfanzy installations</p><h1 className="text-3xl font-extrabold sm:text-4xl">Car Accessory Installations in Lagos</h1><p className="mt-4 text-muted-foreground">Real cars. Real upgrades. These videos show Carfanzy’s installation work in Lagos. Find inspiration, then ask our Ikeja team to confirm the right products and fitting options for your car.</p><nav aria-label="Installation services" className="mt-5 flex flex-wrap gap-3"><Button asChild variant="outline"><Link to="/seat-cover-installation">Seat cover installation</Link></Button><Button asChild variant="outline"><Link to="/floor-mat-installation">Floor mat fitting</Link></Button></nav></div>{categories.length > 1 && <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Installation category"><Button variant={category === null ? "default" : "outline"} aria-pressed={category === null} onClick={() => setCategory(null)}>All installations</Button>{categories.map(c => <Button key={c} variant={category === c ? "default" : "outline"} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</Button>)}</div>}{data.length ? <InstallationGallery rows={category ? data.filter(r => r.category === category) : data} /> : <p className="text-muted-foreground">New installation videos are coming soon.</p>}</main>;
+  const rows = category ? data.filter(r => r.category === category) : data;
+  return <div className="installation-page">
+    <InstallationHero heading="Real cars. Real upgrades." eyebrow="Car accessory installations in Lagos" intro="See genuine Carfanzy installation work, from a fresh set of seat covers to floor mats placed in a customer’s car. Find your next upgrade and speak with our Ikeja team about the right products and fitting options." photo={installationHero(data)} message={bookingMessage} label="installations"><InstallationServiceLinks /></InstallationHero>
+    <section id="installation-gallery" className="container-page scroll-mt-24 py-14 sm:py-20"><div className="mb-8"><p className="eyebrow mb-3">The Carfanzy fitting gallery</p><h2 className="text-2xl font-extrabold sm:text-3xl">Find an upgrade for your car</h2></div>
+      {categories.length > 1 && <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Installation category"><Button variant={category === null ? "ink" : "outline"} aria-pressed={category === null} onClick={() => setCategory(null)}>All installations</Button>{categories.map(c => <Button key={c} variant={category === c ? "ink" : "outline"} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</Button>)}</div>}
+      {rows.length ? <InstallationGallery key={category ?? "all"} rows={rows} /> : <p className="text-muted-foreground">New installation videos are coming soon.</p>}
+    </section>
+    <section className="border-y border-border bg-installation-surface"><div className="container-page py-14 sm:py-20"><p className="eyebrow mb-3">Plan your visit</p><h2 className="text-2xl font-extrabold sm:text-3xl">Choose your installation service</h2><div className="mt-8 grid gap-10 sm:grid-cols-2">{INSTALLATION_SERVICES.map(s => <div key={s.slug}><h3 className="text-xl font-extrabold">{s.slug === "floor-mat-installation" ? "Floor-mat fitting" : "Seat-cover installation"}</h3><p className="mt-4 text-muted-foreground">{s.slug === "floor-mat-installation" ? "Check TPE or leather mats against your car’s floor layout, including the driver’s pedal clearance." : "Compare seat-cover options and see how our team checks headrests, openings and the finished fit."}</p></div>)}</div><InstallationServiceLinks /></div></section>
+    <InstallationFAQs faqs={galleryFAQs} />
+    <InstallationFinalBooking message={bookingMessage} label="installations" />
+  </div>;
 }

@@ -30,6 +30,7 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
+  --color-installation-surface: var(--installation-surface);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -79,6 +80,7 @@
 }
 
 :root {
+  --installation-surface: oklch(0.98 0.004 75);
   --radius: 0.75rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.17 0.01 260);
@@ -130,6 +132,7 @@
 }
 
 .dark {
+  --installation-surface: oklch(0.16 0.005 75);
   --background: oklch(0.13 0.01 260);
   --foreground: oklch(0.98 0.002 260);
   --card: oklch(0.17 0.01 260);
@@ -312,5 +315,13 @@
 .prose-blog p > em:only-child { display: block; text-align: center; font-size: 0.9em; color: var(--color-muted-foreground); font-style: normal; margin-top: -0.5em; }
 .prose-blog code { background: var(--color-secondary); padding: 0.1em 0.35em; border-radius: 0.3em; font-size: 0.9em; }
 .prose-blog hr { border-color: var(--color-border); }
+.installation-page { font-size: 1rem; line-height: 1.75; }
+.installation-page h1, .installation-page h2, .installation-page h3 { letter-spacing: 0; line-height: 1.2; }
+.installation-page .eyebrow { letter-spacing: 0; }
+.installation-page { padding-bottom: 5rem; }
+@media (min-width: 768px) { .installation-page { padding-bottom: 0; } }
+@media (max-width: 767px) {
+  body:has(.installation-page) a[aria-label="Chat with us on WhatsApp"] { bottom: calc(9rem + env(safe-area-inset-bottom)); }
+}
 .prose-blog table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
 .prose-blog th, .prose-blog td { border: 1px solid var(--color-border); padding: 0.5em 0.75em; text-align: left; }
