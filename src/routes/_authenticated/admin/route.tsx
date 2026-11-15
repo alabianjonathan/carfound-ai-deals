@@ -28,7 +28,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
     ],
   },
   { group: "Sales", items: [{ label: "Orders & gift enquiries", to: "/admin/orders", icon: Package }, { label: "Reservations", to: "/admin/reservations", icon: CalendarCheck }] },
-  { group: "Content", items: [{ label: "Blog posts", to: "/admin/posts", icon: FileText, children: [{ label: "All posts", to: "/admin/posts" }, { label: "Add new", to: "/admin/posts/new" }] }] },
+  { group: "Content", items: [{ label: "Installations", to: "/admin/installations", icon: Car }, { label: "Blog posts", to: "/admin/posts", icon: FileText, children: [{ label: "All posts", to: "/admin/posts" }, { label: "Add new", to: "/admin/posts/new" }] }] },
   { group: "Insights", items: [{ label: "Searches", to: "/admin/searches", icon: Search }, { label: "WhatsApp", to: "/admin/whatsapp", icon: MessageCircle }, { label: "Install banner", to: "/admin/install-banner", icon: Smartphone }, { label: "Missing pages", to: "/admin/not-found", icon: ShieldAlert }, { label: "Reviews", to: "/admin/reviews", icon: Star }] },
   { group: "Site", items: [{ label: "SEO", to: "/admin/seo", icon: Globe }, { label: "Settings", to: "/admin/settings", icon: Settings }] },
 ];
@@ -45,6 +45,7 @@ const TITLES: [string, string][] = [
   ["/admin/posts/new", "Write a post"],
   ["/admin/posts/", "Edit post"],
   ["/admin/posts", "Blog posts"],
+  ["/admin/installations", "Installation gallery"],
   ["/admin/searches", "What people search for"],
   ["/admin/whatsapp", "WhatsApp enquiries"],
   ["/admin/install-banner", "Phone install banner"],

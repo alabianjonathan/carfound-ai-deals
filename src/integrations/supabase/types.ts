@@ -319,6 +319,60 @@ export type Database = {
         }
         Relationships: []
       }
+      installations: {
+        Row: {
+          category: string | null
+          cover_alt: string | null
+          cover_image: string | null
+          cover_small: string | null
+          description: string | null
+          display_order: number
+          featured: boolean
+          id: string
+          is_visible: boolean
+          product_ids: string[]
+          source_url: string
+          title: string | null
+          vehicle_model: string | null
+          vehicle_year: number | null
+          youtube_url: string | null
+        }
+        Insert: {
+          category?: string | null
+          cover_alt?: string | null
+          cover_image?: string | null
+          cover_small?: string | null
+          description?: string | null
+          display_order?: number
+          featured?: boolean
+          id?: string
+          is_visible?: boolean
+          product_ids?: string[]
+          source_url: string
+          title?: string | null
+          vehicle_model?: string | null
+          vehicle_year?: number | null
+          youtube_url?: string | null
+        }
+        Update: {
+          category?: string | null
+          cover_alt?: string | null
+          cover_image?: string | null
+          cover_small?: string | null
+          description?: string | null
+          display_order?: number
+          featured?: boolean
+          id?: string
+          is_visible?: boolean
+          product_ids?: string[]
+          source_url?: string
+          title?: string | null
+          vehicle_model?: string | null
+          vehicle_year?: number | null
+          youtube_url?: string | null
+        }
+        Relationships: []
+      }
       not_found_hits: {
         Row: {
           created_at: string

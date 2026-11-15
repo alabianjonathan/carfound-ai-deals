@@ -1,0 +1,13 @@
+import { test } from "node:test";
+import { strictEqual, deepStrictEqual } from "node:assert/strict";
+import { featuredInstallations, installationMessage, installationPlatform, installationSchema, youtubeId, type Installation } from "./installations";
+const row: Installation = { id: "11111111-1111-4111-8111-111111111111", source_url: "https://www.instagram.com/reels/DcqF66VsHZZ/", title: null, vehicle_model: null, vehicle_year: null, category: null, description: null, cover_image: null, cover_small: null, cover_alt: null, youtube_url: null, product_ids: [], featured: true, display_order: 1, is_visible: true };
+test("homepage features are capped at three", () => strictEqual(featuredInstallations(Array.from({ length: 5 }, (_, i) => ({ ...row, id: String(i), display_order: i }))).length, 3));
+test("hidden installations never become homepage features", () => deepStrictEqual(featuredInstallations([{ ...row, is_visible: false }]), []));
+test("supplied YouTube short resolves without allowing other hosts", () => { strictEqual(youtubeId("https://www.youtube.com/shorts/aSRovNmn5Uo"), "aSRovNmn5Uo"); strictEqual(youtubeId("https://evil.example/shorts/aSRovNmn5Uo"), null); strictEqual(youtubeId("https://youtube.com.evil.example/watch?v=aSRovNmn5Uo"), null); });
+test("supplied social links retain correct platforms", () => { strictEqual(installationPlatform(row.source_url), "Instagram"); strictEqual(installationPlatform("https://www.tiktok.com/@carfanzy/video/7686819112554597640"), "TikTok"); strictEqual(installationPlatform("javascript:alert(1)"), null); });
+test("WhatsApp request identifies original installation and asks model and year without a fit claim", () => { const message = installationMessage(row); strictEqual(message.includes(row.source_url), true); strictEqual(message.includes("My car model: ___\nYear: ___"), true); });
+test("unconfirmed details remain nullable", () => strictEqual(installationSchema.safeParse(row).success, true));
+test("covers require a factual alt description", () => strictEqual(installationSchema.safeParse({ ...row, cover_image: "https://example.com/actual.webp" }).success, false));
+test("optional on-site playback only accepts YouTube", () => strictEqual(installationSchema.safeParse({ ...row, youtube_url: "https://example.com/anything" }).success, false));
+test("account-scoped Instagram source link stays valid", () => strictEqual(installationPlatform("https://www.instagram.com/carfanzy/reel/DfXEHGJsthn/?hl=cs"), "Instagram"));

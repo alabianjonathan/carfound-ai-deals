@@ -13,12 +13,15 @@ import { useVehicle } from "@/lib/session";
 import { vehicleLabel } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import storeAsset from "@/assets/carfanzy-store-ikeja.webp.asset.json";
+import { installationsQuery } from "@/lib/installations-query";
+import { featuredInstallations } from "@/lib/installations";
+import { InstallationGallery } from "@/components/site/InstallationGallery";
 
 const homeQuery = queryOptions({ queryKey: ["home", "v4"], queryFn: () => getHomeData(), staleTime: 60_000 });
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
-    await context.queryClient.ensureQueryData(homeQuery);
+    await Promise.all([context.queryClient.ensureQueryData(homeQuery), context.queryClient.ensureQueryData(installationsQuery)]);
     return { seo: await loadSeo(context) };
   },
   head: ({ loaderData }) => ({
@@ -40,6 +43,7 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const { data: raw } = useSuspenseQuery(homeQuery);
+  const { data: installations } = useSuspenseQuery(installationsQuery);
   const data = {
     ...raw,
     featured: raw.featured ?? [],
@@ -241,6 +245,8 @@ function HomePage() {
         />
         <CollectionLinks />
       </section>
+
+      {!!featuredInstallations(installations).length && <section className="container-page pb-14"><SectionHeading eyebrow="Real Carfanzy installations" title="Real cars. Real upgrades." description="See Carfanzy installations and find inspiration for your next interior upgrade." action={<Button asChild variant="outline"><Link to="/installations">View all installations <ArrowRight className="size-4" /></Link></Button>} /><InstallationGallery rows={featuredInstallations(installations)} compact /></section>}
 
       {/* Store trust */}
       <section className="border-t border-border bg-secondary/30">

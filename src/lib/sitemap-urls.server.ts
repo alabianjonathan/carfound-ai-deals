@@ -43,6 +43,7 @@ export function staticPageUrls(): SitemapUrl[] {
   return [
     { loc: "/", priority: "1.0", changefreq: "daily" },
     { loc: "/shop", priority: "0.9", changefreq: "daily" },
+    { loc: "/installations", priority: "0.7", changefreq: "weekly" },
     { loc: "/vehicles", priority: "0.8", changefreq: "weekly" },
     { loc: "/assistant", priority: "0.7", changefreq: "monthly" },
     { loc: "/budget", priority: "0.7", changefreq: "monthly" },

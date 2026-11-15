@@ -22,6 +22,13 @@
       "when": 1794468799438,
       "tag": "0002_scope_selected_public_catalogue_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794782768366,
+      "tag": "0003_carfanzy_installations",
+      "breakpoints": true
     }
   ]
 }

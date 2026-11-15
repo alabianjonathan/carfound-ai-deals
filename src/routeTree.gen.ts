@@ -22,6 +22,7 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as InstallationsRouteImport } from './routes/installations'
 import { Route as NewCarRouteImport } from './routes/new-car'
 import { Route as OrderConfirmationRouteImport } from './routes/order-confirmation'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -54,6 +55,7 @@ import { Route as SeatCoversByColorsColorRouteImport } from './routes/seat-cover
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin/categories'
 import { Route as AuthenticatedAdminInstallBannerRouteImport } from './routes/_authenticated/admin/install-banner'
+import { Route as AuthenticatedAdminInstallationsRouteImport } from './routes/_authenticated/admin/installations'
 import { Route as AuthenticatedAdminNotFoundRouteImport } from './routes/_authenticated/admin/not-found'
 import { Route as AuthenticatedAdminOrdersRouteImport } from './routes/_authenticated/admin/orders'
 import { Route as AuthenticatedAdminReservationsRouteImport } from './routes/_authenticated/admin/reservations'
@@ -137,6 +139,11 @@ const ContactRoute = ContactRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstallationsRoute = InstallationsRouteImport.update({
+  id: '/installations',
+  path: '/installations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewCarRoute = NewCarRouteImport.update({
@@ -301,6 +308,12 @@ const AuthenticatedAdminInstallBannerRoute =
     path: '/install-banner',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const AuthenticatedAdminInstallationsRoute =
+  AuthenticatedAdminInstallationsRouteImport.update({
+    id: '/installations',
+    path: '/installations',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedAdminNotFoundRoute =
   AuthenticatedAdminNotFoundRouteImport.update({
     id: '/not-found',
@@ -430,6 +443,7 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/installations': typeof InstallationsRoute
   '/new-car': typeof NewCarRoute
   '/order-confirmation': typeof OrderConfirmationRoute
   '/privacy': typeof PrivacyRoute
@@ -461,6 +475,7 @@ export interface FileRoutesByFullPath {
   '/seat-covers-by-colors/': typeof SeatCoversByColorsIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/install-banner': typeof AuthenticatedAdminInstallBannerRoute
+  '/admin/installations': typeof AuthenticatedAdminInstallationsRoute
   '/admin/not-found': typeof AuthenticatedAdminNotFoundRoute
   '/admin/orders': typeof AuthenticatedAdminOrdersRoute
   '/admin/reservations': typeof AuthenticatedAdminReservationsRoute
@@ -496,6 +511,7 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/installations': typeof InstallationsRoute
   '/new-car': typeof NewCarRoute
   '/order-confirmation': typeof OrderConfirmationRoute
   '/privacy': typeof PrivacyRoute
@@ -526,6 +542,7 @@ export interface FileRoutesByTo {
   '/seat-covers-by-colors': typeof SeatCoversByColorsIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/install-banner': typeof AuthenticatedAdminInstallBannerRoute
+  '/admin/installations': typeof AuthenticatedAdminInstallationsRoute
   '/admin/not-found': typeof AuthenticatedAdminNotFoundRoute
   '/admin/orders': typeof AuthenticatedAdminOrdersRoute
   '/admin/reservations': typeof AuthenticatedAdminReservationsRoute
@@ -563,6 +580,7 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/installations': typeof InstallationsRoute
   '/new-car': typeof NewCarRoute
   '/order-confirmation': typeof OrderConfirmationRoute
   '/privacy': typeof PrivacyRoute
@@ -594,6 +612,7 @@ export interface FileRoutesById {
   '/seat-covers-by-colors/': typeof SeatCoversByColorsIndexRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/_authenticated/admin/install-banner': typeof AuthenticatedAdminInstallBannerRoute
+  '/_authenticated/admin/installations': typeof AuthenticatedAdminInstallationsRoute
   '/_authenticated/admin/not-found': typeof AuthenticatedAdminNotFoundRoute
   '/_authenticated/admin/orders': typeof AuthenticatedAdminOrdersRoute
   '/_authenticated/admin/reservations': typeof AuthenticatedAdminReservationsRoute
@@ -631,6 +650,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/faq'
+    | '/installations'
     | '/new-car'
     | '/order-confirmation'
     | '/privacy'
@@ -662,6 +682,7 @@ export interface FileRouteTypes {
     | '/seat-covers-by-colors/'
     | '/admin/categories'
     | '/admin/install-banner'
+    | '/admin/installations'
     | '/admin/not-found'
     | '/admin/orders'
     | '/admin/reservations'
@@ -697,6 +718,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/faq'
+    | '/installations'
     | '/new-car'
     | '/order-confirmation'
     | '/privacy'
@@ -727,6 +749,7 @@ export interface FileRouteTypes {
     | '/seat-covers-by-colors'
     | '/admin/categories'
     | '/admin/install-banner'
+    | '/admin/installations'
     | '/admin/not-found'
     | '/admin/orders'
     | '/admin/reservations'
@@ -763,6 +786,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/faq'
+    | '/installations'
     | '/new-car'
     | '/order-confirmation'
     | '/privacy'
@@ -794,6 +818,7 @@ export interface FileRouteTypes {
     | '/seat-covers-by-colors/'
     | '/_authenticated/admin/categories'
     | '/_authenticated/admin/install-banner'
+    | '/_authenticated/admin/installations'
     | '/_authenticated/admin/not-found'
     | '/_authenticated/admin/orders'
     | '/_authenticated/admin/reservations'
@@ -831,6 +856,7 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  InstallationsRoute: typeof InstallationsRoute
   NewCarRoute: typeof NewCarRoute
   OrderConfirmationRoute: typeof OrderConfirmationRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -955,6 +981,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/installations': {
+      id: '/installations'
+      path: '/installations'
+      fullPath: '/installations'
+      preLoaderRoute: typeof InstallationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/new-car': {
@@ -1181,6 +1214,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminInstallBannerRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/installations': {
+      id: '/_authenticated/admin/installations'
+      path: '/installations'
+      fullPath: '/admin/installations'
+      preLoaderRoute: typeof AuthenticatedAdminInstallationsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/not-found': {
       id: '/_authenticated/admin/not-found'
       path: '/not-found'
@@ -1327,6 +1367,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminCategoriesRoute: typeof AuthenticatedAdminCategoriesRoute
   AuthenticatedAdminInstallBannerRoute: typeof AuthenticatedAdminInstallBannerRoute
+  AuthenticatedAdminInstallationsRoute: typeof AuthenticatedAdminInstallationsRoute
   AuthenticatedAdminNotFoundRoute: typeof AuthenticatedAdminNotFoundRoute
   AuthenticatedAdminOrdersRoute: typeof AuthenticatedAdminOrdersRoute
   AuthenticatedAdminReservationsRoute: typeof AuthenticatedAdminReservationsRoute
@@ -1350,6 +1391,7 @@ const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren
   {
     AuthenticatedAdminCategoriesRoute: AuthenticatedAdminCategoriesRoute,
     AuthenticatedAdminInstallBannerRoute: AuthenticatedAdminInstallBannerRoute,
+    AuthenticatedAdminInstallationsRoute: AuthenticatedAdminInstallationsRoute,
     AuthenticatedAdminNotFoundRoute: AuthenticatedAdminNotFoundRoute,
     AuthenticatedAdminOrdersRoute: AuthenticatedAdminOrdersRoute,
     AuthenticatedAdminReservationsRoute: AuthenticatedAdminReservationsRoute,
@@ -1411,6 +1453,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  InstallationsRoute: InstallationsRoute,
   NewCarRoute: NewCarRoute,
   OrderConfirmationRoute: OrderConfirmationRoute,
   PrivacyRoute: PrivacyRoute,
