@@ -44,6 +44,8 @@ export function staticPageUrls(): SitemapUrl[] {
     { loc: "/", priority: "1.0", changefreq: "daily" },
     { loc: "/shop", priority: "0.9", changefreq: "daily" },
     { loc: "/installations", priority: "0.7", changefreq: "weekly" },
+    { loc: "/seat-cover-installation", priority: "0.7", changefreq: "monthly" },
+    { loc: "/floor-mat-installation", priority: "0.7", changefreq: "monthly" },
     { loc: "/vehicles", priority: "0.8", changefreq: "weekly" },
     { loc: "/assistant", priority: "0.7", changefreq: "monthly" },
     { loc: "/budget", priority: "0.7", changefreq: "monthly" },

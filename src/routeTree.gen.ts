@@ -22,12 +22,14 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FloorMatInstallationRouteImport } from './routes/floor-mat-installation'
 import { Route as InstallationsRouteImport } from './routes/installations'
 import { Route as NewCarRouteImport } from './routes/new-car'
 import { Route as OrderConfirmationRouteImport } from './routes/order-confirmation'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductFeedDotxmlRouteImport } from './routes/product-feed[.]xml'
 import { Route as ReturnPolicyRouteImport } from './routes/return-policy'
+import { Route as SeatCoverInstallationRouteImport } from './routes/seat-cover-installation'
 import { Route as ShippingRouteImport } from './routes/shipping'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapBlogDotxmlRouteImport } from './routes/sitemap-blog[.]xml'
@@ -141,6 +143,11 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FloorMatInstallationRoute = FloorMatInstallationRouteImport.update({
+  id: '/floor-mat-installation',
+  path: '/floor-mat-installation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InstallationsRoute = InstallationsRouteImport.update({
   id: '/installations',
   path: '/installations',
@@ -169,6 +176,11 @@ const ProductFeedDotxmlRoute = ProductFeedDotxmlRouteImport.update({
 const ReturnPolicyRoute = ReturnPolicyRouteImport.update({
   id: '/return-policy',
   path: '/return-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeatCoverInstallationRoute = SeatCoverInstallationRouteImport.update({
+  id: '/seat-cover-installation',
+  path: '/seat-cover-installation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShippingRoute = ShippingRouteImport.update({
@@ -443,12 +455,14 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/floor-mat-installation': typeof FloorMatInstallationRoute
   '/installations': typeof InstallationsRoute
   '/new-car': typeof NewCarRoute
   '/order-confirmation': typeof OrderConfirmationRoute
   '/privacy': typeof PrivacyRoute
   '/product-feed.xml': typeof ProductFeedDotxmlRoute
   '/return-policy': typeof ReturnPolicyRoute
+  '/seat-cover-installation': typeof SeatCoverInstallationRoute
   '/shipping': typeof ShippingRoute
   '/shop': typeof ShopRoute
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
@@ -511,12 +525,14 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/floor-mat-installation': typeof FloorMatInstallationRoute
   '/installations': typeof InstallationsRoute
   '/new-car': typeof NewCarRoute
   '/order-confirmation': typeof OrderConfirmationRoute
   '/privacy': typeof PrivacyRoute
   '/product-feed.xml': typeof ProductFeedDotxmlRoute
   '/return-policy': typeof ReturnPolicyRoute
+  '/seat-cover-installation': typeof SeatCoverInstallationRoute
   '/shipping': typeof ShippingRoute
   '/shop': typeof ShopRoute
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
@@ -580,12 +596,14 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/floor-mat-installation': typeof FloorMatInstallationRoute
   '/installations': typeof InstallationsRoute
   '/new-car': typeof NewCarRoute
   '/order-confirmation': typeof OrderConfirmationRoute
   '/privacy': typeof PrivacyRoute
   '/product-feed.xml': typeof ProductFeedDotxmlRoute
   '/return-policy': typeof ReturnPolicyRoute
+  '/seat-cover-installation': typeof SeatCoverInstallationRoute
   '/shipping': typeof ShippingRoute
   '/shop': typeof ShopRoute
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
@@ -650,12 +668,14 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/faq'
+    | '/floor-mat-installation'
     | '/installations'
     | '/new-car'
     | '/order-confirmation'
     | '/privacy'
     | '/product-feed.xml'
     | '/return-policy'
+    | '/seat-cover-installation'
     | '/shipping'
     | '/shop'
     | '/sitemap-blog.xml'
@@ -718,12 +738,14 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/faq'
+    | '/floor-mat-installation'
     | '/installations'
     | '/new-car'
     | '/order-confirmation'
     | '/privacy'
     | '/product-feed.xml'
     | '/return-policy'
+    | '/seat-cover-installation'
     | '/shipping'
     | '/shop'
     | '/sitemap-blog.xml'
@@ -786,12 +808,14 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/faq'
+    | '/floor-mat-installation'
     | '/installations'
     | '/new-car'
     | '/order-confirmation'
     | '/privacy'
     | '/product-feed.xml'
     | '/return-policy'
+    | '/seat-cover-installation'
     | '/shipping'
     | '/shop'
     | '/sitemap-blog.xml'
@@ -856,12 +880,14 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  FloorMatInstallationRoute: typeof FloorMatInstallationRoute
   InstallationsRoute: typeof InstallationsRoute
   NewCarRoute: typeof NewCarRoute
   OrderConfirmationRoute: typeof OrderConfirmationRoute
   PrivacyRoute: typeof PrivacyRoute
   ProductFeedDotxmlRoute: typeof ProductFeedDotxmlRoute
   ReturnPolicyRoute: typeof ReturnPolicyRoute
+  SeatCoverInstallationRoute: typeof SeatCoverInstallationRoute
   ShippingRoute: typeof ShippingRoute
   ShopRoute: typeof ShopRoute
   SitemapBlogDotxmlRoute: typeof SitemapBlogDotxmlRoute
@@ -983,6 +1009,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/floor-mat-installation': {
+      id: '/floor-mat-installation'
+      path: '/floor-mat-installation'
+      fullPath: '/floor-mat-installation'
+      preLoaderRoute: typeof FloorMatInstallationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/installations': {
       id: '/installations'
       path: '/installations'
@@ -1023,6 +1056,13 @@ declare module '@tanstack/react-router' {
       path: '/return-policy'
       fullPath: '/return-policy'
       preLoaderRoute: typeof ReturnPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seat-cover-installation': {
+      id: '/seat-cover-installation'
+      path: '/seat-cover-installation'
+      fullPath: '/seat-cover-installation'
+      preLoaderRoute: typeof SeatCoverInstallationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shipping': {
@@ -1453,12 +1493,14 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  FloorMatInstallationRoute: FloorMatInstallationRoute,
   InstallationsRoute: InstallationsRoute,
   NewCarRoute: NewCarRoute,
   OrderConfirmationRoute: OrderConfirmationRoute,
   PrivacyRoute: PrivacyRoute,
   ProductFeedDotxmlRoute: ProductFeedDotxmlRoute,
   ReturnPolicyRoute: ReturnPolicyRoute,
+  SeatCoverInstallationRoute: SeatCoverInstallationRoute,
   ShippingRoute: ShippingRoute,
   ShopRoute: ShopRoute,
   SitemapBlogDotxmlRoute: SitemapBlogDotxmlRoute,
