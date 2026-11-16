@@ -17,7 +17,7 @@ export const INSTALLATION_SERVICES: InstallationService[] = [
     categories: ["Seat covers", "Seat covers & floor mats"],
     title: "Seat Cover Installation in Lagos | ₦5,000 Fitting in Ikeja",
     description: "Have your car seat covers fitted at our Ikeja store for ₦5,000. See real Carfanzy fittings, check your car’s seat layout and book on WhatsApp.",
-    h1: "Seat Cover Installation in Ikeja, Lagos",
+    h1: "Seat Cover Installation",
     eyebrow: "Seat-cover fitting service",
     intro: "A seat cover only looks right when it is fitted properly—straps tight, seams lined up with the seat edges and headrest openings in the right place. Bring your car to our Ikeja store and our team fits the set you buy from us, so you drive away with a neat finish instead of loose fabric.",
     benefits: [
@@ -66,7 +66,7 @@ export const INSTALLATION_SERVICES: InstallationService[] = [
     categories: ["Floor mats", "Seat covers & floor mats"],
     title: "Car Floor Mat Fitting in Lagos | TPE & Leather Mats, Ikeja",
     description: "Watch real Carfanzy floor-mat fittings, then bring your car to Ikeja so we can check the mat set against your floor before you drive off. Book on WhatsApp.",
-    h1: "Car Floor Mat Fitting in Ikeja, Lagos",
+    h1: "Car Floor Mat Fitting",
     eyebrow: "Floor-mat fit check",
     intro: "Model-specific mats need to sit flat, clear the pedals and line up with your car’s floor shape. When you collect TPE or leather floor mats at our Ikeja store, our team can place them in your car and check the fit with you before you leave.",
     benefits: [
