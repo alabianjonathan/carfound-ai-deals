@@ -33,3 +33,5 @@ TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-
 - Installation service pages share browser-safe content in installation-services.ts and one page component, reusing the click-to-load gallery filtered by category; why: unique per-service copy without duplicate video/booking code or invented fees.
 - Installation pages reuse InstallationLayout for genuine loader-selected hero photos, FAQs and booking, with category-scoped catalogue queries and six-item gallery increments; why: keep all service designs consistent without new data writes or initial video-player traffic.
 - Keep merchant return and delivery limits in the browser-safe store-policy module and test emitted search data; why: prevent search listings from contradicting confirmed store policies.
+- Product search data uses only recorded brands and never treats a store SKU as a manufacturer part number; why: avoid invented product identifiers.
+- Shared page metadata emits social image tags only for an explicitly supplied absolute HTTPS image; why: prevent unrelated fallback images on content pages.

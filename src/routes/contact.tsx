@@ -57,7 +57,7 @@ function ContactPage() {
 
       <section className="mb-10 border-y border-border py-6">
         <h2 className="text-2xl font-extrabold">Book fitting at our Ikeja store</h2>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">Visit 98 Awolowo Way, Ikeja — opposite MAN House, adjacent SLOT HQ. Monday–Saturday, 9am–6pm; Sunday closed. Send your car details and product choice before visiting so we can confirm fit, parts, appointment availability and labour charges.</p>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">Visit 98 Awolowo Way, Ikeja — opposite MAN House, adjacent SLOT HQ. Monday–Saturday, 9am–6:30pm; Sunday closed. Send your car details and product choice before visiting so we can confirm fit, parts, appointment availability and labour charges.</p>
         {confirmedFees.length > 0 && <div className="mt-4"><h3 className="text-sm font-bold">Confirmed catalogue fitting fees</h3><ul className="mt-2 space-y-2 text-sm">{confirmedFees.map((product) => <li key={product.id}><Link to="/product/$slug" params={{ slug: product.slug }} className="text-primary hover:underline">{product.name}</Link> — {formatNaira(product.installation_price ?? 0)} fitting, separate from the product price.</li>)}</ul></div>}
         <p className="mt-3 text-sm text-muted-foreground">Android-screen fitting, adapters and any other unlisted charges: confirm on WhatsApp. Catalogue product photos are not installation photographs; ask for recent installation photos before booking.</p>
         <div className="mt-5 flex flex-wrap gap-3"><Button asChild><a href={`https://wa.me/2348167386753?text=${bookingMessage}`} onClick={() => trackWhatsAppClick({ source: "installation_booking", label: "ikeja" })} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4" /> Book on WhatsApp</a></Button><Button asChild variant="outline"><a href="https://www.google.com/maps/dir/?api=1&destination=98+Awolowo+Way+Ikeja+Lagos+Nigeria" target="_blank" rel="noopener noreferrer"><MapPin className="size-4" /> Directions to the store</a></Button></div>
@@ -68,7 +68,7 @@ function ContactPage() {
           <ContactCard icon={MessageCircle} title="WhatsApp" value="0816 738 6753" href="https://wa.me/2348167386753" label="Chat now" />
           <ContactCard icon={Phone} title="Phone" value="0816 738 6753" href="tel:+2348167386753" label="Call us" />
           <ContactCard icon={Mail} title="Email" value="support@caraccessories.ng" href="mailto:support@caraccessories.ng" label="Send email" />
-          <ContactCard icon={Clock} title="Hours" value="Mon–Sat, 9am–6pm · Sunday closed" href="#" label="Lagos time (WAT)" />
+          <ContactCard icon={Clock} title="Hours" value="Mon–Sat, 9am–6:30pm · Sunday closed" href="#" label="Lagos time (WAT)" />
         </div>
 
         <aside className="surface-panel h-fit p-6 sm:p-8">

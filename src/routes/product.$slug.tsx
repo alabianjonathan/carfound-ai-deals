@@ -53,10 +53,11 @@ export const Route = createFileRoute("/product/$slug")({
     const p = loaderData.product;
     const path = `/product/${params.slug}`;
     const price = formatNaira(effectivePrice(p));
+    const searchTitle = PRODUCT_SEO_TITLE[p.slug];
     return {
       ...pageMeta({
-        title: PRODUCT_SEO_TITLE[p.slug] ? PRODUCT_SEO_TITLE[p.slug]!(price) : `${p.name} — ${price} | CarAccessories.ng`.slice(0, 70),
-        description: `${firstSentence(p.description ?? p.name, 105)} Buy in Nigeria for ${price}. ${p.fitment_type === "universal" ? "Universal fit." : "Check if it fits your car."}`.slice(0, 160),
+        title: searchTitle ? searchTitle(price) : `${p.name} — ${price} | CarAccessories.ng`,
+        description: `${p.name}. ${price} in Nigeria. ${p.fitment_type === "universal" ? "Universal fit; confirm sizing before ordering." : "Check the listed make, model and year before ordering."}`,
         path,
         type: "product",
         ...(p.image ? { image: p.image } : {}),
@@ -95,6 +96,8 @@ function ProductPage() {
   const { product: p, related, fitsVehicles, reviews, reviewSummary } = data;
   const images = p.images.length ? p.images : p.image ? [p.image] : [];
   const onSale = p.sale_price != null && p.sale_price < p.price;
+  const saleSaving = onSale && p.sale_price != null ? p.price - p.sale_price : 0;
+  const fitmentNote = fitsVehicles.find((entry) => entry.note)?.note;
   const fit = clientFit(p, vehicle ? { makeId: vehicle.makeId, modelId: vehicle.modelId, year: vehicle.year } : null);
 
   return (
@@ -141,7 +144,7 @@ function ProductPage() {
             {onSale && (
               <>
                 <span className="pb-1 text-base text-muted-foreground line-through">{formatNaira(p.price)}</span>
-                <span className="mb-1.5 rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">Save {formatNaira(p.price - p.sale_price!)}</span>
+                <span className="mb-1.5 rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">Save {formatNaira(saleSaving)}</span>
               </>
             )}
           </div>
@@ -231,7 +234,7 @@ function ProductPage() {
             <div className="mt-5 text-sm text-muted-foreground">
               <span className="font-semibold text-foreground">Fits: </span>
               {fitsVehicles.map((f) => `${f.makeName}${f.modelName ? ` ${f.modelName}` : " (all models)"}${f.years ? ` ${f.years}` : ""}`).join(", ")}
-              {fitsVehicles.find((f) => f.note)?.note ? ` — ${fitsVehicles.find((f) => f.note)!.note}` : ""}
+              {fitmentNote ? ` — ${fitmentNote}` : ""}
             </div>
           ) : null}
           {p.fitment_notes && <p className="mt-2 text-sm text-muted-foreground">{p.fitment_notes}</p>}

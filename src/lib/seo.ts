@@ -29,9 +29,10 @@ export function pageMeta(opts: { title: string; description: string; path: strin
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: opts.description },
   ];
-  const img = absUrl(opts.image ?? DEFAULT_OG_IMAGE);
-  meta.push({ property: "og:image", content: img });
-  meta.push({ name: "twitter:image", content: img });
+  if (opts.image && /^https:\/\//i.test(opts.image)) {
+    meta.push({ property: "og:image", content: opts.image });
+    meta.push({ name: "twitter:image", content: opts.image });
+  }
 
   return {
     meta,
@@ -76,7 +77,7 @@ export const BUSINESS = {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     opens: "09:00",
-    closes: "18:00",
+    closes: "18:30",
   }],
   /** Official profiles — same handles as the footer. Used as sameAs so Google/AI can tie them to this business. */
   sameAs: [
@@ -109,6 +110,7 @@ export function organizationLd() {
     parentOrganization: {
       "@type": ["Organization", "AutoPartsStore"],
       name: BUSINESS.legalName,
+      url: "https://carfanzy.com/",
       image: BUSINESS.storeImage,
       address: BUSINESS.address,
       telephone: BUSINESS.telephone,
@@ -191,9 +193,8 @@ export function productLd(p: Product, path: string, reviewData?: { reviews: Prod
     description: p.description ?? undefined,
     image: (p.images.length ? p.images : p.image ? [p.image] : []).map(absUrl),
     sku: p.sku ?? undefined,
-    mpn: p.sku ?? undefined,
-    // Merchant listings need a global identifier; unbranded stock is sold under our own name.
-    brand: { "@type": "Brand", name: p.brand || SITE_NAME },
+    // A shop SKU is not a manufacturer part number, and the seller is not an unknown product's brand.
+    brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
     category: p.category_name ?? undefined,
     url: absUrl(path),
     // Only emitted when real customers have left approved reviews.

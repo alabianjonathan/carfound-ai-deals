@@ -1,9 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { returnPolicyLd, shippingLd } from "./seo";
+import { BUSINESS, returnPolicyLd, shippingLd } from "./seo";
 
 test("merchant returns allow exactly 3 days", () => {
   assert.equal(returnPolicyLd().merchantReturnDays, 3);
+});
+
+test("confirmed store hours are Monday–Saturday 09:00–18:30", () => {
+  assert.deepEqual(BUSINESS.openingHoursSpecification[0].dayOfWeek, ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]);
+  assert.equal(BUSINESS.openingHoursSpecification[0].opens, "09:00");
+  assert.equal(BUSINESS.openingHoursSpecification[0].closes, "18:30");
 });
 
 test("outside-Lagos merchant delivery is 1–2 days", () => {

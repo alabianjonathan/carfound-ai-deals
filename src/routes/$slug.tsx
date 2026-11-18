@@ -70,7 +70,7 @@ const SEAT_COVER_GUIDE: { q: string; a: string }[] = [
   { q: "How much is a car seat cover in Nigeria?", a: "Prices are listed in Naira on every product. Our leather car seat covers start from the lowest price shown on this page, and 7-seater SUV and minivan sets cost more because they cover the third row. Check the product page for the exact price of your cover." },
   { q: "Which seat cover fits my car?", a: "Use “Find seat covers for your car” above to pick your brand and model. Covers recorded as fitting your car show first; universal covers are labelled so you can confirm the fit on WhatsApp before ordering." },
   { q: "Do you have seat covers for 7-seater cars?", a: "Yes. 7-seater leather sets for SUVs and minivans such as the Toyota Sienna are available — open your car’s seat-cover page to see the covers that match its seating." },
-  { q: "Where can I buy car seat covers in Lagos?", a: "Visit our store at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos, Monday to Saturday, 9am–6pm, to see and feel the leather before you pay. You can also order online for same-day delivery within Lagos or waybill to other states." },
+  { q: "Where can I buy car seat covers in Lagos?", a: "Visit our store at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos, Monday to Saturday, 9am–6:30pm, to see and feel the leather before you pay. You can also order online for same-day delivery within Lagos or waybill to other states." },
   { q: "Can I see the colours before buying?", a: "Yes. Each cover lists its colour, and you can reserve online and inspect it at the Ikeja store, or ask for more photos on WhatsApp (0816 738 6753)." },
 ];
 
@@ -82,7 +82,7 @@ const FLOOR_MAT_GUIDE: { q: string; a: string }[] = [
 ];
 
 const AIR_FRESHENER_GUIDE: { q: string; a: string }[] = [
-  { q: "Where can I buy a car air freshener in Lagos?", a: "Compare the scents, photos and current prices here, including the listed Ikeda options. Visit Carfanzy Accessories at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Monday–Saturday, 9am–6pm, or confirm delivery on WhatsApp." },
+  { q: "Where can I buy a car air freshener in Lagos?", a: "Compare the scents, photos and current prices here, including the listed Ikeda options. Visit Carfanzy Accessories at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Monday–Saturday, 9am–6:30pm, or confirm delivery on WhatsApp." },
   { q: "How do I choose a car perfume or air freshener?", a: "Check the scent and product format in the listing, then confirm the mounting instructions before ordering. Keep it secure and away from controls. Scent strength and duration depend on the product and conditions; we do not promise a fixed lifespan." },
   { q: "Will an air freshener remove a persistent smell?", a: "Fragrance does not replace cleaning or fixing the source of an odour. Remove rubbish, dry damp mats and clean spills first. Have persistent unexplained smells checked before adding fragrance." },
 ];

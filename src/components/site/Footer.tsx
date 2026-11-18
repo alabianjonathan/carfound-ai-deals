@@ -61,7 +61,7 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Nigeria's intelligent car accessories shopping assistant. Tell us your car and we'll find exactly what fits — from our real, in-stock catalogue.
+            Discover car accessories with vehicle-specific guidance, real catalogue prices and shopping assistance from Carfanzy Accessories.
           </p>
           <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Your car. Your style.</p>
           <div className="mt-5">
@@ -143,6 +143,9 @@ export function Footer() {
               <Link to="/about" className="text-foreground/80 hover:text-primary">About us</Link>
             </li>
             <li>
+              <Link to="/installations" className="text-foreground/80 hover:text-primary">Installation services</Link>
+            </li>
+            <li>
               <Link to="/contact" className="text-foreground/80 hover:text-primary">Contact us</Link>
             </li>
             <li>
@@ -212,7 +215,7 @@ export function Footer() {
               Visit us at 98 Awolowo Way, Ikeja <span className="hidden sm:inline"><br /></span>
               <span className="text-[11px] text-muted-foreground/80">(Opposite MAN House, Adjacent SLOT HQ), Lagos, Nigeria.</span>
             </address>
-            <p className="text-xs text-muted-foreground">Mon–Sat, 9am–6pm WAT · Sunday closed</p>
+            <p className="text-xs text-muted-foreground">Mon–Sat, 9am–6:30pm WAT · Sunday closed</p>
             <a href="https://wa.me/2348167386753" className="inline-block text-sm font-semibold text-primary">Call or WhatsApp: 0816 738 6753</a>
           </div>
         </div>

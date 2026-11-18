@@ -98,7 +98,7 @@ function AboutPage() {
             <Phone className="size-5 shrink-0 text-primary" />
             <a href="tel:+2348167386753" className="font-semibold hover:text-primary">0816 738 6753</a>
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">Mon–Sat, 9am–6pm WAT. Sunday closed.</p>
+          <p className="mt-4 text-sm text-muted-foreground">Mon–Sat, 9am–6:30pm WAT. Sunday closed.</p>
           <div className="mt-6 space-y-3 border-t border-border pt-6 text-sm text-muted-foreground">
             <p><strong>Same-day delivery</strong> within Lagos</p>
             <p><strong>1–2 day delivery</strong> outside Lagos</p>
