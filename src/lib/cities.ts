@@ -70,12 +70,12 @@ export const CITIES: CityMeta[] = [
     state: "FCT",
     seoTitle: "Car Accessories in Abuja – Shop Online | CarAccessories.ng",
     description:
-      "Shop quality car accessories in Abuja, FCT. Find seat covers, floor mats, car electronics, phone holders and more, with courier delivery in 2–3 working days.",
+      "Shop quality car accessories in Abuja, FCT. Find seat covers, floor mats, car electronics, phone holders and more, with courier delivery in 1–2 working days.",
     intro:
-      "Abuja is our biggest market outside Lagos, and it leans premium — leather sets, dash cams and full interior refreshes. Orders leave Lagos within 24 hours of confirmation and land in 2–3 working days.",
+      "Abuja is our biggest market outside Lagos, and it leans premium — leather sets, dash cams and full interior refreshes. Orders leave Lagos within 24 hours of confirmation and land in 1–2 working days.",
     howWeDeliver:
-      "Abuja orders go by tracked courier from Ikeja on the next dispatch run, with delivery to your door in Wuse, Garki, Maitama, Gwarinpa and the rest of the FCT in 2–3 working days. We send the waybill number on WhatsApp the moment it leaves us, so you can follow it yourself. Payment is confirmed before dispatch — courier bookings to Abuja cannot be paid at the door — and the delivery fee is quoted with the item total in the same message.",
-    eta: "2–3 working days by tracked courier",
+      "Abuja orders go by tracked courier from Ikeja on the next dispatch run, with delivery to your door in Wuse, Garki, Maitama, Gwarinpa and the rest of the FCT in 1–2 working days. We send the waybill number on WhatsApp the moment it leaves us, so you can follow it yourself. Payment is confirmed before dispatch — courier bookings to Abuja cannot be paid at the door — and the delivery fee is quoted with the item total in the same message.",
+    eta: "1–2 working days by tracked courier",
     dispatch: "Tracked courier, next dispatch run after payment",
     popular: ["seat-covers", "car-electronics", "interior-accessories"],
     seatCoverNote:
@@ -106,8 +106,8 @@ export const CITIES: CityMeta[] = [
     intro:
       "CarAccessories.ng is an online car accessories store delivering to customers across Port Harcourt and Rivers State. Orders are confirmed on WhatsApp, dispatched from Lagos and delivered to your address in GRA, Trans Amadi, Woji and the rest of the city.",
     howWeDeliver:
-      "Port Harcourt orders are dispatched within 24 hours of confirmation and usually arrive in 2–3 working days. We confirm stock, the total cost, and payment with you on WhatsApp before dispatch, so there are no surprises at the door. Parcels travel by road courier on the Lagos–Port Harcourt route, and you can either have them delivered to your address or pick them up at the courier's office off Aba Road if that is easier for your working hours.",
-    eta: "2–3 working days by road courier",
+      "Port Harcourt orders are dispatched within 24 hours of confirmation and usually arrive in 1–2 working days. We confirm stock, the total cost, and payment with you on WhatsApp before dispatch, so there are no surprises at the door. Parcels travel by road courier on the Lagos–Port Harcourt route, and you can either have them delivered to your address or pick them up at the courier's office off Aba Road if that is easier for your working hours.",
+    eta: "1–2 working days by road courier",
     dispatch: "Road courier on the Lagos–Port Harcourt route",
     popular: ["car-floor-mats", "seat-covers", "car-care"],
     seatCoverNote:
@@ -166,12 +166,12 @@ export const CITIES: CityMeta[] = [
     state: "Imo State",
     seoTitle: "Car Accessories in Owerri – Shop Online | CarAccessories.ng",
     description:
-      "Shop quality car accessories in Owerri, Imo State. Find seat covers, floor mats, car electronics, phone holders and more, delivered in 2–3 working days.",
+      "Shop quality car accessories in Owerri, Imo State. Find seat covers, floor mats, car electronics, phone holders and more, delivered in 1–2 working days.",
     intro:
       "We deliver to customers across Owerri and Imo State, from Owerri Municipal to New Owerri and Naze. Orders leave Lagos within 24 hours of confirmation.",
     howWeDeliver:
-      "Owerri sits on the Lagos–East corridor, so parcels ride with the eastbound courier run and reach Douglas Road, Wetheral Road, New Owerri and Egbu in 2–3 working days. Because seat covers and mats are vehicle-specific, we confirm your make, model and year on WhatsApp before the parcel is packed — returning a wrong set across that distance costs you days, and we would rather spend two minutes checking.",
-    eta: "2–3 working days by courier",
+      "Owerri sits on the Lagos–East corridor, so parcels ride with the eastbound courier run and reach Douglas Road, Wetheral Road, New Owerri and Egbu in 1–2 working days. Because seat covers and mats are vehicle-specific, we confirm your make, model and year on WhatsApp before the parcel is packed — returning a wrong set across that distance costs you days, and we would rather spend two minutes checking.",
+    eta: "1–2 working days by courier",
     dispatch: "Eastbound courier run from Lagos",
     popular: ["seat-covers", "interior-accessories", "air-fresheners"],
     seatCoverNote:
@@ -198,12 +198,12 @@ export const CITIES: CityMeta[] = [
     state: "Edo State",
     seoTitle: "Car Accessories in Benin City – Shop Online | CarAccessories.ng",
     description:
-      "Shop quality car accessories in Benin City, Edo State. Seat covers, floor mats, car electronics and safety kits, delivered in 2–3 working days.",
+      "Shop quality car accessories in Benin City, Edo State. Seat covers, floor mats, car electronics and safety kits, delivered in 1–2 working days.",
     intro:
       "Benin City sits on the Lagos–East highway, which makes it one of the easier cities for us to reach. We deliver to Ugbowo, Sapele Road, Airport Road and the rest of the city.",
     howWeDeliver:
-      "Benin City is the first major stop on the eastbound run, so parcels often arrive at the shorter end of the 2–3 working day window. We dispatch within 24 hours of payment and share the waybill on WhatsApp. Ring Road and Sapele Road addresses are easiest to reach before 4:00 PM — give us a landmark with the address and the courier will not call you three times for directions.",
-    eta: "2–3 working days, often 2 by courier",
+      "Benin City is the first major stop on the eastbound run, so parcels often arrive at the shorter end of the 1–2 working day window. We dispatch within 24 hours of payment and share the waybill on WhatsApp. Ring Road and Sapele Road addresses are easiest to reach before 4:00 PM — give us a landmark with the address and the courier will not call you three times for directions.",
+    eta: "1–2 working days by courier",
     dispatch: "Eastbound courier, first major stop after Lagos",
     popular: ["car-floor-mats", "safety-accessories", "emergency-kits"],
     seatCoverNote:
@@ -230,12 +230,12 @@ export const CITIES: CityMeta[] = [
     state: "Enugu State",
     seoTitle: "Car Accessories in Enugu – Shop Online | CarAccessories.ng",
     description:
-      "Shop quality car accessories in Enugu State. Seat covers, floor mats, car electronics, phone holders and safety kits, delivered in 2–4 working days.",
+      "Shop quality car accessories in Enugu State. Seat covers, floor mats, car electronics, phone holders and safety kits, delivered in 1–2 working days.",
     intro:
       "We deliver to customers across Enugu — Independence Layout, New Haven, GRA, Trans-Ekulu and Nsukka. Everything is confirmed on WhatsApp before it ships.",
     howWeDeliver:
-      "Enugu orders join the eastbound courier and reach the city in 2–4 working days, with Nsukka usually a day behind the city centre. The hills matter for what people buy here: shock-absorbing boot kits and reliable jacks sell more than they do on the coast. We confirm the total, including the courier fee to your exact area, before you send any money.",
-    eta: "2–4 working days by courier",
+      "Enugu orders join the eastbound courier and reach the city in 1–2 working days, with Nsukka usually a day behind the city centre. The hills matter for what people buy here: shock-absorbing boot kits and reliable jacks sell more than they do on the coast. We confirm the total, including the courier fee to your exact area, before you send any money.",
+    eta: "1–2 working days by courier",
     dispatch: "Eastbound courier from Lagos",
     popular: ["emergency-kits", "seat-covers", "car-floor-mats"],
     seatCoverNote:
@@ -262,12 +262,12 @@ export const CITIES: CityMeta[] = [
     state: "Kano State",
     seoTitle: "Car Accessories in Kano – Shop Online | CarAccessories.ng",
     description:
-      "Shop quality car accessories in Kano State. Seat covers, floor mats, sunshades, car electronics and safety kits, delivered in 3–4 working days.",
+      "Shop quality car accessories in Kano State. Seat covers, floor mats, sunshades, car electronics and safety kits, delivered in 1–2 working days.",
     intro:
       "Kano is our main northern route. We deliver across Nassarawa GRA, Bompai, Sabon Gari and Tarauni, with everything confirmed on WhatsApp before dispatch.",
     howWeDeliver:
-      "Kano orders travel the northern courier route and take 3–4 working days from dispatch — the longest window we quote, and we quote it honestly rather than promising two. Heat drives what we send north: sunshades, ventilated covers and steering covers that do not burn your hands at midday. Payment is confirmed before the parcel leaves Lagos, and we share the waybill so you can follow it.",
-    eta: "3–4 working days by northern courier",
+      "Kano orders travel the northern courier route and take an estimated 1–2 working days from dispatch. We confirm the expected arrival for your address on WhatsApp before payment. Heat drives what we send north: sunshades, ventilated covers and steering covers that do not burn your hands at midday. Payment is confirmed before the parcel leaves Lagos, and we share the waybill so you can follow it.",
+    eta: "1–2 working days by northern courier",
     dispatch: "Northern courier route from Lagos",
     popular: ["interior-accessories", "seat-covers", "car-care"],
     seatCoverNote:
@@ -283,8 +283,8 @@ export const CITIES: CityMeta[] = [
         a: "Windscreen sunshades, perforated leather covers, a steering cover with a real grip layer, and TPE mats — vinyl and cheap PVC harden and crack after a season of that sun.",
       },
       {
-        q: "Why does Kano take longer than Abuja?",
-        a: "It is one courier leg further north. We would rather quote 3–4 working days and beat it than promise two days we cannot hold.",
+        q: "How long does delivery to Kano take?",
+        a: "Delivery to Kano is estimated at 1–2 working days. Confirm your address on WhatsApp so we can check the courier schedule before dispatch.",
       },
     ],
   },
@@ -326,12 +326,12 @@ export const CITIES: CityMeta[] = [
     state: "Akwa Ibom State",
     seoTitle: "Car Accessories in Uyo – Shop Online | CarAccessories.ng",
     description:
-      "Shop quality car accessories in Uyo, Akwa Ibom State. Seat covers, floor mats, car care and safety accessories, delivered in 3–4 working days.",
+      "Shop quality car accessories in Uyo, Akwa Ibom State. Seat covers, floor mats, car care and safety accessories, delivered in 1–2 working days.",
     intro:
       "We deliver to customers across Uyo and Akwa Ibom — Ewet Housing, Shelter Afrique, Oron Road and Nwaniba Road. Nothing ships until you approve the total.",
     howWeDeliver:
-      "Uyo is at the far end of the eastbound run, so we quote 3–4 working days and dispatch within 24 hours of payment. Uyo's roads are good but the rain is constant for much of the year, so we push waterproof TPE mats over carpet ones and tell customers plainly which items will not last the season. The delivery fee is confirmed on WhatsApp with the item total before you pay.",
-    eta: "3–4 working days by courier",
+      "Uyo is at the far end of the eastbound run, so we quote 1–2 working days and dispatch within 24 hours of payment. Uyo's roads are good but the rain is constant for much of the year, so we push waterproof TPE mats over carpet ones and tell customers plainly which items will not last the season. The delivery fee is confirmed on WhatsApp with the item total before you pay.",
+    eta: "1–2 working days by courier",
     dispatch: "Eastbound courier, final leg",
     popular: ["car-floor-mats", "car-care", "seat-covers"],
     seatCoverNote:
@@ -358,12 +358,12 @@ export const CITIES: CityMeta[] = [
     state: "Delta State",
     seoTitle: "Car Accessories in Asaba – Shop Online | CarAccessories.ng",
     description:
-      "Shop quality car accessories in Asaba, Delta State. Seat covers, floor mats, car electronics and emergency kits, delivered in 2–3 working days.",
+      "Shop quality car accessories in Asaba, Delta State. Seat covers, floor mats, car electronics and emergency kits, delivered in 1–2 working days.",
     intro:
       "Asaba sits right on the Niger bridge, on the main Lagos–East route, so it is one of the quicker eastern cities for us to reach. We deliver across Okpanam Road, Nnebisi Road and Infant Jesus.",
     howWeDeliver:
-      "Asaba orders ride the eastbound courier and typically arrive in 2–3 working days. Because the city is a bridge stop, many of our Asaba customers are long-distance drivers running to Onitsha and beyond — for them we prioritise boot safety kits, jacks and dash cams, and we will pack an order the same day if you tell us you travel that week.",
-    eta: "2–3 working days by courier",
+      "Asaba orders ride the eastbound courier and typically arrive in 1–2 working days. Because the city is a bridge stop, many of our Asaba customers are long-distance drivers running to Onitsha and beyond — for them we prioritise boot safety kits, jacks and dash cams, and we will pack an order the same day if you tell us you travel that week.",
+    eta: "1–2 working days by courier",
     dispatch: "Eastbound courier via the Niger bridge route",
     popular: ["emergency-kits", "car-electronics", "safety-accessories"],
     seatCoverNote:
@@ -390,12 +390,12 @@ export const CITIES: CityMeta[] = [
     state: "Delta State",
     seoTitle: "Car Accessories in Warri – Shop Online | CarAccessories.ng",
     description:
-      "Shop quality car accessories in Warri, Delta State. Seat covers, waterproof floor mats, car care and safety accessories, delivered in 2–4 working days.",
+      "Shop quality car accessories in Warri, Delta State. Seat covers, waterproof floor mats, car care and safety accessories, delivered in 1–2 working days.",
     intro:
       "We deliver to customers across Warri and Effurun — Airport Road, Enerhen, DSC Expressway and Ekpan. Everything is confirmed on WhatsApp before dispatch.",
     howWeDeliver:
-      "Warri and Effurun are served together on the Delta courier leg, typically 2–4 working days from dispatch. Salt-heavy air and constant rain are the local reality, so we steer Warri customers away from chrome-plated trim that pits and towards waterproof mats, sealed covers and proper cleaning products. We quote item total plus courier fee on WhatsApp, and nothing leaves Lagos until you approve it.",
-    eta: "2–4 working days by courier",
+      "Warri and Effurun are served together on the Delta courier leg, typically 1–2 working days from dispatch. Salt-heavy air and constant rain are the local reality, so we steer Warri customers away from chrome-plated trim that pits and towards waterproof mats, sealed covers and proper cleaning products. We quote item total plus courier fee on WhatsApp, and nothing leaves Lagos until you approve it.",
+    eta: "1–2 working days by courier",
     dispatch: "Delta courier leg, Warri and Effurun together",
     popular: ["car-floor-mats", "cleaning-products", "car-care"],
     seatCoverNote:
@@ -422,12 +422,12 @@ export const CITIES: CityMeta[] = [
     state: "Kaduna State",
     seoTitle: "Car Accessories in Kaduna – Shop Online | CarAccessories.ng",
     description:
-      "Shop quality car accessories in Kaduna State. Seat covers, floor mats, sunshades, car electronics and safety kits, delivered in 3–4 working days.",
+      "Shop quality car accessories in Kaduna State. Seat covers, floor mats, sunshades, car electronics and safety kits, delivered in 1–2 working days.",
     intro:
       "Kaduna is served on our northern route, with delivery across Barnawa, Malali, Ungwan Rimi, Kawo and Sabon Tasha. Nothing ships before you approve the total.",
     howWeDeliver:
-      "Kaduna orders go north by courier and take 3–4 working days from dispatch, which happens within 24 hours of payment. Harmattan is the seasonal factor here: between November and February we send more sunshades, cabin cleaning kits and wipe-clean covers than anything else, because fine dust gets into everything. We send the waybill on WhatsApp and follow the parcel until it is signed for.",
-    eta: "3–4 working days by northern courier",
+      "Kaduna orders go north by courier and take 1–2 working days from dispatch, which happens within 24 hours of payment. Harmattan is the seasonal factor here: between November and February we send more sunshades, cabin cleaning kits and wipe-clean covers than anything else, because fine dust gets into everything. We send the waybill on WhatsApp and follow the parcel until it is signed for.",
+    eta: "1–2 working days by northern courier",
     dispatch: "Northern courier route from Lagos",
     popular: ["car-care", "seat-covers", "cleaning-products"],
     seatCoverNote:

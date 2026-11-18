@@ -79,7 +79,7 @@ function ContactPage() {
           <div className="mt-6 border-t border-border pt-6">
             <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Delivery coverage</h3>
             <p className="mt-2 text-sm text-muted-foreground"><strong>Same day</strong> within Lagos</p>
-            <p className="text-sm text-muted-foreground"><strong>2–3 days</strong> outside Lagos</p>
+            <p className="text-sm text-muted-foreground"><strong>1–2 days</strong> outside Lagos</p>
           </div>
           <a href="https://wa.me/2348167386753" className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Start a WhatsApp chat</a>
         </aside>

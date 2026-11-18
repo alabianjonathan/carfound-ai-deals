@@ -6,12 +6,12 @@ import { Breadcrumbs } from "@/components/site/Shared";
 
 const FAQS = [
   { q: "How does the AI shopping assistant work?", a: "Tell the assistant your car make, model, year, budget and what you need. It searches our real catalogue and ranks products by compatibility, price and relevance — never inventing items or prices." },
-  { q: "Do you deliver outside Lagos?", a: "Yes. We deliver nationwide. Lagos orders placed before 2:00 PM get same-day delivery; orders outside Lagos arrive within 2–3 business days." },
+  { q: "Do you deliver outside Lagos?", a: "Yes. We deliver nationwide. Lagos orders placed before 2:00 PM get same-day delivery; orders outside Lagos arrive within 1–2 business days." },
   { q: "How do I pay?", a: "Checkout sends your order to WhatsApp. We confirm stock and total cost, then you pay by bank transfer or another agreed method." },
-  { q: "Can I return a product?", a: "Yes. Unused items in original packaging can be returned within 7 days. Custom-fit and made-to-order products are non-returnable." },
+  { q: "Can I return a product?", a: "Yes. Unused items in original packaging can be returned within 3 days. Custom-fit and made-to-order products are non-returnable." },
   { q: "How do I know a product will fit my car?", a: "Use the vehicle selector or tell the AI assistant your car details. We only recommend products marked compatible with your make, model and year." },
   { q: "Are the products really in stock?", a: "We confirm availability during WhatsApp checkout before you pay. Catalogue availability is updated regularly." },
-  { q: "Do you install accessories?", a: "We focus on supply and delivery. Some products are plug-and-play; others may need a local auto electrician or upholsterer. We can advise during checkout." },
+  { q: "Do you install accessories?", a: "Yes. Seat-cover and floor-mat installation booking is available at our Ikeja store. Contact us on WhatsApp with your car details and product choice to confirm fitment, appointment availability and fitting costs before visiting." },
   { q: "Where is your office?", a: "Carfanzy Accessories is located at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos, Nigeria." },
 ];
 

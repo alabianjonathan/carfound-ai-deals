@@ -58,7 +58,7 @@ const EMERGENCY_GUIDE: { q: string; a: string }[] = [
   { q: "What should a complete car emergency kit in Nigeria include?", a: "Beyond the FRSC basics, a practical kit adds a jump starter or booster cables, a tow rope, a torch, a first aid kit and a tyre inflator — covering flat batteries, breakdowns and night-time stops on highways." },
   { q: "Electric jack or manual jack — which is better?", a: "An electric 12V jack lifts the car from the cigarette-lighter socket with a button, which is easier on the roadside and for drivers who struggle with a manual jack. A hydraulic or scissor jack needs no power and is a reliable backup." },
   { q: "Where should I keep a fire extinguisher in my car?", a: "Mount it within reach of the driver — under the front passenger seat with a bracket is the most common spot. Avoid loose storage in the boot, where it can roll and be hard to reach quickly." },
-  { q: "How fast can I get an emergency kit?", a: "Same-day delivery within Lagos, waybill to other states in 2–3 working days, or pick up today at our store at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos. Orders are confirmed on WhatsApp (0816 738 6753)." },
+  { q: "How fast can I get an emergency kit?", a: "Same-day delivery within Lagos, waybill to other states in 1–2 working days, or pick up today at our store at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos. Orders are confirmed on WhatsApp (0816 738 6753)." },
 ];
 
 const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;

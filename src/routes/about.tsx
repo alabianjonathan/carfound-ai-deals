@@ -74,7 +74,7 @@ function AboutPage() {
             <h2 className="text-xl font-extrabold tracking-tight">Why shop with us</h2>
             <ul className="mt-4 grid gap-4 sm:grid-cols-2">
               <li className="flex gap-3"><ShieldCheck className="size-5 shrink-0 text-primary" /><span className="text-sm text-muted-foreground"><strong>Fitment-first.</strong> We check compatibility before we recommend.</span></li>
-              <li className="flex gap-3"><Truck className="size-5 shrink-0 text-primary" /><span className="text-sm text-muted-foreground"><strong>Fast delivery.</strong> Same day in Lagos; 2–3 days outside Lagos.</span></li>
+              <li className="flex gap-3"><Truck className="size-5 shrink-0 text-primary" /><span className="text-sm text-muted-foreground"><strong>Fast delivery.</strong> Same day in Lagos; 1–2 days outside Lagos.</span></li>
               <li className="flex gap-3"><Users className="size-5 shrink-0 text-primary" /><span className="text-sm text-muted-foreground"><strong>Local support.</strong> A Nigerian team that understands Nigerian roads.</span></li>
               <li className="flex gap-3"><Headphones className="size-5 shrink-0 text-primary" /><span className="text-sm text-muted-foreground"><strong>WhatsApp checkout.</strong> Order and pay securely via WhatsApp.</span></li>
             </ul>
@@ -100,7 +100,7 @@ function AboutPage() {
           <p className="mt-4 text-sm text-muted-foreground">Mon–Sat, 9am–6pm WAT. Sunday closed.</p>
           <div className="mt-6 space-y-3 border-t border-border pt-6 text-sm text-muted-foreground">
             <p><strong>Same-day delivery</strong> within Lagos</p>
-            <p><strong>2–3 day delivery</strong> outside Lagos</p>
+            <p><strong>1–2 day delivery</strong> outside Lagos</p>
             <p>WhatsApp checkout to <strong>0816 738 6753</strong></p>
           </div>
           <div className="mt-6 flex flex-col gap-2">

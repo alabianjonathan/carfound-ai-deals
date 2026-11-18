@@ -62,7 +62,7 @@ function cityFaqs(meta: CityMeta, total: number, minPrice: number) {
     },
     {
       q: `Can I return an item delivered in ${meta.name}?`,
-      a: `Yes. Unused items in original packaging can be returned within 7 days of delivery. Wrong or damaged items are replaced at our cost, including the return courier.`,
+      a: `Yes. Unused items in original packaging can be returned within 3 days of delivery. Wrong or damaged items are replaced at our cost, including the return courier.`,
     },
     {
       q: `What can I buy for delivery to ${meta.name}?`,

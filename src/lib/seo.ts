@@ -1,5 +1,6 @@
 import type { Product, ProductReview, ReviewSummary } from "./types";
 import { effectivePrice } from "./format";
+import { STORE_POLICY } from "./store-policy";
 
 export const SITE_NAME = "CarAccessories.ng";
 export const SITE_TAGLINE = "Your car. Your style.";
@@ -119,20 +120,20 @@ export function organizationLd() {
   };
 }
 
-/** 7-day return window, as published on /return-policy. */
+/** 3-day return window, as published on /return-policy. */
 export function returnPolicyLd() {
   return {
     "@type": "MerchantReturnPolicy",
     applicableCountry: "NG",
     returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-    merchantReturnDays: 7,
+    merchantReturnDays: STORE_POLICY.returnWindowDays,
     returnMethod: "https://schema.org/ReturnByMail",
     returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
     url: `${SITE_URL}/return-policy`,
   };
 }
 
-/** Same-day within Lagos, 2–3 days elsewhere in Nigeria; fees ₦3,500–₦9,500 by location, as published on /shipping. */
+/** Same-day within Lagos, 1–2 days elsewhere in Nigeria; fees ₦3,500–₦9,500 by location, as published on /shipping. */
 export function shippingLd() {
   return [
     {
@@ -152,7 +153,7 @@ export function shippingLd() {
       deliveryTime: {
         "@type": "ShippingDeliveryTime",
         handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
-        transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 3, unitCode: "DAY" },
+        transitTime: { "@type": "QuantitativeValue", minValue: STORE_POLICY.outsideLagosDelivery.minDays, maxValue: STORE_POLICY.outsideLagosDelivery.maxDays, unitCode: "DAY" },
       },
     },
   ];
@@ -261,8 +262,8 @@ export function productFaqs(
       },
       { q: `How much is the ${p.name} in Nigeria?`, a: `The ${p.name} sells for ${price} on CarAccessories.ng. Prices come from our live catalogue and include no hidden charges; delivery is arranged on WhatsApp at checkout.` },
       { q: `Will the ${p.name} fit my car?`, a: "It is a universal-fit accessory designed to work with most cars sold in Nigeria. Confirm your vehicle's weight, jacking height and ground clearance on WhatsApp before ordering." },
-      { q: `How fast is delivery for the ${p.name}?`, a: `Same-day delivery within Lagos on orders confirmed early in the day, and 2–3 working days to other states in Nigeria. Orders are placed and confirmed on WhatsApp (0816 738 6753).` },
-      { q: `Can I return the ${p.name}?`, a: `Yes. Unused items in original packaging can be returned within 7 days of delivery. Damaged or wrong items are replaced at no cost — see our return policy for details.` },
+      { q: `How fast is delivery for the ${p.name}?`, a: `Same-day delivery within Lagos on orders confirmed early in the day, and 1–2 working days to other states in Nigeria. Orders are placed and confirmed on WhatsApp (0816 738 6753).` },
+      { q: `Can I return the ${p.name}?`, a: `Yes. Unused items in original packaging can be returned within 3 days of delivery. Damaged or wrong items are replaced at no cost — see our return policy for details.` },
     ];
     if (safety) {
       faqs.splice(2, 0, {
@@ -282,8 +283,8 @@ export function productFaqs(
           ? `Yes — it is a universal-fit accessory designed to work with most cars sold in Nigeria. Confirm sizing or specifications for your vehicle before ordering.`
           : `Fitment depends on your make, model and year. Check the vehicle fitment list on this page or ask our AI shopper; we only claim compatibility backed by our fitment data.`,
     },
-    { q: `How fast is delivery for the ${p.name}?`, a: `Same-day delivery within Lagos on orders confirmed early in the day, and 2–3 working days to other states in Nigeria. Orders are placed and confirmed on WhatsApp (0816 738 6753).` },
-    { q: `Can I return the ${p.name}?`, a: `Yes. Unused items in original packaging can be returned within 7 days of delivery. Damaged or wrong items are replaced at no cost — see our return policy for details.` },
+    { q: `How fast is delivery for the ${p.name}?`, a: `Same-day delivery within Lagos on orders confirmed early in the day, and 1–2 working days to other states in Nigeria. Orders are placed and confirmed on WhatsApp (0816 738 6753).` },
+    { q: `Can I return the ${p.name}?`, a: `Yes. Unused items in original packaging can be returned within 3 days of delivery. Damaged or wrong items are replaced at no cost — see our return policy for details.` },
   ];
   if (safety) {
     faqs.splice(1, 0, {

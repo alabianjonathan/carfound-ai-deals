@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { breadcrumbLd, jsonLd, pageMeta, SITE_NAME } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/site/Shared";
 import { Truck, Clock, MapPin, PackageCheck } from "lucide-react";
+import { STORE_POLICY } from "@/lib/store-policy";
 
 const TITLE = `Shipping & Delivery — ${SITE_NAME}`;
-const DESC = "CarAccessories.ng offers same-day delivery within Lagos and 2–3 day delivery to other Nigerian states. Free delivery on eligible orders. Track your order via WhatsApp.";
+const DESC = "CarAccessories.ng offers same-day delivery within Lagos and 1–2 day delivery to other Nigerian states. Free delivery on eligible orders. Track your order via WhatsApp.";
 
 export const Route = createFileRoute("/shipping")({
   head: () => ({
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/shipping")({
         deliveryTime: {
           "@type": "ShippingDeliveryTime",
           handlingTime: { "@type": "QuantitativeValue", minValue: "0", maxValue: "1", unitCode: "DAY" },
-          transitTime: { "@type": "QuantitativeValue", minValue: "0", maxValue: "3", unitCode: "DAY" },
+          transitTime: { "@type": "QuantitativeValue", minValue: "0", maxValue: String(STORE_POLICY.outsideLagosDelivery.maxDays), unitCode: "DAY" },
         },
       }),
     ],
@@ -36,12 +37,12 @@ function ShippingPage() {
       <header className="mb-10 max-w-2xl">
         <div className="eyebrow mb-2">Delivery</div>
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Shipping & Delivery Information</h1>
-        <p className="mt-3 text-muted-foreground">Fast, reliable delivery across Nigeria. Same-day service in Lagos and 2–3 day delivery everywhere else.</p>
+        <p className="mt-3 text-muted-foreground">Fast, reliable delivery across Nigeria. Same-day service in Lagos and 1–2 day delivery everywhere else.</p>
       </header>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <DeliveryCard icon={Truck} title="Same-day Lagos" text="Orders placed and confirmed before 2:00 PM are delivered the same day within Lagos." />
-        <DeliveryCard icon={Clock} title="2–3 days nationwide" text="Orders outside Lagos are dispatched within 24 hours and delivered within 2–3 business days." />
+        <DeliveryCard icon={Clock} title="1–2 days nationwide" text="Orders outside Lagos are dispatched within 24 hours and delivered within 1–2 business days." />
         <DeliveryCard icon={PackageCheck} title="Order confirmation" text="We confirm availability and total cost via WhatsApp before dispatch." />
         <DeliveryCard icon={MapPin} title="Track your order" text="Get delivery updates and rider details directly on WhatsApp at 0816 738 6753." />
       </div>
@@ -80,8 +81,8 @@ function ShippingPage() {
           <ul className="mt-4 space-y-4 text-sm text-muted-foreground">
             <li className="flex justify-between border-b border-border pb-3"><span>Lagos (same day)</span><span className="font-semibold text-foreground">0–1 day</span></li>
             <li className="flex justify-between border-b border-border pb-3"><span>South-West</span><span className="font-semibold text-foreground">1–2 days</span></li>
-            <li className="flex justify-between border-b border-border pb-3"><span>Abuja & South-South</span><span className="font-semibold text-foreground">2–3 days</span></li>
-            <li className="flex justify-between border-b border-border pb-3"><span>North & East</span><span className="font-semibold text-foreground">2–4 days</span></li>
+            <li className="flex justify-between border-b border-border pb-3"><span>Abuja & South-South</span><span className="font-semibold text-foreground">1–2 days</span></li>
+            <li className="flex justify-between border-b border-border pb-3"><span>North & East</span><span className="font-semibold text-foreground">1–2 days</span></li>
           </ul>
           <div className="mt-6">
             <p className="text-sm text-muted-foreground">Questions about your delivery?</p>
