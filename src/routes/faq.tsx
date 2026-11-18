@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { breadcrumbLd, faqLd, jsonLd, SITE_NAME } from "@/lib/seo";
 import { loadSeo, seoMeta } from "@/lib/seo-pages";
 import { Breadcrumbs } from "@/components/site/Shared";
@@ -11,7 +11,7 @@ const FAQS = [
   { q: "Can I return a product?", a: "Yes. Unused items in original packaging can be returned within 3 days. Custom-fit and made-to-order products are non-returnable." },
   { q: "How do I know a product will fit my car?", a: "Use the vehicle selector or tell the AI assistant your car details. We only recommend products marked compatible with your make, model and year." },
   { q: "Are the products really in stock?", a: "We confirm availability during WhatsApp checkout before you pay. Catalogue availability is updated regularly." },
-  { q: "Do you install accessories?", a: "Yes. Seat-cover and floor-mat installation booking is available at our Ikeja store. Contact us on WhatsApp with your car details and product choice to confirm fitment, appointment availability and fitting costs before visiting." },
+  { q: "Do you install accessories?", a: "Yes. Professional installation is available at Carfanzy Accessories in Ikeja for eligible products, including seat covers and floor mats. Contact us on WhatsApp with your car details and product choice to confirm fitment, appointment availability and fitting costs before visiting.", installation: true },
   { q: "Where is your office?", a: "Carfanzy Accessories is located at 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos, Nigeria." },
 ];
 
@@ -43,6 +43,7 @@ function FaqPage() {
             <section key={i} className="surface-card p-6 sm:p-8">
               <h2 className="text-lg font-extrabold tracking-tight">{f.q}</h2>
               <p className="mt-2 text-muted-foreground">{f.a}</p>
+              {"installation" in f && f.installation && <Link to="/installations" className="mt-3 inline-block font-semibold text-primary hover:underline">View real installations and booking options →</Link>}
             </section>
           ))}
         </div>

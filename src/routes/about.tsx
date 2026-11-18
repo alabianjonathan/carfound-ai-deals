@@ -42,7 +42,8 @@ function AboutPage() {
       <header className="mb-10 max-w-2xl">
         <div className="eyebrow mb-2">About us</div>
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Your car. Your style. Smarter shopping for Nigeria.</h1>
-        <p className="mt-3 text-muted-foreground"><strong>CarAccessories.ng</strong> is a brand of <strong>Carfanzy Accessories</strong> — a Lagos-based automotive accessories company built to make car upgrades simple, honest and fast.</p>
+        <p className="mt-3 text-muted-foreground"><strong>CarAccessories.ng</strong> is an automotive accessories shopping and product discovery platform operated by <strong>Carfanzy Accessories</strong>. Browse vehicle-specific products, buying guides and shopping assistance for Nigerian car owners.</p>
+        <p className="mt-3 text-muted-foreground"><a href="https://carfanzy.com/" className="font-semibold text-primary hover:underline">Carfanzy.com</a> is the official website of Carfanzy Accessories, covering product sales, our physical shop and professional installation. Both websites connect you with the same Ikeja team.</p>
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
@@ -66,7 +67,7 @@ function AboutPage() {
               We help Nigerian car owners find the right accessories without the guesswork. Tell us your make, model, year and budget, and our AI shopping assistant recommends products that actually fit your car — from seat covers and floor mats to FRSC safety kits, jacks, phone holders and more.
             </p>
             <p className="mt-3 text-muted-foreground">
-              Every product in our catalogue is real, in stock and priced in Nigerian Naira. We do not invent specs or prices, and we do not recommend items that are not compatible with your vehicle.
+              Our catalogue shows real products and prices in Nigerian Naira. Check each product’s stock status and vehicle compatibility guidance; our team confirms availability and suitability before payment. Universal-fit products may still need sizing checks.
             </p>
           </section>
 
