@@ -30,7 +30,7 @@ export const Route = createFileRoute("/new-car")({
 });
 
 function NewCarAccess() {
-  return <RecommendationAccess next="/new-car"><NewCarPage /></RecommendationAccess>;
+  return <RecommendationAccess heading="New Car Accessories Starter Pack" next="/new-car"><NewCarPage /></RecommendationAccess>;
 }
 
 const GROUP_LABELS = {

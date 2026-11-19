@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 
 /** UI convenience only: getRecommendations independently verifies every bearer token. */
-export function RecommendationAccess({ children, next }: { children: ReactNode; next: string }) {
+export function RecommendationAccess({ children, next, heading }: { children: ReactNode; next: string; heading: string }) {
   const queryClient = useQueryClient();
   const { data: user, isPending, isError } = useQuery({
     queryKey: ['recommendation-user'],
@@ -17,9 +17,9 @@ export function RecommendationAccess({ children, next }: { children: ReactNode; 
     retry: false,
     staleTime: 0,
   });
-  if (isPending) return <div className="container-page py-10" role="status">Checking sign-in…</div>;
+  if (isPending) return <div className="container-page py-10"><h1 className="text-2xl font-extrabold">{heading}</h1><p className="mt-3" role="status">Checking sign-in…</p></div>;
   if (!user || isError) return <section className="container-page py-10"><div className="surface-panel mx-auto max-w-xl p-6 text-center">
-    <h1 className="text-2xl font-extrabold">Sign in for shopping recommendations</h1>
+    <h1 className="text-2xl font-extrabold">{heading}</h1>
     <p className="mt-3 text-sm text-muted-foreground">Use your email account to get personalised recommendations. You can still browse products, shop gifts and check out without signing in.</p>
     <div className="mt-5 flex flex-wrap justify-center gap-3"><Button asChild><Link to="/auth" search={{ next }}>Sign in or create an account</Link></Button><Button asChild variant="outline"><Link to="/shop">Browse accessories</Link></Button></div>
   </div></section>;

@@ -8,6 +8,13 @@ export const SITE_URL = "https://caraccessories.ng";
 /** Default 1200x630 share image (public/og-image.jpg). */
 export const DEFAULT_OG_IMAGE = "/og-image.jpg";
 
+/** Preserve page-one wording and add the page number before an existing brand suffix. */
+export function paginatedTitle(title: string, page: number) {
+  if (page <= 1) return title;
+  const suffix = ` | ${SITE_NAME}`;
+  return title.endsWith(suffix) ? `${title.slice(0, -suffix.length)} — Page ${page}${suffix}` : `${title} — Page ${page}`;
+}
+
 /** Turn a site-relative path into an absolute URL (Google requires absolute URLs in structured data). */
 export function absUrl(pathOrUrl: string) {
   if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;

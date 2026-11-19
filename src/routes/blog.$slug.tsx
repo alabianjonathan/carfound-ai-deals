@@ -7,6 +7,7 @@ import { Markdown } from "@/components/site/Markdown";
 import { Button } from "@/components/ui/button";
 import { PostMeta } from "./blog.index";
 import { RETIRED_TYRE_ARTICLES } from "@/lib/retired-content";
+import { repairBlogTitle } from "@/lib/blog-title-repairs";
 
 const postQuery = (slug: string) => queryOptions({ queryKey: ["blog-post", slug], queryFn: () => getBlogPost({ data: { slug } }), staleTime: 60_000 });
 
@@ -36,7 +37,7 @@ export const Route = createFileRoute("/blog/$slug")({
   head: ({ loaderData }) => {
     const p = loaderData?.post;
     if (!p) return { meta: [{ title: `Article — ${SITE_NAME}` }] };
-    const title = p.seo_title || `${p.title} | ${SITE_NAME}`;
+    const title = repairBlogTitle(p.slug, p.seo_title || `${p.title} | ${SITE_NAME}`);
     const description = p.seo_description || p.excerpt || `${p.title} — car accessory advice from ${SITE_NAME}.`;
     const image = p.cover_image && /^https?:\/\//.test(p.cover_image) ? p.cover_image : undefined;
     const faqs = extractFaqs(p.content);

@@ -4,6 +4,7 @@
  * Always uses the canonical project domain so preview hosts never leak into search engines.
  */
 import { indexableBlogEntries, indexableProductEntries } from "./retired-content";
+import { GIFT_PAGE_PATH } from "./gift-search";
 
 export const SITEMAP_BASE_URL = "https://caraccessories.ng";
 
@@ -50,7 +51,7 @@ export function staticPageUrls(): SitemapUrl[] {
     { loc: "/assistant", priority: "0.7", changefreq: "monthly" },
     { loc: "/budget", priority: "0.7", changefreq: "monthly" },
     { loc: "/new-car", priority: "0.7", changefreq: "monthly" },
-    { loc: "/car-accessories-gifts/", priority: "0.8", changefreq: "weekly" },
+    { loc: GIFT_PAGE_PATH, priority: "0.8", changefreq: "weekly" },
     { loc: "/about", priority: "0.6", changefreq: "monthly" },
     { loc: "/contact", priority: "0.6", changefreq: "monthly" },
     { loc: "/faq", priority: "0.6", changefreq: "monthly" },

@@ -11,18 +11,19 @@ import { getGiftCatalog } from '@/lib/gift-requests.functions';
 import type { VehicleSelection } from '@/lib/types';
 import { useSiteSettings } from '@/lib/site-settings';
 import { breadcrumbLd, jsonLd, SITE_URL } from '@/lib/seo';
+import { GIFT_PAGE_PATH, normalizeGiftSearch, isFilteredGiftSearch } from '@/lib/gift-search';
 const giftsQuery = queryOptions({ queryKey: ['gift-catalog'], queryFn: () => getGiftCatalog(), staleTime: 60000 });
 const description = 'Shop car accessories gifts in Nigeria. Find gift combos for birthdays, new car owners and Christmas. Explore practical car gifts to suit your budget.';
 export const Route = createFileRoute('/car-accessories-gifts')({
-  validateSearch: (s: Record<string, unknown>) => ({ budget: typeof s['budget'] === 'string' || typeof s['budget'] === 'number' ? String(s['budget']) : 'all', occasion: typeof s['occasion'] === 'string' ? s['occasion'] : 'all', group: typeof s['group'] === 'string' ? s['group'] : 'all' }),
+  validateSearch: normalizeGiftSearch,
   loader: ({ context }) => context.queryClient.ensureQueryData(giftsQuery),
-  head: () => {
+  head: ({ match }) => {
     const title = 'Car Accessories Gifts in Nigeria | CarAccessories.ng';
     const socialTitle = 'Thoughtful Car Gifts for Every Occasion | CarAccessories.ng';
     const socialDescription = 'Find a practical gift for someone who loves their car. Explore car accessory gift combos by budget and occasion.';
     // Combos are rendered from separate product photos; no genuine combo-image asset exists.
     // Omit image tags rather than misrepresent a single product as a complete gift combo.
-    return { meta: [{ title }, { name: 'description', content: description }, { property: 'og:title', content: socialTitle }, { property: 'og:description', content: socialDescription }, { property: 'og:url', content: `${SITE_URL}/car-accessories-gifts/` }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }, { name: 'twitter:title', content: socialTitle }, { name: 'twitter:description', content: socialDescription }], links: [{ rel: 'canonical', href: `${SITE_URL}/car-accessories-gifts/` }], scripts: [jsonLd(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Car Gifts', path: '/car-accessories-gifts/' }])), jsonLd({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Car Accessories Gifts in Nigeria', description, url: `${SITE_URL}/car-accessories-gifts/`, isPartOf: { '@type': 'WebSite', name: 'CarAccessories.ng', url: SITE_URL } })] };
+    return { meta: [...(isFilteredGiftSearch(match.search) ? [{ name: 'robots', content: 'noindex,follow' }] : []), { title }, { name: 'description', content: description }, { property: 'og:title', content: socialTitle }, { property: 'og:description', content: socialDescription }, { property: 'og:url', content: `${SITE_URL}${GIFT_PAGE_PATH}` }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }, { name: 'twitter:title', content: socialTitle }, { name: 'twitter:description', content: socialDescription }], links: [{ rel: 'canonical', href: `${SITE_URL}${GIFT_PAGE_PATH}` }], scripts: [jsonLd(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Car Gifts', path: GIFT_PAGE_PATH }])), jsonLd({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Car Accessories Gifts in Nigeria', description, url: `${SITE_URL}${GIFT_PAGE_PATH}`, isPartOf: { '@type': 'WebSite', name: 'CarAccessories.ng', url: SITE_URL } })] };
   },
   errorComponent: () => <div className="container-page py-10"><EmptyState title="Gift ideas are temporarily unavailable" description="Please try again or contact our store." action={<Button asChild><Link to="/contact">Contact us</Link></Button>} /></div>,
   notFoundComponent: () => <div className="container-page py-10"><EmptyState title="Gift page unavailable" description="Please contact our store for help." /></div>,
@@ -35,11 +36,11 @@ function GiftsPage() {
   const settings = useSiteSettings();
   const digits = (settings['whatsapp_number'] ?? '').replace(/\D/g, '');
   const whatsapp = /^0\d{10}$/.test(digits) ? `234${digits.slice(1)}` : /^234\d{10}$/.test(digits) ? digits : null;
-  const budget = giftBudgetLimit(search.budget)?.toString() ?? 'all';
+  const budget = giftBudgetLimit(String(search.budget ?? 'all'))?.toString() ?? 'all';
   const [customBudget, setCustomBudget] = useState(budget === 'all' ? '' : budget);
   useEffect(() => { setCustomBudget(budget === 'all' ? '' : budget); }, [budget]);
-  const occasion = GIFT_OCCASIONS.some(o => o === search.occasion) ? search.occasion : 'all';
-  const group = ['care', 'everyday', 'interior'].includes(search.group) ? search.group : 'all';
+  const occasion = search.occasion ?? 'all';
+  const group = search.group ?? 'all';
   const combos = useMemo(() => {
     const products = filterGifts(data.products, { budget: 'all', occasion, group, vehicle, simple });
     const budgets = giftBudgetLimit(budget) ? [Number(budget)] : [20000, 50000, 100000, 150000, 200000];
@@ -56,7 +57,7 @@ function GiftsPage() {
   const visibleCombos = edited?.base === combos ? edited.values : combos;
   const swapCandidates = useMemo(() => filterGifts(data.products, { budget: 'all', occasion, group, vehicle, simple }), [data.products, occasion, group, vehicle, simple]);
   const photo = data.products.find(p => p.image && p.stock_status !== 'out_of_stock');
-  const update = (values: Partial<typeof search>) => { void navigate({ search: prev => ({ ...prev, ...values }) }); };
+  const update = (values: { budget?: string; occasion?: string; group?: string }) => { void navigate({ search: prev => normalizeGiftSearch({ ...prev, ...values }) }); };
   const scroll = () => document.getElementById('gift-products')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   return <div className="container-page py-6 sm:py-8">
     <Breadcrumbs items={[{ name: 'Car Gifts' }]} />

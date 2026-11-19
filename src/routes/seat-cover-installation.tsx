@@ -1,3 +1,4 @@
+import { breadcrumbLd, jsonLd } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { installationsQuery, installationProductsQuery } from "@/lib/installations-query";
 import { InstallationServicePage } from "@/components/site/InstallationServicePage";
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/seat-cover-installation")({
       ...(loaderData?.hero?.startsWith("https://") ? [{ property: "og:image", content: loaderData.hero }, { name: "twitter:image", content: loaderData.hero }] : []),
     ],
     links: [{ rel: "canonical", href: url }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: service.faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }],
+    scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Installations", path: "/installations" }, { name: service.h1, path: `/${service.slug}` }])), { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: service.faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }],
   }),
   component: () => <InstallationServicePage service={service} />,
 });

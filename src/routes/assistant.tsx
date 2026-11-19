@@ -35,7 +35,7 @@ export const Route = createFileRoute("/assistant")({
 function AssistantAccess() {
   const search = Route.useSearch();
   const params = new URLSearchParams(Object.entries(search).filter(([, v]) => v != null).map(([k, v]) => [k, String(v)]));
-  return <RecommendationAccess next={`/assistant${params.size ? `?${params}` : ''}`}><AssistantPage /></RecommendationAccess>;
+  return <RecommendationAccess heading="AI Car Accessories Shopping Assistant" next={`/assistant${params.size ? `?${params}` : ''}`}><AssistantPage /></RecommendationAccess>;
 }
 
 const GOAL_LABELS: Record<Goal, string> = {

@@ -1,5 +1,5 @@
 # CarAccessories.ng — Sitewide SEO Title Audit
-**Audit date: 19 November 2026. Status: audit complete; website changes proposed, not applied.**
+**Audit date: 19 November 2026. Status: approved targeted corrections applied and verified; awaiting publication.**
 
 ## Coverage and exact totals
 - **1,713 distinct requested addresses audited**: all **1,295 sitemap URLs** plus **418 route-derived addresses** (396 additional supported vehicle-year pages and 22 pagination/filter/private/legacy samples).
@@ -106,4 +106,14 @@ No production build was manually run: the platform runs its production checks af
 Only this report, its CSV inventory, roadmap.md and the approval plan; a lasting title-preservation preference was recorded in project memory. No website design, prices, products, indexed paths or metadata changed.
 
 ## Next step
-Approve the narrow fixes above, then repeat the complete rendered metadata crawl and relevant tests, check phone layouts and gift-filter history/cart behavior, and inspect the platform production-check result. Publish once afterwards to update the live site's metadata. Google may still choose its own displayed titles.
+Publish once to update the live site's metadata. Google may still choose its own displayed titles. The audit baseline and proposals above are retained as the before-change record.
+
+## Approved implementation and verification
+- Corrected only the five known malformed article titles, the installation hub title, collection/colour page-two titles, gift canonical/query policy, contextual recommendation access headings and installation breadcrumbs.
+- Preserved Honda Accord, product identities, all meta descriptions, prices, fitment, designs, route paths and existing redirects. No new share images or campaigns were created.
+- The complete post-change sitemap crawl returns **200 for all 1,295 URLs**. The updated SEO checker reports **1,295 passed, 0 failed**, with 348 non-failing warnings (including long titles and intentionally distinct social wording) and 317 distinct checked share images.
+- Rechecked all **418 additional addresses**: 408 return 200, five 307, three 301 and two intentional 410. Clean gifts now return 200 directly, without unused defaults. The existing trailing-slash form still normalises through the router; canonical, social URL, JSON-LD and sitemap use the no-slash clean route.
+- Verified every repaired article title, both sampled page-two titles, one server-rendered H1 on each public recommendation page, and breadcrumbs plus existing FAQ markup on both installation service pages.
+- Browser checks verified numeric gift budgets, filtered `noindex,follow`, history/back, refresh and a real four-item **₦20,000** combo added through **View Cart**, with all four items and total read back from the cart. Phone layouts at 390×844 show no horizontal overflow. No runtime errors were observed.
+- **47 tests passed across seven files**, including three new gift query/indexing policy tests. The latest platform check reports **build OK**. Paid recommendation generation was not invoked; authentication gating remains intact.
+- No new Search Console ranking claims are made. These changes reach the live domain only after publication.

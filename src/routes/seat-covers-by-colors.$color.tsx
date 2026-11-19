@@ -4,7 +4,7 @@ import { z } from "zod";
 import { Sparkles } from "lucide-react";
 import { getSeatColor } from "@/lib/seat-colors.functions";
 import { SEAT_COLORS } from "@/lib/seat-colors";
-import { breadcrumbLd, faqLd, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, faqLd, itemListLd, jsonLd, pageMeta, paginatedTitle } from "@/lib/seo";
 import ogImage from "@/assets/seat-covers-by-colour-og.jpg.asset.json";
 import { formatNaira } from "@/lib/format";
 import { Button } from "@/components/ui/button";
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/seat-covers-by-colors/$color")({
     const page = match.search.page ?? 1;
     return {
       ...pageMeta({
-        title: meta.seoTitle.length > 60 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`,
+        title: paginatedTitle(meta.seoTitle.length > 60 ? meta.seoTitle : `${meta.seoTitle} | CarAccessories.ng`, page),
         description: `${meta.description} ${total} sets from ${formatNaira(minPrice)}.`.slice(0, 160),
         path: page > 1 ? `${path}?page=${page}` : path,
         image: ogImage.url,

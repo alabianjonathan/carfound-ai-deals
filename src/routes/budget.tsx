@@ -25,7 +25,7 @@ export const Route = createFileRoute("/budget")({
 
 function BudgetAccess() {
   const search = Route.useSearch();
-  return <RecommendationAccess next={`/budget${search.budget ? `?budget=${search.budget}` : ''}`}><BudgetPage /></RecommendationAccess>;
+  return <RecommendationAccess heading="Budget Car Accessories Shopper" next={`/budget${search.budget ? `?budget=${search.budget}` : ''}`}><BudgetPage /></RecommendationAccess>;
 }
 
 function BudgetPage() {

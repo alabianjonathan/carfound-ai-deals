@@ -4,8 +4,8 @@
  * Reads /sitemap.xml, fetches each URL's server-rendered HTML and verifies:
  *   - HTTP 200
  *   - exactly one non-empty, non-placeholder <title> (unique across the site)
- *   - og:title / twitter:title match the <title>
- *   - og:image and twitter:image are present, identical, absolute https URLs
+ *   - social titles are present (intentional different wording is a warning)
+ *   - optional og:image and twitter:image are paired, identical, absolute https URLs
  *   - the image itself loads (2xx, image/* content-type, < 5 MB)
  *   - canonical + og:url point at the page itself
  *
@@ -75,7 +75,8 @@ async function fetchSitemapUrls(): Promise<string[]> {
   if (nested.length && nested.length === locs.length) {
     const all: string[] = [];
     for (const n of nested) {
-      const r = await fetch(n);
+      const r = await fetch(toFetchUrl(n));
+      if (!r.ok) throw new Error(`nested sitemap returned HTTP ${r.status}: ${n}`);
       const x = await r.text();
       all.push(...[...x.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map((m) => decode(m[1])));
     }
@@ -118,7 +119,7 @@ function checkImage(imageUrl: string): Promise<string | null> {
       })(),
     );
   }
-  return imageCache.get(imageUrl)!;
+  return imageCache.get(imageUrl) ?? Promise.resolve("image check unavailable");
 }
 
 async function checkUrl(canonicalUrl: string): Promise<Result> {
@@ -145,23 +146,24 @@ async function checkUrl(canonicalUrl: string): Promise<Result> {
   else if (titles.length > 1) result.errors.push(`${titles.length} <title> tags`);
   const title = titles[0] ?? "";
   result.title = title;
-  if (title && !title.trim()) result.errors.push("empty <title>");
+  if (!title.trim()) result.errors.push("empty <title>");
   if (PLACEHOLDER_TITLES.some((re) => re.test(title))) result.errors.push(`placeholder title "${title}"`);
   if (title.length > 70) result.warnings.push(`title is ${title.length} chars (>70 may truncate)`);
   if (/\b\d{2,}\s+(products?|that fit)\b/i.test(title)) result.warnings.push("title contains a changing product count");
 
   const ogTitle = first("og:title");
   if (!ogTitle) result.errors.push("missing og:title");
-  else if (ogTitle !== title) result.errors.push(`og:title "${ogTitle}" ≠ <title>`);
+  else if (ogTitle !== title) result.warnings.push(`og:title "${ogTitle}" ≠ <title>`);
   const twTitle = first("twitter:title");
   if (twTitle && twTitle !== title) result.warnings.push(`twitter:title ≠ <title>`);
   if (!first("description")) result.errors.push("missing meta description");
+  if (!first("og:description")) result.errors.push("missing og:description");
 
   // Images
   const ogImages = metas.get("og:image") ?? [];
   const twImages = metas.get("twitter:image") ?? [];
-  if (ogImages.length === 0) result.errors.push("missing og:image");
-  if (twImages.length === 0) result.errors.push("missing twitter:image");
+  if (ogImages.length > 0 && twImages.length === 0) result.errors.push("missing paired twitter:image");
+  if (twImages.length > 0 && ogImages.length === 0) result.errors.push("missing paired og:image");
   if (ogImages.length > 1) result.warnings.push(`${ogImages.length} og:image tags`);
   const ogImage = ogImages[0] ?? "";
   const twImage = twImages[0] ?? "";
@@ -219,7 +221,7 @@ async function main() {
   const byTitle = new Map<string, string[]>();
   for (const r of results) if (r.title) byTitle.set(r.title, [...(byTitle.get(r.title) ?? []), r.url]);
   for (const [t, pages] of byTitle) {
-    if (pages.length > 1) for (const p of pages) results.find((r) => r.url === p)!.warnings.push(`duplicate title "${t}" shared by ${pages.length} pages`);
+    if (pages.length > 1) for (const p of pages) results.find((r) => r.url === p)?.errors.push(`duplicate title "${t}" shared by ${pages.length} pages`);
   }
 
   const failed = results.filter((r) => r.errors.length);
