@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Sitewide SEO title audit: inspected 1,713 addresses including all 1,295 sitemap URLs and every supported vehicle year; report/inventory saved, 13 regression tests pass, key phone layouts checked; Honda Accord title already correct, no website source changed.
+- [ ] Apply narrow SEO title, gifts canonical/query, pagination, access-heading and installation breadcrumb fixes from the sitewide audit — awaits approval of the plan.
 - [x] Audit both websites, all 317 current-site and 147 official-site products, primary sitemaps and AI crawler access; fix confirmed hours, brand relationship, product metadata/identifiers, FAQ/footer installation links; real product→cart→checkout and 390px layouts verified, 15 tests pass; report in marketing/website-seo-ai-customer-review-2026-11-18.md; awaiting publication.
 - [ ] Apply reciprocal brand link, category/brand separation and three duplicated product descriptions on Carfanzy.com — blocked by lack of editable access to that website.
 - [x] Match confirmed 1–2 day delivery outside Lagos and 3-day returns across visible pages and search data; retain installation booking; verified six policy/contact pages and booking link, six tests pass; awaiting publication
