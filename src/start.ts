@@ -1,6 +1,7 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
+import { geoBlockResponse } from "./lib/geo-block";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
@@ -27,17 +28,9 @@ const csrfMiddleware = createCsrfMiddleware({
 
 // Geo-block: reject visitors from regions we don't serve (bot/spam traffic).
 // Cloudflare sets the cf-ipcountry header on every request at the edge.
-const BLOCKED_COUNTRIES = new Set(["CN", "HK"]);
 const geoBlockMiddleware = createMiddleware().server(async ({ next, request }) => {
-  const country =
-    request.headers.get("cf-ipcountry") ??
-    (request as unknown as { cf?: { country?: string } }).cf?.country;
-  if (country && BLOCKED_COUNTRIES.has(country.toUpperCase())) {
-    return new Response("Access denied in your region.", {
-      status: 403,
-      headers: { "content-type": "text/plain; charset=utf-8" },
-    });
-  }
+  const blocked = geoBlockResponse(request);
+  if (blocked) return blocked;
   return next();
 });
 

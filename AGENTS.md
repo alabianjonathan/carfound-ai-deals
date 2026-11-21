@@ -37,3 +37,4 @@ TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-
 - Shared page metadata emits social image tags only for an explicitly supplied absolute HTTPS image; why: prevent unrelated fallback images on content pages.
 - Repair editorial titles only through exact slug-and-malformed-title matches; why: leave future admin corrections and effective existing wording untouched.
 - Apply shared pagination title suffixes without rewriting page-one titles; why: distinguish deeper listings while preserving search intent.
+- Keep country rejection in the tested geo-block helper before bot exemptions; why: blocked regions must not bypass access rules through crawler user agents.
