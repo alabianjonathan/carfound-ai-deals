@@ -13,8 +13,7 @@ TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-
 - Share retired detail-page slug sets between route redirects and sitemap exclusions; why: avoid submitting redirected URLs as indexable content. Sitemap source failures must propagate rather than produce an empty successful sitemap.
 - Keep confirmed renamed product mappings in a browser-safe module with concrete redirect tests; why: recover old product links without broad redirects or invented replacements.
 - Catalogue snapshot is cached in memory 5 min fresh, then served stale while one background refresh runs (up to 30 min); why: full-catalogue reloads were the top database load.
-- Render seat-cover shopping as an embedded section of the consolidated model page, with browser-safe filters and FAQ helpers; why: preserve personalised shopping without duplicate vehicle URLs.
-- Keep the shared car picker destination configurable, with the header targeting the seat-cover anchor on the model page; why: open personalised shopping without retired URLs.
+- Model pages ship only rendered cards (cardItem: max 12 vehicle-specific, 8 universal add-ons), category tiles to /{category}?vehicle={make-model} (noindex, canonical plain category), server-computed FAQs, and refetch per year; the header seat-cover picker targets /seat-covers?vehicle=; why: light pages without duplicate indexable URLs.
 - Rank seat-cover options by stored vehicle seating capacity within each fitment group before deterministic per-car ordering; why: surface relevant row coverage without changing compatibility claims.
 - Keep structured store address and regular opening hours in the shared BUSINESS SEO constant; why: avoid conflicting search-visible contact details across pages.
 - Derive Android-stereo collection search prices from its existing loader data in the shared collection head helper; why: keep both URL variants consistent without stale price claims or duplicate metadata plumbing.

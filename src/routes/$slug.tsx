@@ -2,11 +2,12 @@ import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-route
 import { keepPreviousData, queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { ArrowRight, MapPin } from "lucide-react";
-import { getVehiclePageBySlug, listProducts } from "@/lib/catalog.functions";
+import { listProducts } from "@/lib/catalog.functions";
+import { vehiclePageQuery } from "@/lib/vehicle-page-query";
 import { getCategoryVehicleLinks } from "@/lib/vc.functions";
 import { getVehicleRedirect } from "@/lib/vehicle-redirects.functions";
 import { breadcrumbLd, faqLd, itemListLd, jsonLd, pageMeta, paginatedTitle } from "@/lib/seo";
-import { VehiclePageView, vehicleFaqs } from "@/components/site/VehiclePage";
+import { VehiclePageView } from "@/components/site/VehiclePage";
 import { Breadcrumbs, EmptyState, Pagination, SectionHeading } from "@/components/site/Shared";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
 import { VehicleChip } from "@/components/site/Header";
@@ -20,12 +21,12 @@ import { colQuery, collectionFaqs, collectionHead, CollectionView } from "./coll
  *  - /{make}-{model}-accessories  → vehicle landing page
  *  - /{category-slug}             → category page (e.g. /seat-covers)
  */
-const vehicleQuery = (slug: string, year: number | null) => queryOptions({ queryKey: ["vehicle-page", slug, year], queryFn: () => getVehiclePageBySlug({ data: { slug, year } }), staleTime: 60_000 });
+const vehicleQuery = vehiclePageQuery;
 const CATEGORY_PAGE_SIZE = 24;
 type CatVehicle = { makeId: string; modelId: string; year: number | null } | null;
-const catQuery = (slug: string, pickup = false, page = 1, v: CatVehicle = null) =>
+const catQuery = (slug: string, pickup = false, page = 1, v: CatVehicle = null, vehicleSlug: string | null = null) =>
   queryOptions({
-    queryKey: ["category", slug, pickup, page, v?.makeId, v?.modelId, v?.year],
+    queryKey: ["category", slug, pickup, page, v?.makeId, v?.modelId, v?.year, vehicleSlug],
     queryFn: () =>
       listProducts({
         data: {
@@ -33,6 +34,7 @@ const catQuery = (slug: string, pickup = false, page = 1, v: CatVehicle = null) 
           ...(pickup ? { pickupToday: true } : {}),
           page,
           pageSize: CATEGORY_PAGE_SIZE,
+          ...(vehicleSlug ? { vehicleSlug } : {}),
           ...(v ? { vehicleMakeId: v.makeId, vehicleModelId: v.modelId, ...(v.year != null ? { vehicleYear: v.year } : {}) } : {}),
         },
       }),
@@ -113,8 +115,8 @@ const categoryTitle = (c: { name: string; slug: string }) => {
 };
 
 export const Route = createFileRoute("/$slug")({
-  validateSearch: z.object({ year: z.coerce.number().int().optional(), page: z.number().int().min(1).optional(), pickup: z.boolean().optional() }),
-  loaderDeps: ({ search }) => ({ year: search.year ?? null, pickup: search.pickup ?? false, page: search.page ?? 1 }),
+  validateSearch: z.object({ vehicle: z.string().max(120).optional(), year: z.coerce.number().int().optional(), page: z.number().int().min(1).optional(), pickup: z.boolean().optional() }),
+  loaderDeps: ({ search }) => ({ vehicle: search.vehicle ?? null, year: search.year ?? null, pickup: search.pickup ?? false, page: search.page ?? 1 }),
   loader: async ({ context, params, deps }) => {
     if (params.slug === "tpe-floor-mats") throw redirect({ to: "/collections/$slug", params: { slug: "tpe-floor-mats" }, statusCode: 301 });
     const renamed = LEGACY_CATEGORY_SLUGS[params.slug];
@@ -127,7 +129,7 @@ export const Route = createFileRoute("/$slug")({
       return { kind: "collection" as const, meta: data.meta, total: data.total, products: data.products.slice(0, 20), minPrice: data.minPrice, image: data.products[0]?.image ?? null, faqs: collectionFaqs(data) };
     }
     // Categories win over the vehicle pattern: slugs like "safety-accessories" are categories, not "{make}-{model}-accessories".
-    const data = await context.queryClient.ensureQueryData(catQuery(params.slug, deps.pickup, deps.page));
+    const data = await context.queryClient.ensureQueryData(catQuery(params.slug, deps.pickup, deps.page, null, deps.vehicle));
     const category = data.categories.find((c) => c.slug === params.slug);
     if (category) {
       await context.queryClient.ensureQueryData(catVehicleLinksQuery(params.slug));
@@ -162,13 +164,13 @@ export const Route = createFileRoute("/$slug")({
         });
       return {
         ...meta,
-        ...(match.search.pickup ? { meta: [...meta.meta, { name: "robots", content: "noindex,follow" }] } : {}),
+        ...(match.search.pickup || match.search.vehicle ? { meta: [...meta.meta, { name: "robots", content: "noindex, follow" }] } : {}),
         scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Shop", path: "/shop" }, { name: category.name, path }])), jsonLd(itemListLd(products, category.name))],
       };
     }
     const d = loaderData.vehicle;
     const name = `${d.vehicle.makeName} ${d.vehicle.modelName}`;
-    const hero = d.specific[0]?.image ?? d.essentials[0]?.image;
+    const hero = d.installations[0]?.cover ?? d.specific[0]?.image ?? d.addons[0]?.image;
     const metadata = pageMeta({
         title: `${name} Accessories in Nigeria | CarAccessories.ng`,
         description: `Shop accessories that fit the ${name}: ${d.vehicle.makeName}-specific items plus universal seat covers, mats, safety kits & more. Real Naira prices, fitment checked.`,
@@ -180,8 +182,8 @@ export const Route = createFileRoute("/$slug")({
       meta: [...metadata.meta, ...(d.modelSpecificCount < 3 || match.search.year != null || (match.search.page ?? 1) > 1 || match.search.pickup ? [{ name: "robots", content: "noindex, follow" }] : [])],
       scripts: [
         jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Vehicles", path: "/vehicles" }, { name: `${name} accessories`, path }])),
-        jsonLd(faqLd(vehicleFaqs(d))),
-        jsonLd(itemListLd([...d.specific, ...d.essentials], `${name} accessories`)),
+        jsonLd(faqLd(d.faqs)),
+        jsonLd(itemListLd([...d.specific, ...d.addons], `${name} accessories`)),
       ],
     };
   },
@@ -204,19 +206,19 @@ function SlugPage() {
 function VehicleSlugPage({ slug }: { slug: string }) {
   const { data } = useSuspenseQuery(vehicleQuery(slug, null));
   if (!data) return null;
-  return <VehiclePageView data={data} path={`/${slug}`} />;
+  return <VehiclePageView data={data} slug={slug} />;
 }
 
 function CategoryPage({ slug }: { slug: string }) {
-  const { page = 1, pickup = false } = Route.useSearch();
+  const { page = 1, pickup = false, vehicle: vehicleSlug = null } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { data: base } = useSuspenseQuery(catQuery(slug, pickup, page));
+  const { data: base } = useSuspenseQuery(catQuery(slug, pickup, page, null, vehicleSlug));
   const { data: vehicleLinks } = useSuspenseQuery(catVehicleLinksQuery(slug));
   const { vehicle } = useVehicle();
   const v = vehicle ? { makeId: vehicle.makeId, modelId: vehicle.modelId, year: vehicle.year } : null;
   // Server renders the no-vehicle page; a saved car fetches its own fit-filtered page.
-  const { data: forVehicle } = useQuery({ ...catQuery(slug, pickup, page, v), enabled: !!v, placeholderData: keepPreviousData });
-  const data = v && forVehicle ? forVehicle : base;
+  const { data: forVehicle } = useQuery({ ...catQuery(slug, pickup, page, v), enabled: !!v && !vehicleSlug, placeholderData: keepPreviousData });
+  const data = v && !vehicleSlug && forVehicle ? forVehicle : base;
   const category = data.categories.find((c) => c.slug === slug);
   if (!category) return null;
   const products = data.products;
@@ -225,6 +227,7 @@ function CategoryPage({ slug }: { slug: string }) {
     <div className="container-page py-8">
       <Breadcrumbs items={[{ name: "Shop", to: "/shop" }, { name: category.name }]} />
       <SectionHeading as="h1" title={paginatedTitle(slug === "seat-covers" ? "Car Seat Covers & Prices in Nigeria" : slug === "car-floor-mats" ? "Car Foot Mats & Floor Mat Prices in Nigeria" : slug === "air-fresheners" ? "Car Air Fresheners in Nigeria" : category.name, page)} description={`${slug === "seat-covers" ? "Compare leather car seat cover prices for Toyota, Lexus, Honda and more. Check your seat layout and colour, then reserve to inspect and pay at our Ikeja store in Lagos." : slug === "car-floor-mats" || slug === "air-fresheners" ? CATEGORY_DESCRIPTION[slug] : category.description ?? ""}${paged.pages > 1 ? ` ${data.total} products · page ${paged.page} of ${paged.pages}.` : ""}`.trim() || undefined} action={<VehicleChip destination={slug === "seat-covers" ? "seat-covers" : "accessories"} />} />
+      {vehicleSlug && data.vehicle && <p className="mb-5 text-sm font-semibold">Showing {category.name.toLowerCase()} that fit the {data.vehicle.makeName} {data.vehicle.modelName} · <Link to="/$slug" params={{ slug }} search={{}} className="text-primary">Show all</Link></p>}
       {(slug === "seat-covers" || slug === "car-floor-mats") && vehicleLinks.length > 0 && (
         <section className="mb-7 border-y border-border py-5">
           <h2 className="text-lg font-extrabold">Find {slug === "seat-covers" ? "seat covers" : "floor mats"} for your car</h2>

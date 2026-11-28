@@ -27,8 +27,9 @@ export function finalInternalHref(href: string): string | null {
 }
 
 export function repairMarkdownLinks(markdown: string): string {
-  return markdown.replace(/(?<!!)\[([^\]]+)\]\(([^\s)]+)(?:\s+"[^"]*")?\)/g, (_match, label: string, href: string) => {
+  // Capture the preceding char instead of a lookbehind (unsupported in older Safari); "!" marks an image.
+  return markdown.replace(/(^|[^!])\[([^\]]+)\]\(([^\s)]+)(?:\s+"[^"]*")?\)/g, (_match, pre: string, label: string, href: string) => {
     const target = finalInternalHref(href);
-    return target === null ? label : `[${label}](${target})`;
+    return pre + (target === null ? label : `[${label}](${target})`);
   });
 }

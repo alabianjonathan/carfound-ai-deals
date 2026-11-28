@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import type { FitVerdict, Product } from "@/lib/types";
+import type { FitVerdict } from "@/lib/types";
+import type { CardItem } from "@/lib/lean-product";
 import { effectivePrice, saleIsActive, formatNaira, stockLabel } from "@/lib/format";
 import { useCart } from "@/lib/session";
 import { cn } from "@/lib/utils";
@@ -10,7 +11,7 @@ import { useSaleExpiry } from "@/lib/use-sale-expiry";
  * Lean list card: name, price, old price, one 400px WebP thumbnail, stock label and link.
  * Long descriptions, galleries and decorative icons stay off list pages to keep HTML small.
  */
-export function ProductCard({ product, reason, className, priority }: { product: Product; fit?: FitVerdict | undefined; reason?: string | undefined; className?: string; priority?: boolean }) {
+export function ProductCard({ product, reason, className, priority }: { product: CardItem; fit?: FitVerdict | undefined; reason?: string | undefined; className?: string; priority?: boolean }) {
   const { addOne, adding } = useCart();
   useSaleExpiry(product.sale_ends_at);
   const onSale = saleIsActive(product);

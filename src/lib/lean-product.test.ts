@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import { deepStrictEqual, strictEqual } from "node:assert/strict";
-import { cardProduct, modelPageProduct } from "./lean-product";
+import { cardItem, cardProduct } from "./lean-product";
 import type { Product } from "./types";
 
 const base = {
@@ -17,8 +17,13 @@ test("list cards carry no description, gallery, tags or fitment payload", () => 
   strictEqual(c.price, 50000);
 });
 
-test("model-page products keep only this model's fitment rows and comparison features", () => {
-  const m = modelPageProduct(base, "toyota", "camry");
-  deepStrictEqual(m.compatibility, [{ make_id: "toyota", model_id: "camry", year_start: 2012, year_end: 2017, note: null }]);
-  deepStrictEqual(m.features, ["TPE material"]);
+test("model-page cards carry only card fields", () => {
+  deepStrictEqual(Object.keys(cardItem(base)).sort(), ["fitment_type", "id", "image", "name", "pickup_today_available", "price", "sale_price", "slug", "stock_status"]);
+});
+
+test("old price is kept only with a future sale end date", () => {
+  const future = new Date(Date.now() + 86_400_000).toISOString();
+  const past = new Date(Date.now() - 86_400_000).toISOString();
+  strictEqual(cardItem({ ...base, sale_price: 40000, sale_ends_at: future }).sale_price, 40000);
+  strictEqual(cardItem({ ...base, sale_price: 40000, sale_ends_at: past }).sale_price, null);
 });

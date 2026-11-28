@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { Category, FitVerdict, Product, ProductReview, ReviewSummary, VehicleMake, VehicleModel, VehicleSelection } from "./types";
 import { sevenSeaterVisible } from "./fit";
 import { modelIsIndexable, modelSpecificProducts } from "./vehicle-consolidation";
-import { cardProduct, leanProduct, modelPageProduct } from "./lean-product";
+import { cardItem, cardProduct, leanProduct, type CardItem } from "./lean-product";
 
 export const getVehicleData = createServerFn({ method: "GET" }).handler(
   async (): Promise<{ makes: VehicleMake[]; models: VehicleModel[] }> => {
@@ -33,6 +33,8 @@ const listSchema = z.object({
   vehicleMakeId: z.string().max(60).optional(),
   vehicleModelId: z.string().max(60).optional(),
   vehicleYear: z.number().int().min(1950).max(2035).optional(),
+  /** "{make}-{model}" from a model page's category tile. */
+  vehicleSlug: z.string().max(120).optional(),
 });
 
 export interface ProductListResult {
@@ -53,7 +55,8 @@ export const listProducts = createServerFn({ method: "GET" })
     const { getCatalog, fitVerdict, resolveVehicle } = await import("./catalog.server");
     const { effectivePrice } = await import("./format");
     const cat = await getCatalog();
-    const vehicle = data.makeSlug && data.modelSlug ? resolveVehicle(cat, { makeSlug: data.makeSlug, modelSlug: data.modelSlug, year: data.year ?? null }) : null;
+    const fromSlug = data.vehicleSlug ? cat.makes.filter((mk) => data.vehicleSlug!.startsWith(mk.slug + "-")).map((mk) => resolveVehicle(cat, { makeSlug: mk.slug, modelSlug: data.vehicleSlug!.slice(mk.slug.length + 1), year: null })).find(Boolean) ?? null : null;
+    const vehicle = fromSlug ?? (data.makeSlug && data.modelSlug ? resolveVehicle(cat, { makeSlug: data.makeSlug, modelSlug: data.modelSlug, year: data.year ?? null }) : null);
     const v = vehicle ? { makeId: vehicle.makeId, modelId: vehicle.modelId, year: vehicle.year } : null;
     const q = data.q?.trim().toLowerCase();
     const { smartSearch } = await import("./smart-search");
@@ -102,7 +105,8 @@ export const getProduct = createServerFn({ method: "GET" })
     if (!product) return null;
     const related = cat.products
       .filter((p) => p.id !== product.id && p.category_id === product.category_id)
-      .slice(0, 8);
+      .slice(0, 8)
+      .map((p) => ({ ...leanProduct(p), features: [], fitment_notes: null }));
     const fitsVehicles = product.compatibility.map((c) => ({
       makeName: c.make_name ?? "",
       modelName: c.model_name ?? null,
@@ -129,22 +133,29 @@ export const checkFit = createServerFn({ method: "GET" })
     return { verdict, note: row?.note ?? null };
   });
 
-export interface VehiclePageData {
+export interface ModelPageData {
   vehicle: VehicleSelection;
-  model: VehicleModel;
-  specific: Product[];
+  model: Pick<VehicleModel, "id" | "seats" | "year_start" | "year_end">;
   modelSpecificCount: number;
-  universal: Product[];
-  essentials: Product[];
-  popular: Product[];
-  relatedModels: (VehicleModel & { makeName: string; makeSlug: string })[];
-  categoryCounts: { category: Category; count: number }[];
+  specificCount: number;
+  universalCount: number;
+  /** Vehicle-specific cards shown on the page (max MODEL_SPECIFIC_LIMIT). */
+  specific: CardItem[];
+  /** One row of universal-fit add-ons (max MODEL_ADDON_LIMIT). */
+  addons: CardItem[];
+  tiles: { slug: string; name: string; count: number }[];
+  installations: { id: string; title: string; cover: string; alt: string; url: string }[];
+  faqs: { q: string; a: string }[];
 }
+
+export const MODEL_SPECIFIC_LIMIT = 12;
+export const MODEL_ADDON_LIMIT = 8;
 
 export const getVehiclePage = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => z.object({ makeSlug: z.string().max(60), modelSlug: z.string().max(60), year: z.number().int().nullable().optional() }).parse(d))
-  .handler(async ({ data }): Promise<VehiclePageData | null> => {
-    const { getCatalog, resolveVehicle, productsForVehicle } = await import("./catalog.server");
+  .handler(async ({ data }): Promise<ModelPageData | null> => {
+    const { getCatalog, resolveVehicle, productsForVehicle, publicClient } = await import("./catalog.server");
+    const { vehicleFaqs } = await import("./vehicle-faqs");
     const cat = await getCatalog();
     const vehicle = resolveVehicle(cat, { makeSlug: data.makeSlug, modelSlug: data.modelSlug, year: data.year ?? null });
     if (!vehicle) return null;
@@ -153,29 +164,31 @@ export const getVehiclePage = createServerFn({ method: "GET" })
     const all = productsForVehicle(cat, vehicle);
     const specific = all.filter((x) => x.fit === "fits").map((x) => x.product);
     const universal = all.filter((x) => x.fit === "universal").map((x) => x.product);
-    const byTag = (slug: string, n: number) =>
-      all
-        .map((x) => ({ p: x.product, t: x.product.tags.find((t) => t.slug === slug) }))
-        .filter((x) => x.t)
-        .sort((a, b) => a.t!.priority - b.t!.priority)
-        .map((x) => x.p)
-        .filter((p, i, arr) => arr.findIndex((q) => q.category_id === p.category_id) === i || i < 2)
-        .slice(0, n);
-    const essentials = byTag("must-have", 6);
-    const popular = byTag(model.seats >= 7 ? "family" : "interior", 6);
-    const relatedModels = cat.models
-      .filter((m) => m.id !== model.id && (m.make_id === model.make_id || m.body_type === model.body_type))
-      .filter((m) => m.is_featured && modelIsIndexable(cat.products, m.make_id, m.id))
-      .slice(0, 8)
-      .map((m) => {
-        const mk = cat.makes.find((x) => x.id === m.make_id);
-        return mk ? { ...m, makeName: mk.name, makeSlug: mk.slug } : null;
-      }).filter((m): m is NonNullable<typeof m> => m != null);
-    const forPage = <T extends Product>(p: T) => modelPageProduct(p, vehicle.makeId, vehicle.modelId);
     const categoryCounts = cat.categories
       .map((category) => ({ category, count: all.filter((x) => x.product.category_id === category.id).length }))
       .filter((c) => c.count > 0);
-    return { vehicle, model, specific: specific.map(forPage), modelSpecificCount: modelSpecificProducts(cat.products, vehicle.makeId, vehicle.modelId).length, universal: universal.map(forPage), essentials: essentials.map(forPage), popular: popular.map(forPage), relatedModels, categoryCounts };
+    const mustHave = (p: Product) => Math.min(999, ...p.tags.filter((t) => t.slug === "must-have").map((t) => t.priority));
+    // One add-on per category first, so the row mixes holders, triangles, fresheners, jump starters, etc.
+    const ranked = [...universal].sort((a, b) => mustHave(a) - mustHave(b));
+    const addons = ranked.filter((p, i, arr) => arr.findIndex((q) => q.category_id === p.category_id) === i)
+      .concat(ranked.filter((p, i, arr) => arr.findIndex((q) => q.category_id === p.category_id) !== i))
+      .slice(0, MODEL_ADDON_LIMIT);
+    const modelName = model.name.replace(/[%_,()]/g, "");
+    const inst = await publicClient().from("installations").select("id,title,cover_small,cover_image,cover_alt,source_url")
+      .eq("is_visible", true).ilike("vehicle_model", `%${modelName}%`).order("display_order").limit(3);
+    const installations = (inst.data ?? []).flatMap((r) => { const cover = r.cover_small ?? r.cover_image; return cover && r.cover_alt ? [{ id: r.id, title: r.title ?? r.cover_alt, cover, alt: r.cover_alt, url: r.source_url }] : []; });
+    return {
+      vehicle,
+      model: { id: model.id, seats: model.seats, year_start: model.year_start, year_end: model.year_end },
+      modelSpecificCount: modelSpecificProducts(cat.products, vehicle.makeId, vehicle.modelId).length,
+      specificCount: specific.length,
+      universalCount: universal.length,
+      specific: specific.slice(0, MODEL_SPECIFIC_LIMIT).map(cardItem),
+      addons: addons.map(cardItem),
+      tiles: categoryCounts.map(({ category, count }) => ({ slug: category.slug, name: category.name, count })),
+      installations,
+      faqs: vehicleFaqs({ vehicle, seats: model.seats, specific, universal, categories: categoryCounts.map(({ category, count }) => ({ name: category.name, slug: category.slug, count })) }),
+    };
   });
 
 function slimProduct<T extends { description: string | null; images: string[]; features: string[]; compatibility: unknown[]; fitment_notes?: string | null }>(p: T): T {
@@ -249,7 +262,7 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
 /** Resolve `/toyota-camry-accessories`-style slugs (make slugs may contain hyphens). */
 export const getVehiclePageBySlug = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => z.object({ slug: z.string().max(120), year: z.number().int().nullable().optional() }).parse(d))
-  .handler(async ({ data }): Promise<VehiclePageData | null> => {
+  .handler(async ({ data }): Promise<ModelPageData | null> => {
     const { getCatalog } = await import("./catalog.server");
     const cat = await getCatalog();
     const m = data.slug.match(/^(.+)-accessories$/);
