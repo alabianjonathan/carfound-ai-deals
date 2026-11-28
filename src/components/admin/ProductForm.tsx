@@ -17,6 +17,7 @@ export const emptyProduct: ProductInput = {
   price: 0,
   sale_price: null,
   sale_ends_at: null,
+  seo_short_name: null,
   image: null,
   images: [],
   category_id: null,
@@ -130,6 +131,11 @@ export function ProductForm({ initial, onSaved }: { initial: ProductInput; onSav
           <div>
             <Label htmlFor="name">Product name</Label>
             <Input id="name" value={p.name} onChange={(e) => set("name", e.target.value)} placeholder="e.g. Hongtu 12D Full Coverage Leather Car Seat Cover - Black" className="mt-1 rounded-xl" required />
+          </div>
+          <div>
+            <Label htmlFor="seo-short-name">Short search name (optional)</Label>
+            <Input id="seo-short-name" maxLength={60} value={p.seo_short_name ?? ""} onChange={(e) => set("seo_short_name", e.target.value || null)} placeholder="e.g. Carbon Fibre Smart Key Cover (4-Button)" className="mt-1 rounded-xl" />
+            <p className="mt-1 text-xs text-muted-foreground">Used in the Google title as "[short name] — ₦price". Leave empty to shorten the product name automatically.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>

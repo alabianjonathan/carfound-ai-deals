@@ -4,6 +4,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Check, MapPin, ShieldAlert, ShoppingBag, Sparkles, Wrench } from "lucide-react";
 import { getProduct } from "@/lib/catalog.functions";
 import { breadcrumbLd, faqLd, FRSC_URL, jsonLd, pageMeta, productFaqs, productLd, SITE_URL } from "@/lib/seo";
+import { productTitle } from "@/lib/seo-limits";
 import { effectivePrice, saleIsActive, formatNaira, stockLabel } from "@/lib/format";
 import { useCart, useVehicle } from "@/lib/session";
 import { clientFit } from "@/lib/fit";
@@ -59,7 +60,7 @@ export const Route = createFileRoute("/product/$slug")({
     const searchTitle = PRODUCT_SEO_TITLE[p.slug];
     return {
       ...pageMeta({
-        title: searchTitle ? searchTitle(price) : `${p.name} — ${price} | CarAccessories.ng`,
+        title: searchTitle ? searchTitle(price) : productTitle(p.name, p.seo_short_name, price),
         description: `${p.name}. ${price} in Nigeria. ${p.fitment_type === "universal" ? "Universal fit; confirm sizing before ordering." : "Check the listed make, model and year before ordering."}`,
         path,
         type: "product",
@@ -111,13 +112,13 @@ function ProductPage() {
         {/* Gallery */}
         <div>
           <div className="surface-card aspect-square overflow-hidden bg-secondary">
-            {images[img] ? <img src={images[img]} alt={p.name} width={800} height={800} className="size-full object-cover" fetchPriority="high" decoding="async" /> : <div className="flex size-full items-center justify-center text-sm text-muted-foreground">No image available</div>}
+            {images[img] ? <img src={images[img]} alt={img === 0 ? p.name : `${p.name} — view ${img + 1}`} width={800} height={800} className="size-full object-cover" fetchPriority="high" decoding="async" /> : <div className="flex size-full items-center justify-center text-sm text-muted-foreground">No image available</div>}
           </div>
           {images.length > 1 && (
             <div className="mt-3 flex gap-2">
               {images.map((src, i) => (
                 <button key={src} type="button" aria-label={`View image ${i + 1} of ${p.name}`} aria-pressed={i === img} onClick={() => setImg(i)} className={cn("size-16 overflow-hidden rounded-lg border-2", i === img ? "border-primary" : "border-transparent")}>
-                  <img src={src} alt="" width={96} height={96} className="size-full object-cover" loading="lazy" decoding="async" />
+                  <img src={src} alt={i === 0 ? p.name : `${p.name} — view ${i + 1}`} width={96} height={96} className="size-full object-cover" loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>

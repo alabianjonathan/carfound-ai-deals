@@ -11,21 +11,23 @@ import { formatNaira, vehicleLabel } from "@/lib/format";
 import { RecommendationResults, RecommendationSkeleton } from "@/components/site/RecommendationResults";
 import { VehicleSelector } from "@/components/site/VehicleSelector";
 import { BudgetPicker } from "@/components/site/BudgetPicker";
-import { Breadcrumbs } from "@/components/site/Shared";
+import { GuideFaqs, GuideIntro, guidePicksQuery } from "@/components/site/GuideIntro";
+import { GUIDE_CONTENT } from "@/lib/guided-shopping-content";
+import { faqLd, jsonLd } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { RecommendationAccess } from '@/components/site/RecommendationAccess';
 
 export const Route = createFileRoute("/budget")({
   validateSearch: z.object({ budget: z.coerce.number().optional(), goal: z.string().optional() }),
-  loader: async ({ context }) => ({ seo: await loadSeo(context) }),
-  head: ({ loaderData }) => ({ ...seoMeta(loaderData?.seo, "budget") }),
+  loader: async ({ context }) => { await context.queryClient.ensureQueryData(guidePicksQuery("budget")); return { seo: await loadSeo(context) }; },
+  head: ({ loaderData }) => ({ ...seoMeta(loaderData?.seo, "budget"), scripts: [jsonLd(faqLd(GUIDE_CONTENT.budget.faqs))] }),
   component: BudgetAccess,
 });
 
 function BudgetAccess() {
   const search = Route.useSearch();
-  return <RecommendationAccess heading="Budget Car Accessories Shopper" next={`/budget${search.budget ? `?budget=${search.budget}` : ''}`}><BudgetPage /></RecommendationAccess>;
+  return <><GuideIntro kind="budget" crumb="Budget shopper" /><RecommendationAccess headingLevel={2} heading="Build a bundle within your budget" next={`/budget${search.budget ? `?budget=${search.budget}` : ''}`}><BudgetPage /></RecommendationAccess><GuideFaqs kind="budget" /></>;
 }
 
 function BudgetPage() {
@@ -52,10 +54,9 @@ function BudgetPage() {
 
   return (
     <div className="container-page py-8">
-      <Breadcrumbs items={[{ name: "Budget shopper" }]} />
       <div className="mx-auto max-w-3xl text-center">
         <div className="eyebrow mb-2">Budget shopper</div>
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Shop within your budget</h1>
+        <h2 className="text-2xl font-extrabold tracking-tight">Build your budget bundle</h2>
         <p className="mt-2 text-muted-foreground">We'll assemble the best accessory bundle for your car without exceeding what you want to spend.</p>
       </div>
 

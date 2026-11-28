@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Pencil, Plus, Star, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { getAdminInstallations } from "@/lib/installations.functions";
 import { deleteMake, deleteModel, listAdminVehicles, saveMake, saveModel, type MakeInput, type ModelInput } from "@/lib/admin-cms.functions";
 import { Panel, Table, fieldCls, td, th } from "@/components/admin/AdminUi";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,9 @@ function VehiclesAdmin() {
   const sModel = useServerFn(saveModel);
   const dModel = useServerFn(deleteModel);
   const { data, isLoading } = useQuery({ queryKey: ["admin-vehicles"], queryFn: () => list() });
+  const listInst = useServerFn(getAdminInstallations);
+  const { data: inst } = useQuery({ queryKey: ["admin-installations-photos"], queryFn: () => listInst() });
+  const photos = (inst?.rows ?? []).filter((r) => r.is_visible && (r.cover_image || r.cover_small) && r.cover_alt);
   const [selMake, setSelMake] = useState<string | null>(null);
   const [makeForm, setMakeForm] = useState<MakeInput | null>(null);
   const [modelForm, setModelForm] = useState<ModelInput | null>(null);
@@ -118,6 +122,15 @@ function VehiclesAdmin() {
                 <Label>Year to</Label>
                 <Input inputMode="numeric" value={modelForm.year_end} onChange={(e) => setModelForm({ ...modelForm, year_end: Number(e.target.value) || 2026 })} className="mt-1" />
               </div>
+              <div className="sm:col-span-2">
+                <Label>Model page header photo</Label>
+                <p className="text-xs text-muted-foreground">Pick a clean installation photo with no text or price overlay. Leave empty to show no header photo.</p>
+                <select value={modelForm.hero_installation_id ?? ""} onChange={(e) => setModelForm({ ...modelForm, hero_installation_id: e.target.value || null })} className={`${fieldCls} mt-1`} aria-label="Model page header photo">
+                  <option value="">No header photo</option>
+                  {photos.map((r) => <option key={r.id} value={r.id}>{r.title} — {r.vehicle_model}</option>)}
+                </select>
+                {(() => { const r = photos.find((x) => x.id === modelForm.hero_installation_id); const src = r?.cover_small ?? r?.cover_image; return src ? <img src={src} alt={r?.cover_alt ?? ""} className="mt-2 h-28 w-40 rounded-md object-cover" /> : null; })()}
+              </div>
               <div className="flex items-center justify-between rounded-lg border border-border px-3 py-2 sm:col-span-2">
                 <div>
                   <div className="text-sm font-semibold">Featured on homepage</div>
@@ -145,7 +158,7 @@ function VehiclesAdmin() {
               <td className={td}>{m.year_start}–{m.year_end}</td>
               <td className={td}>{m.product_count}</td>
               <td className={`${td} whitespace-nowrap text-right`}>
-                <Button variant="ghost" size="icon" title="Edit" onClick={() => setModelForm({ id: m.id, make_id: m.make_id, name: m.name, slug: m.slug, body_type: m.body_type, seats: m.seats, year_start: m.year_start, year_end: m.year_end, is_featured: m.is_featured, sort_order: m.sort_order })}><Pencil className="size-4" /></Button>
+                <Button variant="ghost" size="icon" title="Edit" onClick={() => setModelForm({ id: m.id, make_id: m.make_id, name: m.name, slug: m.slug, body_type: m.body_type, seats: m.seats, year_start: m.year_start, year_end: m.year_end, is_featured: m.is_featured, sort_order: m.sort_order, hero_installation_id: m.hero_installation_id ?? null })}><Pencil className="size-4" /></Button>
                 <Button variant="ghost" size="icon" title="Delete" className="text-destructive" onClick={() => confirm(`Delete ${m.name}? Its fitment rows will be removed.`) && delModelMut.mutate(m.id)}><Trash2 className="size-4" /></Button>
               </td>
             </tr>

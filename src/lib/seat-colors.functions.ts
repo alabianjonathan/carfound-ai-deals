@@ -9,6 +9,7 @@ export interface SeatColorData {
   total: number;
   minPrice: number;
   maxPrice: number;
+  installations: { id: string; title: string; cover: string; alt: string }[];
 }
 
 export interface SeatColorHubEntry {
@@ -37,8 +38,18 @@ export const getSeatColor = createServerFn({ method: "GET" })
       .sort((a, b) => effectivePrice(a) - effectivePrice(b))
       .map((p) => ({ ...p, fit: (p.fitment_type === "universal" ? "universal" : "unknown") as FitVerdict }));
     const prices = picked.map((p) => effectivePrice(p));
+    const { SEAT_COLOR_GUIDES } = await import("./seat-color-guides");
+    const keyword = SEAT_COLOR_GUIDES[meta.slug]?.installKeyword;
+    let installations: { id: string; title: string; cover: string; alt: string }[] = [];
+    if (keyword) {
+      const { publicClient } = await import("./catalog.server");
+      const r = await publicClient().from("installations").select("id,title,cover_small,cover_image,cover_alt")
+        .eq("is_visible", true).ilike("category", "Seat covers%").ilike("title", `%${keyword}%`).order("display_order").limit(3);
+      installations = (r.data ?? []).flatMap((x) => { const cover = x.cover_small ?? x.cover_image; return cover && x.cover_alt ? [{ id: x.id, title: x.title ?? x.cover_alt, cover, alt: x.cover_alt }] : []; });
+    }
     return {
       meta,
+      installations,
       products: picked,
       total: picked.length,
       minPrice: prices.length ? Math.min(...prices) : 0,

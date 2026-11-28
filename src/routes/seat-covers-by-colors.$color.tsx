@@ -5,6 +5,7 @@ import { Sparkles } from "lucide-react";
 import { getSeatColor } from "@/lib/seat-colors.functions";
 import { SEAT_COLORS } from "@/lib/seat-colors";
 import { breadcrumbLd, faqLd, itemListLd, jsonLd, pageMeta, paginatedTitle } from "@/lib/seo";
+import { SEAT_COLOR_GUIDES } from "@/lib/seat-color-guides";
 import ogImage from "@/assets/seat-covers-by-colour-og.jpg.asset.json";
 import { formatNaira } from "@/lib/format";
 import { Button } from "@/components/ui/button";
@@ -115,6 +116,18 @@ function SeatColorPage() {
           </>
         )}
       </section>
+
+      {SEAT_COLOR_GUIDES[meta.slug] && (
+        <section className="mt-16 max-w-3xl">
+          <SectionHeading title={`${meta.label} seat covers: buying guide`} />
+          <dl className="space-y-4 text-sm leading-relaxed">
+            <div><dt className="font-bold">Heat in Nigerian weather</dt><dd className="mt-1 text-muted-foreground">{SEAT_COLOR_GUIDES[meta.slug]!.heat}</dd></div>
+            <div><dt className="font-bold">Cleaning</dt><dd className="mt-1 text-muted-foreground">{SEAT_COLOR_GUIDES[meta.slug]!.cleaning}</dd></div>
+            <div><dt className="font-bold">Which interiors it suits</dt><dd className="mt-1 text-muted-foreground">{SEAT_COLOR_GUIDES[meta.slug]!.suits}</dd></div>
+          </dl>
+          {data.installations.length > 0 && <><h3 className="mt-6 font-bold">Real {meta.label.toLowerCase()} installations</h3><ul className="mt-3 grid grid-cols-3 gap-2">{data.installations.map((i) => <li key={i.id}><img src={i.cover} alt={i.alt} width={240} height={240} loading="lazy" className="aspect-square w-full rounded-lg object-cover" /><span className="mt-1 block truncate text-xs">{i.title}</span></li>)}</ul><Link to="/installations" className="mt-2 inline-block text-sm font-semibold text-primary">See all installations</Link></>}
+        </section>
+      )}
 
       <section className="mt-16 max-w-3xl">
         <SectionHeading title="Frequently asked questions" />

@@ -153,6 +153,8 @@ const modelSchema = z.object({
   year_end: z.number().int().min(1980).max(2035),
   is_featured: z.boolean(),
   sort_order: z.number().int().min(0).max(9999).optional(),
+  /** Clean installation photo (no text/price overlay) for the model page header. */
+  hero_installation_id: z.string().uuid().nullable().optional(),
 });
 export type MakeInput = z.infer<typeof makeSchema>;
 export type ModelInput = z.infer<typeof modelSchema>;
@@ -164,7 +166,7 @@ export const listAdminVehicles = createServerFn({ method: "POST" })
     const sb = context.supabase;
     const [makes, models, compat] = await Promise.all([
       sb.from("vehicle_makes").select("id,name,slug,sort_order").order("sort_order"),
-      sb.from("vehicle_models").select("id,make_id,name,slug,body_type,seats,year_start,year_end,is_featured,sort_order").order("sort_order"),
+      sb.from("vehicle_models").select("id,make_id,name,slug,body_type,seats,year_start,year_end,is_featured,sort_order,hero_installation_id").order("sort_order"),
       sb.from("product_vehicle_compatibility").select("make_id,model_id"),
     ]);
     if (makes.error) throw new Error(makes.error.message);
@@ -215,7 +217,8 @@ export const saveModel = createServerFn({ method: "POST" })
     await requireAdmin(context);
     if (data.year_end < data.year_start) throw new Error("End year must be after start year.");
     const { id, ...rest } = data;
-    const row = { ...rest, slug: slugify(data.slug?.trim() || data.name), sort_order: data.sort_order ?? 0 };
+    const { hero_installation_id, ...base } = rest;
+    const row = { ...base, hero_installation_id: hero_installation_id ?? null, slug: slugify(data.slug?.trim() || data.name), sort_order: data.sort_order ?? 0 };
     const { error } = await (id ? context.supabase.from("vehicle_models").update(row).eq("id", id) : context.supabase.from("vehicle_models").insert(row));
     if (error) throw new Error(error.message);
     await bustCache();

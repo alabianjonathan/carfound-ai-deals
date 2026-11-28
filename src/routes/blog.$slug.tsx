@@ -110,7 +110,7 @@ function BlogPostPage() {
           <div className="grid gap-4 sm:grid-cols-3">
             {related.map((r) => (
               <Link key={r.id} to="/blog/$slug" params={{ slug: r.slug }} className="surface-card surface-card-hover flex flex-col overflow-hidden">
-                {r.cover_image && <img src={r.cover_image} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />}
+                {r.cover_image && <img src={r.cover_image} alt={r.title} loading="lazy" className="aspect-[16/10] w-full object-cover" />}
                 <div className="p-4"><h3 className="font-bold leading-snug">{r.title}</h3></div>
               </Link>
             ))}

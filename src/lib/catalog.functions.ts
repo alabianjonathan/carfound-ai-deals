@@ -145,6 +145,10 @@ export interface ModelPageData {
   addons: CardItem[];
   tiles: { slug: string; name: string; count: number }[];
   installations: { id: string; title: string; cover: string; alt: string; url: string }[];
+  /** Admin-chosen clean header photo; no automatic fallback to screenshots with price overlays. */
+  hero: { cover: string; alt: string } | null;
+  /** Remaining vehicle-specific products beyond the shown cards, linked as text so every one is reachable. */
+  allSpecific: { slug: string; name: string }[];
   faqs: { q: string; a: string }[];
 }
 
@@ -174,8 +178,15 @@ export const getVehiclePage = createServerFn({ method: "GET" })
       .concat(ranked.filter((p, i, arr) => arr.findIndex((q) => q.category_id === p.category_id) !== i))
       .slice(0, MODEL_ADDON_LIMIT);
     const modelName = model.name.replace(/[%_,()]/g, "");
-    const inst = await publicClient().from("installations").select("id,title,cover_small,cover_image,cover_alt,source_url")
-      .eq("is_visible", true).ilike("vehicle_model", `%${modelName}%`).order("display_order").limit(3);
+    const sb = publicClient();
+    const [inst, heroRow] = await Promise.all([
+      sb.from("installations").select("id,title,cover_small,cover_image,cover_alt,source_url")
+        .eq("is_visible", true).ilike("vehicle_model", `%${modelName}%`).order("display_order").limit(3),
+      model.hero_installation_id ? sb.from("installations").select("cover_image,cover_small,cover_alt").eq("is_visible", true).eq("id", model.hero_installation_id).maybeSingle() : Promise.resolve({ data: null }),
+    ]);
+    const h = heroRow.data;
+    const heroCover = h ? h.cover_image ?? h.cover_small : null;
+    const hero = h && heroCover && h.cover_alt ? { cover: heroCover, alt: h.cover_alt } : null;
     const installations = (inst.data ?? []).flatMap((r) => { const cover = r.cover_small ?? r.cover_image; return cover && r.cover_alt ? [{ id: r.id, title: r.title ?? r.cover_alt, cover, alt: r.cover_alt, url: r.source_url }] : []; });
     return {
       vehicle,
@@ -187,6 +198,8 @@ export const getVehiclePage = createServerFn({ method: "GET" })
       addons: addons.map(cardItem),
       tiles: categoryCounts.map(({ category, count }) => ({ slug: category.slug, name: category.name, count })),
       installations,
+      hero,
+      allSpecific: specific.slice(MODEL_SPECIFIC_LIMIT).map((p) => ({ slug: p.slug, name: p.name })),
       faqs: vehicleFaqs({ vehicle, seats: model.seats, specific, universal, categories: categoryCounts.map(({ category, count }) => ({ name: category.name, slug: category.slug, count })) }),
     };
   });

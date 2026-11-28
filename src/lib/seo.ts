@@ -1,3 +1,4 @@
+import { fitDescription, fitTitle } from "./seo-limits";
 import type { Product, ProductReview, ReviewSummary } from "./types";
 import { effectivePrice } from "./format";
 import { STORE_POLICY } from "./store-policy";
@@ -22,10 +23,10 @@ export function absUrl(pathOrUrl: string) {
 }
 
 export function pageMeta(opts: { title: string; description: string; path: string; image?: string; type?: string }) {
-  const title = opts.title;
+  const title = fitTitle(opts.title);
   const url = absUrl(opts.path);
   const page = Number(new URL(url).searchParams.get("page") ?? 1);
-  const description = page > 1 ? `Page ${page}. ${opts.description}` : opts.description;
+  const description = fitDescription(page > 1 ? `Page ${page}. ${opts.description}` : opts.description);
   const meta: Record<string, string>[] = [
     { title },
     { name: "description", content: description },

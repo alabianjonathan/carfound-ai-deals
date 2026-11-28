@@ -57,11 +57,11 @@ function CartPage() {
                 <div key={it.id} className="grid grid-cols-[72px_1fr] gap-4 p-4 sm:grid-cols-[1fr_120px_120px_40px] sm:items-center">
                   <div className="flex gap-3 sm:contents">
                     <Link to="/product/$slug" params={{ slug: it.product.slug }} className="size-[72px] shrink-0 overflow-hidden rounded-lg bg-secondary sm:hidden">
-                      {it.product.image && <img src={it.product.image} alt="" className="size-full object-cover" />}
+                      {it.product.image && <img src={it.product.image} alt={it.product.name} className="size-full object-cover" />}
                     </Link>
                     <div className="flex items-center gap-3">
                       <Link to="/product/$slug" params={{ slug: it.product.slug }} className="hidden size-16 shrink-0 overflow-hidden rounded-lg bg-secondary sm:block">
-                        {it.product.image && <img src={it.product.image} alt="" className="size-full object-cover" />}
+                        {it.product.image && <img src={it.product.image} alt={it.product.name} className="size-full object-cover" />}
                       </Link>
                       <div className="min-w-0">
                         <Link to="/product/$slug" params={{ slug: it.product.slug }} className="line-clamp-2 text-sm font-bold hover:text-primary">

@@ -49,3 +49,6 @@ TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-
 - Public assistant guidance loads only catalogue facts; personalised request-making children remain auth-gated; why: useful crawlable content without anonymous paid calls.
 - Repair editorial links through exact verified mappings, unlink unavailable identities, and omit retired products from catalogue snapshots; why: direct links without invented replacements.
 - Lists send lean-product.ts shapes: shop/category paginate 24 server-side (saved-car fit refetched after hydration), model sections show 8 then expand, home carousels 8 without repeats; why: small mobile HTML.
+- Titles/descriptions pass through seo-limits.ts in pageMeta (≤60/≤155, brand suffix dropped first); product titles are "[seo_short_name or auto-short name] — ₦price"; why: consistent search snippets without per-page drift.
+- /new-car and /budget server-render intro, public catalogue picks and FAQs; only personalised AI picks sit behind sign-in; thin-category and colour guides live in browser-safe content modules; why: crawlable pages without anonymous paid calls.
+- Model page header photo is admin-chosen (vehicle_models.hero_installation_id), never auto-picked; why: avoid screenshots with price or text overlays.

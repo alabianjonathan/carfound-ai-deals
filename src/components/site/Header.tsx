@@ -38,14 +38,14 @@ export function VehicleChip({ className, destination = "accessories" }: { classN
   const [open, setOpen] = useState(false);
   if (!hydrated) return <span className={cn("h-9 w-40 rounded-full bg-secondary", className)} />;
   return (
-    <>
+    <span className="relative inline-flex min-w-0 items-center">
        <Button
          variant="outline"
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
           "inline-flex h-9 min-w-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition-colors sm:h-9 sm:gap-2 sm:px-3",
-          vehicle ? "border-primary/30 bg-primary-soft text-foreground hover:border-primary" : "border-border bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground",
+          vehicle ? "sm:pr-8 border-primary/30 bg-primary-soft text-foreground hover:border-primary" : "border-border bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground",
           className,
         )}
       >
@@ -57,15 +57,15 @@ export function VehicleChip({ className, destination = "accessories" }: { classN
         ) : (
           <span>{destination === "seat-covers" ? "Seat covers" : "Select your car"}</span>
         )}
-        <ChevronRight className="size-3.5 opacity-60" />
+        <ChevronRight className={cn("size-3.5 opacity-60", vehicle && "sm:hidden")} />
        </Button>
       {vehicle && (
-         <Button variant="ghost" size="sm" type="button" onClick={() => setVehicle(null)} className="hidden h-auto px-0 text-xs text-muted-foreground underline-offset-2 hover:underline sm:inline" aria-label="Clear vehicle">
-          Clear
-         </Button>
+        <button type="button" onClick={() => setVehicle(null)} aria-label="Clear vehicle" className="absolute right-2 top-1/2 hidden size-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-background hover:text-foreground sm:inline-flex">
+          <X className="size-3.5" />
+        </button>
       )}
        <VehicleDialog open={open} onOpenChange={setOpen} destination={destination} />
-    </>
+    </span>
   );
 }
 

@@ -262,7 +262,7 @@ function CheckoutPage() {
                   return (
                     <div key={item.id} className="grid grid-cols-[56px_minmax(0,1fr)_auto] gap-3 py-4">
                       <Link to="/product/$slug" params={{ slug: item.product.slug }} className="size-14 overflow-hidden rounded-lg bg-secondary">
-                        {item.product.image ? <img src={item.product.image} alt="" className="size-full object-contain p-1" /> : null}
+                        {item.product.image ? <img src={item.product.image} alt={item.product.name} className="size-full object-contain p-1" /> : null}
                       </Link>
                       <div className="min-w-0">
                         <Link to="/product/$slug" params={{ slug: item.product.slug }} className="line-clamp-2 text-sm font-bold leading-snug hover:text-primary">

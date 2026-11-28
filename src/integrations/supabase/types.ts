@@ -611,6 +611,7 @@ export type Database = {
           product_priority: number
           sale_ends_at: string | null
           sale_price: number | null
+          seo_short_name: string | null
           sku: string | null
           slug: string
           source_name: string
@@ -640,6 +641,7 @@ export type Database = {
           product_priority?: number
           sale_ends_at?: string | null
           sale_price?: number | null
+          seo_short_name?: string | null
           sku?: string | null
           slug: string
           source_name?: string
@@ -669,6 +671,7 @@ export type Database = {
           product_priority?: number
           sale_ends_at?: string | null
           sale_price?: number | null
+          seo_short_name?: string | null
           sku?: string | null
           slug?: string
           source_name?: string
@@ -929,6 +932,7 @@ export type Database = {
         Row: {
           body_type: string
           created_at: string
+          hero_installation_id: string | null
           id: string
           is_featured: boolean
           make_id: string
@@ -942,6 +946,7 @@ export type Database = {
         Insert: {
           body_type?: string
           created_at?: string
+          hero_installation_id?: string | null
           id?: string
           is_featured?: boolean
           make_id: string
@@ -955,6 +960,7 @@ export type Database = {
         Update: {
           body_type?: string
           created_at?: string
+          hero_installation_id?: string | null
           id?: string
           is_featured?: boolean
           make_id?: string

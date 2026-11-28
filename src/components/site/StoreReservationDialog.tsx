@@ -75,7 +75,7 @@ export function StoreReservationDialog({ product, vehicle }: { product: Product;
               <DialogDescription>No online payment. We’ll confirm the item is held before you travel.</DialogDescription>
             </DialogHeader>
             <div className="flex items-center gap-3 rounded-lg bg-secondary p-3">
-              {product.image ? <img src={product.image} alt="" className="size-14 rounded-md bg-background object-contain p-1" /> : null}
+              {product.image ? <img src={product.image} alt={product.name} className="size-14 rounded-md bg-background object-contain p-1" /> : null}
               <div className="min-w-0"><p className="line-clamp-2 text-sm font-bold">{product.name}</p><p className="text-sm font-extrabold text-primary">{formatNaira(effectivePrice(product))}</p></div>
             </div>
             <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">

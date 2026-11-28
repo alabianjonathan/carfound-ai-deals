@@ -7,6 +7,7 @@ import { vehiclePageQuery } from "@/lib/vehicle-page-query";
 import { getCategoryVehicleLinks } from "@/lib/vc.functions";
 import { getVehicleRedirect } from "@/lib/vehicle-redirects.functions";
 import { breadcrumbLd, faqLd, itemListLd, jsonLd, pageMeta, paginatedTitle } from "@/lib/seo";
+import { CATEGORY_GUIDES } from "@/lib/category-guides";
 import { VehiclePageView } from "@/components/site/VehiclePage";
 import { Breadcrumbs, EmptyState, Pagination, SectionHeading } from "@/components/site/Shared";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
@@ -165,12 +166,12 @@ export const Route = createFileRoute("/$slug")({
       return {
         ...meta,
         ...(match.search.pickup || match.search.vehicle ? { meta: [...meta.meta, { name: "robots", content: "noindex, follow" }] } : {}),
-        scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Shop", path: "/shop" }, { name: category.name, path }])), jsonLd(itemListLd(products, category.name))],
+        scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Shop", path: "/shop" }, { name: category.name, path }])), jsonLd(itemListLd(products, category.name)), ...(CATEGORY_GUIDES[category.slug] ? [jsonLd(faqLd(CATEGORY_GUIDES[category.slug]!.faqs))] : [])],
       };
     }
     const d = loaderData.vehicle;
     const name = `${d.vehicle.makeName} ${d.vehicle.modelName}`;
-    const hero = d.installations[0]?.cover ?? d.specific[0]?.image ?? d.addons[0]?.image;
+    const hero = d.hero?.cover ?? d.specific[0]?.image ?? d.addons[0]?.image;
     const metadata = pageMeta({
         title: `${name} Accessories in Nigeria | CarAccessories.ng`,
         description: `Shop accessories that fit the ${name}: ${d.vehicle.makeName}-specific items plus universal seat covers, mats, safety kits & more. Real Naira prices, fitment checked.`,
@@ -227,6 +228,7 @@ function CategoryPage({ slug }: { slug: string }) {
     <div className="container-page py-8">
       <Breadcrumbs items={[{ name: "Shop", to: "/shop" }, { name: category.name }]} />
       <SectionHeading as="h1" title={paginatedTitle(slug === "seat-covers" ? "Car Seat Covers & Prices in Nigeria" : slug === "car-floor-mats" ? "Car Foot Mats & Floor Mat Prices in Nigeria" : slug === "air-fresheners" ? "Car Air Fresheners in Nigeria" : category.name, page)} description={`${slug === "seat-covers" ? "Compare leather car seat cover prices for Toyota, Lexus, Honda and more. Check your seat layout and colour, then reserve to inspect and pay at our Ikeja store in Lagos." : slug === "car-floor-mats" || slug === "air-fresheners" ? CATEGORY_DESCRIPTION[slug] : category.description ?? ""}${paged.pages > 1 ? ` ${data.total} products · page ${paged.page} of ${paged.pages}.` : ""}`.trim() || undefined} action={<VehicleChip destination={slug === "seat-covers" ? "seat-covers" : "accessories"} />} />
+      {CATEGORY_GUIDES[slug] && page === 1 && <p className="mb-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">{CATEGORY_GUIDES[slug]!.intro}</p>}
       {vehicleSlug && data.vehicle && <p className="mb-5 text-sm font-semibold">Showing {category.name.toLowerCase()} that fit the {data.vehicle.makeName} {data.vehicle.modelName} · <Link to="/$slug" params={{ slug }} search={{}} className="text-primary">Show all</Link></p>}
       {(slug === "seat-covers" || slug === "car-floor-mats") && vehicleLinks.length > 0 && (
         <section className="mb-7 border-y border-border py-5">
@@ -260,6 +262,7 @@ function CategoryPage({ slug }: { slug: string }) {
           <Pagination page={paged.page} pages={paged.pages} />
         </>
       )}
+      {CATEGORY_GUIDES[slug] && <section className="mt-14 max-w-3xl"><h2 className="text-xl font-extrabold">{category.name}: frequently asked questions</h2><dl className="mt-3 divide-y divide-border">{CATEGORY_GUIDES[slug]!.faqs.map((f) => <div key={f.q} className="py-3"><dt className="font-bold">{f.q}</dt><dd className="mt-1 text-sm text-muted-foreground">{f.a}</dd></div>)}</dl></section>}
       {slug === "seat-covers" && (
         <section className="mt-14 max-w-3xl">
           <SectionHeading as="h2" title="Car seat cover prices and buying guide in Nigeria" description="Prices, fit, 7-seater sets and where to buy in Lagos." />

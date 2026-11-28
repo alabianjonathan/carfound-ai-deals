@@ -103,12 +103,12 @@ async function loadCatalog(): Promise<CatalogSnapshot> {
     sb.from("vehicle_makes").select("id,name,slug").order("sort_order"),
     sb
       .from("vehicle_models")
-      .select("id,make_id,name,slug,body_type,seats,year_start,year_end,is_featured")
+      .select("id,make_id,name,slug,body_type,seats,year_start,year_end,is_featured,hero_installation_id")
       .order("sort_order"),
     sb
       .from("products")
       .select(
-        "id,name,slug,description,price,sale_price,sale_ends_at,image,images,category_id,brand,sku,stock_status,fitment_type,fitment_status,fitment_notes,installation_available,installation_price,bundle_eligible,product_priority,pickup_today_available,features,updated_at",
+        "id,name,slug,description,price,sale_price,sale_ends_at,image,images,category_id,brand,sku,stock_status,fitment_type,fitment_status,fitment_notes,installation_available,installation_price,seo_short_name,bundle_eligible,product_priority,pickup_today_available,features,updated_at",
       )
       .eq("is_active", true)
       .order("name"),

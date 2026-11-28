@@ -39,7 +39,7 @@ export function VehiclePageView({ data: initial, slug }: { data: ModelPageData; 
   const name = `${base.makeName} ${base.modelName}`;
   const vehicleSlug = `${base.makeSlug}-${base.modelSlug}`;
   const years = Array.from({ length: model.year_end - model.year_start + 1 }, (_, i) => model.year_end - i);
-  const photo = initial.installations[0];
+  const photo = initial.hero;
   return (
     <div className="container-page py-6">
       <Breadcrumbs items={[{ name: "Vehicles", to: "/vehicles" }, { name }]} />
@@ -57,6 +57,7 @@ export function VehiclePageView({ data: initial, slug }: { data: ModelPageData; 
         <section className="mt-6">
           <h2 className="mb-3 text-xl font-extrabold">Made for your {base.modelName}</h2>
           <ProductGrid>{data.specific.map((p, i) => <ProductCard key={p.id} product={p} fit="fits" priority={i < 1} />)}</ProductGrid>
+          {data.allSpecific.length > 0 && <div className="mt-4 text-sm"><h3 className="font-bold">More products made for {base.modelName}</h3><ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">{data.allSpecific.map((p) => <li key={p.slug}><Link to="/product/$slug" params={{ slug: p.slug }} className="text-primary hover:underline">{p.name}</Link></li>)}</ul></div>}
         </section>
       )}
 

@@ -11,26 +11,22 @@ import type { VehicleSelection } from "@/lib/types";
 import { vehicleLabel } from "@/lib/format";
 import { RecommendationResults, RecommendationSkeleton } from "@/components/site/RecommendationResults";
 import { VehicleSelector } from "@/components/site/VehicleSelector";
-import { Breadcrumbs } from "@/components/site/Shared";
+import { GuideFaqs, GuideIntro, guidePicksQuery } from "@/components/site/GuideIntro";
+import { GUIDE_CONTENT } from "@/lib/guided-shopping-content";
 import { RecommendationAccess } from '@/components/site/RecommendationAccess';
 
-const FAQS = [
-  { q: "What should I buy first after buying a car in Nigeria?", a: "Start with safety essentials — a fire extinguisher, warning triangle and a jump starter or emergency kit — then protect the interior with floor mats and seat covers." },
-  { q: "Do these recommendations fit my exact car?", a: "Every item is checked against our fitment database. Vehicle-specific items show 'Fits your car'; universal items are marked so you can confirm specifications." },
-  { q: "Can I buy the whole starter pack at once?", a: "Yes — use 'Add All to Cart' to add every recommended item in one click." },
-];
 
 export const Route = createFileRoute("/new-car")({
-  loader: async ({ context }) => ({ seo: await loadSeo(context) }),
+  loader: async ({ context }) => { await context.queryClient.ensureQueryData(guidePicksQuery("new-car")); return { seo: await loadSeo(context) }; },
   head: ({ loaderData }) => ({
     ...seoMeta(loaderData?.seo, "newcar"),
-    scripts: [jsonLd(faqLd(FAQS))],
+    scripts: [jsonLd(faqLd(GUIDE_CONTENT["new-car"].faqs))],
   }),
   component: NewCarAccess,
 });
 
 function NewCarAccess() {
-  return <RecommendationAccess heading="New Car Accessories Starter Pack" next="/new-car"><NewCarPage /></RecommendationAccess>;
+  return <><GuideIntro kind="new-car" crumb="I just bought a car" /><RecommendationAccess headingLevel={2} heading="Build a starter pack for your car" next="/new-car"><NewCarPage /></RecommendationAccess><GuideFaqs kind="new-car" /></>;
 }
 
 const GROUP_LABELS = {
@@ -58,12 +54,11 @@ function NewCarPage() {
 
   return (
     <div className="container-page py-8">
-      <Breadcrumbs items={[{ name: "I just bought a car" }]} />
       <div className="mx-auto max-w-3xl text-center">
         <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-primary-soft text-primary">
           <PartyPopper className="size-6" />
         </div>
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Congratulations on your new car</h1>
+        <h2 className="text-2xl font-extrabold tracking-tight">Build your starter pack</h2>
         <p className="mt-2 text-muted-foreground">Tell us what you bought and we'll build a starter pack — the important items first, optional upgrades last.</p>
       </div>
 
@@ -95,17 +90,6 @@ function NewCarPage() {
         {run.data && !run.isPending && <RecommendationResults result={run.data} title="Your new-car starter pack" addAllLabel="Add Starter Pack to Cart" groupLabels={GROUP_LABELS} />}
       </div>
 
-      <section className="mx-auto mt-16 max-w-3xl">
-        <h2 className="text-xl font-extrabold tracking-tight">New car owner FAQs</h2>
-        <dl className="mt-4 divide-y divide-border">
-          {FAQS.map((f) => (
-            <div key={f.q} className="py-4">
-              <dt className="font-bold">{f.q}</dt>
-              <dd className="mt-1 text-sm text-muted-foreground">{f.a}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
     </div>
   );
 }

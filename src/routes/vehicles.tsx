@@ -1,7 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getAllVehicles } from "@/lib/catalog.functions";
-import { breadcrumbLd, jsonLd } from "@/lib/seo";
+import { breadcrumbLd, faqLd, jsonLd } from "@/lib/seo";
+import { VEHICLES_GUIDE } from "@/lib/category-guides";
 import { loadSeo, seoMeta } from "@/lib/seo-pages";
 import { Breadcrumbs, SectionHeading } from "@/components/site/Shared";
 import { VehicleSelector } from "@/components/site/VehicleSelector";
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/vehicles")({
   },
   head: ({ loaderData }) => ({
     ...seoMeta(loaderData?.seo, "vehicles"),
-    scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Vehicles", path: "/vehicles" }]))],
+    scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Vehicles", path: "/vehicles" }])), jsonLd(faqLd(VEHICLES_GUIDE.faqs))],
   }),
   component: VehiclesPage,
 });
@@ -27,6 +28,7 @@ function VehiclesPage() {
     <div className="container-page py-8">
       <Breadcrumbs items={[{ name: "Vehicles" }]} />
       <SectionHeading as="h1" eyebrow="Shop by vehicle" title="Accessories for the cars Nigerians drive" description="Pick your make and model to see everything that fits — or use the selector." />
+      <p className="mb-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">{VEHICLES_GUIDE.intro}</p>
       <div className="surface-panel mb-12 p-4 sm:p-6">
         <VehicleSelector onSelect={(v) => void navigate({ to: "/$slug", params: { slug: `${v.makeSlug}-${v.modelSlug}-accessories` }, search: {} })} />
       </div>
@@ -49,6 +51,7 @@ function VehiclesPage() {
           </section>
         ))}
       </div>
+      <section className="mt-14 max-w-3xl"><h2 className="text-xl font-extrabold">Shopping by vehicle: FAQs</h2><dl className="mt-3 divide-y divide-border">{VEHICLES_GUIDE.faqs.map((f) => <div key={f.q} className="py-3"><dt className="font-bold">{f.q}</dt><dd className="mt-1 text-sm text-muted-foreground">{f.a}</dd></div>)}</dl></section>
     </div>
   );
 }

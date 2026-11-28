@@ -35,6 +35,7 @@ export interface VehicleModel {
   year_start: number;
   year_end: number;
   is_featured: boolean;
+  hero_installation_id?: string | null;
 }
 
 export interface Compatibility {
@@ -67,6 +68,7 @@ export interface Product {
   fitment_status?: FitmentStatus | null;
   fitment_notes?: string | null;
   installation_available?: boolean;
+  seo_short_name?: string | null;
   installation_price?: number | null;
   bundle_eligible?: boolean;
   product_priority?: number;
