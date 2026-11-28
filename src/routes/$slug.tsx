@@ -118,7 +118,7 @@ export const Route = createFileRoute("/$slug")({
       return { kind: "category" as const, category, count: data.total, products: data.products.slice(0, 20), vehicleLinks, minPrice };
     }
     if (isVehicleSlug(params.slug)) {
-      const vehicle = await context.queryClient.ensureQueryData(vehicleQuery(params.slug, deps.year));
+      const vehicle = await context.queryClient.ensureQueryData(vehicleQuery(params.slug, null));
       if (!vehicle) throw notFound();
       return { kind: "vehicle" as const, vehicle };
     }
@@ -146,13 +146,15 @@ export const Route = createFileRoute("/$slug")({
     const d = loaderData.vehicle;
     const name = `${d.vehicle.makeName} ${d.vehicle.modelName}`;
     const hero = d.specific[0]?.image ?? d.essentials[0]?.image;
-    return {
-      ...pageMeta({
+    const metadata = pageMeta({
         title: `${name} Accessories in Nigeria | CarAccessories.ng`,
         description: `Shop accessories that fit the ${name}: ${d.vehicle.makeName}-specific items plus universal seat covers, mats, safety kits & more. Real Naira prices, fitment checked.`,
         path,
         ...(hero ? { image: hero } : {}),
-      }),
+      });
+    return {
+      ...metadata,
+      meta: [...metadata.meta, ...(d.modelSpecificCount < 3 || match.search.year != null || (match.search.page ?? 1) > 1 || match.search.pickup ? [{ name: "robots", content: "noindex, follow" }] : [])],
       scripts: [
         jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Vehicles", path: "/vehicles" }, { name: `${name} accessories`, path }])),
         jsonLd(faqLd(vehicleFaqs(d))),
@@ -177,8 +179,7 @@ function SlugPage() {
 }
 
 function VehicleSlugPage({ slug }: { slug: string }) {
-  const { year } = Route.useSearch();
-  const { data } = useSuspenseQuery(vehicleQuery(slug, year ?? null));
+  const { data } = useSuspenseQuery(vehicleQuery(slug, null));
   if (!data) return null;
   return <VehiclePageView data={data} path={`/${slug}`} />;
 }
@@ -206,7 +207,7 @@ function CategoryPage({ slug }: { slug: string }) {
           <h2 className="text-lg font-extrabold">Find {slug === "seat-covers" ? "seat covers" : "floor mats"} for your car</h2>
           <p className="mt-1 text-sm text-muted-foreground">Choose your brand and model, then compare prices and verified fitment details.</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            {vehicleLinks.map((l) => { const [, cat, veh] = l.path.split("/"); return cat && veh ? <Button key={l.path} asChild variant="outline"><Link to="/$cat/$veh" params={{ cat, veh }}>{l.label}<ArrowRight className="size-3.5" /></Link></Button> : null; })}
+            {vehicleLinks.map((l) => <Button key={l.path} asChild variant="outline"><Link to="/$slug" params={{ slug: l.path.slice(1) }} hash={slug}>{l.label}<ArrowRight className="size-3.5" /></Link></Button>)}
           </div>
         </section>
       )}
@@ -298,7 +299,7 @@ function CategoryPage({ slug }: { slug: string }) {
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {vehicleLinks.map((l) => (
               <li key={l.path}>
-                <Link to="/$cat/$veh" params={{ cat: l.path.split("/")[1]!, veh: l.path.split("/")[2]! }} className="surface-card surface-card-hover flex items-center justify-between p-3 text-sm font-semibold">
+                <Link to="/$slug" params={{ slug: l.path.slice(1) }} hash={slug} className="surface-card surface-card-hover flex items-center justify-between p-3 text-sm font-semibold">
                   {l.label} <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
                 </Link>
               </li>

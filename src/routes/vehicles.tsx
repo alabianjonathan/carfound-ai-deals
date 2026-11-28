@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getAllVehicles } from "@/lib/catalog.functions";
 import { breadcrumbLd, jsonLd } from "@/lib/seo";
@@ -22,12 +22,13 @@ export const Route = createFileRoute("/vehicles")({
 
 function VehiclesPage() {
   const { data } = useSuspenseQuery(q);
+  const navigate = useNavigate();
   return (
     <div className="container-page py-8">
       <Breadcrumbs items={[{ name: "Vehicles" }]} />
       <SectionHeading as="h1" eyebrow="Shop by vehicle" title="Accessories for the cars Nigerians drive" description="Pick your make and model to see everything that fits — or use the selector." />
       <div className="surface-panel mb-12 p-4 sm:p-6">
-        <VehicleSelector onSelect={(v) => (window.location.href = `/${v.makeSlug}-${v.modelSlug}-accessories${v.year ? `?year=${v.year}` : ""}`)} />
+        <VehicleSelector onSelect={(v) => void navigate({ to: "/$slug", params: { slug: `${v.makeSlug}-${v.modelSlug}-accessories` }, search: {} })} />
       </div>
       <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
         {data.map((make) => (
@@ -36,12 +37,12 @@ function VehiclesPage() {
             <ul className="mt-3 space-y-1.5">
               {make.models.map((m) => (
                 <li key={m.id}>
-                  <Link to="/$slug" params={{ slug: `${make.slug}-${m.slug}-accessories` }} className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold hover:bg-accent">
+                  {m.productCount >= 3 ? <Link to="/$slug" params={{ slug: `${make.slug}-${m.slug}-accessories` }} className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold hover:bg-accent">
                     <span>
                       {make.name} {m.name} accessories
                     </span>
                     <span className="text-xs text-muted-foreground">{m.productCount ? `${m.productCount} specific` : "universal"}</span>
-                  </Link>
+                  </Link> : <div className="flex items-center justify-between gap-3 px-3 py-2 text-sm text-muted-foreground"><span>{make.name} {m.name} accessories</span><span className="text-xs">{m.productCount} specific</span></div>}
                 </li>
               ))}
             </ul>

@@ -87,9 +87,9 @@ function HomePage() {
                   <span>
                     Shopping for: <b>{vehicleLabel(vehicle)}</b>
                   </span>
-                  <Link to="/$slug" params={{ slug: `${vehicle.makeSlug}-${vehicle.modelSlug}-accessories` }} search={vehicle.year ? { year: vehicle.year } : {}} className="font-semibold text-primary hover:underline">
+                  {raw.indexableModelIds.includes(vehicle.modelId) ? <Link to="/$slug" params={{ slug: `${vehicle.makeSlug}-${vehicle.modelSlug}-accessories` }} search={{}} className="font-semibold text-primary hover:underline">
                     See what fits →
-                  </Link>
+                  </Link> : <Link to="/shop" className="font-semibold text-primary hover:underline">See what fits →</Link>}
                 </div>
               )}
               <AiPromptBox />

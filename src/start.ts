@@ -92,7 +92,19 @@ const botProtectionMiddleware = createMiddleware().server(async ({ next, request
   return next();
 });
 
+const vehicleRedirectMiddleware = createMiddleware().server(async ({ next, request }) => {
+  if (request.method !== "GET" && request.method !== "HEAD") return next();
+  const url = new URL(request.url);
+  const parts = url.pathname.split("/").filter(Boolean);
+  if (parts.length < 2 || ["api", "assets", "product", "blog", "admin", "collections", "delivery", "car-accessories", "seat-covers-by-colors"].includes(parts[0] ?? "")) return next();
+  const { getCatalog } = await import("./lib/catalog.server");
+  const { vehicleRedirect } = await import("./lib/vehicle-consolidation");
+  const target = vehicleRedirect(url.pathname, await getCatalog());
+  if (!target) return next();
+  return new Response(null, { status: 301, headers: { Location: target, "Cache-Control": "public, max-age=300" } });
+});
+
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
-  requestMiddleware: [geoBlockMiddleware, botProtectionMiddleware, errorMiddleware, csrfMiddleware],
+  requestMiddleware: [geoBlockMiddleware, botProtectionMiddleware, errorMiddleware, csrfMiddleware, vehicleRedirectMiddleware],
 }));

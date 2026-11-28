@@ -25,11 +25,7 @@ export function VehicleDialog({ open, onOpenChange, destination = "accessories" 
            submitLabel={destination === "seat-covers" ? "Show seat covers" : "Save my car"}
           onSelect={(v) => {
             onOpenChange(false);
-             if (destination === "seat-covers") {
-               void navigate({ to: "/$cat/$veh", params: { cat: "seat-covers", veh: `${v.makeSlug}-${v.modelSlug}${v.year ? `-${v.year}` : ""}` } });
-             } else {
-               void navigate({ to: "/$slug", params: { slug: `${v.makeSlug}-${v.modelSlug}-accessories` }, search: v.year ? { year: v.year } : {} });
-             }
+            void navigate({ to: "/$slug", params: { slug: `${v.makeSlug}-${v.modelSlug}-accessories` }, search: {}, hash: destination === "seat-covers" ? "seat-covers" : "" });
           }}
         />
       </DialogContent>

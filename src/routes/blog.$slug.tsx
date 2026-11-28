@@ -93,7 +93,7 @@ function BlogPostPage() {
         {/seat.cover|floor.mat|carplay|android|camry/i.test(`${post.title} ${post.slug}`) && <nav aria-label="Shop this guide" className="mt-8 flex flex-wrap gap-3 border-y border-border py-5">
           {/seat.cover|camry/i.test(`${post.title} ${post.slug}`) && <Button asChild variant="outline"><Link to="/$slug" params={{ slug: "seat-covers" }}>Shop seat covers</Link></Button>}
           {/floor.mat|camry/i.test(`${post.title} ${post.slug}`) && <Button asChild variant="outline"><Link to="/$slug" params={{ slug: "car-floor-mats" }}>Shop floor mats</Link></Button>}
-          {/camry/i.test(`${post.title} ${post.slug}`) && <Button asChild variant="outline"><Link to="/$cat/$veh" params={{ cat: "seat-covers", veh: "toyota-camry" }}>Camry seat covers</Link></Button>}
+          {/camry/i.test(`${post.title} ${post.slug}`) && <Button asChild variant="outline"><Link to="/$slug" params={{ slug: "toyota-camry-accessories" }} hash="seat-covers">Camry seat covers</Link></Button>}
           {/carplay|android/i.test(`${post.title} ${post.slug}`) && <Button asChild variant="outline"><Link to="/$slug" params={{ slug: "android-car-stereo" }}>Shop Android car screens</Link></Button>}
         </nav>}
         <div className="surface-panel mt-12 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">

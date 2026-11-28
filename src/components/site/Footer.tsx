@@ -26,17 +26,6 @@ const SOCIAL_LINKS = [
 ] as const;
 
 
-const VEHICLE_LINKS = [
-  ["toyota-camry-accessories", "Toyota Camry"],
-  ["toyota-corolla-accessories", "Toyota Corolla"],
-  ["toyota-highlander-accessories", "Toyota Highlander"],
-  ["toyota-rav4-accessories", "Toyota RAV4"],
-  ["lexus-rx350-accessories", "Lexus RX350"],
-  ["lexus-es350-accessories", "Lexus ES350"],
-  ["honda-accord-accessories", "Honda Accord"],
-  ["mercedes-benz-c-class-accessories", "Mercedes-Benz C-Class"],
-] as const;
-
 const GUIDE_LINKS = [
   ["tinted-glass-permit-nigeria-guide", "Tinted glass permit guide"],
   ["car-seat-cover-price-nigeria", "Car seat cover prices"],
@@ -54,7 +43,7 @@ const CATEGORY_LINKS = [
   ["cleaning-products", "Cleaning Products"],
 ] as const;
 
-export function Footer() {
+export function Footer({ vehicleLinks }: { vehicleLinks: { slug: string; label: string }[] }) {
   return (
     <footer className="border-t border-border bg-secondary/50">
       <div className="container-page grid gap-10 py-14 md:grid-cols-3 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1fr_1fr]">
@@ -86,7 +75,7 @@ export function Footer() {
         <div>
           <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Shop by vehicle</h3>
           <ul className="mt-4 space-y-2 text-sm">
-            {VEHICLE_LINKS.map(([slug, label]) => (
+            {vehicleLinks.slice(0, 8).map(({ slug, label }) => (
               <li key={slug}>
                 <Link to="/$slug" params={{ slug: slug }} className="text-foreground/80 hover:text-primary">
                   {label} accessories

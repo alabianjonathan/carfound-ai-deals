@@ -17,6 +17,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { jsonLd, organizationLd } from "@/lib/seo";
 import { SessionProvider } from "@/lib/session";
 import { SiteSettingsProvider, type SiteSettingsMap } from "@/lib/site-settings";
+import { getAllVehicles } from "@/lib/catalog.functions";
 import { getSiteSettings } from "@/lib/blog.functions";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -130,11 +131,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       jsonLd(organizationLd()),
     ],
   }),
-  loader: async ({ context }): Promise<{ settings: SiteSettingsMap }> => {
+  loader: async ({ context }): Promise<{ settings: SiteSettingsMap; vehicleLinks: { slug: string; label: string }[] }> => {
     const settings = await context.queryClient
       .ensureQueryData({ queryKey: ["site-settings"], queryFn: () => getSiteSettings(), staleTime: 60_000 })
       .catch(() => ({}) as SiteSettingsMap);
-    return { settings: settings ?? {} };
+    const vehicles = await context.queryClient.ensureQueryData({ queryKey: ["all-vehicles"], queryFn: () => getAllVehicles(), staleTime: 60_000 });
+    const vehicleLinks = vehicles.flatMap((make) => make.models.filter((m) => m.productCount >= 3).map((m) => ({ slug: `${make.slug}-${m.slug}-accessories`, label: `${make.name} ${m.name}` })));
+    return { settings: settings ?? {}, vehicleLinks };
   },
   shellComponent: RootShell,
   component: RootComponent,
@@ -160,6 +163,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const vehicleLinks = Route.useLoaderData()?.vehicleLinks ?? [];
   const settings = (Route.useLoaderData() as { settings: SiteSettingsMap } | undefined)?.settings ?? {};
   const router = useRouter();
   const isAdmin = useRouterState({ select: (s) => s.location.pathname.startsWith("/admin") });
@@ -214,7 +218,7 @@ function RootComponent() {
             <main className="flex-1">
               <Outlet />
             </main>
-            <Footer />
+            <Footer vehicleLinks={vehicleLinks} />
             <MobileTabBar />
             <WhatsAppChatButton />
             <PushOptIn />

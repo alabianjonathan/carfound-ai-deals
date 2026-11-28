@@ -13,15 +13,15 @@ TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-
 - Share retired detail-page slug sets between route redirects and sitemap exclusions; why: avoid submitting redirected URLs as indexable content. Sitemap source failures must propagate rather than produce an empty successful sitemap.
 - Keep confirmed renamed product mappings in a browser-safe module with concrete redirect tests; why: recover old product links without broad redirects or invented replacements.
 - Catalogue snapshot is cached in memory 5 min fresh, then served stale while one background refresh runs (up to 30 min); why: full-catalogue reloads were the top database load.
-- Render vehicle seat-cover shopping through a dedicated view on the existing category×vehicle route, with shared browser-safe filtering and FAQ helpers; why: personalise shopping without duplicate URLs or changes to stored fitment.
-- Keep the shared car picker destination configurable, with the header targeting existing seat-cover vehicle routes; why: open personalised seat-cover shopping without changing general accessory pickers.
+- Render seat-cover shopping as an embedded section of the consolidated model page, with browser-safe filters and FAQ helpers; why: preserve personalised shopping without duplicate vehicle URLs.
+- Keep the shared car picker destination configurable, with the header targeting the seat-cover anchor on the model page; why: open personalised shopping without retired URLs.
 - Rank seat-cover options by stored vehicle seating capacity within each fitment group before deterministic per-car ordering; why: surface relevant row coverage without changing compatibility claims.
 - Keep structured store address and regular opening hours in the shared BUSINESS SEO constant; why: avoid conflicting search-visible contact details across pages.
 - Derive Android-stereo collection search prices from its existing loader data in the shared collection head helper; why: keep both URL variants consistent without stale price claims or duplicate metadata plumbing.
 - Keep phone installation manifest-only with shared head metadata and local icons, without an app-shell service worker; why: support iOS and Android home-screen launches without stale preview caches or unrequested offline behavior.
 - Render the install banner only below the tablet breakpoint and outside installed standalone mode, using browser install prompts when available and platform-specific instructions otherwise; why: offer phone installation without desktop clutter or false automatic-install claims.
 
-- Render shopping comparisons through browser-safe catalogue fact extraction, with URL-backed vehicle seat-cover pagination; why: keep prices/fitment current and deeper products crawlable without inventing missing details.
+- Render shopping comparisons through browser-safe catalogue fact extraction and local model-section expansion; why: retain current fitment and pricing without duplicate filtered URLs.
 - Gift discovery uses browser-safe catalogue filters; checkout saves session-scoped order snapshots after fresh stock/price checks, with admin-only order/enquiry reads and separate recipient packing slips; why: preserve gift details without exposing purchaser information or promising unconfigured bundles.
 - Build gift combos in browser-safe helpers from available catalogue items, enforce item-kind uniqueness inside combos and product uniqueness across visible results, cap current-price totals and add through the shared multi-item cart action; why: offer varied budget gifts without inventing products, discounts or packaging.
 - Gift shopping filters use shared browser-safe numeric query normalization, absent unused defaults, browser history and a clean no-slash canonical with noindex on material filters; why: avoid quoted-value redirects and duplicate indexing while preserving shareable budget state.
@@ -38,3 +38,5 @@ TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-
 - Repair editorial titles only through exact slug-and-malformed-title matches; why: leave future admin corrections and effective existing wording untouched.
 - Apply shared pagination title suffixes without rewriting page-one titles; why: distinguish deeper listings while preserving search intent.
 - Keep country rejection in the tested geo-block helper before bot exemptions; why: blocked regions must not bypass access rules through crawler user agents.
+
+- Share model-specific eligibility, legacy URL resolution and category grouping in vehicle-consolidation.ts; apply redirects in request middleware and client loaders, and use exact-model eligibility for sitemap/navigation/robots; why: avoid mismatched indexing or redirect targets.

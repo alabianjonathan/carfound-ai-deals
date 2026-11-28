@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { CATEGORY_ALIASES, parseVehicleParam, vcPath, categoryHasYearBounds, categorySupportsUniversalVehiclePage, eligibleYears, type VehicleCategoryData } from "./vc";
 import type { CatalogSnapshot } from "./catalog.server";
+import { modelIsIndexable } from "./vehicle-consolidation";
 
 /**
  * Vehicle × category SEO pages: /car-floor-mats/lexus-rx350-2010 etc.
@@ -170,7 +171,7 @@ export const getCategoryVehicleLinks = createServerFn({ method: "GET" })
     const category = cat.categories.find((c) => c.slug === data.categorySlug);
     if (!category) return [];
     return cat.models
-      .filter((m) => m.is_featured)
+      .filter((m) => m.is_featured && modelIsIndexable(cat.products, m.make_id, m.id))
       .map((m) => {
         const mk = cat.makes.find((x) => x.id === m.make_id);
         if (!mk) return null;

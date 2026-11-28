@@ -2,17 +2,12 @@ import type { Category, Product, VehicleModel, VehicleSelection } from "./types"
 import { effectivePrice, formatNaira } from "./format";
 
 /**
- * Vehicle × category programmatic SEO engine — shared, browser-safe helpers.
- *
- * URLs: /{cat-prefix}/{make}-{model}[-{year}]  e.g. /car-floor-mats/lexus-rx350-2010
- * Category prefixes are short aliases; each maps to a real category slug.
+ * Browser-safe category/fitment helpers. Legacy category×vehicle URLs are
+ * retired; shopping links now point to the single consolidated model page.
  */
 
 /**
- * URL prefix per category slug. The prefix always equals the parent category
- * slug so a vehicle page sits under its real category (e.g.
- * /car-electronics/toyota-camry). Short legacy prefixes live in
- * CATEGORY_ALIASES below and 301-redirect here.
+ * Former URL prefixes, retained for resolving old links and category data.
  */
 export const CATEGORY_PREFIX: Record<string, string> = {
   "car-floor-mats": "car-floor-mats",
@@ -63,7 +58,7 @@ export const CATEGORY_ALIASES: Record<string, string> = {
 export function vcPath(categorySlug: string, vehicle: { makeSlug: string; modelSlug: string; year?: number | null }): string | null {
   const prefix = CATEGORY_PREFIX[categorySlug];
   if (!prefix) return null;
-  return `/${prefix}/${vehicle.makeSlug}-${vehicle.modelSlug}${vehicle.year ? `-${vehicle.year}` : ""}`;
+  return `/${vehicle.makeSlug}-${vehicle.modelSlug}-accessories`;
 }
 
 /** Split "lexus-rx350-2010" → { vehicleKey: "lexus-rx350", year: 2010 } */

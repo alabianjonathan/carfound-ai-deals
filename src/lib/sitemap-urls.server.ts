@@ -5,6 +5,7 @@
  */
 import { indexableBlogEntries, indexableProductEntries } from "./retired-content";
 import { GIFT_PAGE_PATH } from "./gift-search";
+import { modelIsIndexable } from "./vehicle-consolidation";
 
 export const SITEMAP_BASE_URL = "https://caraccessories.ng";
 
@@ -79,19 +80,9 @@ export async function categoryUrls(): Promise<SitemapUrl[]> {
   for (const c of CITIES) urls.push({ loc: `/delivery/${c.slug}`, priority: "0.8", changefreq: "weekly" });
   for (const m of cat.models) {
     const make = cat.makes.find((x) => x.id === m.make_id);
-    if (!make) continue;
+    if (!make || !modelIsIndexable(cat.products, make.id, m.id)) continue;
     urls.push({ loc: `/${make.slug}-${m.slug}-accessories`, priority: m.is_featured ? "0.9" : "0.7", changefreq: "weekly" });
-    // Year pages only for featured models, most recent 12 years, to keep the sitemap focused.
-    if (m.is_featured) {
-      for (let y = m.year_end; y >= Math.max(m.year_start, m.year_end - 11); y--) {
-        urls.push({ loc: `/${make.slug}/${m.slug}/${y}/accessories`, priority: "0.5", changefreq: "monthly" });
-      }
-    }
   }
-  // Vehicle × category programmatic pages (e.g. /car-floor-mats/lexus-rx350-2010) — only
-  // combinations with real vehicle-specific products are included.
-  const { vehicleCategoryComboUrls } = await import("./vc.server");
-  urls.push(...(await vehicleCategoryComboUrls()));
   return urls;
 }
 

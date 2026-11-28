@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { Category, FitVerdict, Product, ProductReview, ReviewSummary, VehicleMake, VehicleModel, VehicleSelection } from "./types";
 import { sevenSeaterVisible } from "./fit";
+import { modelIsIndexable, modelSpecificProducts } from "./vehicle-consolidation";
 
 export const getVehicleData = createServerFn({ method: "GET" }).handler(
   async (): Promise<{ makes: VehicleMake[]; models: VehicleModel[] }> => {
@@ -107,6 +108,7 @@ export interface VehiclePageData {
   vehicle: VehicleSelection;
   model: VehicleModel;
   specific: Product[];
+  modelSpecificCount: number;
   universal: Product[];
   essentials: Product[];
   popular: Product[];
@@ -121,7 +123,8 @@ export const getVehiclePage = createServerFn({ method: "GET" })
     const cat = await getCatalog();
     const vehicle = resolveVehicle(cat, { makeSlug: data.makeSlug, modelSlug: data.modelSlug, year: data.year ?? null });
     if (!vehicle) return null;
-    const model = cat.models.find((m) => m.id === vehicle.modelId)!;
+    const model = cat.models.find((m) => m.id === vehicle.modelId);
+    if (!model) return null;
     const all = productsForVehicle(cat, vehicle);
     const specific = all.filter((x) => x.fit === "fits").map((x) => x.product);
     const universal = all.filter((x) => x.fit === "universal").map((x) => x.product);
@@ -137,16 +140,16 @@ export const getVehiclePage = createServerFn({ method: "GET" })
     const popular = byTag(model.seats >= 7 ? "family" : "interior", 6);
     const relatedModels = cat.models
       .filter((m) => m.id !== model.id && (m.make_id === model.make_id || m.body_type === model.body_type))
-      .filter((m) => m.is_featured)
+      .filter((m) => m.is_featured && modelIsIndexable(cat.products, m.make_id, m.id))
       .slice(0, 8)
       .map((m) => {
-        const mk = cat.makes.find((x) => x.id === m.make_id)!;
-        return { ...m, makeName: mk.name, makeSlug: mk.slug };
-      });
+        const mk = cat.makes.find((x) => x.id === m.make_id);
+        return mk ? { ...m, makeName: mk.name, makeSlug: mk.slug } : null;
+      }).filter((m): m is NonNullable<typeof m> => m != null);
     const categoryCounts = cat.categories
       .map((category) => ({ category, count: all.filter((x) => x.product.category_id === category.id).length }))
       .filter((c) => c.count > 0);
-    return { vehicle, model, specific, universal, essentials, popular, relatedModels, categoryCounts };
+    return { vehicle, model, specific, modelSpecificCount: modelSpecificProducts(cat.products, vehicle.makeId, vehicle.modelId).length, universal, essentials, popular, relatedModels, categoryCounts };
   });
 
 function slimProduct<T extends { description: string | null; images: string[]; features: string[]; compatibility: unknown[]; fitment_notes?: string | null }>(p: T): T {
@@ -168,7 +171,7 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
     .concat(mustHaves.filter((p, i, arr) => arr.findIndex((q) => q.category_id === p.category_id) !== i))
     .slice(0, 10);
   const featuredModels = cat.models
-    .filter((m) => m.is_featured)
+    .filter((m) => m.is_featured && modelIsIndexable(cat.products, m.make_id, m.id))
     .map((m) => ({ ...m, makeName: cat.makes.find((x) => x.id === m.make_id)!.name, makeSlug: cat.makes.find((x) => x.id === m.make_id)!.slug }));
   // Most-viewed seat covers: ranked by recommendation priority (lower = more
   // recommended/popular). 7-seater sets are excluded from the generic list.
@@ -199,6 +202,7 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
     settings,
     makes: cat.makes,
     models: cat.models,
+    indexableModelIds: cat.models.filter((m) => modelIsIndexable(cat.products, m.make_id, m.id)).map((m) => m.id),
     categories: cat.categories,
     // Cards only need summary fields; dropping descriptions/fitment lists keeps
     // the homepage payload small for slow mobile networks.
@@ -237,6 +241,6 @@ export const getAllVehicles = createServerFn({ method: "GET" }).handler(async ()
   const cat = await getCatalog();
   return cat.makes.map((make) => ({
     ...make,
-    models: cat.models.filter((m) => m.make_id === make.id).map((m) => ({ ...m, productCount: cat.products.filter((p) => p.fitment_type !== "universal" && p.compatibility.some((c) => c.make_id === make.id && (c.model_id == null || c.model_id === m.id))).length })),
+    models: cat.models.filter((m) => m.make_id === make.id).map((m) => ({ ...m, productCount: modelSpecificProducts(cat.products, make.id, m.id).length })),
   }));
 });
