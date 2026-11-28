@@ -120,6 +120,9 @@ export const Route = createFileRoute("/$slug")({
     if (isVehicleSlug(params.slug)) {
       const vehicle = await context.queryClient.ensureQueryData(vehicleQuery(params.slug, null));
       if (!vehicle) throw notFound();
+      if (vehicle.modelSpecificCount < 3 && deps.year != null) {
+        throw redirect({ to: "/$slug", params: { slug: params.slug }, search: {}, statusCode: 301 });
+      }
       return { kind: "vehicle" as const, vehicle };
     }
     throw notFound();

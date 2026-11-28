@@ -5,6 +5,11 @@ import { CATEGORY_ALIASES, parseVehicleParam } from "./vc";
 export type VehicleCatalogue = { makes: VehicleMake[]; models: VehicleModel[]; products: Product[]; categories: Category[] };
 export const modelPath = (makeSlug: string, modelSlug: string) => `/${makeSlug}-${modelSlug}-accessories`;
 
+/** Thin model pages are model-only, including any saved vehicle preference. */
+export function modelPageYear(modelSpecificCount: number, year: number | null) {
+  return modelSpecificCount < 3 ? null : year;
+}
+
 /** Brand-wide and universal products never count toward model indexing. */
 export function modelSpecificProducts(products: Product[], makeId: string, modelId: string) {
   return products.filter((p) => p.fitment_type === "vehicle_specific" &&

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import { strictEqual, deepStrictEqual } from "node:assert/strict";
-import { modelIsIndexable, vehicleRedirect, consolidatedVehicleHref, vehicleCategorySections } from "./vehicle-consolidation";
+import { modelIsIndexable, modelPageYear, vehicleRedirect, consolidatedVehicleHref, vehicleCategorySections } from "./vehicle-consolidation";
 import type { Product, Category, VehicleModel, VehicleMake } from "./types";
 
 const make: VehicleMake = { id: "toyota", name: "Toyota", slug: "toyota" };
@@ -33,3 +33,18 @@ test("year filter honours recorded 2012–2017 boundaries and separates universa
 test("stored editorial links lose retired paths and year queries", () => strictEqual(consolidatedVehicleHref("/seat-covers/toyota-camry-2012?year=2012", cat), "/toyota-camry-accessories"));
 test("thin model navigation links fall back without removing the model page", () => strictEqual(consolidatedVehicleHref("/car-electronics/toyota-camry", { ...cat, products: [] }), "/car-electronics"));
 test("external links are preserved", () => strictEqual(consolidatedVehicleHref("https://carfanzy.com/seat-covers/toyota-camry", cat), "https://carfanzy.com/seat-covers/toyota-camry"));
+
+for (const [makeSlug, modelSlug] of [
+  ["toyota", "avalon"], ["toyota", "4runner"], ["toyota", "matrix"],
+  ["lexus", "es330"], ["lexus", "gx470"], ["mercedes-benz", "ml-class"],
+  ["land-rover", "range-rover"],
+] as const) {
+  test(`${makeSlug} ${modelSlug} thin page drops saved years and redirects year paths to its model-only address`, () => {
+    const thinCat = { ...cat, makes: [{ ...make, slug: makeSlug }], models: [{ ...model, slug: modelSlug }], products: [] };
+    strictEqual(modelPageYear(0, 2024), null);
+    strictEqual(modelPageYear(2, 2024), null);
+    strictEqual(vehicleRedirect(`/${makeSlug}/${modelSlug}/2024/accessories`, thinCat), `/${makeSlug}-${modelSlug}-accessories`);
+    strictEqual(vehicleRedirect(`/seat-covers/${makeSlug}-${modelSlug}-2024`, thinCat), `/${makeSlug}-${modelSlug}-accessories`);
+  });
+}
+test("eligible model pages retain local year filtering", () => strictEqual(modelPageYear(3, 2012), 2012));

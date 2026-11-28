@@ -40,3 +40,4 @@ TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-
 - Keep country rejection in the tested geo-block helper before bot exemptions; why: blocked regions must not bypass access rules through crawler user agents.
 
 - Share model-specific eligibility, legacy URL resolution and category grouping in vehicle-consolidation.ts; apply redirects in request middleware and client loaders, and use exact-model eligibility for sitemap/navigation/robots; why: avoid mismatched indexing or redirect targets.
+- Use model-specific eligibility to suppress thin-page year controls, ranges and saved year preferences, and redirect year queries to the model-only address; why: prevent reintroducing thin year variants while retaining catalogue fitment facts.
