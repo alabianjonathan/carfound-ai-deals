@@ -11,3 +11,10 @@ export function publicImageSrcSet(src: string, widths = [240, 400, 640]): string
   const separator = renderUrl.includes("?") ? "&" : "?";
   return widths.map((width) => `${renderUrl}${separator}width=${width}&height=${width}&resize=contain&quality=78 ${width}w`).join(", ");
 }
+/** A resized rendition (WebP from storage) for public catalogue images; other URLs are returned unchanged. */
+export function publicImageAt(src: string, width: number): string {
+  if (!src.includes(PUBLIC_OBJECT_PATH) || src.includes("/sign/")) return src;
+  const renderUrl = src.replace(PUBLIC_OBJECT_PATH, PUBLIC_RENDER_PATH);
+  const separator = renderUrl.includes("?") ? "&" : "?";
+  return `${renderUrl}${separator}width=${width}&height=${width}&resize=contain&quality=78`;
+}

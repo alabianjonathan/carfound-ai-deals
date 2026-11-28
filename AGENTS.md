@@ -23,15 +23,15 @@ TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-
 
 - Render shopping comparisons through browser-safe catalogue fact extraction and local model-section expansion; why: retain current fitment and pricing without duplicate filtered URLs.
 - Gift discovery uses browser-safe catalogue filters; checkout saves session-scoped order snapshots after fresh stock/price checks, with admin-only order/enquiry reads and separate recipient packing slips; why: preserve gift details without exposing purchaser information or promising unconfigured bundles.
-- Build gift combos in browser-safe helpers from available catalogue items, enforce item-kind uniqueness inside combos and product uniqueness across visible results, cap current-price totals and add through the shared multi-item cart action; why: offer varied budget gifts without inventing products, discounts or packaging.
-- Gift shopping filters use shared browser-safe numeric query normalization, absent unused defaults, browser history and a clean no-slash canonical with noindex on material filters; why: avoid quoted-value redirects and duplicate indexing while preserving shareable budget state.
-- Keep combo swaps controlled by the gift-results view and validated by the shared browser-safe helper against budget, stock, fitment, accessory types and other visible combos; reset edits when filters change; why: keep cart contents and no-repeat rules consistent after customisation.
+- Gift combos come from available catalogue items, unique per combo kind and across results, within budget, added via the multi-item cart action; why: no invented bundles.
+- Gift filters use shared numeric query normalization, clean canonical and noindex on material filters; why: shareable budgets without duplicate indexing.
+- Combo swaps are validated by the shared helper (budget, stock, fitment, types, other combos) and reset on filter change; why: consistent no-repeat carts.
 - Paid recommendations require server-verified user authentication; public recommendation pages mount their request-making children only after sign-in, while ordinary shopping remains public; why: prevent anonymous paid AI calls without breaking guest checkout.
 - Generate access-bearing cart tokens through the browser-safe Web Crypto helper and fail closed without secure randomness; why: prevent predictable session access and regression in fallback browsers.
 - Public settings use an explicit display/contact/SEO key allowlist; public bundle items require an active bundle and product tags/compatibility require an active product; why: hide private settings and unpublished catalogue relationships while retaining guest shopping.
-- Keep installations in admin-managed visible-only records, optimise genuine covers in-browser through existing storage, and lazily mount one accessible YouTube player after a click; why: preserve factual content and prevent initial social-player traffic.
+- Installations are admin-managed visible-only records with genuine optimised covers and one click-to-load player; why: factual content, no social-player load.
 - Installation service pages share browser-safe content in installation-services.ts and one page component, reusing the click-to-load gallery filtered by category; why: unique per-service copy without duplicate video/booking code or invented fees.
-- Installation pages reuse InstallationLayout for genuine loader-selected hero photos, FAQs and booking, with category-scoped catalogue queries and six-item gallery increments; why: keep all service designs consistent without new data writes or initial video-player traffic.
+- Installation pages reuse InstallationLayout (genuine photos, FAQs, booking, six-item gallery steps); why: consistent designs without video traffic on load.
 - Keep merchant return and delivery limits in the browser-safe store-policy module and test emitted search data; why: prevent search listings from contradicting confirmed store policies.
 - Product search data uses only recorded brands and never treats a store SKU as a manufacturer part number; why: avoid invented product identifiers.
 - Shared page metadata emits social image tags only for an explicitly supplied absolute HTTPS image; why: prevent unrelated fallback images on content pages.
@@ -49,3 +49,4 @@ TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-
 - Sitemap dates use recorded row or page-content revisions, never generation time; public sources paginate and propagate failures; why: truthful, complete indexing.
 - Public assistant guidance loads only catalogue facts; personalised request-making children remain auth-gated; why: useful crawlable content without anonymous paid calls.
 - Repair editorial links through exact verified mappings, unlink unavailable identities, and omit retired products from catalogue snapshots; why: direct links without invented replacements.
+- Lists send lean-product.ts shapes: shop/category paginate 24 server-side (saved-car fit refetched after hydration), model sections show 8 then expand, home carousels 8 without repeats; why: small mobile HTML.

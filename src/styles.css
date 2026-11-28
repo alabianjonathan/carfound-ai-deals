@@ -254,6 +254,38 @@
   }
 }
 
+/* Lean product card pieces: one class per element keeps list-page HTML small. */
+@utility product-card {
+  @apply surface-card surface-card-hover flex flex-col overflow-hidden;
+}
+@utility product-card-media {
+  @apply relative flex aspect-square items-center justify-center overflow-hidden bg-white;
+  & img {
+    @apply size-full object-contain p-3 transition-transform duration-500;
+  }
+  &:hover img {
+    @apply scale-[1.03];
+  }
+}
+@utility product-card-sale {
+  @apply absolute left-2 top-2 rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-primary-foreground;
+}
+@utility product-card-body {
+  @apply flex flex-1 flex-col gap-2 p-3.5;
+}
+@utility product-card-name {
+  @apply line-clamp-2 text-sm font-semibold leading-snug hover:text-primary;
+}
+@utility product-card-stock {
+  @apply text-[11px] font-semibold text-muted-foreground;
+}
+@utility product-card-foot {
+  @apply mt-auto flex items-end justify-between gap-2 pt-1;
+}
+@utility product-card-add {
+  @apply inline-flex h-10 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-ink px-3 text-xs font-semibold text-ink-foreground transition-all hover:bg-ink/90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 sm:h-9;
+}
+
 @utility surface-panel {
   background: var(--color-card);
   border: 1px solid var(--color-border);

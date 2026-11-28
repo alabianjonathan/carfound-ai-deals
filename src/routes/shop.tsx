@@ -1,5 +1,5 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { MapPin, Search } from "lucide-react";
 import { z } from "zod";
@@ -8,10 +8,9 @@ import { pageMeta, paginatedTitle } from "@/lib/seo";
 import { loadSeo, seoTextFor, SEO_IMAGE_KEY } from "@/lib/seo-pages";
 import { useVehicle } from "@/lib/session";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
-import { Breadcrumbs, EmptyState, Pagination, paginate, SectionHeading } from "@/components/site/Shared";
+import { Breadcrumbs, EmptyState, Pagination, SectionHeading } from "@/components/site/Shared";
 import { VehicleChip } from "@/components/site/Header";
 import { cn } from "@/lib/utils";
-import { clientFit, sevenSeaterVisible } from "@/lib/fit";
 import { Button } from "@/components/ui/button";
 
 const searchSchema = z.object({
@@ -22,10 +21,24 @@ const searchSchema = z.object({
   pickup: z.boolean().optional(),
 });
 
-const shopQuery = (s: z.infer<typeof searchSchema>) =>
+const SHOP_PAGE_SIZE = 24;
+type ShopVehicle = { makeId: string; modelId: string; year: number | null } | null;
+
+const shopQuery = (s: z.infer<typeof searchSchema>, v: ShopVehicle = null) =>
   queryOptions({
-    queryKey: ["shop", s.q, s.category, s.sort, s.pickup],
-    queryFn: () => listProducts({ data: { ...(s.q ? { q: s.q } : {}), ...(s.category ? { category: s.category } : {}), ...(s.sort ? { sort: s.sort } : {}), ...(s.pickup ? { pickupToday: true } : {}) } }),
+    queryKey: ["shop", s.q, s.category, s.sort, s.pickup, s.page ?? 1, v?.makeId, v?.modelId, v?.year],
+    queryFn: () =>
+      listProducts({
+        data: {
+          ...(s.q ? { q: s.q } : {}),
+          ...(s.category ? { category: s.category } : {}),
+          ...(s.sort ? { sort: s.sort } : {}),
+          ...(s.pickup ? { pickupToday: true } : {}),
+          page: s.page ?? 1,
+          pageSize: SHOP_PAGE_SIZE,
+          ...(v ? { vehicleMakeId: v.makeId, vehicleModelId: v.modelId, ...(v.year != null ? { vehicleYear: v.year } : {}) } : {}),
+        },
+      }),
     staleTime: 60_000,
   });
 
@@ -39,7 +52,7 @@ export const Route = createFileRoute("/shop")({
       throw redirect({ to: "/$slug", params: { slug: deps.category }, search: deps.page && deps.page > 1 ? { page: deps.page } : {}, statusCode: 301 });
     }
     return (async () => {
-      await context.queryClient.ensureQueryData(shopQuery({ ...(deps.q ? { q: deps.q } : {}), ...(deps.sort ? { sort: deps.sort } : {}), ...(deps.pickup ? { pickup: true } : {}) }));
+      await context.queryClient.ensureQueryData(shopQuery({ ...(deps.q ? { q: deps.q } : {}), ...(deps.sort ? { sort: deps.sort } : {}), ...(deps.pickup ? { pickup: true } : {}), ...(deps.page ? { page: deps.page } : {}) }));
       return { seo: await loadSeo(context) };
     })();
   },
@@ -65,17 +78,15 @@ export const Route = createFileRoute("/shop")({
 function ShopPage() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { data } = useSuspenseQuery(shopQuery(search));
+  const { data: base } = useSuspenseQuery(shopQuery(search));
   const { vehicle } = useVehicle();
   const [q, setQ] = useState(search.q ?? "");
   const vehicleFilter = vehicle ? { makeId: vehicle.makeId, modelId: vehicle.modelId, year: vehicle.year } : null;
-
-  // Client-side fit annotation uses the compat rows included on each product.
-  const products = data.products
-    .filter((p) => sevenSeaterVisible(p, !!vehicleFilter, search.q))
-    .map((p) => ({ ...p, fit: vehicleFilter ? clientFit(p, vehicleFilter) : ("unknown" as const) }))
-    .filter((p) => p.fit !== "not_compatible");
-  const paged = paginate(products, search.page ?? 1);
+  // The server renders the no-vehicle page; a saved car re-asks the server for its own fit-filtered page.
+  const { data: forVehicle } = useQuery({ ...shopQuery(search, vehicleFilter), enabled: !!vehicleFilter, placeholderData: keepPreviousData });
+  const data = vehicleFilter && forVehicle ? forVehicle : base;
+  const products = data.products;
+  const paged = { items: products, page: data.page ?? 1, pages: data.pages ?? 1 };
 
   return (
     <div className="container-page py-8">
@@ -83,7 +94,7 @@ function ShopPage() {
       <SectionHeading
         as="h1"
         title={paginatedTitle(search.q ? `Results for “${search.q}”` : "All accessories", search.page ?? 1)}
-        description={`${products.length} products${vehicle ? ` that fit or are universal for your ${vehicle.makeName} ${vehicle.modelName}` : ""}${paged.pages > 1 ? ` · page ${paged.page} of ${paged.pages}` : ""}.`}
+        description={`${data.total} products${vehicle ? ` that fit or are universal for your ${vehicle.makeName} ${vehicle.modelName}` : ""}${paged.pages > 1 ? ` · page ${paged.page} of ${paged.pages}` : ""}.`}
         action={<VehicleChip />}
       />
       <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center">

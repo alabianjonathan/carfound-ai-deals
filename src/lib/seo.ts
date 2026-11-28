@@ -237,7 +237,7 @@ export function productLd(p: Product, path: string, reviewData?: { reviews: Prod
 
 
 
-export function itemListLd(products: Product[], name: string) {
+export function itemListLd(products: Pick<Product, "slug" | "name">[], name: string) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",

@@ -83,12 +83,19 @@ export function VehiclePageView({ data }: { data: VehiclePageData; path: string 
   );
 }
 
+/** Model-page sections render at most this many cards until the shopper expands them (no new URL). */
+export const MODEL_SECTION_LIMIT = 8;
+
 function VehicleProductSection({ section, vehicle }: { section: ReturnType<typeof vehicleCategorySections>[number]; vehicle: VehicleSelection }) {
   const [expanded, setExpanded] = useState(false);
   const { category, specific, universal } = section;
+  const shownSpecific = expanded ? specific : specific.slice(0, MODEL_SECTION_LIMIT);
+  const shownUniversal = expanded ? universal : universal.slice(0, Math.max(0, MODEL_SECTION_LIMIT - shownSpecific.length));
+  const total = specific.length + universal.length;
   return <section id={category.slug} className="scroll-mt-24">
     <SectionHeading title={category.name} description={`Compare ${category.name.toLowerCase()} for your ${vehicle.makeName} ${vehicle.modelName}.`} />
-    {specific.length > 0 && <><h3 className="mb-4 text-base font-bold">Vehicle-listed options</h3>{category.slug === "car-floor-mats" && <ProductComparison products={specific} vehicle={vehicle} />}<ProductGrid>{specific.map((p) => <ProductCard key={p.id} product={p} fit="fits" />)}</ProductGrid></>}
-    {universal.length > 0 && <div className={specific.length ? "mt-8" : ""}><h3 className="text-base font-bold">Universal fit</h3><p className="mb-4 mt-2 text-sm text-muted-foreground">{universalFitNote(category.slug)}</p><ProductGrid>{(expanded ? universal : universal.slice(0, 4)).map((p) => <ProductCard key={p.id} product={p} fit="universal" />)}</ProductGrid>{universal.length > 4 && <Button variant="outline" className="mt-4" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? "Show fewer" : `Show all ${universal.length} universal options`}</Button>}</div>}
+    {specific.length > 0 && <><h3 className="mb-4 text-base font-bold">Vehicle-listed options</h3>{category.slug === "car-floor-mats" && <ProductComparison products={specific} vehicle={vehicle} />}<ProductGrid>{shownSpecific.map((p) => <ProductCard key={p.id} product={p} fit="fits" />)}</ProductGrid></>}
+    {shownUniversal.length > 0 && <div className={specific.length ? "mt-8" : ""}><h3 className="text-base font-bold">Universal fit</h3><p className="mb-4 mt-2 text-sm text-muted-foreground">{universalFitNote(category.slug)}</p><ProductGrid>{shownUniversal.map((p) => <ProductCard key={p.id} product={p} fit="universal" />)}</ProductGrid></div>}
+    {total > MODEL_SECTION_LIMIT && <Button variant="outline" className="mt-4" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? "Show fewer" : `View all ${category.name.toLowerCase()} for ${vehicle.modelName}`}</Button>}
   </section>;
 }

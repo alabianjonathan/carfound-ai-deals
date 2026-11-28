@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { Category, FitVerdict, Product, ProductReview, ReviewSummary, VehicleMake, VehicleModel, VehicleSelection } from "./types";
 import { sevenSeaterVisible } from "./fit";
 import { modelIsIndexable, modelSpecificProducts } from "./vehicle-consolidation";
+import { cardProduct, leanProduct, modelPageProduct } from "./lean-product";
 
 export const getVehicleData = createServerFn({ method: "GET" }).handler(
   async (): Promise<{ makes: VehicleMake[]; models: VehicleModel[] }> => {
@@ -26,6 +27,12 @@ const listSchema = z.object({
   sort: z.enum(["relevance", "price_asc", "price_desc", "name"]).optional(),
   maxPrice: z.number().optional(),
   pickupToday: z.boolean().optional(),
+  /** When set, the server filters by fit/seven-seater rules and returns one page of card-only products. */
+  page: z.number().int().min(1).max(500).optional(),
+  pageSize: z.number().int().min(1).max(48).optional(),
+  vehicleMakeId: z.string().max(60).optional(),
+  vehicleModelId: z.string().max(60).optional(),
+  vehicleYear: z.number().int().min(1950).max(2035).optional(),
 });
 
 export interface ProductListResult {
@@ -33,6 +40,11 @@ export interface ProductListResult {
   categories: Category[];
   total: number;
   vehicle: VehicleSelection | null;
+  /** Present on paginated calls. */
+  page?: number;
+  pages?: number;
+  /** Lowest current price across the whole unfiltered listing (SEO titles). */
+  minPrice?: number;
 }
 
 export const listProducts = createServerFn({ method: "GET" })
@@ -57,7 +69,20 @@ export const listProducts = createServerFn({ method: "GET" })
     else if (sort === "price_desc") products = products.sort((a, b) => effectivePrice(b) - effectivePrice(a));
     else if (sort === "name") products = products.sort((a, b) => a.name.localeCompare(b.name));
     else products = products.sort((a, b) => (a.fit === b.fit ? 0 : a.fit === "fits" ? -1 : b.fit === "fits" ? 1 : 0));
-    return { products, categories: cat.categories, total: products.length, vehicle };
+    if (data.pageSize) {
+      const prices = products.map((p) => effectivePrice(p)).filter((n) => n > 0);
+      const minPrice = prices.length ? Math.min(...prices) : 0;
+      const shopper = data.vehicleMakeId ? { makeId: data.vehicleMakeId, modelId: data.vehicleModelId ?? null, year: data.vehicleYear ?? null } : null;
+      const visible = products
+        .filter((p) => sevenSeaterVisible(p, !!shopper || !!v, data.q))
+        .map((p) => (shopper ? { ...p, fit: fitVerdict(p, shopper) } : p))
+        .filter((p) => p.fit !== "not_compatible");
+      const pages = Math.max(1, Math.ceil(visible.length / data.pageSize));
+      const page = Math.min(Math.max(1, data.page ?? 1), pages);
+      const slice = visible.slice((page - 1) * data.pageSize, page * data.pageSize).map(cardProduct);
+      return { products: slice, categories: cat.categories, total: visible.length, vehicle, page, pages, minPrice };
+    }
+    return { products: products.map(leanProduct), categories: cat.categories, total: products.length, vehicle };
   });
 
 export interface ProductDetailResult {
@@ -146,15 +171,19 @@ export const getVehiclePage = createServerFn({ method: "GET" })
         const mk = cat.makes.find((x) => x.id === m.make_id);
         return mk ? { ...m, makeName: mk.name, makeSlug: mk.slug } : null;
       }).filter((m): m is NonNullable<typeof m> => m != null);
+    const forPage = <T extends Product>(p: T) => modelPageProduct(p, vehicle.makeId, vehicle.modelId);
     const categoryCounts = cat.categories
       .map((category) => ({ category, count: all.filter((x) => x.product.category_id === category.id).length }))
       .filter((c) => c.count > 0);
-    return { vehicle, model, specific, modelSpecificCount: modelSpecificProducts(cat.products, vehicle.makeId, vehicle.modelId).length, universal, essentials, popular, relatedModels, categoryCounts };
+    return { vehicle, model, specific: specific.map(forPage), modelSpecificCount: modelSpecificProducts(cat.products, vehicle.makeId, vehicle.modelId).length, universal: universal.map(forPage), essentials: essentials.map(forPage), popular: popular.map(forPage), relatedModels, categoryCounts };
   });
 
 function slimProduct<T extends { description: string | null; images: string[]; features: string[]; compatibility: unknown[]; fitment_notes?: string | null }>(p: T): T {
   return { ...p, description: null, images: [], features: [], compatibility: [], fitment_notes: null };
 }
+
+/** Homepage carousels show at most this many products, and no product appears in two sections. */
+const HOME_SECTION_LIMIT = 8;
 
 export const getHomeData = createServerFn({ method: "GET" }).handler(async () => {
   const { getCatalog } = await import("./catalog.server");
@@ -169,7 +198,7 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
   const featured = mustHaves
     .filter((p, i, arr) => arr.findIndex((q) => q.category_id === p.category_id) === i)
     .concat(mustHaves.filter((p, i, arr) => arr.findIndex((q) => q.category_id === p.category_id) !== i))
-    .slice(0, 10);
+    .slice(0, HOME_SECTION_LIMIT);
   const featuredModels = cat.models
     .filter((m) => m.is_featured && modelIsIndexable(cat.products, m.make_id, m.id))
     .map((m) => ({ ...m, makeName: cat.makes.find((x) => x.id === m.make_id)!.name, makeSlug: cat.makes.find((x) => x.id === m.make_id)!.slug }));
@@ -180,7 +209,8 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
   const seatCovers = cat.products
     .filter((p) => p.category_slug === "seat-covers" && !isSevenSeaterOnly(p))
     .sort((a, b) => seatPriority(a) - seatPriority(b) || (a.sale_price != null ? -1 : 0) - (b.sale_price != null ? -1 : 0))
-    .slice(0, 10);
+    .filter((p) => !featured.some((f) => f.id === p.id))
+    .slice(0, HOME_SECTION_LIMIT);
   // Road safety line-up, pinned in the order the assistant recommends them
   // (FRSC essentials first, then breakdown/recovery gear, then visibility & security).
   const SAFETY_ORDER = [
@@ -195,19 +225,19 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
     "crest-31-piece-tool-kit-set",
     "c-tone-waterproof-car-first-aid-kit",
   ];
-  const roadSafety = SAFETY_ORDER.map((s) => cat.products.find((p) => p.slug === s)).filter((p): p is (typeof cat.products)[number] => Boolean(p));
+  const roadSafety = SAFETY_ORDER.map((s) => cat.products.find((p) => p.slug === s)).filter((p): p is (typeof cat.products)[number] => Boolean(p))
+    .filter((p) => !featured.some((f) => f.id === p.id) && !seatCovers.some((f) => f.id === p.id))
+    .slice(0, HOME_SECTION_LIMIT);
   const { getSettings } = await import("./blog.server");
   const settings = await getSettings().catch(() => ({}) as Record<string, string>);
   return {
     settings,
-    makes: cat.makes,
-    models: cat.models,
     indexableModelIds: cat.models.filter((m) => modelIsIndexable(cat.products, m.make_id, m.id)).map((m) => m.id),
     categories: cat.categories,
     // Cards only need summary fields; dropping descriptions/fitment lists keeps
     // the homepage payload small for slow mobile networks.
     featured: featured.map(slimProduct),
-    featuredModels,
+    featuredModels: featuredModels.slice(0, 12),
     seatCovers: seatCovers.map(slimProduct),
     roadSafety: roadSafety.map(slimProduct),
     // Same rule as the default /shop listing (7-seater-only covers hidden until a vehicle is chosen)

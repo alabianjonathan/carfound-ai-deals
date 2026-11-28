@@ -37,11 +37,19 @@ export function SeatCoverVehiclePage({ data: d }: { data: VehicleCategoryData })
       <Select value={filters.sort} onValueChange={(value) => update("sort", value)}><SelectTrigger aria-label="Sort seat covers"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="recommended">Recommended</SelectItem><SelectItem value="price-low">Price: low to high</SelectItem><SelectItem value="price-high">Price: high to low</SelectItem></SelectContent></Select>
       <Button variant="ghost" size="icon" aria-label="Reset seat cover filters" title="Reset seat cover filters" onClick={() => { setFilters(defaults); setExpanded(false); }}><RotateCcw className="size-4" /></Button>
     </div>
-    {!visible.length ? <EmptyState title="No covers match these choices" description={`Try another colour, budget or fitment for your ${v.modelName}.`} action={<Button variant="outline" onClick={() => setFilters(defaults)}>Clear filters</Button>} /> : (["fits", "universal"] as const).map((group) => {
-      const items = visible.filter((item) => item.fit === group);
-      if (!items.length) return null;
-      return <div key={group} className="mt-8"><h3 className="mb-3 text-base font-bold">{group === "fits" ? "Vehicle-listed sets" : "Universal fit — confirm your seats"}</h3><ProductGrid>{(group === "universal" && !expanded ? items.slice(0, 4) : items).map(({ product, fit }) => <ProductCard key={product.id} product={product} fit={fit} />)}</ProductGrid>{group === "universal" && items.length > 4 && <Button variant="outline" className="mt-4" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? "Show fewer" : `Show all ${items.length} universal seat covers`}</Button>}</div>;
-    })}
+    {!visible.length ? <EmptyState title="No covers match these choices" description={`Try another colour, budget or fitment for your ${v.modelName}.`} action={<Button variant="outline" onClick={() => setFilters(defaults)}>Clear filters</Button>} /> : <>
+      {(() => {
+        let remaining = expanded ? Infinity : 8;
+        return (["fits", "universal"] as const).map((group) => {
+          const all = visible.filter((item) => item.fit === group);
+          const items = all.slice(0, remaining);
+          remaining -= items.length;
+          if (!items.length) return null;
+          return <div key={group} className="mt-8"><h3 className="mb-3 text-base font-bold">{group === "fits" ? "Vehicle-listed sets" : "Universal fit — confirm your seats"}</h3><ProductGrid>{items.map(({ product, fit }) => <ProductCard key={product.id} product={product} fit={fit} />)}</ProductGrid></div>;
+        });
+      })()}
+      {visible.length > 8 && <Button variant="outline" className="mt-4" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? "Show fewer" : `View all seat covers for ${v.modelName}`}</Button>}
+    </>}
     <div className="mt-8 max-w-3xl divide-y divide-border">{seatCoverFaqs(d).map((f) => <details key={f.q} className="py-3"><summary className="cursor-pointer text-sm font-bold">{f.q}</summary><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.a}</p></details>)}</div>
   </>;
 }
