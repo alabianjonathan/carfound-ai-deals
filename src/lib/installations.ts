@@ -33,7 +33,7 @@ export const installationSchema = z.object({
   product_ids: z.array(z.string().uuid()).max(12), featured: z.boolean(), display_order: z.number().int().min(0).max(9999), is_visible: z.boolean(),
 }).refine(v => !v.cover_image || !!v.cover_alt?.trim(), { message: "Describe the genuine cover image", path: ["cover_alt"] });
 export type Installation = z.infer<typeof installationSchema>;
-export type InstallationProduct = { id: string; name: string; slug: string; price: number; sale_price: number | null };
+export type InstallationProduct = { id: string; name: string; slug: string; price: number; sale_price: number | null; sale_ends_at?: string | null };
 export type InstallationView = Installation & { products: InstallationProduct[] };
 export function featuredInstallations<T extends Installation>(rows: T[]): T[] {
   return rows.filter(r => r.is_visible && r.featured).sort((a,b) => a.display_order - b.display_order || a.id.localeCompare(b.id)).slice(0, 3);

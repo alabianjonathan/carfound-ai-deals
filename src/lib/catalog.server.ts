@@ -107,7 +107,7 @@ async function loadCatalog(): Promise<CatalogSnapshot> {
     sb
       .from("products")
       .select(
-        "id,name,slug,description,price,sale_price,image,images,category_id,brand,sku,stock_status,fitment_type,fitment_status,fitment_notes,installation_available,installation_price,bundle_eligible,product_priority,pickup_today_available,features,updated_at",
+        "id,name,slug,description,price,sale_price,sale_ends_at,image,images,category_id,brand,sku,stock_status,fitment_type,fitment_status,fitment_notes,installation_available,installation_price,bundle_eligible,product_priority,pickup_today_available,features,updated_at",
       )
       .eq("is_active", true)
       .order("name"),
@@ -155,6 +155,7 @@ async function loadCatalog(): Promise<CatalogSnapshot> {
       description: p.description,
       price: Number(p.price),
       sale_price: p.sale_price == null ? null : Number(p.sale_price),
+      sale_ends_at: p.sale_ends_at,
       image: p.image,
       images: Array.isArray(p.images) ? (p.images as string[]) : [],
       category_id: p.category_id,

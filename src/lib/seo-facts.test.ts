@@ -24,5 +24,6 @@ test("search data preserves recorded brand, current price and stock without fake
   assert.equal(data.offers.price, "15000");
   assert.equal(data.offers.availability, "https://schema.org/OutOfStock");
   assert.equal(data.aggregateRating, undefined);
-  assert.deepEqual(data.review, []);
+  assert.equal(data.review, undefined);
+  assert.equal("review" in JSON.parse(JSON.stringify(data)), false);
 });

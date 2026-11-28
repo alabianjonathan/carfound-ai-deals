@@ -17,7 +17,7 @@ const TABS: { key: Status; label: string }[] = [
   { key: "all", label: "All" },
 ];
 
-export const Route = createFileRoute("/_authenticated/admin/reviews")({ component: ReviewsPage });
+export const Route = createFileRoute("/_authenticated/admin/reviews")({ component: ReviewsPage, head: () => ({ meta: [{ title: "Customer Review Approval | CarAccessories.ng" }, { name: "description", content: "Approve customer product reviews and photos." }, { property: "og:title", content: "Customer Review Approval | CarAccessories.ng" }, { property: "og:description", content: "Manage customer reviews and photos." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }) });
 
 function ReviewsPage() {
   const qc = useQueryClient();
@@ -77,6 +77,8 @@ function ReviewsPage() {
                   <span className="rounded-full bg-secondary px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide">{r.status}</span>
                 </div>
                 <p className="mt-1.5 whitespace-pre-line text-sm text-muted-foreground">{r.body}</p>
+                {r.car_model && <p className="mt-2 text-sm">Car: {r.car_model}</p>}
+                {r.photo_url && <img src={r.photo_url} alt="Customer-submitted accessory photo awaiting review" width={320} height={240} className="mt-3 max-w-full rounded-lg" />}
                 <p className="mt-2 text-xs text-muted-foreground">
                   {r.author_name}
                   {r.author_email ? ` · ${r.author_email}` : ""} · {new Date(r.created_at).toLocaleString("en-NG")} · {r.products?.name ?? "product"}

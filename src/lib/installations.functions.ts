@@ -9,7 +9,7 @@ export const getInstallations = createServerFn({ method: "GET" }).handler(async 
   if (error) throw new Error(error.message);
   const rows = data ?? [];
   const ids = [...new Set(rows.flatMap(r => r.product_ids))];
-  const products = ids.length ? await sb.from("products").select("id,name,slug,price,sale_price").eq("is_active", true).in("id", ids) : { data: [], error: null };
+  const products = ids.length ? await sb.from("products").select("id,name,slug,price,sale_price,sale_ends_at").eq("is_active", true).in("id", ids) : { data: [], error: null };
   if (products.error) throw new Error(products.error.message);
   return rows.map(r => ({ ...r, products: (products.data ?? []).filter(p => r.product_ids.includes(p.id)) }));
 });
@@ -19,7 +19,7 @@ export const getAdminInstallations = createServerFn({ method: "POST" }).middlewa
   if (role.error || !role.data) throw new Error("Forbidden");
   const [rows, products] = await Promise.all([
     context.supabase.from("installations").select("*").order("display_order"),
-    context.supabase.from("products").select("id,name,slug,price,sale_price").eq("is_active", true).order("name"),
+    context.supabase.from("products").select("id,name,slug,price,sale_price,sale_ends_at").eq("is_active", true).order("name"),
   ]);
   if (rows.error) throw new Error(rows.error.message);
   if (products.error) throw new Error(products.error.message);

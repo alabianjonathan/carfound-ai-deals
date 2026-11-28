@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Bell, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { afterInteraction } from "@/lib/mobile-prompts";
 import {
   initOneSignal,
   isPushConfigured,
@@ -29,14 +30,15 @@ export function PushOptIn() {
       /* Storage can be unavailable in private browsing. */
     }
     if (dismissed) return;
-    void (async () => {
+    const cancelDelay = afterInteraction(() => { void (async () => {
       const OneSignal = await initOneSignal();
       if (!OneSignal || cancelled) return;
       const subscribed = await isPushSubscribed();
       if (!cancelled && !subscribed) setVisible(true);
-    })();
+    })(); });
     return () => {
       cancelled = true;
+      cancelDelay();
     };
   }, []);
 
@@ -62,7 +64,7 @@ export function PushOptIn() {
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-3 bottom-20 z-40 md:inset-x-auto md:bottom-6 md:right-6 md:max-w-sm">
+    <div className="mx-3 my-4 md:mx-auto md:max-w-sm">
       <div className="rounded-2xl border border-border bg-card p-4 shadow-lg">
         <div className="flex items-start gap-3">
           <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">

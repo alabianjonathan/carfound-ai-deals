@@ -16,6 +16,7 @@ export const emptyProduct: ProductInput = {
   description: null,
   price: 0,
   sale_price: null,
+  sale_ends_at: null,
   image: null,
   images: [],
   category_id: null,
@@ -138,6 +139,11 @@ export function ProductForm({ initial, onSaved }: { initial: ProductInput; onSav
             <div>
               <Label htmlFor="sale">Sale price (₦, optional)</Label>
               <Input id="sale" inputMode="numeric" value={p.sale_price ?? ""} onChange={(e) => set("sale_price", num(e.target.value))} className="mt-1 rounded-xl" placeholder="Leave empty for no discount" />
+            </div>
+            <div>
+              <Label htmlFor="sale-end">Sale ends (Lagos time, optional)</Label>
+              <Input id="sale-end" type="datetime-local" value={p.sale_ends_at ? new Date(Date.parse(p.sale_ends_at) + 3600000).toISOString().slice(0, 16) : ""} onChange={e => set("sale_ends_at", e.target.value ? new Date(`${e.target.value}:00+01:00`).toISOString() : null)} className="mt-1" />
+              <p className="mt-1 text-xs text-muted-foreground">Only dated, active sales show a crossed-out price. The regular price resumes at the deadline.</p>
             </div>
             <div>
               <Label>Category</Label>

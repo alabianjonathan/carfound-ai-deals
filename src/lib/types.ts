@@ -54,6 +54,7 @@ export interface Product {
   description: string | null;
   price: number;
   sale_price: number | null;
+  sale_ends_at?: string | null;
   image: string | null;
   images: string[];
   category_id: string | null;
@@ -139,6 +140,8 @@ export interface RecommendationResult {
 }
 
 export interface ProductReview {
+  car_model?: string | null;
+  photo_url?: string | null;
   id: string;
   author_name: string;
   rating: number;

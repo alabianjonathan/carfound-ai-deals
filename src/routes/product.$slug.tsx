@@ -4,7 +4,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Check, MapPin, ShieldAlert, ShoppingBag, Sparkles, Wrench } from "lucide-react";
 import { getProduct } from "@/lib/catalog.functions";
 import { breadcrumbLd, faqLd, FRSC_URL, jsonLd, pageMeta, productFaqs, productLd, SITE_URL } from "@/lib/seo";
-import { effectivePrice, formatNaira, stockLabel } from "@/lib/format";
+import { effectivePrice, saleIsActive, formatNaira, stockLabel } from "@/lib/format";
 import { useCart, useVehicle } from "@/lib/session";
 import { clientFit } from "@/lib/fit";
 import type { Product } from "@/lib/types";
@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { StoreReservationDialog } from "@/components/site/StoreReservationDialog";
 import { RETIRED_TYRE_PRODUCTS } from "@/lib/retired-content";
 import { PRODUCT_SLUG_REDIRECTS } from "@/lib/product-redirects";
+import { installationsQuery } from "@/lib/installations-query";
 
 const productQuery = (slug: string) => queryOptions({ queryKey: ["product", slug], queryFn: () => getProduct({ data: { slug } }), staleTime: 60_000 });
 
@@ -46,6 +47,7 @@ export const Route = createFileRoute("/product/$slug")({
     if (RETIRED_TYRE_PRODUCTS.has(params.slug)) throw redirect({ to: "/shop", statusCode: 301 });
     const data = await context.queryClient.ensureQueryData(productQuery(params.slug));
     if (!data) throw notFound();
+    await context.queryClient.ensureQueryData(installationsQuery);
     return { product: data.product, reviews: data.reviews, reviewSummary: data.reviewSummary };
   },
   head: ({ loaderData, params }) => {
@@ -95,7 +97,7 @@ function ProductPage() {
   if (!data) return null;
   const { product: p, related, fitsVehicles, reviews, reviewSummary } = data;
   const images = p.images.length ? p.images : p.image ? [p.image] : [];
-  const onSale = p.sale_price != null && p.sale_price < p.price;
+  const onSale = saleIsActive(p);
   const saleSaving = onSale && p.sale_price != null ? p.price - p.sale_price : 0;
   const fitmentNote = fitsVehicles.find((entry) => entry.note)?.note;
   const fit = clientFit(p, vehicle ? { makeId: vehicle.makeId, modelId: vehicle.modelId, year: vehicle.year } : null);
@@ -292,7 +294,7 @@ function AiWhy({ product: p, fit }: { product: Product; fit: ReturnType<typeof c
   return (
     <div className="mt-6 rounded-xl border border-primary/20 bg-primary-soft/60 p-4">
       <h2 className="flex items-center gap-2 text-sm font-bold">
-        <Sparkles className="size-4 text-primary" /> Why our assistant recommends this
+        <Sparkles className="size-4 text-primary" /> Why drivers choose this
       </h2>
       <ul className="mt-2 space-y-1.5 text-sm text-foreground/85">
         {points.slice(0, 4).map((pt) => (

@@ -42,7 +42,7 @@ export const saveOrderRequest = createServerFn({ method: 'POST' })
     const { data: rows, error: rowsError } = await supabaseAdmin.from('cart_items').select('product_id,quantity').eq('cart_id', cart.id);
     if (rowsError || !rows?.length) throw new Error('Add an accessory before submitting your order.');
     // Read current stock/prices directly at checkout, not the catalogue cache.
-    const { data: products, error: productsError } = await supabaseAdmin.from('products').select('id,name,slug,price,sale_price,is_active,stock_status').in('id', rows.map(r => r.product_id));
+    const { data: products, error: productsError } = await supabaseAdmin.from('products').select('id,name,slug,price,sale_price,sale_ends_at,is_active,stock_status').in('id', rows.map(r => r.product_id));
     if (productsError || !products) throw new Error('Unable to check current prices and stock.');
     const { effectivePrice } = await import('./format');
     const items = rows.map(r => {

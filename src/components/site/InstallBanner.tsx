@@ -3,13 +3,14 @@ import { Smartphone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackInstallEvent } from "@/lib/install-track";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { INSTALL_DISMISSED_KEY, INSTALL_CART_KEY, installBannerEligible, recordVisit } from "@/lib/mobile-prompts";
 
 type InstallPrompt = Event & {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
-const DISMISSED_KEY = "caraccessories-install-dismissed";
+const DISMISSED_KEY = INSTALL_DISMISSED_KEY;
 
 export function InstallBanner() {
   const [visible, setVisible] = useState(false);
@@ -29,10 +30,20 @@ export function InstallBanner() {
     const appleStandalone = (navigator as Navigator & { standalone?: boolean }).standalone === true;
     setIos(/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
     let dismissed = false;
-    try { dismissed = localStorage.getItem(DISMISSED_KEY) === "1"; } catch { /* Storage can be unavailable in private browsing. */ }
+    let visits = 0;
+    let cartAdded = false;
+    let dismissedAt: number | null = null;
+    try {
+      visits = recordVisit();
+      cartAdded = sessionStorage.getItem(INSTALL_CART_KEY) === "1";
+      const stored = localStorage.getItem(DISMISSED_KEY);
+      // Migrate the old permanent flag into a fresh 30-day suppression.
+      if (stored === "1") localStorage.setItem(DISMISSED_KEY, String(Date.now()));
+      dismissedAt = stored ? (stored === "1" ? Date.now() : Number(stored)) : null;
+    } catch { /* Don't interrupt shopping when storage is unavailable. */ }
     const update = () => {
-      try { dismissed = dismissed || localStorage.getItem(DISMISSED_KEY) === "1"; } catch { /* Retain the current dismissal state. */ }
-      const show = mobile.matches && !standalone.matches && !appleStandalone && !dismissed;
+      try { const stored = localStorage.getItem(DISMISSED_KEY); dismissedAt = stored ? Number(stored) : null; } catch { /* Retain the current dismissal state. */ }
+      const show = mobile.matches && !standalone.matches && !appleStandalone && !dismissed && installBannerEligible(visits, cartAdded, dismissedAt);
       setVisible(show);
       if (!show) setInstructions(false);
     };
@@ -41,23 +52,30 @@ export function InstallBanner() {
       setPrompt(event as InstallPrompt);
     };
     const installed = () => { trackInstallEvent("installed", /iPad|iPhone|iPod/.test(navigator.userAgent) ? "ios" : /Android/i.test(navigator.userAgent) ? "android" : "other"); dismissed = true; setVisible(false); setInstructions(false); setPrompt(null); };
+    const added = () => { cartAdded = true; update(); };
+    const closed = () => { dismissed = true; update(); };
     update();
     mobile.addEventListener("change", update);
     standalone.addEventListener("change", update);
     window.addEventListener("beforeinstallprompt", beforeInstall);
     window.addEventListener("appinstalled", installed);
+    window.addEventListener("caraccessories:cart-added", added);
+    window.addEventListener("caraccessories:install-dismissed", closed);
     return () => {
       mobile.removeEventListener("change", update);
       standalone.removeEventListener("change", update);
       window.removeEventListener("beforeinstallprompt", beforeInstall);
       window.removeEventListener("appinstalled", installed);
+      window.removeEventListener("caraccessories:cart-added", added);
+      window.removeEventListener("caraccessories:install-dismissed", closed);
     };
   }, []);
 
   const dismiss = () => {
     trackInstallEvent("dismissed", platform);
     setVisible(false);
-    try { localStorage.setItem(DISMISSED_KEY, "1"); } catch { /* Dismiss for this visit if storage is unavailable. */ }
+    try { localStorage.setItem(DISMISSED_KEY, String(Date.now())); } catch { /* Dismiss for this visit if storage is unavailable. */ }
+    window.dispatchEvent(new Event("caraccessories:install-dismissed"));
   };
 
   const install = async () => {

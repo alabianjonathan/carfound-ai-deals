@@ -29,6 +29,20 @@
       "when": 1794782768366,
       "tag": "0003_carfanzy_installations",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795871006549,
+      "tag": "0004_review_photos_and_sale_expiry",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795871028315,
+      "tag": "0005_private_review_photo_access",
+      "breakpoints": true
     }
   ]
 }

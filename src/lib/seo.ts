@@ -206,24 +206,24 @@ export function productLd(p: Product, path: string, reviewData?: { reviews: Prod
     url: absUrl(path),
     // Only emitted when real customers have left approved reviews.
     aggregateRating:
-      summary && summary.count > 0
+      summary && summary.count > 0 && reviews.length > 0
         ? { "@type": "AggregateRating", ratingValue: summary.average, reviewCount: summary.count, bestRating: 5, worstRating: 1 }
         : undefined,
-    review: reviews.slice(0, 10).map((r) => ({
+    review: reviews.length ? reviews.slice(0, 10).map((r) => ({
       "@type": "Review",
       name: r.title ?? undefined,
       reviewBody: r.body,
       datePublished: r.created_at.slice(0, 10),
       author: { "@type": "Person", name: r.author_name },
       reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-    })),
+    })) : undefined,
     offers: {
       "@type": "Offer",
       url: absUrl(path),
       priceCurrency: "NGN",
       price: String(effectivePrice(p)),
       validFrom: priceValidFrom(),
-      priceValidUntil: priceValidUntil(),
+      priceValidUntil: p.sale_ends_at && Date.parse(p.sale_ends_at) > Date.now() ? p.sale_ends_at.slice(0, 10) : priceValidUntil(),
       availability,
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
@@ -250,6 +250,7 @@ export function productFaqs(
     name: string;
     price: number;
     sale_price?: number | null;
+    sale_ends_at?: string | null;
     stock_status: string;
     fitment_type: string;
     category_slug?: string | null;
@@ -257,7 +258,7 @@ export function productFaqs(
   },
   slug?: string,
 ) {
-  const price = new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(p.sale_price && p.sale_price < p.price ? p.sale_price : p.price);
+  const price = new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(effectivePrice({ ...p, sale_price: p.sale_price ?? null }));
   const safety = p.category_slug === "emergency-kits" || p.category_slug === "safety-accessories";
 
   // Special-case FAQs for products where the generic price/fitment questions are less useful.

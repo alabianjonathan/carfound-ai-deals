@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { MapPin, Plus, Wrench } from "lucide-react";
 import type { FitVerdict, Product } from "@/lib/types";
-import { effectivePrice, formatNaira, stockLabel } from "@/lib/format";
+import { effectivePrice, saleIsActive, formatNaira, stockLabel } from "@/lib/format";
 import { useCart } from "@/lib/session";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -9,7 +9,7 @@ import { publicImageSrcSet } from "@/lib/responsive-image";
 
 export function ProductCard({ product, fit, reason, className, priority }: { product: Product; fit?: FitVerdict | undefined; reason?: string | undefined; className?: string; priority?: boolean }) {
   const { addOne, adding } = useCart();
-  const onSale = product.sale_price != null && product.sale_price < product.price;
+  const onSale = saleIsActive(product);
   return (
     <article className={cn("surface-card surface-card-hover group flex flex-col overflow-hidden", className)}>
       <Link to="/product/$slug" params={{ slug: product.slug }} className="relative block aspect-square overflow-hidden bg-white">

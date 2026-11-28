@@ -2,6 +2,7 @@
  * Google Merchant Center product feed (RSS 2.0 + google-base namespace).
  * Served at /product-feed.xml so Merchant Center can pull the catalogue on a schedule.
  */
+import { effectivePrice } from "./format";
 import { SITEMAP_BASE_URL, escapeXml } from "@/lib/sitemap-urls.server";
 
 function absoluteImage(src: string | null | undefined): string | null {
@@ -28,7 +29,7 @@ export async function renderProductFeed(): Promise<string> {
     .map((p) => {
       const image = absoluteImage(p.image);
       if (!image) return "";
-      const price = p.sale_price != null && p.sale_price > 0 ? p.sale_price : p.price;
+      const price = effectivePrice(p);
       if (!price || price <= 0) return "";
       const availability = p.stock_status === "out_of_stock" ? "out_of_stock" : "in_stock";
       const extraImages = (p.images ?? [])

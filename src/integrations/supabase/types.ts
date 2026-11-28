@@ -485,8 +485,10 @@ export type Database = {
           author_email: string | null
           author_name: string
           body: string
+          car_model: string | null
           created_at: string
           id: string
+          photo_path: string | null
           product_id: string
           rating: number
           status: string
@@ -497,8 +499,10 @@ export type Database = {
           author_email?: string | null
           author_name: string
           body?: string
+          car_model?: string | null
           created_at?: string
           id?: string
+          photo_path?: string | null
           product_id: string
           rating: number
           status?: string
@@ -509,8 +513,10 @@ export type Database = {
           author_email?: string | null
           author_name?: string
           body?: string
+          car_model?: string | null
           created_at?: string
           id?: string
+          photo_path?: string | null
           product_id?: string
           rating?: number
           status?: string
@@ -603,6 +609,7 @@ export type Database = {
           pickup_today_available: boolean
           price: number
           product_priority: number
+          sale_ends_at: string | null
           sale_price: number | null
           sku: string | null
           slug: string
@@ -631,6 +638,7 @@ export type Database = {
           pickup_today_available?: boolean
           price: number
           product_priority?: number
+          sale_ends_at?: string | null
           sale_price?: number | null
           sku?: string | null
           slug: string
@@ -659,6 +667,7 @@ export type Database = {
           pickup_today_available?: boolean
           price?: number
           product_priority?: number
+          sale_ends_at?: string | null
           sale_price?: number | null
           sku?: string | null
           slug?: string

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useQueryClient } from "@tanstack/react-query";
 import { Star } from "lucide-react";
@@ -6,6 +6,8 @@ import { submitReview } from "@/lib/reviews.functions";
 import type { ProductReview, ReviewSummary } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { reviewSchema } from "@/lib/review-validation";
+import { StoreTrust } from "./StoreTrust";
 
 export function Stars({ value, className, size = 16 }: { value: number; className?: string; size?: number }) {
   return (
@@ -25,16 +27,38 @@ export function ProductReviews({ productId, productName, reviews, summary }: { p
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [title, setTitle] = useState("");
+  const [carModel, setCarModel] = useState("");
+  const [photo, setPhoto] = useState<File | null>(null);
   const [body, setBody] = useState("");
   const [state, setState] = useState<"idle" | "saving" | "done">("idle");
   const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    const update = () => { if (window.location.hash === "#leave-review") setOpen(true); };
+    update();
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, []);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setState("saving");
     try {
-      await send({ data: { productId, authorName: name.trim(), authorEmail: email.trim(), rating, title: title.trim(), body: body.trim() } });
+      const values = reviewSchema.parse({ productId, authorName: name.trim(), authorEmail: email.trim(), rating, title: title.trim(), carModel, body: body.trim() });
+      let photoData: string | undefined;
+      if (photo) {
+        if (!/^image\/(jpeg|png|webp)$/.test(photo.type) || photo.size > 5 * 1024 * 1024) throw new Error("Use a JPG, PNG or WebP photo under 5 MB.");
+        const bitmap = await createImageBitmap(photo);
+        const canvas = document.createElement("canvas");
+        const ratio = Math.min(1, 1000 / Math.max(bitmap.width, bitmap.height));
+        canvas.width = Math.round(bitmap.width * ratio); canvas.height = Math.round(bitmap.height * ratio);
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("Photo processing is unavailable.");
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height); bitmap.close();
+        photoData = canvas.toDataURL("image/webp", 0.78).split(",")[1];
+        if (!photoData || !canvas.toDataURL("image/webp").startsWith("data:image/webp")) throw new Error("Please use another browser to upload your photo.");
+      }
+      await send({ data: reviewSchema.parse({ ...values, ...(photoData ? { photo: photoData } : {}) }) });
       setState("done");
       setOpen(false);
       void qc.invalidateQueries({ queryKey: ["product"] });
@@ -56,7 +80,7 @@ export function ProductReviews({ productId, productName, reviews, summary }: { p
               <span>· {summary.count} {summary.count === 1 ? "review" : "reviews"}</span>
             </p>
           ) : (
-            <p className="mt-2 text-sm text-muted-foreground">No reviews yet — be the first to review the {productName}.</p>
+            <StoreTrust />
           )}
         </div>
         <Button type="button" variant={open ? "outline" : "default"} onClick={() => setOpen((v) => !v)}>
@@ -69,14 +93,15 @@ export function ProductReviews({ productId, productName, reviews, summary }: { p
       )}
 
       {open && (
-        <form onSubmit={onSubmit} className="surface-card mt-6 grid gap-4 p-5 sm:max-w-xl">
+        <form id="leave-review" onSubmit={onSubmit} className="surface-card mt-6 grid scroll-mt-24 gap-4 p-5 sm:max-w-xl">
+          <p className="text-sm font-semibold">Review {productName}</p>
           <div>
             <span className="text-sm font-semibold">Your rating</span>
             <div className="mt-2 flex gap-1">
               {[1, 2, 3, 4, 5].map((i) => (
-                <button key={i} type="button" onClick={() => setRating(i)} aria-label={`${i} star${i > 1 ? "s" : ""}`} className="p-1">
+                <Button key={i} type="button" size="icon" variant="ghost" onClick={() => setRating(i)} aria-pressed={i === rating} aria-label={`${i} star${i > 1 ? "s" : ""}`}>
                   <Star className={cn("size-7", i <= rating ? "fill-primary text-primary" : "text-muted-foreground/40")} />
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -96,7 +121,10 @@ export function ProductReviews({ productId, productName, reviews, summary }: { p
             Your review
             <textarea required minLength={5} maxLength={1500} rows={4} value={body} onChange={(e) => setBody(e.target.value)} className="rounded-xl border border-input bg-background p-3 text-sm font-normal outline-none focus:border-primary" />
           </label>
-          {error && <p className="text-sm text-destructive">{error}</p>}
+          <label className="grid gap-1.5 text-sm font-semibold">Car model<input required minLength={2} maxLength={100} value={carModel} onChange={e => setCarModel(e.target.value)} className="h-11 rounded-lg border border-input bg-background px-3" /></label>
+          <label className="grid gap-1.5 text-sm font-semibold">Photo (optional)<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e => setPhoto(e.target.files?.[0] ?? null)} className="max-w-full text-sm font-normal" /></label>
+          <p className="text-xs text-muted-foreground">Your review and photo will appear only after approval. Upload only photos you own; avoid number plates and faces.</p>
+          {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           <Button type="submit" disabled={state === "saving"} className="justify-self-start">
             {state === "saving" ? "Sending…" : "Submit review"}
           </Button>
@@ -111,8 +139,9 @@ export function ProductReviews({ productId, productName, reviews, summary }: { p
               <p className="sr-only">{r.rating} out of 5 stars</p>
               {r.title && <h3 className="mt-2 text-sm font-bold">{r.title}</h3>}
               <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">{r.body}</p>
+              {r.photo_url && <img src={r.photo_url} alt={`${r.author_name}'s accessory in their ${r.car_model || "car"}`} width={500} height={375} loading="lazy" className="mt-3 aspect-[4/3] w-full rounded-lg object-cover" />}
               <p className="mt-3 text-xs font-semibold text-foreground/70">
-                {r.author_name} · {new Date(r.created_at).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}
+                {r.author_name}{r.car_model ? ` · ${r.car_model}` : ""} · {new Date(r.created_at).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}
               </p>
             </li>
           ))}

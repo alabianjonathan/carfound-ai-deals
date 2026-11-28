@@ -26,6 +26,7 @@ import { WhatsAppChatButton } from "@/components/site/WhatsAppChatButton";
 import { Toaster } from "@/components/ui/sonner";
 import { InstallBanner } from "@/components/site/InstallBanner";
 import { PushOptIn } from "@/components/site/PushOptIn";
+import { DeferredTracking } from "@/components/site/DeferredTracking";
 
 
 const NOT_FOUND_LINKS: { label: string; to: string }[] = [
@@ -122,12 +123,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
     scripts: [
-      // GTM's Page View trigger requires this event before the container loads.
-      {
-        children:
-          "window.dataLayer = window.dataLayer || [];\nwindow.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});",
-      },
-      { src: "https://www.googletagmanager.com/gtm.js?id=GTM-NDCV8S4J", async: true },
       jsonLd(organizationLd()),
     ],
   }),
@@ -212,7 +207,8 @@ function RootComponent() {
           /* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */
           <Outlet />
         ) : (
-          <div className="flex min-h-dvh flex-col pb-16 md:pb-0">
+          <div className="flex min-h-dvh flex-col pb-36 md:pb-20">
+            <DeferredTracking />
             <InstallBanner />
             <Header />
             <main className="flex-1">

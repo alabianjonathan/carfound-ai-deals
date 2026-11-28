@@ -3,7 +3,13 @@ export function formatNaira(value: number | null | undefined): string {
   return "₦" + Math.round(value).toLocaleString("en-NG");
 }
 
-export function effectivePrice(p: { price: number; sale_price: number | null }): number {
+export type PricedItem = { price: number; sale_price: number | null; sale_ends_at?: string | null };
+export function saleIsActive(p: PricedItem, now = Date.now()): boolean {
+  return p.sale_price != null && p.sale_price < p.price && !!p.sale_ends_at && Date.parse(p.sale_ends_at) > now;
+}
+export function effectivePrice(p: PricedItem, now = Date.now()): number {
+  // Undated lower prices remain the current selling price, not advertised discounts.
+  if (p.sale_ends_at && !saleIsActive(p, now)) return p.price;
   return p.sale_price != null && p.sale_price < p.price ? p.sale_price : p.price;
 }
 

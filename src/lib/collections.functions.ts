@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type { Category, FitVerdict, Product } from "./types";
 import type { CollectionMeta } from "./collections";
+import { renderLivePrices } from "./live-prices";
 
 export interface CollectionData {
   meta: CollectionMeta;
@@ -113,7 +114,7 @@ export const getCollection = createServerFn({ method: "GET" })
       .map((category) => ({ category, count: picked.filter((p) => p.category_id === category.id).length }))
       .filter((c) => c.count > 0);
     return {
-      meta,
+      meta: { ...meta, seoTitle: renderLivePrices(meta.seoTitle, cat.products), description: renderLivePrices(meta.description, cat.products), intro: renderLivePrices(meta.intro, cat.products) },
       products,
       total,
       categoryCounts,

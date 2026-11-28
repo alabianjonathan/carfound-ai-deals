@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import type { CartDTO, UseCase, VehicleSelection } from "./types";
 import { addToCart, clearCart, getCart, saveSessionVehicle, updateCartItem } from "./cart.functions";
 import { createSessionToken } from "./session-token";
+import { INSTALL_CART_KEY } from "./mobile-prompts";
 
 const VEHICLE_KEY = "cang.vehicle.v1";
 const TOKEN_KEY = "cang.session.v1";
@@ -111,6 +112,8 @@ export function useCart() {
     mutationFn: (items: { productId: string; quantity: number }[]) => addFn({ data: { sessionToken: token!, items } }),
     onSuccess: (data, items) => {
       qc.setQueryData(key, data);
+      try { sessionStorage.setItem(INSTALL_CART_KEY, "1"); } catch { /* Keep cart available without browser storage. */ }
+      window.dispatchEvent(new Event("caraccessories:cart-added"));
       toast.success(items.length > 1 ? `${items.length} items added to cart` : "Added to cart", {
         action: {
           label: "View Cart",
