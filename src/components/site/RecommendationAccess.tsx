@@ -18,7 +18,7 @@ export function RecommendationAccess({ children, next, heading, headingLevel = 1
     retry: false,
     staleTime: 0,
   });
-  if (isPending) return <div className="container-page py-10"><Heading className="text-2xl font-extrabold">{heading}</Heading><p className="mt-3" role="status">Checking sign-in…</p></div>;
+  if (isPending) return <div className="container-page py-10"><Heading className="text-2xl font-extrabold">{heading}</Heading></div>;
   if (!user || isError) return <section className="container-page py-10"><div className="surface-panel mx-auto max-w-xl p-6 text-center">
     <Heading className="text-2xl font-extrabold">{heading}</Heading>
     <p className="mt-3 text-sm text-muted-foreground">Use your email account to get personalised recommendations. You can still browse products, shop gifts and check out without signing in.</p>

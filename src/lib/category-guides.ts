@@ -1,11 +1,15 @@
 /** Server-rendered buying intros and FAQs for thinner category pages. No prices or fitment claims: those come from the live catalogue. */
-export type Guide = { intro: string; faqs: { q: string; a: string }[] };
+export type Guide = { intro: string; faqs: { q: string; a: string }[]; more?: { title: string; body: string }[] };
 
 const STORE = "You can inspect items and pay at our store at 98 Awolowo Way, Ikeja, or order for delivery in Lagos and nationwide.";
 
 export const CATEGORY_GUIDES: Record<string, Guide> = {
   "car-care": {
     intro: `Car care products help keep paint, glass and trim looking newer for longer in Nigerian conditions. Dust in the dry season, heavy rain and strong sun all wear down a car's finish, and regular cleaning with the right products stops grime from building up. Choose products made for car surfaces rather than household cleaners, which can strip wax or dull plastic trim. Check the label for the surfaces each product is meant for and follow its instructions. The current options and Naira prices are listed below. ${STORE}`,
+    more: [
+      { title: "Building a simple car care routine", body: "Start with a gentle wash using a car shampoo, rinse well and dry with a clean microfibre towel so water spots do not form in the sun. Work from the roof downwards and keep a separate cloth for wheels and tyres, which collect the most brake dust and road dirt. After washing, a wax or shine product adds a layer that makes the next wash easier. Inside, wipe the dashboard and door panels with a product made for plastic and vinyl, and treat leather seats with a leather-safe cleaner." },
+      { title: "Storing products in a hot car", body: "Strong heat can thicken or separate some liquids, so keep bottles closed, upright and out of direct sun. Store sprays and polishes at home where possible and carry only what you use often. If you are unsure which product suits a surface, ask our team when you visit the store and bring a photo of the area you want to clean." },
+    ],
     faqs: [
       { q: "How often should I wash and protect my car?", a: "Washing every week or two keeps dust and road grime from building up. Protect the paint more often if the car is parked outside in strong sun." },
       { q: "Can I use household detergent on my car?", a: "It is better not to. Household detergents can strip wax and dry out rubber and plastic trim. Use products labelled for car surfaces." },
@@ -14,6 +18,10 @@ export const CATEGORY_GUIDES: Record<string, Guide> = {
   },
   "safety-accessories": {
     intro: `Safety accessories help you deal with breakdowns, checkpoints and emergencies on Nigerian roads. FRSC officers commonly check for a fire extinguisher and a C-caution warning triangle, so those come first. After that, think about what you would need if the car stopped in traffic or on a highway: lighting, a seat-belt cutter, or tools to change a tyre safely. Keep safety items where you can reach them quickly, and check expiry or pressure gauges on extinguishers regularly. Compare the options and current prices below. ${STORE}`,
+    more: [
+      { title: "A practical safety checklist", body: "Keep a working fire extinguisher, a C-caution triangle and a basic first aid kit in every car. Add a reflective jacket or torch if you drive at night, and jump-start cables or a tow rope for longer trips. Check the extinguisher gauge every month, replace used first aid items, and make sure the triangle is complete and folds open properly." },
+      { title: "Using safety items correctly", body: "After a breakdown, move to a safe spot if you can, switch on hazard lights and place the warning triangle far enough behind the car for approaching drivers to react. Stand away from moving traffic while you wait for help. Read the instructions on your extinguisher before you need it, so you know how to release the pin and aim at the base of a fire." },
+    ],
     faqs: [
       { q: "What safety items does the FRSC check?", a: "Officers commonly check for a fire extinguisher and a C-caution warning triangle. Keep both in the car and in usable condition." },
       { q: "Where should I keep a fire extinguisher in the car?", a: "Keep it secured where the driver can reach it quickly, not loose in the boot under luggage." },
@@ -54,6 +62,10 @@ export const CATEGORY_GUIDES: Record<string, Guide> = {
   },
   "phone-holders": {
     intro: `A phone holder keeps your phone in view for navigation and calls, so you are not looking down at your lap while driving. This matters in busy Lagos traffic, where many drivers rely on maps and ride-hailing apps all day. The main choices are where the holder mounts, such as the dashboard, windscreen or air vent, and how it grips the phone. Check that it suits your phone size and does not block your view or any airbag. Use voice navigation where possible and set your route before moving. Compare the current options and prices below. ${STORE}`,
+    more: [
+      { title: "Choosing the right type of mount", body: "Dashboard and windscreen mounts keep the phone higher, close to your line of sight, which suits drivers who follow maps all day. Vent mounts sit lower and are easy to move between cars, but they need sturdy vent slats and may get warm when the heater or cooling blows directly onto the phone. Check the grip width against your phone with its case on, and look for a holder you can operate with one hand." },
+      { title: "Fitting and everyday use", body: "Clean the surface before attaching a suction or adhesive mount, and let adhesive set before loading a heavy phone. Position the holder so it does not cover warning lights, controls or any airbag cover. Set your destination before you move, keep the volume up for spoken directions, and pull over safely if you need to change anything on the screen." },
+    ],
     faqs: [
       { q: "Where should I mount a phone holder?", a: "Mount it where it does not block your view of the road or any airbag, and where you can glance at it easily." },
       { q: "Will a phone holder fit my phone?", a: "Check the supported phone sizes in the product details, especially for larger phones or thick cases." },

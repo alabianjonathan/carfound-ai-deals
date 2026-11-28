@@ -130,6 +130,15 @@ function SeatColorPage() {
       )}
 
       <section className="mt-16 max-w-3xl">
+        <SectionHeading title={`Choosing a ${meta.label.toLowerCase()} seat cover set`} />
+        <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+          <p>Start with your seating layout. Most sets on this page are made for five-seater cars, covering the two front seats and the rear bench. If you drive a seven-seater SUV or a minivan, check the product details for third-row coverage before ordering, and send your make, model and year on WhatsApp if you are unsure.</p>
+          <p>Next, look at your headrests, armrests and rear seat split. Some cars have fixed headrests or a fold-down armrest that need openings in the cover. Each product page lists the fit type and any fitment notes we have recorded, so read them before you buy.</p>
+          <p>Finally, think about how the car is used. A family car or a ride-hailing car gets more spills and wear, so a colour that hides marks and a material that wipes clean will save time. You can see and feel the sets at our Ikeja store before paying.</p>
+        </div>
+      </section>
+
+      <section className="mt-16 max-w-3xl">
         <SectionHeading title="Frequently asked questions" />
         <div className="divide-y divide-border rounded-2xl border border-border">
           {faqs.map((f) => (

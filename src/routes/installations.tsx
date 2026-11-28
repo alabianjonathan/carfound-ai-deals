@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { InstallationHero, InstallationServiceLinks, InstallationFAQs, InstallationFinalBooking } from "@/components/site/InstallationLayout";
 import { installationHero } from "@/lib/installation-presentation";
-import { breadcrumbLd, jsonLd } from "@/lib/seo";
+import { breadcrumbLd, faqLd, jsonLd } from "@/lib/seo";
 import { INSTALLATION_SERVICES } from "@/lib/installation-services";
 
 const bookingMessage = "Hello Carfanzy, I'd like to book an installation at your Ikeja store.\nMy car model: ___\nYear: ___\nUpgrade I want: ___\nPreferred day: ___";
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/installations")({
     { property: "og:description", content: "Real cars, real upgrades. Explore Carfanzy installation videos and ask about products and fitting for your vehicle." },
     { property: "og:type", content: "website" }, { property: "og:url", content: "https://caraccessories.ng/installations" }, { name: "twitter:card", content: "summary_large_image" },
     ...(loaderData?.hero?.startsWith("https://") ? [{ property: "og:image", content: loaderData.hero }, { name: "twitter:image", content: loaderData.hero }] : []),
-  ], links: [{ rel: "canonical", href: "https://caraccessories.ng/installations" }], scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Installations", path: "/installations" }]))] }),
+  ], links: [{ rel: "canonical", href: "https://caraccessories.ng/installations" }], scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Installations", path: "/installations" }])), jsonLd(faqLd(galleryFAQs))] }),
   component: InstallationsPage,
 });
 function InstallationsPage() {
@@ -40,7 +40,8 @@ function InstallationsPage() {
       {categories.length > 1 && <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Installation category"><Button variant={category === null ? "ink" : "outline"} aria-pressed={category === null} onClick={() => setCategory(null)}>All installations</Button>{categories.map(c => <Button key={c} variant={category === c ? "ink" : "outline"} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</Button>)}</div>}
       {rows.length ? <InstallationGallery key={category ?? "all"} rows={rows} /> : <p className="text-muted-foreground">New installation videos are coming soon.</p>}
     </section>
-    <section className="border-y border-border bg-installation-surface"><div className="container-page py-14 sm:py-20"><p className="eyebrow mb-3">Plan your visit</p><h2 className="text-2xl font-extrabold sm:text-3xl">Choose your installation service</h2><div className="mt-8 grid gap-10 sm:grid-cols-2">{INSTALLATION_SERVICES.map(s => <div key={s.slug}><h3 className="text-xl font-extrabold">{s.slug === "floor-mat-installation" ? "Floor-mat fitting" : "Seat-cover installation"}</h3><p className="mt-4 text-muted-foreground">{s.slug === "floor-mat-installation" ? "Check TPE or leather mats against your car’s floor layout, including the driver’s pedal clearance." : "Compare seat-cover options and see how our team checks headrests, openings and the finished fit."}</p></div>)}</div><InstallationServiceLinks /></div></section>
+    <section className="border-y border-border bg-installation-surface"><div className="container-page py-14 sm:py-20"><p className="eyebrow mb-3">Plan your visit</p><h2 className="text-2xl font-extrabold sm:text-3xl">Choose your installation service</h2><div className="mt-8 grid gap-10 sm:grid-cols-2">{INSTALLATION_SERVICES.map(s => <div key={s.slug}><h3 className="text-xl font-extrabold">{s.slug === "floor-mat-installation" ? "Floor-mat fitting" : "Seat-cover installation"}</h3><p className="mt-4 text-muted-foreground">{s.slug === "floor-mat-installation" ? "Check TPE or leather mats against your car’s floor layout, including the driver’s pedal clearance." : "Compare seat-cover options and see how our team checks headrests, openings and the finished fit."}</p></div>)}</div><InstallationServiceLinks />
+      <div className="mt-10 max-w-3xl space-y-3 text-muted-foreground"><h3 className="text-xl font-extrabold text-foreground">Before you book</h3><p>Send your car’s make, model and year on WhatsApp, with a photo of the seats or floor if you can. Our team checks the matching products, confirms what is in stock and agrees a time for your visit to our Ikeja store.</p><p>Remove personal items, child seats and loose mats before you arrive so fitting can start straight away. After fitting, check the finished result with our team before you leave, and ask how to clean and care for your new seat covers or mats.</p></div></div></section>
     <InstallationFAQs faqs={galleryFAQs} />
     <InstallationFinalBooking message={bookingMessage} label="installations" />
   </div>;

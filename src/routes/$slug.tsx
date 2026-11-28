@@ -262,6 +262,7 @@ function CategoryPage({ slug }: { slug: string }) {
           <Pagination page={paged.page} pages={paged.pages} />
         </>
       )}
+      {CATEGORY_GUIDES[slug]?.more && page === 1 && <section className="mt-14 max-w-3xl space-y-6">{CATEGORY_GUIDES[slug]!.more!.map((m) => <div key={m.title}><h2 className="text-xl font-extrabold">{m.title}</h2><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{m.body}</p></div>)}</section>}
       {CATEGORY_GUIDES[slug] && <section className="mt-14 max-w-3xl"><h2 className="text-xl font-extrabold">{category.name}: frequently asked questions</h2><dl className="mt-3 divide-y divide-border">{CATEGORY_GUIDES[slug]!.faqs.map((f) => <div key={f.q} className="py-3"><dt className="font-bold">{f.q}</dt><dd className="mt-1 text-sm text-muted-foreground">{f.a}</dd></div>)}</dl></section>}
       {slug === "seat-covers" && (
         <section className="mt-14 max-w-3xl">

@@ -24,7 +24,6 @@ export function fitDescription(description: string): string {
   return d.length < description.trim().length && !/[.!?]$/.test(d) ? d.replace(/[.,;:]$/, "") : d;
 }
 
-/** Product title: "[short name] — ₦price", no brand suffix, ≤ 60 characters. */
 export function shortProductName(name: string): string {
   return name
     .replace(/\s*[([{][^)\]}]*[)\]}]/g, "")
@@ -34,8 +33,59 @@ export function shortProductName(name: string): string {
     .trim();
 }
 
+/** Split "Base - Variant" product names; the variant keeps colour, scent, size, button count or bulb type. */
+export function splitProductName(name: string): { base: string; variant: string } {
+  const clean = name.replace(/\s*\|\s*premium universal fit\s*$/i, "").trim();
+  const m = clean.match(/^(.*?)\s+[-–—]\s+(.+)$/);
+  return m ? { base: m[1]!.trim(), variant: m[2]!.trim() } : { base: clean, variant: "" };
+}
+
+/** Shorten a variant to its distinguishing words; numeric codes in brackets (e.g. 24006) are kept. */
+export function shortVariant(variant: string): string {
+  return variant
+    .replace(/\(\s*(\d{3,})\s*\)/g, " $1")
+    .replace(/\s*\([^)]*\)/g, "")
+    .replace(/\b\d+\s?(ml|g)\b/gi, "")
+    .replace(/\b(scent|style|smart key|steering cover|with|power)\b/gi, "")
+    .replace(/\s+button$/i, "")
+    .replace(/\band\b/gi, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const DESCRIPTIVE = /\b(fit|premium|durable|stylish|protection|powerful|perfect|quality)\b/i;
+
+const BASE_DROPS: RegExp[] = [
+  /\bhigh quality\b/i,
+  /\bfull coverage\b/i,
+  /\bwith (remote cover|tissue box)\b/i,
+  /\bmetallic\b/i,
+  /\bleather (?=(car )?seat cover)/i,
+  /\/jeep\b/i,
+  /\bcar (?=seat cover|air freshener)/i,
+  /\bluxury\b/i,
+  /\buniversal\b/i,
+  /\b(dashboard|headlight)\b/i,
+];
+
+function trimDangling(text: string): string {
+  return text.replace(/(\s+(and|with|for|in|of|&|\/|\+))+$/i, "").replace(/[\s,/&+-]+$/, "");
+}
+
+/** Product title: "[short base], [variant] — ₦price", ≤ 60 characters; the base shortens, the variant stays. */
 export function productTitle(name: string, seoShortName: string | null | undefined, priceLabel: string): string {
   const suffix = ` — ${priceLabel}`;
-  const base = seoShortName?.trim() || shortProductName(name) || name;
-  return `${cutAtWord(base, TITLE_MAX - suffix.length)}${suffix}`;
+  const { base: rawBase, variant: rawVariant } = splitProductName(name);
+  const short = shortVariant(rawVariant);
+  // Long trailing phrases are descriptions, not variants.
+  const variant = short.length <= 34 && short.split(" ").length <= 6 && !DESCRIPTIVE.test(short) ? short : "";
+  const tail = (variant ? `, ${variant}` : "") + suffix;
+  let base = (seoShortName?.trim() || shortProductName(rawBase) || rawBase).replace(/\s+/g, " ");
+  const budget = TITLE_MAX - tail.length;
+  for (const drop of BASE_DROPS) {
+    if (base.length <= budget) break;
+    base = base.replace(drop, "").replace(/\s+/g, " ").trim();
+  }
+  if (budget < 12) return `${trimDangling(cutAtWord(`${base}${variant ? `, ${variant}` : ""}`, TITLE_MAX - suffix.length))}${suffix}`;
+  return `${trimDangling(cutAtWord(base, budget))}${tail}`;
 }
