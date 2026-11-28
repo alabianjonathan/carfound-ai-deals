@@ -96,7 +96,7 @@ const vehicleRedirectMiddleware = createMiddleware().server(async ({ next, reque
   if (request.method !== "GET" && request.method !== "HEAD") return next();
   const url = new URL(request.url);
   const parts = url.pathname.split("/").filter(Boolean);
-  if (parts.length < 2 || ["api", "assets", "product", "blog", "admin", "collections", "delivery", "car-accessories", "seat-covers-by-colors"].includes(parts[0] ?? "")) return next();
+  if (!parts.length || /\.[a-z0-9]+$/i.test(url.pathname) || ["api", "assets", "product", "blog", "admin", "collections", "delivery", "car-accessories", "seat-covers-by-colors"].includes(parts[0] ?? "")) return next();
   const { getCatalog } = await import("./lib/catalog.server");
   const { vehicleRedirect } = await import("./lib/vehicle-consolidation");
   const target = vehicleRedirect(url.pathname, await getCatalog());

@@ -33,7 +33,11 @@ export function resolveModelKey(key: string, cat: Pick<VehicleCatalogue, "makes"
 export function vehicleRedirect(pathname: string, cat: VehicleCatalogue): string | null {
   const parts = pathname.split("/").filter(Boolean);
   const [first, second] = parts;
-  if (!first || !second) return null;
+  if (!first) return null;
+  if (!second) {
+    const make = cat.makes.find((m) => m.slug === first);
+    return make ? `/vehicles#${make.slug}` : null;
+  }
   const category = CATEGORY_ALIASES[first] ?? cat.categories.find((c) => c.slug === first)?.slug;
   if (category && parts.length === 2) {
     const { vehicleKey } = parseVehicleParam(second);

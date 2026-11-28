@@ -4,6 +4,7 @@ import { z } from "zod";
 import { ArrowRight, MapPin } from "lucide-react";
 import { getVehiclePageBySlug, listProducts } from "@/lib/catalog.functions";
 import { getCategoryVehicleLinks } from "@/lib/vc.functions";
+import { getVehicleRedirect } from "@/lib/vehicle-redirects.functions";
 import { breadcrumbLd, faqLd, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
 import { VehiclePageView, vehicleFaqs } from "@/components/site/VehiclePage";
 import { Breadcrumbs, EmptyState, Pagination, paginate, SectionHeading } from "@/components/site/Shared";
@@ -124,6 +125,10 @@ export const Route = createFileRoute("/$slug")({
         throw redirect({ to: "/$slug", params: { slug: params.slug }, search: {}, statusCode: 301 });
       }
       return { kind: "vehicle" as const, vehicle };
+    }
+    const brandTarget = await getVehicleRedirect({ data: { pathname: `/${params.slug}` } });
+    if (brandTarget?.startsWith("/vehicles#")) {
+      throw redirect({ to: "/vehicles", hash: brandTarget.slice("/vehicles#".length), statusCode: 301 });
     }
     throw notFound();
   },

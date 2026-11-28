@@ -32,7 +32,7 @@ function VehiclesPage() {
       </div>
       <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
         {data.map((make) => (
-          <section key={make.id}>
+          <section id={make.slug} className="scroll-mt-24" key={make.id}>
             <h2 className="text-xl font-extrabold tracking-tight">{make.name}</h2>
             <ul className="mt-3 space-y-1.5">
               {make.models.map((m) => (

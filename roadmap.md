@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Fix /hyundai and all eight recorded brand-only addresses with permanent redirects to matching /vehicles sections; verified Hyundai→Sonata navigation, desktop/phone display and unknown 404s; 30 tests pass, build OK; awaiting publication.
 - [x] Remove year controls/ranges and saved-year state from all seven thin model pages; verified model-only 301 year-path/query redirects, noindex/canonical/sitemap exclusions, desktop/phone layouts and preserved eligible Camry filter; 27 tests pass, build OK; awaiting publication.
 - [x] Consolidate all 35 model pages, local category/year/seat filters and genuine product shopping; 28 indexable and seven noindex models, 17,071 server-side redirect mappings verified and inventory delivered, sitemap/internal links cleaned, 34 tests pass, real ₦160,000 Camry cart read-back and desktop/tablet/phone checked; awaiting publication.
 - [x] Sitewide SEO title audit: inspected 1,713 addresses including all 1,295 sitemap URLs and every supported vehicle year; report/inventory saved, 13 regression tests pass, key phone layouts checked; Honda Accord title already correct, no website source changed.

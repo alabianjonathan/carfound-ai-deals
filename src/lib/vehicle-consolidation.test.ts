@@ -48,3 +48,16 @@ for (const [makeSlug, modelSlug] of [
   });
 }
 test("eligible model pages retain local year filtering", () => strictEqual(modelPageYear(3, 2012), 2012));
+
+test("legacy Hyundai brand address redirects to its vehicle hub section", () => {
+  strictEqual(vehicleRedirect("/hyundai", { ...cat, makes: [{ ...make, slug: "hyundai" }] }), "/vehicles#hyundai");
+});
+test("every recorded brand-only address uses its matching hub section", () => {
+  for (const slug of ["toyota", "lexus", "mercedes-benz", "land-rover", "honda", "acura", "kia"]) {
+    strictEqual(vehicleRedirect(`/${slug}`, { ...cat, makes: [{ ...make, slug }] }), `/vehicles#${slug}`);
+  }
+});
+test("unknown brand addresses and existing model pages are not redirected", () => {
+  strictEqual(vehicleRedirect("/not-a-car-brand", cat), null);
+  strictEqual(vehicleRedirect("/toyota-camry-accessories", cat), null);
+});
