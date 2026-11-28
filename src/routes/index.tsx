@@ -16,21 +16,16 @@ import storeAsset from "@/assets/carfanzy-store-ikeja.webp.asset.json";
 import { installationsQuery } from "@/lib/installations-query";
 import { featuredInstallations } from "@/lib/installations";
 import { InstallationGallery } from "@/components/site/InstallationGallery";
-import { InstallationCarousel } from "@/components/site/InstallationCarousel";
-import { HomeReviews } from "@/components/site/HomeReviews";
-import { latestReviewsQuery } from "@/lib/reviews-query";
 
 const homeQuery = queryOptions({ queryKey: ["home", "v4"], queryFn: () => getHomeData(), staleTime: 60_000 });
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
-    await Promise.all([context.queryClient.ensureQueryData(homeQuery), context.queryClient.ensureQueryData(installationsQuery), context.queryClient.ensureQueryData(latestReviewsQuery)]);
-    const rows = context.queryClient.getQueryData(installationsQuery.queryKey) ?? [];
-    const heroImage = (featuredInstallations(rows).length ? featuredInstallations(rows) : rows).find(r => r.is_visible && r.cover_image)?.cover_image;
-    return { seo: await loadSeo(context), heroImage: heroImage && /^https:\/\//.test(heroImage) ? heroImage : null };
+    await Promise.all([context.queryClient.ensureQueryData(homeQuery), context.queryClient.ensureQueryData(installationsQuery)]);
+    return { seo: await loadSeo(context) };
   },
   head: ({ loaderData }) => ({
-    ...seoMeta({ ...loaderData?.seo, seo_home_title: "Car Accessories in Nigeria | Seat Covers, Floor Mats & More", seo_default_image: loaderData?.heroImage ?? "" }, "home", loaderData?.heroImage ? { image: loaderData.heroImage } : {}),
+    ...seoMeta({ ...loaderData?.seo, seo_home_title: "Car Accessories in Nigeria | Seat Covers, Floor Mats & More" }, "home"),
     scripts: [
       jsonLd({
         "@context": "https://schema.org",
@@ -68,7 +63,7 @@ function HomePage() {
       {/* Hero: vehicle selector + AI shopper are the stars */}
       <section className="relative overflow-hidden border-b border-border">
         <div className="dot-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-        <div className="container-page py-6 sm:py-8 lg:py-10">
+        <div className="container-page py-12 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-3xl text-center">
             <div className="eyebrow fade-up mb-4">AI car accessories finder · Nigeria</div>
             <h1 className="fade-up fade-up-delay-1 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
@@ -85,9 +80,8 @@ function HomePage() {
             </p>
           </div>
 
-          <div className="fade-up fade-up-delay-3 mx-auto mt-6 grid max-w-6xl items-center gap-6 sm:grid-cols-2">
-            <InstallationCarousel rows={featuredInstallations(installations).length ? featuredInstallations(installations) : installations} />
-            <div>
+          <div className="fade-up fade-up-delay-3 mx-auto mt-8 max-w-4xl">
+            <div className="surface-panel p-4 sm:p-6">
               {hydrated && vehicle && (
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-primary-soft px-3 py-2 text-sm">
                   <span>
@@ -105,7 +99,7 @@ function HomePage() {
                 <Button asChild variant="outline"><Link to="/vehicles">Shop by Vehicle <ArrowRight className="size-4" /></Link></Button>
               </nav>
             </div>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground sm:col-span-2">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5"><Database className="size-3.5 text-primary" /> {data.productCount} real products in stock catalogue</span>
               <span className="inline-flex items-center gap-1.5"><BadgeCheck className="size-3.5 text-primary" /> Fitment checked against your vehicle</span>
               <span className="inline-flex items-center gap-1.5"><ShieldCheck className="size-3.5 text-primary" /> Only products we actually stock</span>
@@ -113,8 +107,6 @@ function HomePage() {
           </div>
         </div>
       </section>
-
-      <HomeReviews />
 
       {/* Quick options */}
       <section className="container-page py-14">
