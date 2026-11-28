@@ -16,7 +16,7 @@ export function InstallationCarousel({ rows }: { rows: InstallationView[] }) {
   const row = images[index] ?? images[0];
   if (!row) return null;
   return <figure className="min-w-0">
-    <Link to="/installations" className="block aspect-[4/3] overflow-hidden rounded-lg bg-muted">
+    <Link to="/installations" className="block h-44 overflow-hidden rounded-lg bg-muted sm:aspect-[4/3] sm:h-auto">
       <img src={row.cover_image ?? ""} alt={row.cover_alt || row.title || "Real Carfanzy installation"} width={720} height={540} className="size-full object-cover" decoding="async" fetchPriority="high" />
     </Link>
     <figcaption className="mt-3 flex items-center justify-between gap-3"><Link to="/installations" className="text-sm font-semibold">{row.title || "Real Carfanzy installation"}</Link><div className="flex shrink-0 gap-1">

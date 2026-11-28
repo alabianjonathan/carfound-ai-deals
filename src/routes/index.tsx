@@ -25,10 +25,12 @@ const homeQuery = queryOptions({ queryKey: ["home", "v4"], queryFn: () => getHom
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
     await Promise.all([context.queryClient.ensureQueryData(homeQuery), context.queryClient.ensureQueryData(installationsQuery), context.queryClient.ensureQueryData(latestReviewsQuery)]);
-    return { seo: await loadSeo(context) };
+    const rows = context.queryClient.getQueryData(installationsQuery.queryKey) ?? [];
+    const heroImage = (featuredInstallations(rows).length ? featuredInstallations(rows) : rows).find(r => r.is_visible && r.cover_image)?.cover_image;
+    return { seo: await loadSeo(context), heroImage: heroImage && /^https:\/\//.test(heroImage) ? heroImage : null };
   },
   head: ({ loaderData }) => ({
-    ...seoMeta({ ...loaderData?.seo, seo_home_title: "Car Accessories in Nigeria | Seat Covers, Floor Mats & More" }, "home"),
+    ...seoMeta({ ...loaderData?.seo, seo_home_title: "Car Accessories in Nigeria | Seat Covers, Floor Mats & More", seo_default_image: loaderData?.heroImage ?? "" }, "home", loaderData?.heroImage ? { image: loaderData.heroImage } : {}),
     scripts: [
       jsonLd({
         "@context": "https://schema.org",
@@ -83,7 +85,7 @@ function HomePage() {
             </p>
           </div>
 
-          <div className="fade-up fade-up-delay-3 mx-auto mt-6 grid max-w-6xl items-center gap-6 lg:grid-cols-2">
+          <div className="fade-up fade-up-delay-3 mx-auto mt-6 grid max-w-6xl items-center gap-6 sm:grid-cols-2">
             <InstallationCarousel rows={featuredInstallations(installations).length ? featuredInstallations(installations) : installations} />
             <div>
               {hydrated && vehicle && (
@@ -103,7 +105,7 @@ function HomePage() {
                 <Button asChild variant="outline"><Link to="/vehicles">Shop by Vehicle <ArrowRight className="size-4" /></Link></Button>
               </nav>
             </div>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground sm:col-span-2">
               <span className="inline-flex items-center gap-1.5"><Database className="size-3.5 text-primary" /> {data.productCount} real products in stock catalogue</span>
               <span className="inline-flex items-center gap-1.5"><BadgeCheck className="size-3.5 text-primary" /> Fitment checked against your vehicle</span>
               <span className="inline-flex items-center gap-1.5"><ShieldCheck className="size-3.5 text-primary" /> Only products we actually stock</span>

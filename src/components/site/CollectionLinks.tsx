@@ -18,7 +18,7 @@ export function CollectionLinks({ exclude, className, compact }: { exclude?: str
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-bold leading-tight">{c.label}</span>
-              {!compact && <span className="mt-0.5 line-clamp-1 block text-xs text-muted-foreground">{c.description}</span>}
+              {!compact && <span className="mt-0.5 line-clamp-1 block text-xs text-muted-foreground">{c.description.includes("{{") ? "Compare options, current prices and vehicle details." : c.description}</span>}
             </span>
             <ArrowRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
           </Link>

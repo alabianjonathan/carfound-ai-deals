@@ -76,8 +76,13 @@ export const deleteReview = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     await requireAdmin(context);
+    const { data: review } = await context.supabase.from("product_reviews").select("photo_path").eq("id", data.id).maybeSingle();
     const { error } = await context.supabase.from("product_reviews").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
+    if (review?.photo_path) {
+      const { error: photoError } = await context.supabase.storage.from("review-photos").remove([review.photo_path]);
+      if (photoError) throw new Error("Review removed, but its photo could not be deleted. Please try again.");
+    }
     return { ok: true };
   });
 

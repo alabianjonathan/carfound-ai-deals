@@ -5,7 +5,9 @@ import { renderLivePrices } from "./live-prices";
 export const getBlogIndex = createServerFn({ method: "GET" }).handler(async () => {
   const { listPublishedPosts } = await import("./blog.server");
   const posts = await listPublishedPosts(500);
-  return posts.map(({ content: _c, ...p }) => p);
+  const { getCatalog } = await import("./catalog.server");
+  const cat = await getCatalog();
+  return posts.map(({ content: _c, ...p }) => ({ ...p, excerpt: p.excerpt ? renderLivePrices(p.excerpt, cat.products) : null }));
 });
 
 export const getBlogPost = createServerFn({ method: "GET" })

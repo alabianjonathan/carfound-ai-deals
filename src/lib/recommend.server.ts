@@ -1,4 +1,4 @@
-import { effectivePrice } from "./format";
+import { effectivePrice, saleIsActive } from "./format";
 import { queryTermGroups } from "./search-synonyms";
 import { fitVerdict, getCatalog, resolveVehicle, type CatalogSnapshot } from "./catalog.server";
 import type {
@@ -643,7 +643,7 @@ function templateReason(p: Product, input: RecommendInput, fit: FitVerdict): str
   else if ((uc === "new-car" || input.starterPack) && slugs.has("new-car")) bits.push("a new-car essential most owners buy first");
   else if (slugs.has("must-have")) bits.push("one of the most useful everyday accessories");
   else if (p.category_name) bits.push(`a solid ${p.category_name.toLowerCase()} pick`);
-  if (p.sale_price != null && p.sale_price < p.price) bits.push("currently on sale");
+  if (saleIsActive(p)) bits.push("currently on sale");
   const s = bits.join(", ");
   return s.charAt(0).toUpperCase() + s.slice(1) + ".";
 }

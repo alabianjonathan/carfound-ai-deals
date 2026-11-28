@@ -5,6 +5,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { getVehiclePageBySlug, listProducts } from "@/lib/catalog.functions";
 import { getCategoryVehicleLinks } from "@/lib/vc.functions";
 import { getVehicleRedirect } from "@/lib/vehicle-redirects.functions";
+import { effectivePrice } from "@/lib/format";
 import { breadcrumbLd, faqLd, itemListLd, jsonLd, pageMeta } from "@/lib/seo";
 import { VehiclePageView, vehicleFaqs } from "@/components/site/VehiclePage";
 import { Breadcrumbs, EmptyState, Pagination, paginate, SectionHeading } from "@/components/site/Shared";
@@ -114,7 +115,7 @@ export const Route = createFileRoute("/$slug")({
     const category = data.categories.find((c) => c.slug === params.slug);
     if (category) {
       const vehicleLinks = await context.queryClient.ensureQueryData(catVehicleLinksQuery(params.slug));
-      const prices = data.products.map((p) => Number(p.sale_price ?? p.price)).filter((n) => n > 0);
+      const prices = data.products.map(p => effectivePrice(p)).filter((n) => n > 0);
       const minPrice = prices.length ? Math.min(...prices) : 0;
       return { kind: "category" as const, category, count: data.total, products: data.products.slice(0, 20), vehicleLinks, minPrice };
     }

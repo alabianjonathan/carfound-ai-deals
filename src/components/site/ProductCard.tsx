@@ -6,9 +6,11 @@ import { useCart } from "@/lib/session";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { publicImageSrcSet } from "@/lib/responsive-image";
+import { useSaleExpiry } from "@/lib/use-sale-expiry";
 
 export function ProductCard({ product, fit, reason, className, priority }: { product: Product; fit?: FitVerdict | undefined; reason?: string | undefined; className?: string; priority?: boolean }) {
   const { addOne, adding } = useCart();
+  useSaleExpiry(product.sale_ends_at);
   const onSale = saleIsActive(product);
   return (
     <article className={cn("surface-card surface-card-hover group flex flex-col overflow-hidden", className)}>

@@ -20,6 +20,7 @@ import { StoreReservationDialog } from "@/components/site/StoreReservationDialog
 import { RETIRED_TYRE_PRODUCTS } from "@/lib/retired-content";
 import { PRODUCT_SLUG_REDIRECTS } from "@/lib/product-redirects";
 import { installationsQuery } from "@/lib/installations-query";
+import { useSaleExpiry } from "@/lib/use-sale-expiry";
 
 const productQuery = (slug: string) => queryOptions({ queryKey: ["product", slug], queryFn: () => getProduct({ data: { slug } }), staleTime: 60_000 });
 
@@ -94,6 +95,7 @@ function ProductPage() {
   const { addOne, adding } = useCart();
   const [img, setImg] = useState(0);
   const [withInstall, setWithInstall] = useState(false);
+  useSaleExpiry(data?.product.sale_ends_at);
   if (!data) return null;
   const { product: p, related, fitsVehicles, reviews, reviewSummary } = data;
   const images = p.images.length ? p.images : p.image ? [p.image] : [];

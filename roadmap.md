@@ -1,7 +1,7 @@
 # Roadmap
-- [ ] Approved review schema/form/photos, admin WhatsApp requests, homepage reviews/Google link and empty-product store trust.
-- [ ] Mobile WhatsApp placement, second-visit/cart install prompt with 30-day dismissal, delayed push/tracking.
-- [ ] Homepage/product wording, sale expiry and live editorial/collection prices, genuine installation hero carousel.
+- [x] Approved review form/photos, admin WhatsApp requests, homepage reviews/Google link and empty-product store trust; real guest photo→pending→admin approval→product/home read-back verified; test review/photo removed, no customer reviews invented.
+- [x] Product pages hide floating WhatsApp; mobile support uses a non-overlapping footer-positioned sticky action above navigation; second-visit/cart prompt and 30-day dismissal verified across sessions; GTM/OneSignal absent on first load and load after interaction or ten seconds.
+- [x] Homepage/product wording, confirmed sale expiry with live deadline re-render, 105 articles and collection price tokens, genuine lightweight installation carousel; 111 pages checked, real ₦75,000 Crown cart read-back, admin sale field verified, 48 tests pass and build OK; no sale dates invented; awaiting publication.
 - [x] Fix /hyundai and all eight recorded brand-only addresses with permanent redirects to matching /vehicles sections; verified Hyundai→Sonata navigation, desktop/phone display and unknown 404s; 30 tests pass, build OK; awaiting publication.
 - [x] Remove year controls/ranges and saved-year state from all seven thin model pages; verified model-only 301 year-path/query redirects, noindex/canonical/sitemap exclusions, desktop/phone layouts and preserved eligible Camry filter; 27 tests pass, build OK; awaiting publication.
 - [x] Consolidate all 35 model pages, local category/year/seat filters and genuine product shopping; 28 indexable and seven noindex models, 17,071 server-side redirect mappings verified and inventory delivered, sitemap/internal links cleaned, 34 tests pass, real ₦160,000 Camry cart read-back and desktop/tablet/phone checked; awaiting publication.

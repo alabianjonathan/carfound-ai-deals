@@ -14,7 +14,7 @@ export function WhatsAppChatButton() {
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick({ source: "floating_button", label: "Chat on WhatsApp" })}
       aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-50 inline-flex items-center gap-2 rounded-full bg-success px-4 py-3 text-sm font-semibold text-success-foreground shadow-card-hover transition-transform hover:scale-105 md:bottom-6 md:right-6"
+      className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 mx-4 my-3 inline-flex w-fit self-end items-center gap-2 rounded-full bg-success px-4 py-3 text-sm font-semibold text-success-foreground shadow-card-hover transition-transform hover:scale-105 md:fixed md:bottom-6 md:right-6 md:m-0"
     >
       <span>Chat on WhatsApp</span>
     </a>
