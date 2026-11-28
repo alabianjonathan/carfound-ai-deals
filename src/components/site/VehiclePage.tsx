@@ -9,7 +9,6 @@ import { modelPageYear, vehicleCategorySections } from "@/lib/vehicle-consolidat
 import type { VehicleSelection } from "@/lib/types";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SeatCoverVehiclePage } from "./SeatCoverVehiclePage";
-import { ProductComparison } from "./ProductComparison";
 import { Button } from "@/components/ui/button";
 import { ProductCard, ProductGrid } from "./ProductCard";
 import { Breadcrumbs, SectionHeading } from "./Shared";
@@ -37,7 +36,7 @@ export function vehicleFaqs(d: VehiclePageData) {
 }
 
 export function VehiclePageView({ data }: { data: VehiclePageData; path: string }) {
-  const { vehicle: baseVehicle, model, specific, universal, relatedModels, categoryCounts } = data;
+  const { vehicle: baseVehicle, model, specific, universal, categoryCounts } = data;
   const thin = data.modelSpecificCount < 3;
   const { vehicle: saved, setVehicle } = useVehicle();
   const [year, setYear] = useState<number | null>(null);
@@ -75,16 +74,15 @@ export function VehiclePageView({ data }: { data: VehiclePageData; path: string 
       <div className="mt-10 space-y-14">
         {sections.map((section) => section.category.slug === "seat-covers" ? <section id="seat-covers" key={`seat-${selectedYear}`} className="scroll-mt-24"><SeatCoverVehiclePage data={{ ...section, vehicle, model, otherCategories: [], otherVehicles: [], hasYearBounds: false, availableYears: [] }} /></section> : <VehicleProductSection key={`${section.category.id}-${selectedYear}`} section={section} vehicle={vehicle} />)}
       </div>
-      <section className="mt-14 grid gap-10 border-t border-border pt-8 lg:grid-cols-2">
-        <div><h2 className="text-2xl font-extrabold">{name} accessories FAQs</h2><dl className="mt-4 divide-y divide-border">{faqs.map((f) => <div key={f.q} className="py-4"><dt className="font-bold">{f.q}</dt><dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{f.a}</dd></div>)}</dl></div>
-        <div><h2 className="text-2xl font-extrabold">Related models</h2><ul className="mt-4 space-y-2">{relatedModels.map((m) => <li key={m.id}><Link to="/$slug" params={{ slug: `${m.makeSlug}-${m.slug}-accessories` }} search={{}} className="flex items-center justify-between rounded-lg border border-border px-4 py-3 text-sm font-semibold hover:text-primary">{m.makeName} {m.name} accessories <ArrowRight className="size-4" /></Link></li>)}</ul></div>
+      <section className="mt-14 max-w-3xl border-t border-border pt-8">
+        <h2 className="text-2xl font-extrabold">{name} accessories FAQs</h2><dl className="mt-4 divide-y divide-border">{faqs.map((f) => <div key={f.q} className="py-4"><dt className="font-bold">{f.q}</dt><dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{f.a}</dd></div>)}</dl>
       </section>
     </div>
   );
 }
 
 /** Model-page sections render at most this many cards until the shopper expands them (no new URL). */
-export const MODEL_SECTION_LIMIT = 8;
+export const MODEL_SECTION_LIMIT = 4;
 
 function VehicleProductSection({ section, vehicle }: { section: ReturnType<typeof vehicleCategorySections>[number]; vehicle: VehicleSelection }) {
   const [expanded, setExpanded] = useState(false);
@@ -94,7 +92,7 @@ function VehicleProductSection({ section, vehicle }: { section: ReturnType<typeo
   const total = specific.length + universal.length;
   return <section id={category.slug} className="scroll-mt-24">
     <SectionHeading title={category.name} description={`Compare ${category.name.toLowerCase()} for your ${vehicle.makeName} ${vehicle.modelName}.`} />
-    {specific.length > 0 && <><h3 className="mb-4 text-base font-bold">Vehicle-listed options</h3>{category.slug === "car-floor-mats" && <ProductComparison products={specific} vehicle={vehicle} />}<ProductGrid>{shownSpecific.map((p) => <ProductCard key={p.id} product={p} fit="fits" />)}</ProductGrid></>}
+    {specific.length > 0 && <><h3 className="mb-4 text-base font-bold">Vehicle-listed options</h3><ProductGrid>{shownSpecific.map((p) => <ProductCard key={p.id} product={p} fit="fits" />)}</ProductGrid></>}
     {shownUniversal.length > 0 && <div className={specific.length ? "mt-8" : ""}><h3 className="text-base font-bold">Universal fit</h3><p className="mb-4 mt-2 text-sm text-muted-foreground">{universalFitNote(category.slug)}</p><ProductGrid>{shownUniversal.map((p) => <ProductCard key={p.id} product={p} fit="universal" />)}</ProductGrid></div>}
     {total > MODEL_SECTION_LIMIT && <Button variant="outline" className="mt-4" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? "Show fewer" : `View all ${category.name.toLowerCase()} for ${vehicle.modelName}`}</Button>}
   </section>;
