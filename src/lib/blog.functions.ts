@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { renderLivePrices } from "./live-prices";
+import { repairMarkdownLinks } from "./internal-links";
 
 export const getBlogIndex = createServerFn({ method: "GET" }).handler(async () => {
   const { listPublishedPosts } = await import("./blog.server");
@@ -19,7 +20,7 @@ export const getBlogPost = createServerFn({ method: "GET" })
     const { getCatalog } = await import("./catalog.server");
     const { consolidatedVehicleHref } = await import("./vehicle-consolidation");
     const cat = await getCatalog();
-    const content = renderLivePrices(post.content, cat.products).replace(/(\]\()([^\s)]+)(\))/g, (_match, open: string, href: string, close: string) => `${open}${consolidatedVehicleHref(href, cat)}${close}`);
+    const content = repairMarkdownLinks(renderLivePrices(post.content, cat.products).replace(/(\]\()([^\s)]+)(\))/g, (_match, open: string, href: string, close: string) => `${open}${consolidatedVehicleHref(href, cat)}${close}`));
     const related = (await listPublishedPosts(6)).filter((p) => p.id !== post.id).slice(0, 3).map(({ content: _c, ...p }) => p);
     return { post: { ...post, content, excerpt: post.excerpt ? renderLivePrices(post.excerpt, cat.products) : null, seo_description: post.seo_description ? renderLivePrices(post.seo_description, cat.products) : null, seo_title: post.seo_title ? renderLivePrices(post.seo_title, cat.products) : null }, related };
   });

@@ -78,7 +78,7 @@ function SeatColorPage() {
             </span>
             Seat covers by colour
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">{meta.title}</h1>
+          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">{paginatedTitle(meta.title, page)}</h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-foreground/85">{meta.intro}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Button asChild>

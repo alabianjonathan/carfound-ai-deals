@@ -147,7 +147,7 @@ export function CollectionView({ slug, page = 1 }: { slug: string; page?: number
       <header className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-start">
         <div>
           <div className="eyebrow mb-2">Car accessories recommendation</div>
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">{meta.title}</h1>
+          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">{paginatedTitle(meta.title, page)}</h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-foreground/85">{meta.intro}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Button asChild>

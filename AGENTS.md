@@ -46,3 +46,6 @@ TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-
 - Use shared effectivePrice/saleIsActive across catalogue, checkout, feeds and UI, with deadline-triggered re-renders; undated lower prices remain current prices without discount claims; why: preserve genuine prices and expire only confirmed sales.
 - Resolve editorial price, installation and basket tokens through explicit catalogue selectors; retain budgets as numbers; why: avoid stale price claims or guessed product replacements.
 - Defer GTM and OneSignal until interaction or ten seconds; keep GTM startup event before loading; why: reduce first-load traffic without breaking page-view triggers.
+- Sitemap dates use recorded row or page-content revisions, never generation time; public sources paginate and propagate failures; why: truthful, complete indexing.
+- Public assistant guidance loads only catalogue facts; personalised request-making children remain auth-gated; why: useful crawlable content without anonymous paid calls.
+- Repair editorial links through exact verified mappings, unlink unavailable identities, and omit retired products from catalogue snapshots; why: direct links without invented replacements.

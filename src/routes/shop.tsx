@@ -4,7 +4,7 @@ import { useState } from "react";
 import { MapPin, Search } from "lucide-react";
 import { z } from "zod";
 import { listProducts } from "@/lib/catalog.functions";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, paginatedTitle } from "@/lib/seo";
 import { loadSeo, seoTextFor, SEO_IMAGE_KEY } from "@/lib/seo-pages";
 import { useVehicle } from "@/lib/session";
 import { ProductCard, ProductGrid } from "@/components/site/ProductCard";
@@ -82,7 +82,7 @@ function ShopPage() {
       <Breadcrumbs items={[{ name: "Shop" }]} />
       <SectionHeading
         as="h1"
-        title={search.q ? `Results for “${search.q}”` : "All accessories"}
+        title={paginatedTitle(search.q ? `Results for “${search.q}”` : "All accessories", search.page ?? 1)}
         description={`${products.length} products${vehicle ? ` that fit or are universal for your ${vehicle.makeName} ${vehicle.modelName}` : ""}${paged.pages > 1 ? ` · page ${paged.page} of ${paged.pages}` : ""}.`}
         action={<VehicleChip />}
       />

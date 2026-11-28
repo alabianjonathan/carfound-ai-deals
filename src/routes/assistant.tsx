@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { useMutation } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { queryOptions, useMutation, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { getRecommendations } from "@/lib/recommend.functions";
@@ -16,6 +16,11 @@ import { Breadcrumbs } from "@/components/site/Shared";
 import { BudgetPicker } from "@/components/site/BudgetPicker";
 import { cn } from "@/lib/utils";
 import { RecommendationAccess } from '@/components/site/RecommendationAccess';
+import { ASSISTANT_EXAMPLES, ASSISTANT_FAQS } from '@/lib/assistant-content';
+import { getAssistantExamples } from '@/lib/assistant.functions';
+import { faqLd, jsonLd } from '@/lib/seo';
+
+const examplesQuery = queryOptions({ queryKey: ['assistant-examples'], queryFn: () => getAssistantExamples(), staleTime: 60_000 });
 
 const goalEnum = z.enum(["interior", "safety", "comfort", "cleaning", "technology", "new-car", "premium", "budget"]);
 const useCaseEnum = z.enum(["personal", "family", "ride-hailing", "business", "new-car", "long-distance", "luxury", "safety"]);
@@ -27,15 +32,46 @@ export const Route = createFileRoute("/assistant")({
     use: useCaseEnum.optional(),
     budget: z.coerce.number().optional(),
   }),
-  loader: async ({ context }) => ({ seo: await loadSeo(context) }),
-  head: ({ loaderData }) => ({ ...seoMeta(loaderData?.seo, "assistant") }),
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(examplesQuery);
+    return { seo: await loadSeo(context) };
+  },
+  head: ({ loaderData }) => ({ ...seoMeta(loaderData?.seo, "assistant"), scripts: [jsonLd(faqLd([...ASSISTANT_FAQS]))] }),
   component: AssistantAccess,
 });
 
 function AssistantAccess() {
+  const { data: products } = useSuspenseQuery(examplesQuery);
   const search = Route.useSearch();
   const params = new URLSearchParams(Object.entries(search).filter(([, v]) => v != null).map(([k, v]) => [k, String(v)]));
-  return <RecommendationAccess heading="AI Car Accessories Shopping Assistant" next={`/assistant${params.size ? `?${params}` : ''}`}><AssistantPage /></RecommendationAccess>;
+  return <>
+    <section className="container-page pt-8">
+      <Breadcrumbs items={[{ name: "AI shopping assistant" }]} />
+      <div className="max-w-3xl">
+        <h1 className="text-3xl font-extrabold sm:text-4xl">AI Car Accessories Shopping Assistant</h1>
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground">Choosing car accessories in Nigeria starts with your car, your priorities and the money you want to spend. Compare safety equipment, seat protection, cleaning items and everyday conveniences from the real CarAccessories.ng catalogue. Tell us your make, model, year and budget for personalised suggestions, or browse the examples below before signing in. Each linked product has its own photos, current Naira price and recorded details. Check those details carefully: a similar vehicle name or a universal-fit label does not guarantee that an accessory suits your exact car. For uncertain seat layouts, floor shapes or electrical connections, ask the store to confirm before ordering.</p>
+      </div>
+    </section>
+    <RecommendationAccess headingLevel={2} heading="Get personalised accessory recommendations" next={`/assistant${params.size ? `?${params}` : ''}`}><AssistantPage /></RecommendationAccess>
+    <section className="container-page py-10">
+      <h2 className="text-2xl font-extrabold">Car accessory questions and example answers</h2>
+      <div className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
+        {ASSISTANT_EXAMPLES.map(example => {
+          const product = products.find(item => item.slug === example.slug);
+          return <article key={example.question} className="border-t border-border pt-5">
+            <h3 className="text-lg font-bold">{example.question}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{example.answer}</p>
+            {product ? <Link to="/product/$slug" params={{ slug: product.slug }} className="mt-3 inline-block font-semibold text-primary hover:underline">{product.name}</Link> : <Link to="/shop" className="mt-3 inline-block font-semibold text-primary hover:underline">Browse currently listed accessories</Link>}
+          </article>;
+        })}
+      </div>
+    </section>
+    <section className="container-page pb-14">
+      <h2 className="text-2xl font-extrabold">Shopping assistant FAQs</h2>
+      <dl className="mt-5 max-w-3xl divide-y divide-border">{ASSISTANT_FAQS.map(faq => <div key={faq.q} className="py-4"><dt className="font-semibold">{faq.q}</dt><dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{faq.a}</dd></div>)}</dl>
+      <p className="mt-5 text-sm"><Link to="/installations" className="font-semibold text-primary hover:underline">See real installations</Link>{" · "}<Link to="/contact" className="font-semibold text-primary hover:underline">Contact the Ikeja store</Link></p>
+    </section>
+  </>;
 }
 
 const GOAL_LABELS: Record<Goal, string> = {
@@ -109,7 +145,7 @@ function AssistantPage() {
       <Breadcrumbs items={[{ name: "AI shopping assistant" }]} />
       <div className="mx-auto max-w-3xl text-center">
         <div className="eyebrow mb-2">AI shopping assistant</div>
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">What should you buy for your car?</h1>
+        <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">What should you buy for your car?</h2>
         <p className="mt-2 text-muted-foreground">Ask in plain English. We only recommend products that exist in our catalogue — never invented items, prices or fitment.</p>
       </div>
       <div className="mx-auto mt-6 max-w-3xl">

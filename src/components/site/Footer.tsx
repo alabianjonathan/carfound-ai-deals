@@ -27,7 +27,6 @@ const SOCIAL_LINKS = [
 
 
 const GUIDE_LINKS = [
-  ["tinted-glass-permit-nigeria-guide", "Tinted glass permit guide"],
   ["car-seat-cover-price-nigeria", "Car seat cover prices"],
   ["car-key-cover-price-nigeria", "Car key cover prices"],
 ] as const;

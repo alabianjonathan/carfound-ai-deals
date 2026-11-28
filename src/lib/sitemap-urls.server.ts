@@ -6,6 +6,7 @@
 import { indexableBlogEntries, indexableProductEntries } from "./retired-content";
 import { GIFT_PAGE_PATH } from "./gift-search";
 import { modelIsIndexable } from "./vehicle-consolidation";
+import { collectSitemapPages, lastmodDate, pageContentDate } from "./sitemap-policy";
 
 export const SITEMAP_BASE_URL = "https://caraccessories.ng";
 
@@ -21,20 +22,14 @@ export function xmlResponse(xml: string) {
   });
 }
 
-/** Page-specific timestamp (row updated_at) → YYYY-MM-DD; undefined when unknown. */
-function lastmodDate(ts: string | null | undefined) {
-  if (!ts) return undefined;
-  const d = new Date(ts);
-  return Number.isNaN(d.getTime()) ? undefined : d.toISOString().slice(0, 10);
-}
-
 export function renderUrlset(urls: SitemapUrl[]) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls
+  .filter((u, index, all) => all.findIndex(other => other.loc === u.loc) === index)
   .map(
     (u) =>
-      `  <url><loc>${SITEMAP_BASE_URL}${escapeXml(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}<changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`,
+      `  <url><loc>${SITEMAP_BASE_URL}${escapeXml(u.loc)}</loc>${lastmodDate(u.lastmod) ? `<lastmod>${lastmodDate(u.lastmod)}</lastmod>` : ""}<changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`,
   )
   .join("\n")}
 </urlset>`;
@@ -60,7 +55,7 @@ export function staticPageUrls(): SitemapUrl[] {
     { loc: "/return-policy", priority: "0.5", changefreq: "monthly" },
     { loc: "/terms", priority: "0.4", changefreq: "yearly" },
     { loc: "/privacy", priority: "0.4", changefreq: "yearly" },
-  ];
+  ].map(url => ({ ...url, lastmod: pageContentDate(url.loc) }));
 }
 
 /** Category, collection and vehicle landing pages. */
@@ -83,22 +78,30 @@ export async function categoryUrls(): Promise<SitemapUrl[]> {
     if (!make || !modelIsIndexable(cat.products, make.id, m.id)) continue;
     urls.push({ loc: `/${make.slug}-${m.slug}-accessories`, priority: m.is_featured ? "0.9" : "0.7", changefreq: "weekly" });
   }
-  return urls;
+  return urls.map(url => ({ ...url, lastmod: pageContentDate(url.loc) }));
 }
 
 /** Individual product detail pages. */
 export async function productUrls(): Promise<SitemapUrl[]> {
-  const { getCatalog } = await import("@/lib/catalog.server");
-  const cat = await getCatalog();
-  return indexableProductEntries(cat.products).map((p) => ({ loc: `/product/${p.slug}`, priority: "0.7", changefreq: "weekly", lastmod: lastmodDate(p.updated_at) }));
+  const { publicClient } = await import("@/lib/catalog.server");
+  const products = await collectSitemapPages(async (offset, size) => {
+    const { data, error } = await publicClient().from("products").select("slug,updated_at").eq("is_active", true).order("slug").range(offset, offset + size - 1);
+    if (error) throw new Error(`Product sitemap source failed: ${error.message}`);
+    return data ?? [];
+  });
+  return indexableProductEntries(products).map((p) => ({ loc: `/product/${p.slug}`, priority: "0.7", changefreq: "weekly", lastmod: lastmodDate(p.updated_at) }));
 }
 
 /** Blog index + published posts. */
 export async function blogUrls(): Promise<SitemapUrl[]> {
-  const { listPublishedPosts } = await import("@/lib/blog.server");
-  const posts = indexableBlogEntries(await listPublishedPosts(500));
+  const { publicClient } = await import("@/lib/catalog.server");
+  const posts = indexableBlogEntries(await collectSitemapPages(async (offset, size) => {
+    const { data, error } = await publicClient().from("blog_posts").select("slug,updated_at,published_at").eq("status", "published").order("slug").range(offset, offset + size - 1);
+    if (error) throw new Error(`Blog sitemap source failed: ${error.message}`);
+    return data ?? [];
+  }));
   const urls: SitemapUrl[] = [];
-  if (posts.length) urls.push({ loc: "/blog", priority: "0.8", changefreq: "weekly" });
+  if (posts.length) urls.push({ loc: "/blog", priority: "0.8", changefreq: "weekly", lastmod: posts.map(post => lastmodDate(post.updated_at ?? post.published_at)).filter((date): date is string => !!date).sort().at(-1) });
   for (const b of posts) urls.push({ loc: `/blog/${b.slug}`, priority: "0.7", changefreq: "monthly", lastmod: lastmodDate(b.updated_at ?? b.published_at) });
   return urls;
 }

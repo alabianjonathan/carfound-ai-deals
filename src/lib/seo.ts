@@ -24,17 +24,19 @@ export function absUrl(pathOrUrl: string) {
 export function pageMeta(opts: { title: string; description: string; path: string; image?: string; type?: string }) {
   const title = opts.title;
   const url = absUrl(opts.path);
+  const page = Number(new URL(url).searchParams.get("page") ?? 1);
+  const description = page > 1 ? `Page ${page}. ${opts.description}` : opts.description;
   const meta: Record<string, string>[] = [
     { title },
-    { name: "description", content: opts.description },
+    { name: "description", content: description },
     { property: "og:title", content: title },
-    { property: "og:description", content: opts.description },
+    { property: "og:description", content: description },
     { property: "og:type", content: opts.type ?? "website" },
     { property: "og:site_name", content: SITE_NAME },
     { property: "og:url", content: url },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
-    { name: "twitter:description", content: opts.description },
+    { name: "twitter:description", content: description },
   ];
   if (opts.image && /^https:\/\//i.test(opts.image)) {
     meta.push({ property: "og:image", content: opts.image });

@@ -1,4 +1,6 @@
-/** Retired detail URLs redirect to the shop and must not be submitted as indexable pages. */
+import { PRODUCT_SLUG_REDIRECTS } from "./product-redirects";
+
+/** Retired detail URLs redirect and must not be submitted or linked as products. */
 export const RETIRED_TYRE_PRODUCTS = new Set([
   "12v-portable-tyre-inflator",
   "adexin-tyre-polish",
@@ -15,7 +17,7 @@ export const RETIRED_TYRE_ARTICLES = new Set([
 ]);
 
 export function indexableProductEntries<T extends { slug: string }>(entries: T[]): T[] {
-  return entries.filter((entry) => !RETIRED_TYRE_PRODUCTS.has(entry.slug));
+  return entries.filter((entry) => !RETIRED_TYRE_PRODUCTS.has(entry.slug) && !PRODUCT_SLUG_REDIRECTS[entry.slug]);
 }
 
 export function indexableBlogEntries<T extends { slug: string }>(entries: T[]): T[] {

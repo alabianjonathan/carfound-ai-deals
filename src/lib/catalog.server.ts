@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { indexableProductEntries } from "./retired-content";
 import type { Database } from "@/integrations/supabase/types";
 import type {
   Category,
@@ -183,7 +184,7 @@ async function loadCatalog(): Promise<CatalogSnapshot> {
     categories: cats.data ?? [],
     makes: makes.data ?? [],
     models: models.data ?? [],
-    products,
+    products: indexableProductEntries(products),
     loadedAt: Date.now(),
   };
   return snapshot;
