@@ -43,11 +43,18 @@ export interface CatalogSnapshot {
 }
 
 let snapshot: CatalogSnapshot | null = null;
-let inflight: Promise<CatalogSnapshot> | null = null;
+/**
+ * When a background refresh started. Promises must never be shared between
+ * requests: the Worker drops a promise once the request that created it ends,
+ * so another visitor awaiting it would hang forever (blank screen).
+ */
+let refreshingSince = 0;
 /** Fresh window: serve from memory with no database reads. */
 const TTL_MS = 5 * 60_000;
 /** After TTL, keep serving the old snapshot instantly while one background refresh runs. */
 const STALE_MS = 30 * 60_000;
+/** A refresh cut off with its request never reports back; allow another after this. */
+const REFRESH_GUARD_MS = 30_000;
 
 /** Drop the cached snapshot so the next read reflects admin edits immediately. */
 export function invalidateCatalog(): void {
@@ -55,27 +62,32 @@ export function invalidateCatalog(): void {
 }
 
 export async function getCatalog(): Promise<CatalogSnapshot> {
-  const age = snapshot ? Date.now() - snapshot.loadedAt : Infinity;
+  const now = Date.now();
+  const age = snapshot ? now - snapshot.loadedAt : Infinity;
   if (snapshot && age < TTL_MS) return snapshot;
   if (snapshot && age < STALE_MS) {
     // Stale-while-revalidate: visitors never wait for (or multiply) catalogue reloads.
-    if (!inflight) void refresh(snapshot).catch(() => {});
+    if (now - refreshingSince > REFRESH_GUARD_MS) {
+      refreshingSince = now;
+      void refresh(snapshot)
+        .catch(() => {})
+        .finally(() => (refreshingSince = 0));
+    }
     return snapshot;
   }
-  if (inflight) return inflight;
+  // No usable snapshot: this request loads its own copy rather than awaiting another request's promise.
   return refresh(snapshot);
 }
 
-function refresh(previous: CatalogSnapshot | null): Promise<CatalogSnapshot> {
-  inflight = loadCatalogWithRetry()
-    .catch((error) => {
-      // Stale-while-error: a brief database hiccup must not 500 whole pages.
-      console.error("[catalog] load failed", error);
-      if (previous) return previous;
-      throw error;
-    })
-    .finally(() => (inflight = null));
-  return inflight;
+async function refresh(previous: CatalogSnapshot | null): Promise<CatalogSnapshot> {
+  try {
+    return await loadCatalogWithRetry();
+  } catch (error) {
+    // Stale-while-error: a brief database hiccup must not 500 whole pages.
+    console.error("[catalog] load failed", error);
+    if (previous) return previous;
+    throw error;
+  }
 }
 
 /**
