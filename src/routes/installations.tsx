@@ -8,6 +8,9 @@ import { InstallationHero, InstallationServiceLinks, InstallationFAQs, Installat
 import { installationHero } from "@/lib/installation-presentation";
 import { breadcrumbLd, faqLd, jsonLd } from "@/lib/seo";
 import { INSTALLATION_SERVICES } from "@/lib/installation-services";
+import installationShareImage from "@/assets/installations/seat-cover-installations-share.jpg.asset.json";
+
+const installationShareUrl = new URL(installationShareImage.url, "https://caraccessories.ng").href;
 
 const bookingMessage = "Hello Carfanzy, I'd like to book an installation at your Ikeja store.\nMy car model: ___\nYear: ___\nUpgrade I want: ___\nPreferred day: ___";
 const galleryFAQs = [
@@ -19,13 +22,17 @@ const galleryFAQs = [
 
 export const Route = createFileRoute("/installations")({
   loader: async ({ context }) => { const rows = await context.queryClient.ensureQueryData(installationsQuery); return { hero: installationHero(rows)?.cover_image }; },
-  head: ({ loaderData }) => ({ meta: [
+  head: () => ({ meta: [
     { title: "Car Accessories Installation in Lagos | CarAccessories.ng" },
     { name: "description", content: "See real Carfanzy seat-cover and interior installations in Lagos. Watch our videos and enquire about suitable upgrades for your car at our Ikeja store." },
     { property: "og:title", content: "Car Accessories Installation in Lagos | CarAccessories.ng" },
     { property: "og:description", content: "Real cars, real upgrades. Explore Carfanzy installation videos and ask about products and fitting for your vehicle." },
     { property: "og:type", content: "website" }, { property: "og:url", content: "https://caraccessories.ng/installations" }, { name: "twitter:card", content: "summary_large_image" },
-    ...(loaderData?.hero?.startsWith("https://") ? [{ property: "og:image", content: loaderData.hero }, { name: "twitter:image", content: loaderData.hero }] : []),
+    { property: "og:image", content: installationShareUrl },
+    { name: "twitter:image", content: installationShareUrl },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: "CarAccessories.ng seat-cover installations at the Ikeja, Lagos store" },
   ], links: [{ rel: "canonical", href: "https://caraccessories.ng/installations" }], scripts: [jsonLd(breadcrumbLd([{ name: "Home", path: "/" }, { name: "Installations", path: "/installations" }])), jsonLd(faqLd(galleryFAQs))] }),
   component: InstallationsPage,
 });
