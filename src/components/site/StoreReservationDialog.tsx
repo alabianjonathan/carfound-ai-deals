@@ -46,7 +46,7 @@ export function StoreReservationDialog({ product, vehicle }: { product: Product;
   };
 
   const whatsapp = result
-    ? `https://wa.me/2348167386753?text=${encodeURIComponent(`Hello CarAccessories.ng, I made store reservation ${result.reference} for ${result.productName}. Please confirm it is held before I travel.\n${SITE_URL}/product/${product.slug}`)}`
+    ? `https://wa.me/2348167386753?text=${encodeURIComponent(`Hello CarAccessories.ng, I'd like to reserve ${result.productName} (ref ${result.reference}).\nName: ${form.name}\nPhone: ${form.phone}\nQuantity: ${form.quantity}\nVisit date: ${form.date}${form.note ? `\nCar: ${form.note}` : ''}\nPlease confirm it is held before I travel.\n${SITE_URL}/product/${product.slug}`)}`
     : "";
 
   return (
@@ -60,13 +60,13 @@ export function StoreReservationDialog({ product, vehicle }: { product: Product;
         {result ? (
           <div className="py-2 text-center">
             <span className="mx-auto grid size-12 place-items-center rounded-full bg-success-soft text-success"><Check className="size-6" /></span>
-            <DialogTitle className="mt-4 text-xl">Reservation received</DialogTitle>
-            <DialogDescription className="mt-2">Your reference is <b className="text-foreground">{result.reference}</b>.</DialogDescription>
+            <DialogTitle className="mt-4 text-xl">Send your reservation on WhatsApp</DialogTitle>
+            <DialogDescription className="mt-2">Your reference is <b className="text-foreground">{result.reference}</b>. Tap the button below to send it to our store team.</DialogDescription>
             <div className="mt-5 rounded-lg bg-secondary p-4 text-left text-sm">
               <p className="flex items-start gap-2 font-bold"><MapPin className="mt-0.5 size-4 shrink-0 text-primary" /> Carfanzy Accessories, 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos</p>
               <p className="mt-2 text-muted-foreground">Please wait for our confirmation that the item is held before travelling. Inspect it at the store and pay only when satisfied.</p>
             </div>
-            <Button asChild className="mt-5 w-full"><a href={whatsapp} target="_blank" rel="noopener noreferrer">Follow up on WhatsApp</a></Button>
+            <Button asChild className="mt-5 w-full"><a href={whatsapp} target="_blank" rel="noopener noreferrer">Send reservation on WhatsApp</a></Button>
           </div>
         ) : (
           <>

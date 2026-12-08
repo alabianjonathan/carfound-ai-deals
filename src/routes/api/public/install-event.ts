@@ -16,7 +16,7 @@ export const Route = createFileRoute("/api/public/install-event")({
           const parsed = schema.safeParse(await request.json());
           if (!parsed.success) return new Response("Bad request", { status: 400 });
           const d = parsed.data;
-          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          const { supabaseAdmin } = await import("@/lib/static-admin.server");
           const { error } = await supabaseAdmin.from("install_banner_events").insert({
             event: d.event,
             platform: d.platform ?? null,

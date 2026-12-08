@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { useQueryClient } from "@tanstack/react-query";
 import { Star } from "lucide-react";
-import { submitReview } from "@/lib/reviews.functions";
 import type { ProductReview, ReviewSummary } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -21,7 +19,11 @@ export function Stars({ value, className, size = 16 }: { value: number; classNam
 
 export function ProductReviews({ productId, productName, reviews, summary }: { productId: string; productName: string; reviews: ProductReview[]; summary: ReviewSummary }) {
   const qc = useQueryClient();
-  const send = useServerFn(submitReview);
+  // Reviews are sent to the store on WhatsApp; published reviews are added to the site files.
+  const send = async ({ data }: { data: { rating: number; authorName: string; carModel?: string | null | undefined; title?: string | null | undefined; body: string } }) => {
+    const text = `Hello CarAccessories.ng, here is my review of ${productName}:\nRating: ${data.rating}/5\nName: ${data.authorName}${data.carModel ? `\nCar: ${data.carModel}` : ""}${data.title ? `\nTitle: ${data.title}` : ""}\n${data.body}`;
+    window.open(`https://wa.me/2348167386753?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+  };
   const [open, setOpen] = useState(false);
   const [rating, setRating] = useState(5);
   const [name, setName] = useState("");
@@ -89,7 +91,7 @@ export function ProductReviews({ productId, productName, reviews, summary }: { p
       </div>
 
       {state === "done" && (
-        <p className="mt-4 rounded-xl border border-primary/30 bg-primary-soft/60 p-4 text-sm">Thank you! Your review has been sent and will appear once we check it.</p>
+        <p className="mt-4 rounded-xl border border-primary/30 bg-primary-soft/60 p-4 text-sm">Thank you! Send the WhatsApp message that opened, and we'll add your review once we check it.</p>
       )}
 
       {open && (

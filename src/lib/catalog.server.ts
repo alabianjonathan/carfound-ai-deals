@@ -1,4 +1,5 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { staticClient } from "./static-db.server";
 import { indexableProductEntries } from "./retired-content";
 import type { Database } from "@/integrations/supabase/types";
 import type {
@@ -12,26 +13,9 @@ import type {
   VehicleSelection,
 } from "./types";
 
-let _client: SupabaseClient<Database> | undefined;
-
-/** Publishable-key client: respects the public read-only RLS policies. */
+/** File-backed client: the site runs without a live database. */
 export function publicClient(): SupabaseClient<Database> {
-  if (_client) return _client;
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-  if (!url || !key) throw new Error("Catalog client misconfigured: SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY missing");
-  _client = createClient<Database>(url, key, {
-    auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
-    global: {
-      fetch: (input, init) => {
-        const h = new Headers(init?.headers);
-        if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization");
-        h.set("apikey", key);
-        return fetch(input, { ...init, headers: h });
-      },
-    },
-  });
-  return _client;
+  return staticClient<SupabaseClient<Database>>();
 }
 
 export interface CatalogSnapshot {

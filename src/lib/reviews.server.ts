@@ -29,7 +29,7 @@ export async function approvedReviews(productId: string): Promise<{ reviews: Pro
 // Paths come only from approved rows read through public RLS, never caller input.
 async function approvedPhoto(path: string | null) {
   if (!path) return null;
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { supabaseAdmin } = await import("@/lib/static-admin.server");
   const { data, error } = await supabaseAdmin.storage.from("review-photos").createSignedUrl(path, 3600);
   if (error) throw new Error("Could not load review photo.");
   return data?.signedUrl ?? null;

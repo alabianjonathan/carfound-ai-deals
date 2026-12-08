@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SlugRouteImport } from './routes/$slug'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -40,7 +39,8 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VehiclesRouteImport } from './routes/vehicles'
 import { Route as CatVehRouteImport } from './routes/$cat.$veh'
-import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminSplatRouteImport } from './routes/admin.$'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CarAccessoriesIndexRouteImport } from './routes/car-accessories.index'
@@ -54,30 +54,10 @@ import { Route as DeliveryCityRouteImport } from './routes/delivery.$city'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 import { Route as SeatCoversByColorsIndexRouteImport } from './routes/seat-covers-by-colors.index'
 import { Route as SeatCoversByColorsColorRouteImport } from './routes/seat-covers-by-colors.$color'
-import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
-import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin/categories'
-import { Route as AuthenticatedAdminInstallBannerRouteImport } from './routes/_authenticated/admin/install-banner'
-import { Route as AuthenticatedAdminInstallationsRouteImport } from './routes/_authenticated/admin/installations'
-import { Route as AuthenticatedAdminNotFoundRouteImport } from './routes/_authenticated/admin/not-found'
-import { Route as AuthenticatedAdminOrdersRouteImport } from './routes/_authenticated/admin/orders'
-import { Route as AuthenticatedAdminReservationsRouteImport } from './routes/_authenticated/admin/reservations'
-import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin/reviews'
-import { Route as AuthenticatedAdminSearchesRouteImport } from './routes/_authenticated/admin/searches'
-import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticated/admin/seo'
-import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin/settings'
-import { Route as AuthenticatedAdminTagsRouteImport } from './routes/_authenticated/admin/tags'
-import { Route as AuthenticatedAdminVehiclesRouteImport } from './routes/_authenticated/admin/vehicles'
-import { Route as AuthenticatedAdminWhatsappRouteImport } from './routes/_authenticated/admin/whatsapp'
 import { Route as ApiPublicInstallEventRouteImport } from './routes/api/public/install-event'
 import { Route as ApiPublicNotFoundRouteImport } from './routes/api/public/not-found'
 import { Route as ApiPublicWhatsappClickRouteImport } from './routes/api/public/whatsapp-click'
 import { Route as MakeModelYearAccessoriesRouteImport } from './routes/$make.$model.$year.accessories'
-import { Route as AuthenticatedAdminPostsIndexRouteImport } from './routes/_authenticated/admin/posts.index'
-import { Route as AuthenticatedAdminPostsIdRouteImport } from './routes/_authenticated/admin/posts.$id'
-import { Route as AuthenticatedAdminPostsNewRouteImport } from './routes/_authenticated/admin/posts.new'
-import { Route as AuthenticatedAdminProductsIndexRouteImport } from './routes/_authenticated/admin/products.index'
-import { Route as AuthenticatedAdminProductsIdRouteImport } from './routes/_authenticated/admin/products.$id'
-import { Route as AuthenticatedAdminProductsNewRouteImport } from './routes/_authenticated/admin/products.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -87,10 +67,6 @@ const IndexRoute = IndexRouteImport.update({
 const SlugRoute = SlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -233,10 +209,15 @@ const CatVehRoute = CatVehRouteImport.update({
   path: '/$cat/$veh',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSplatRoute = AdminSplatRouteImport.update({
+  id: '/admin/$',
+  path: '/admin/$',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
@@ -303,87 +284,6 @@ const SeatCoversByColorsColorRoute = SeatCoversByColorsColorRouteImport.update({
   path: '/seat-covers-by-colors/$color',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AuthenticatedAdminRouteRoute,
-} as any)
-const AuthenticatedAdminCategoriesRoute =
-  AuthenticatedAdminCategoriesRouteImport.update({
-    id: '/categories',
-    path: '/categories',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminInstallBannerRoute =
-  AuthenticatedAdminInstallBannerRouteImport.update({
-    id: '/install-banner',
-    path: '/install-banner',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminInstallationsRoute =
-  AuthenticatedAdminInstallationsRouteImport.update({
-    id: '/installations',
-    path: '/installations',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminNotFoundRoute =
-  AuthenticatedAdminNotFoundRouteImport.update({
-    id: '/not-found',
-    path: '/not-found',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminOrdersRoute =
-  AuthenticatedAdminOrdersRouteImport.update({
-    id: '/orders',
-    path: '/orders',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminReservationsRoute =
-  AuthenticatedAdminReservationsRouteImport.update({
-    id: '/reservations',
-    path: '/reservations',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminReviewsRoute =
-  AuthenticatedAdminReviewsRouteImport.update({
-    id: '/reviews',
-    path: '/reviews',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminSearchesRoute =
-  AuthenticatedAdminSearchesRouteImport.update({
-    id: '/searches',
-    path: '/searches',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminSeoRoute = AuthenticatedAdminSeoRouteImport.update({
-  id: '/seo',
-  path: '/seo',
-  getParentRoute: () => AuthenticatedAdminRouteRoute,
-} as any)
-const AuthenticatedAdminSettingsRoute =
-  AuthenticatedAdminSettingsRouteImport.update({
-    id: '/settings',
-    path: '/settings',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminTagsRoute = AuthenticatedAdminTagsRouteImport.update({
-  id: '/tags',
-  path: '/tags',
-  getParentRoute: () => AuthenticatedAdminRouteRoute,
-} as any)
-const AuthenticatedAdminVehiclesRoute =
-  AuthenticatedAdminVehiclesRouteImport.update({
-    id: '/vehicles',
-    path: '/vehicles',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminWhatsappRoute =
-  AuthenticatedAdminWhatsappRouteImport.update({
-    id: '/whatsapp',
-    path: '/whatsapp',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
 const ApiPublicInstallEventRoute = ApiPublicInstallEventRouteImport.update({
   id: '/api/public/install-event',
   path: '/api/public/install-event',
@@ -404,42 +304,6 @@ const MakeModelYearAccessoriesRoute =
     id: '/$make/$model/$year/accessories',
     path: '/$make/$model/$year/accessories',
     getParentRoute: () => rootRouteImport,
-  } as any)
-const AuthenticatedAdminPostsIndexRoute =
-  AuthenticatedAdminPostsIndexRouteImport.update({
-    id: '/posts/',
-    path: '/posts/',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminPostsIdRoute =
-  AuthenticatedAdminPostsIdRouteImport.update({
-    id: '/posts/$id',
-    path: '/posts/$id',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminPostsNewRoute =
-  AuthenticatedAdminPostsNewRouteImport.update({
-    id: '/posts/new',
-    path: '/posts/new',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminProductsIndexRoute =
-  AuthenticatedAdminProductsIndexRouteImport.update({
-    id: '/products/',
-    path: '/products/',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminProductsIdRoute =
-  AuthenticatedAdminProductsIdRouteImport.update({
-    id: '/products/$id',
-    path: '/products/$id',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminProductsNewRoute =
-  AuthenticatedAdminProductsNewRouteImport.update({
-    id: '/products/new',
-    path: '/products/new',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -472,8 +336,8 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/vehicles': typeof VehiclesRoute
-  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/$cat/$veh': typeof CatVehRoute
+  '/admin/$': typeof AdminSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/car-accessories/$city': typeof CarAccessoriesCityRoute
   '/car-tyres/$': typeof CarTyresSplatRoute
@@ -482,35 +346,16 @@ export interface FileRoutesByFullPath {
   '/delivery/$city': typeof DeliveryCityRoute
   '/product/$slug': typeof ProductSlugRoute
   '/seat-covers-by-colors/$color': typeof SeatCoversByColorsColorRoute
+  '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/car-accessories/': typeof CarAccessoriesIndexRoute
   '/collections/': typeof CollectionsIndexRoute
   '/delivery/': typeof DeliveryIndexRoute
   '/seat-covers-by-colors/': typeof SeatCoversByColorsIndexRoute
-  '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
-  '/admin/install-banner': typeof AuthenticatedAdminInstallBannerRoute
-  '/admin/installations': typeof AuthenticatedAdminInstallationsRoute
-  '/admin/not-found': typeof AuthenticatedAdminNotFoundRoute
-  '/admin/orders': typeof AuthenticatedAdminOrdersRoute
-  '/admin/reservations': typeof AuthenticatedAdminReservationsRoute
-  '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
-  '/admin/searches': typeof AuthenticatedAdminSearchesRoute
-  '/admin/seo': typeof AuthenticatedAdminSeoRoute
-  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
-  '/admin/tags': typeof AuthenticatedAdminTagsRoute
-  '/admin/vehicles': typeof AuthenticatedAdminVehiclesRoute
-  '/admin/whatsapp': typeof AuthenticatedAdminWhatsappRoute
   '/api/public/install-event': typeof ApiPublicInstallEventRoute
   '/api/public/not-found': typeof ApiPublicNotFoundRoute
   '/api/public/whatsapp-click': typeof ApiPublicWhatsappClickRoute
-  '/admin/': typeof AuthenticatedAdminIndexRoute
   '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
-  '/admin/posts/$id': typeof AuthenticatedAdminPostsIdRoute
-  '/admin/posts/new': typeof AuthenticatedAdminPostsNewRoute
-  '/admin/products/$id': typeof AuthenticatedAdminProductsIdRoute
-  '/admin/products/new': typeof AuthenticatedAdminProductsNewRoute
-  '/admin/posts/': typeof AuthenticatedAdminPostsIndexRoute
-  '/admin/products/': typeof AuthenticatedAdminProductsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -543,6 +388,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/vehicles': typeof VehiclesRoute
   '/$cat/$veh': typeof CatVehRoute
+  '/admin/$': typeof AdminSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/car-accessories/$city': typeof CarAccessoriesCityRoute
   '/car-tyres/$': typeof CarTyresSplatRoute
@@ -551,40 +397,20 @@ export interface FileRoutesByTo {
   '/delivery/$city': typeof DeliveryCityRoute
   '/product/$slug': typeof ProductSlugRoute
   '/seat-covers-by-colors/$color': typeof SeatCoversByColorsColorRoute
+  '/admin': typeof AdminIndexRoute
   '/blog': typeof BlogIndexRoute
   '/car-accessories': typeof CarAccessoriesIndexRoute
   '/collections': typeof CollectionsIndexRoute
   '/delivery': typeof DeliveryIndexRoute
   '/seat-covers-by-colors': typeof SeatCoversByColorsIndexRoute
-  '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
-  '/admin/install-banner': typeof AuthenticatedAdminInstallBannerRoute
-  '/admin/installations': typeof AuthenticatedAdminInstallationsRoute
-  '/admin/not-found': typeof AuthenticatedAdminNotFoundRoute
-  '/admin/orders': typeof AuthenticatedAdminOrdersRoute
-  '/admin/reservations': typeof AuthenticatedAdminReservationsRoute
-  '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
-  '/admin/searches': typeof AuthenticatedAdminSearchesRoute
-  '/admin/seo': typeof AuthenticatedAdminSeoRoute
-  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
-  '/admin/tags': typeof AuthenticatedAdminTagsRoute
-  '/admin/vehicles': typeof AuthenticatedAdminVehiclesRoute
-  '/admin/whatsapp': typeof AuthenticatedAdminWhatsappRoute
   '/api/public/install-event': typeof ApiPublicInstallEventRoute
   '/api/public/not-found': typeof ApiPublicNotFoundRoute
   '/api/public/whatsapp-click': typeof ApiPublicWhatsappClickRoute
-  '/admin': typeof AuthenticatedAdminIndexRoute
   '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
-  '/admin/posts/$id': typeof AuthenticatedAdminPostsIdRoute
-  '/admin/posts/new': typeof AuthenticatedAdminPostsNewRoute
-  '/admin/products/$id': typeof AuthenticatedAdminProductsIdRoute
-  '/admin/products/new': typeof AuthenticatedAdminProductsNewRoute
-  '/admin/posts': typeof AuthenticatedAdminPostsIndexRoute
-  '/admin/products': typeof AuthenticatedAdminProductsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/$slug': typeof SlugRoute
   '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
@@ -613,8 +439,8 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/vehicles': typeof VehiclesRoute
-  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/$cat/$veh': typeof CatVehRoute
+  '/admin/$': typeof AdminSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/car-accessories/$city': typeof CarAccessoriesCityRoute
   '/car-tyres/$': typeof CarTyresSplatRoute
@@ -623,35 +449,16 @@ export interface FileRoutesById {
   '/delivery/$city': typeof DeliveryCityRoute
   '/product/$slug': typeof ProductSlugRoute
   '/seat-covers-by-colors/$color': typeof SeatCoversByColorsColorRoute
+  '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/car-accessories/': typeof CarAccessoriesIndexRoute
   '/collections/': typeof CollectionsIndexRoute
   '/delivery/': typeof DeliveryIndexRoute
   '/seat-covers-by-colors/': typeof SeatCoversByColorsIndexRoute
-  '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
-  '/_authenticated/admin/install-banner': typeof AuthenticatedAdminInstallBannerRoute
-  '/_authenticated/admin/installations': typeof AuthenticatedAdminInstallationsRoute
-  '/_authenticated/admin/not-found': typeof AuthenticatedAdminNotFoundRoute
-  '/_authenticated/admin/orders': typeof AuthenticatedAdminOrdersRoute
-  '/_authenticated/admin/reservations': typeof AuthenticatedAdminReservationsRoute
-  '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute
-  '/_authenticated/admin/searches': typeof AuthenticatedAdminSearchesRoute
-  '/_authenticated/admin/seo': typeof AuthenticatedAdminSeoRoute
-  '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
-  '/_authenticated/admin/tags': typeof AuthenticatedAdminTagsRoute
-  '/_authenticated/admin/vehicles': typeof AuthenticatedAdminVehiclesRoute
-  '/_authenticated/admin/whatsapp': typeof AuthenticatedAdminWhatsappRoute
   '/api/public/install-event': typeof ApiPublicInstallEventRoute
   '/api/public/not-found': typeof ApiPublicNotFoundRoute
   '/api/public/whatsapp-click': typeof ApiPublicWhatsappClickRoute
-  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/$make/$model/$year/accessories': typeof MakeModelYearAccessoriesRoute
-  '/_authenticated/admin/posts/$id': typeof AuthenticatedAdminPostsIdRoute
-  '/_authenticated/admin/posts/new': typeof AuthenticatedAdminPostsNewRoute
-  '/_authenticated/admin/products/$id': typeof AuthenticatedAdminProductsIdRoute
-  '/_authenticated/admin/products/new': typeof AuthenticatedAdminProductsNewRoute
-  '/_authenticated/admin/posts/': typeof AuthenticatedAdminPostsIndexRoute
-  '/_authenticated/admin/products/': typeof AuthenticatedAdminProductsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -685,8 +492,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/vehicles'
-    | '/admin'
     | '/$cat/$veh'
+    | '/admin/$'
     | '/blog/$slug'
     | '/car-accessories/$city'
     | '/car-tyres/$'
@@ -695,35 +502,16 @@ export interface FileRouteTypes {
     | '/delivery/$city'
     | '/product/$slug'
     | '/seat-covers-by-colors/$color'
+    | '/admin/'
     | '/blog/'
     | '/car-accessories/'
     | '/collections/'
     | '/delivery/'
     | '/seat-covers-by-colors/'
-    | '/admin/categories'
-    | '/admin/install-banner'
-    | '/admin/installations'
-    | '/admin/not-found'
-    | '/admin/orders'
-    | '/admin/reservations'
-    | '/admin/reviews'
-    | '/admin/searches'
-    | '/admin/seo'
-    | '/admin/settings'
-    | '/admin/tags'
-    | '/admin/vehicles'
-    | '/admin/whatsapp'
     | '/api/public/install-event'
     | '/api/public/not-found'
     | '/api/public/whatsapp-click'
-    | '/admin/'
     | '/$make/$model/$year/accessories'
-    | '/admin/posts/$id'
-    | '/admin/posts/new'
-    | '/admin/products/$id'
-    | '/admin/products/new'
-    | '/admin/posts/'
-    | '/admin/products/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -756,6 +544,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/vehicles'
     | '/$cat/$veh'
+    | '/admin/$'
     | '/blog/$slug'
     | '/car-accessories/$city'
     | '/car-tyres/$'
@@ -764,39 +553,19 @@ export interface FileRouteTypes {
     | '/delivery/$city'
     | '/product/$slug'
     | '/seat-covers-by-colors/$color'
+    | '/admin'
     | '/blog'
     | '/car-accessories'
     | '/collections'
     | '/delivery'
     | '/seat-covers-by-colors'
-    | '/admin/categories'
-    | '/admin/install-banner'
-    | '/admin/installations'
-    | '/admin/not-found'
-    | '/admin/orders'
-    | '/admin/reservations'
-    | '/admin/reviews'
-    | '/admin/searches'
-    | '/admin/seo'
-    | '/admin/settings'
-    | '/admin/tags'
-    | '/admin/vehicles'
-    | '/admin/whatsapp'
     | '/api/public/install-event'
     | '/api/public/not-found'
     | '/api/public/whatsapp-click'
-    | '/admin'
     | '/$make/$model/$year/accessories'
-    | '/admin/posts/$id'
-    | '/admin/posts/new'
-    | '/admin/products/$id'
-    | '/admin/products/new'
-    | '/admin/posts'
-    | '/admin/products'
   id:
     | '__root__'
     | '/'
-    | '/_authenticated'
     | '/$slug'
     | '/about'
     | '/assistant'
@@ -825,8 +594,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/vehicles'
-    | '/_authenticated/admin'
     | '/$cat/$veh'
+    | '/admin/$'
     | '/blog/$slug'
     | '/car-accessories/$city'
     | '/car-tyres/$'
@@ -835,40 +604,20 @@ export interface FileRouteTypes {
     | '/delivery/$city'
     | '/product/$slug'
     | '/seat-covers-by-colors/$color'
+    | '/admin/'
     | '/blog/'
     | '/car-accessories/'
     | '/collections/'
     | '/delivery/'
     | '/seat-covers-by-colors/'
-    | '/_authenticated/admin/categories'
-    | '/_authenticated/admin/install-banner'
-    | '/_authenticated/admin/installations'
-    | '/_authenticated/admin/not-found'
-    | '/_authenticated/admin/orders'
-    | '/_authenticated/admin/reservations'
-    | '/_authenticated/admin/reviews'
-    | '/_authenticated/admin/searches'
-    | '/_authenticated/admin/seo'
-    | '/_authenticated/admin/settings'
-    | '/_authenticated/admin/tags'
-    | '/_authenticated/admin/vehicles'
-    | '/_authenticated/admin/whatsapp'
     | '/api/public/install-event'
     | '/api/public/not-found'
     | '/api/public/whatsapp-click'
-    | '/_authenticated/admin/'
     | '/$make/$model/$year/accessories'
-    | '/_authenticated/admin/posts/$id'
-    | '/_authenticated/admin/posts/new'
-    | '/_authenticated/admin/products/$id'
-    | '/_authenticated/admin/products/new'
-    | '/_authenticated/admin/posts/'
-    | '/_authenticated/admin/products/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   SlugRoute: typeof SlugRoute
   AboutRoute: typeof AboutRoute
   AssistantRoute: typeof AssistantRoute
@@ -898,6 +647,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   VehiclesRoute: typeof VehiclesRoute
   CatVehRoute: typeof CatVehRoute
+  AdminSplatRoute: typeof AdminSplatRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CarAccessoriesCityRoute: typeof CarAccessoriesCityRoute
   CategorySlugRoute: typeof CategorySlugRoute
@@ -905,6 +655,7 @@ export interface RootRouteChildren {
   DeliveryCityRoute: typeof DeliveryCityRoute
   ProductSlugRoute: typeof ProductSlugRoute
   SeatCoversByColorsColorRoute: typeof SeatCoversByColorsColorRoute
+  AdminIndexRoute: typeof AdminIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   CarAccessoriesIndexRoute: typeof CarAccessoriesIndexRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
@@ -930,13 +681,6 @@ declare module '@tanstack/react-router' {
       path: '/$slug'
       fullPath: '/$slug'
       preLoaderRoute: typeof SlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -1135,12 +879,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CatVehRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/admin': {
-      id: '/_authenticated/admin'
+    '/admin/': {
+      id: '/admin/'
       path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/$': {
+      id: '/admin/$'
+      path: '/admin/$'
+      fullPath: '/admin/$'
+      preLoaderRoute: typeof AdminSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/blog/': {
       id: '/blog/'
@@ -1233,104 +984,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeatCoversByColorsColorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/admin/': {
-      id: '/_authenticated/admin/'
-      path: '/'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/categories': {
-      id: '/_authenticated/admin/categories'
-      path: '/categories'
-      fullPath: '/admin/categories'
-      preLoaderRoute: typeof AuthenticatedAdminCategoriesRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/install-banner': {
-      id: '/_authenticated/admin/install-banner'
-      path: '/install-banner'
-      fullPath: '/admin/install-banner'
-      preLoaderRoute: typeof AuthenticatedAdminInstallBannerRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/installations': {
-      id: '/_authenticated/admin/installations'
-      path: '/installations'
-      fullPath: '/admin/installations'
-      preLoaderRoute: typeof AuthenticatedAdminInstallationsRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/not-found': {
-      id: '/_authenticated/admin/not-found'
-      path: '/not-found'
-      fullPath: '/admin/not-found'
-      preLoaderRoute: typeof AuthenticatedAdminNotFoundRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/orders': {
-      id: '/_authenticated/admin/orders'
-      path: '/orders'
-      fullPath: '/admin/orders'
-      preLoaderRoute: typeof AuthenticatedAdminOrdersRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/reservations': {
-      id: '/_authenticated/admin/reservations'
-      path: '/reservations'
-      fullPath: '/admin/reservations'
-      preLoaderRoute: typeof AuthenticatedAdminReservationsRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/reviews': {
-      id: '/_authenticated/admin/reviews'
-      path: '/reviews'
-      fullPath: '/admin/reviews'
-      preLoaderRoute: typeof AuthenticatedAdminReviewsRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/searches': {
-      id: '/_authenticated/admin/searches'
-      path: '/searches'
-      fullPath: '/admin/searches'
-      preLoaderRoute: typeof AuthenticatedAdminSearchesRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/seo': {
-      id: '/_authenticated/admin/seo'
-      path: '/seo'
-      fullPath: '/admin/seo'
-      preLoaderRoute: typeof AuthenticatedAdminSeoRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/settings': {
-      id: '/_authenticated/admin/settings'
-      path: '/settings'
-      fullPath: '/admin/settings'
-      preLoaderRoute: typeof AuthenticatedAdminSettingsRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/tags': {
-      id: '/_authenticated/admin/tags'
-      path: '/tags'
-      fullPath: '/admin/tags'
-      preLoaderRoute: typeof AuthenticatedAdminTagsRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/vehicles': {
-      id: '/_authenticated/admin/vehicles'
-      path: '/vehicles'
-      fullPath: '/admin/vehicles'
-      preLoaderRoute: typeof AuthenticatedAdminVehiclesRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/whatsapp': {
-      id: '/_authenticated/admin/whatsapp'
-      path: '/whatsapp'
-      fullPath: '/admin/whatsapp'
-      preLoaderRoute: typeof AuthenticatedAdminWhatsappRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
     '/api/public/install-event': {
       id: '/api/public/install-event'
       path: '/api/public/install-event'
@@ -1359,113 +1012,8 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MakeModelYearAccessoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/admin/posts/': {
-      id: '/_authenticated/admin/posts/'
-      path: '/posts'
-      fullPath: '/admin/posts/'
-      preLoaderRoute: typeof AuthenticatedAdminPostsIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/posts/$id': {
-      id: '/_authenticated/admin/posts/$id'
-      path: '/posts/$id'
-      fullPath: '/admin/posts/$id'
-      preLoaderRoute: typeof AuthenticatedAdminPostsIdRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/posts/new': {
-      id: '/_authenticated/admin/posts/new'
-      path: '/posts/new'
-      fullPath: '/admin/posts/new'
-      preLoaderRoute: typeof AuthenticatedAdminPostsNewRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/products/': {
-      id: '/_authenticated/admin/products/'
-      path: '/products'
-      fullPath: '/admin/products/'
-      preLoaderRoute: typeof AuthenticatedAdminProductsIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/products/$id': {
-      id: '/_authenticated/admin/products/$id'
-      path: '/products/$id'
-      fullPath: '/admin/products/$id'
-      preLoaderRoute: typeof AuthenticatedAdminProductsIdRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/products/new': {
-      id: '/_authenticated/admin/products/new'
-      path: '/products/new'
-      fullPath: '/admin/products/new'
-      preLoaderRoute: typeof AuthenticatedAdminProductsNewRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
   }
 }
-
-interface AuthenticatedAdminRouteRouteChildren {
-  AuthenticatedAdminCategoriesRoute: typeof AuthenticatedAdminCategoriesRoute
-  AuthenticatedAdminInstallBannerRoute: typeof AuthenticatedAdminInstallBannerRoute
-  AuthenticatedAdminInstallationsRoute: typeof AuthenticatedAdminInstallationsRoute
-  AuthenticatedAdminNotFoundRoute: typeof AuthenticatedAdminNotFoundRoute
-  AuthenticatedAdminOrdersRoute: typeof AuthenticatedAdminOrdersRoute
-  AuthenticatedAdminReservationsRoute: typeof AuthenticatedAdminReservationsRoute
-  AuthenticatedAdminReviewsRoute: typeof AuthenticatedAdminReviewsRoute
-  AuthenticatedAdminSearchesRoute: typeof AuthenticatedAdminSearchesRoute
-  AuthenticatedAdminSeoRoute: typeof AuthenticatedAdminSeoRoute
-  AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
-  AuthenticatedAdminTagsRoute: typeof AuthenticatedAdminTagsRoute
-  AuthenticatedAdminVehiclesRoute: typeof AuthenticatedAdminVehiclesRoute
-  AuthenticatedAdminWhatsappRoute: typeof AuthenticatedAdminWhatsappRoute
-  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
-  AuthenticatedAdminPostsIdRoute: typeof AuthenticatedAdminPostsIdRoute
-  AuthenticatedAdminPostsNewRoute: typeof AuthenticatedAdminPostsNewRoute
-  AuthenticatedAdminProductsIdRoute: typeof AuthenticatedAdminProductsIdRoute
-  AuthenticatedAdminProductsNewRoute: typeof AuthenticatedAdminProductsNewRoute
-  AuthenticatedAdminPostsIndexRoute: typeof AuthenticatedAdminPostsIndexRoute
-  AuthenticatedAdminProductsIndexRoute: typeof AuthenticatedAdminProductsIndexRoute
-}
-
-const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
-  {
-    AuthenticatedAdminCategoriesRoute: AuthenticatedAdminCategoriesRoute,
-    AuthenticatedAdminInstallBannerRoute: AuthenticatedAdminInstallBannerRoute,
-    AuthenticatedAdminInstallationsRoute: AuthenticatedAdminInstallationsRoute,
-    AuthenticatedAdminNotFoundRoute: AuthenticatedAdminNotFoundRoute,
-    AuthenticatedAdminOrdersRoute: AuthenticatedAdminOrdersRoute,
-    AuthenticatedAdminReservationsRoute: AuthenticatedAdminReservationsRoute,
-    AuthenticatedAdminReviewsRoute: AuthenticatedAdminReviewsRoute,
-    AuthenticatedAdminSearchesRoute: AuthenticatedAdminSearchesRoute,
-    AuthenticatedAdminSeoRoute: AuthenticatedAdminSeoRoute,
-    AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
-    AuthenticatedAdminTagsRoute: AuthenticatedAdminTagsRoute,
-    AuthenticatedAdminVehiclesRoute: AuthenticatedAdminVehiclesRoute,
-    AuthenticatedAdminWhatsappRoute: AuthenticatedAdminWhatsappRoute,
-    AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
-    AuthenticatedAdminPostsIdRoute: AuthenticatedAdminPostsIdRoute,
-    AuthenticatedAdminPostsNewRoute: AuthenticatedAdminPostsNewRoute,
-    AuthenticatedAdminProductsIdRoute: AuthenticatedAdminProductsIdRoute,
-    AuthenticatedAdminProductsNewRoute: AuthenticatedAdminProductsNewRoute,
-    AuthenticatedAdminPostsIndexRoute: AuthenticatedAdminPostsIndexRoute,
-    AuthenticatedAdminProductsIndexRoute: AuthenticatedAdminProductsIndexRoute,
-  }
-
-const AuthenticatedAdminRouteRouteWithChildren =
-  AuthenticatedAdminRouteRoute._addFileChildren(
-    AuthenticatedAdminRouteRouteChildren,
-  )
-
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
-}
-
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
-}
-
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface CarTyresRouteChildren {
   CarTyresSplatRoute: typeof CarTyresSplatRoute
@@ -1481,7 +1029,6 @@ const CarTyresRouteWithChildren = CarTyresRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   SlugRoute: SlugRoute,
   AboutRoute: AboutRoute,
   AssistantRoute: AssistantRoute,
@@ -1511,6 +1058,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   VehiclesRoute: VehiclesRoute,
   CatVehRoute: CatVehRoute,
+  AdminSplatRoute: AdminSplatRoute,
   BlogSlugRoute: BlogSlugRoute,
   CarAccessoriesCityRoute: CarAccessoriesCityRoute,
   CategorySlugRoute: CategorySlugRoute,
@@ -1518,6 +1066,7 @@ const rootRouteChildren: RootRouteChildren = {
   DeliveryCityRoute: DeliveryCityRoute,
   ProductSlugRoute: ProductSlugRoute,
   SeatCoversByColorsColorRoute: SeatCoversByColorsColorRoute,
+  AdminIndexRoute: AdminIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   CarAccessoriesIndexRoute: CarAccessoriesIndexRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,
