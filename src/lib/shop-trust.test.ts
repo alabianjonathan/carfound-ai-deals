@@ -2,7 +2,6 @@ import { test } from "node:test";
 import { strictEqual, ok } from "node:assert/strict";
 import { effectivePrice, saleIsActive } from "./format";
 import { DISMISSAL_MS, installBannerEligible } from "./mobile-prompts";
-import { reviewSchema, reviewRequestHref } from "./review-validation";
 import { renderLivePrices } from "./live-prices";
 import { productLd } from "./seo";
 import type { Product } from "./types";
@@ -16,10 +15,6 @@ test("first visit does not show install banner", () => strictEqual(installBanner
 test("second visit permits install banner", () => strictEqual(installBannerEligible(2, false, null, now), true));
 test("successful cart addition permits install banner on first visit", () => strictEqual(installBannerEligible(1, true, null, now), true));
 test("dismissal suppresses install banner for 30 days even after cart addition", () => { strictEqual(DISMISSAL_MS, 2592000000); strictEqual(installBannerEligible(2, true, now - DISMISSAL_MS + 1, now), false); strictEqual(installBannerEligible(2, false, now - DISMISSAL_MS, now), true); });
-test("review request uses Nigerian customer number and the purchased product's direct form link", () => { const href = reviewRequestHref("08167386753", "Ada", [{ name: p.name, slug: p.slug }]); ok(href); strictEqual(new URL(href).pathname, "/2348167386753"); ok(new URL(href).searchParams.get("text")?.includes("https://caraccessories.ng/product/crown#leave-review")); strictEqual(reviewRequestHref("bad", "Ada", [{ name: p.name, slug: p.slug }]), null); });
-test("review form requires name, car model, text and 1–5 stars and rejects caller-supplied status", () => { const value = { productId: p.id, authorName: "Ada", carModel: "Toyota Camry", body: "A useful cover.", rating: 5 }; strictEqual(reviewSchema.safeParse({ ...value, rating: 6 }).success, false); strictEqual(reviewSchema.safeParse({ ...value, carModel: "" }).success, false); strictEqual("status" in reviewSchema.parse({ ...value, status: "approved" }), false); });
-test("no reviews means no review or aggregateRating in emitted search data, even with stale summary", () => { const ld = JSON.parse(JSON.stringify(productLd(p, "/product/crown", { reviews: [], summary: { count: 5, average: 5 } }))); strictEqual("review" in ld, false); strictEqual("aggregateRating" in ld, false); });
-test("real approved reviews emit their actual 4-star rating", () => { const ld = productLd(p, "/product/crown", { reviews: [{ id: "review", author_name: "Ada", rating: 4, title: null, body: "A useful cover.", created_at: "2026-11-28T12:00:00Z" }], summary: { count: 1, average: 4 } }); strictEqual(ld.aggregateRating?.ratingValue, 4); strictEqual(ld.review?.[0]?.reviewRating.ratingValue, 4); });
 test("Crown editorial price token pulls current lowest ₦75,000 and follows catalogue changes", () => { strictEqual(renderLivePrices("{{price:name:crown+seat}}", [p]), "₦75,000"); strictEqual(renderLivePrices("{{price:name:crown+seat}}", [{ ...p, sale_price: 70000 }]), "₦70,000"); });
 test("installed totals use live product and installation prices", () => { strictEqual(renderLivePrices("{{installed:crown}}", [p]), "₦80,000"); strictEqual(renderLivePrices("{{installed:crown}}", [{ ...p, installation_price: 10000 }]), "₦85,000"); });
 test("unavailable catalogue selectors never invent a price", () => strictEqual(renderLivePrices("{{price:product:missing}}", [p]), "confirm current availability and price"));

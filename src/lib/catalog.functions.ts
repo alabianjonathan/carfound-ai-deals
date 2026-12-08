@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import type { Category, FitVerdict, Product, ProductReview, ReviewSummary, VehicleMake, VehicleModel, VehicleSelection } from "./types";
+import type { Category, FitVerdict, Product, VehicleMake, VehicleModel, VehicleSelection } from "./types";
 import { sevenSeaterVisible } from "./fit";
 import { modelIsIndexable, modelSpecificProducts } from "./vehicle-consolidation";
 import { cardItem, cardProduct, leanProduct, type CardItem } from "./lean-product";
@@ -92,8 +92,6 @@ export interface ProductDetailResult {
   product: Product;
   related: Product[];
   fitsVehicles: { makeName: string; modelName: string | null; years: string | null; note: string | null }[];
-  reviews: ProductReview[];
-  reviewSummary: ReviewSummary;
 }
 
 export const getProduct = createServerFn({ method: "GET" })
@@ -113,9 +111,7 @@ export const getProduct = createServerFn({ method: "GET" })
       years: c.year_start || c.year_end ? `${c.year_start ?? ""}${c.year_start && c.year_end && c.year_start !== c.year_end ? "–" + c.year_end : ""}` : null,
       note: c.note,
     }));
-    const { approvedReviews } = await import("./reviews.server");
-    const { reviews, summary } = await approvedReviews(product.id);
-    return { product, related, fitsVehicles, reviews, reviewSummary: summary };
+    return { product, related, fitsVehicles };
   });
 
 
