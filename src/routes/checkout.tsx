@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from '@tanstack/react-start';
 import { Check, ChevronLeft, Home, LockKeyhole, MapPin, Minus, PackageCheck, Plus, ShieldCheck, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import { pageMeta, SITE_URL } from "@/lib/seo";
 import { trackWhatsAppClick } from "@/lib/whatsapp-track";
 import { cn } from "@/lib/utils";
 import { GiftOptions, useGiftDetails } from '@/components/site/GiftOptions';
+import { saveOrderRequest } from '@/lib/gift-requests.functions';
 import { BUSINESS } from '@/lib/seo';
 
 export const Route = createFileRoute("/checkout")({
@@ -30,11 +32,13 @@ const inputClass =
   "h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15";
 
 function CheckoutPage() {
-  const { cart, loading, ready, setQuantity, remove, clear } = useCart();
+  const { cart, loading, ready, setQuantity, remove } = useCart();
   const { token } = useSession();
   const { gift, setGift } = useGiftDetails();
+  const save = useServerFn(saveOrderRequest);
   const navigate = useNavigate();
   const [saving, setSaving] = useState(false);
+  const [requestKey, setRequestKey] = useState<string | null>(null);
   const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>("delivery");
   const [submitted, setSubmitted] = useState(false);
   const [details, setDetails] = useState({
@@ -73,14 +77,10 @@ function CheckoutPage() {
     // Open during the user gesture so the browser does not block WhatsApp after saving.
     const popup = window.open('about:blank', '_blank');
     if (popup) popup.opener = null;
+    const key = requestKey ?? crypto.randomUUID();
+    setRequestKey(key);
     try {
-    if (!cart.items.length) throw new Error('Your cart is empty.');
-    const order = {
-      reference: `CA-${Date.now().toString(36).toUpperCase().slice(-6)}`,
-      items: cart.items.map((it) => ({ name: it.product.name, slug: it.product.slug, quantity: it.quantity, unitPrice: effectivePrice(it.product) })),
-      subtotal: cart.subtotal,
-      gift: gift.isGift ? gift : null,
-    };
+    const order = await save({ data: { sessionToken: token, requestKey: key, purchaser: { firstName: details.firstName, lastName: details.lastName, email: details.email, phone: details.phone, referral: details.referral }, delivery: { method: deliveryMethod, address: details.address, city: details.city, state: deliveryMethod === 'delivery' ? 'Lagos' : details.state, instructions: details.instructions }, gift } });
     const delivery =
       deliveryMethod === "pickup"
         ? "Store pickup from Carfanzy Accessories, 98 Awolowo Way, Ikeja (Opposite MAN House, Adjacent SLOT HQ), Lagos"
@@ -89,7 +89,7 @@ function CheckoutPage() {
           : `Waybill outside Lagos: ${details.address}, ${details.city}, ${details.state}`;
     const message = [
       "Hello CarAccessories.ng, I'd like to place this order:",
-      `Order reference: ${order.reference}`,
+      `Saved request: ${order.reference}`,
       "",
       ...order.items.map(
         (item) => `• ${item.name} x${item.quantity} — ${formatNaira(item.unitPrice * item.quantity)}\n  ${SITE_URL}/product/${item.slug}`,
@@ -110,11 +110,9 @@ function CheckoutPage() {
     trackWhatsAppClick({ source: "checkout", label: "Checkout order submitted" });
     const url = `https://wa.me/${BUSINESS.telephone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
     if (popup) popup.location.replace(url);
-    else window.location.href = url;
-    toast.success(`Order ${order.reference} sent to WhatsApp. We'll confirm availability and payment there.`);
-    clear();
-    void navigate({ to: '/' });
-    } catch (error) { popup?.close(); toast.error(error instanceof Error ? error.message : 'Unable to send your order.'); }
+    else toast.info('Your order is saved. Contact the store to complete the WhatsApp handoff.');
+    void navigate({ to: '/order-confirmation', search: { reference: order.reference } });
+    } catch (error) { popup?.close(); toast.error(error instanceof Error ? error.message : 'Unable to save your order.'); }
     finally { setSaving(false); }
   };
 

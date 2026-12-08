@@ -17,7 +17,7 @@ export const Route = createFileRoute("/api/public/whatsapp-click")({
           const parsed = schema.safeParse(await request.json());
           if (!parsed.success) return new Response("Bad request", { status: 400 });
           const d = parsed.data;
-          const { supabaseAdmin } = await import("@/lib/static-admin.server");
+          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { error } = await supabaseAdmin.from("whatsapp_clicks").insert({
             source: d.source,
             page_path: d.page_path ?? null,

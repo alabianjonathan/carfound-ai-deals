@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 export const RESERVATION_STATUSES = ["new", "confirmed", "ready", "collected", "cancelled", "expired"] as const;
 export type ReservationStatus = (typeof RESERVATION_STATUSES)[number];
@@ -27,7 +28,7 @@ export const createStoreReservation = createServerFn({ method: "POST" })
       throw new Error("Choose a visit date within the next 14 days.");
     }
 
-    const { supabaseAdmin } = await import("@/lib/static-admin.server");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: product, error: productError } = await supabaseAdmin
       .from("products")
       .select("id,name,pickup_today_available,is_active,stock_status")
@@ -39,6 +40,47 @@ export const createStoreReservation = createServerFn({ method: "POST" })
     }
 
     const reference = `CAF-${Date.now().toString(36).toUpperCase()}-${crypto.randomUUID().slice(0, 4).toUpperCase()}`;
+    const { error } = await supabaseAdmin.from("store_reservations").insert({
+      reference,
+      product_id: data.productId,
+      customer_name: data.customerName,
+      phone: data.phone,
+      email: data.email || null,
+      quantity: data.quantity,
+      intended_visit_date: data.intendedVisitDate,
+      vehicle_note: data.vehicleNote || null,
+      source_page: data.sourcePage || null,
+    });
+    if (error) throw new Error("We could not save your reservation. Please try again.");
     return { reference, productName: product.name };
   });
 
+const adminListSchema = z.object({ status: z.enum(["all", ...RESERVATION_STATUSES]).optional() });
+
+export const listStoreReservations = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((value: unknown) => adminListSchema.parse(value ?? {}))
+  .handler(async ({ context, data }) => {
+    const { data: allowed, error: roleError } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    if (roleError || !allowed) throw new Error("Forbidden: super admin only");
+    let query = context.supabase
+      .from("store_reservations")
+      .select("id,reference,customer_name,phone,email,quantity,intended_visit_date,vehicle_note,source_page,status,created_at,products(name,slug)")
+      .order("created_at", { ascending: false })
+      .limit(500);
+    if (data.status && data.status !== "all") query = query.eq("status", data.status);
+    const { data: rows, error } = await query;
+    if (error) throw new Error(error.message);
+    return rows ?? [];
+  });
+
+export const updateStoreReservationStatus = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((value: unknown) => z.object({ id: z.string().uuid(), status: z.enum(RESERVATION_STATUSES) }).parse(value))
+  .handler(async ({ context, data }) => {
+    const { data: allowed, error: roleError } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    if (roleError || !allowed) throw new Error("Forbidden: super admin only");
+    const { error } = await context.supabase.from("store_reservations").update({ status: data.status }).eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });

@@ -13,7 +13,7 @@ export const Route = createFileRoute("/api/public/not-found")({
         try {
           const parsed = schema.safeParse(await request.json());
           if (!parsed.success) return new Response("Bad request", { status: 400 });
-          const { supabaseAdmin } = await import("@/lib/static-admin.server");
+          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { error } = await supabaseAdmin.from("not_found_hits").insert({
             path: parsed.data.path,
             referrer: parsed.data.referrer ?? null,

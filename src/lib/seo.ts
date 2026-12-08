@@ -1,5 +1,5 @@
 import { fitDescription, fitTitle } from "./seo-limits";
-import type { Product } from "./types";
+import type { Product, ProductReview, ReviewSummary } from "./types";
 import { effectivePrice } from "./format";
 import { STORE_POLICY } from "./store-policy";
 
@@ -184,7 +184,7 @@ function priceValidFrom() {
   return new Date().toISOString().slice(0, 10);
 }
 
-export function productLd(p: Product, path: string) {
+export function productLd(p: Product, path: string, reviewData?: { reviews: ProductReview[]; summary: ReviewSummary }) {
   const availability =
     p.stock_status === "in_stock"
       ? "https://schema.org/InStock"
@@ -193,6 +193,8 @@ export function productLd(p: Product, path: string) {
         : p.stock_status === "preorder"
           ? "https://schema.org/PreOrder"
           : "https://schema.org/LimitedAvailability";
+  const summary = reviewData?.summary;
+  const reviews = reviewData?.reviews ?? [];
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -205,6 +207,19 @@ export function productLd(p: Product, path: string) {
     brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
     category: p.category_name ?? undefined,
     url: absUrl(path),
+    // Only emitted when real customers have left approved reviews.
+    aggregateRating:
+      summary && summary.count > 0 && reviews.length > 0
+        ? { "@type": "AggregateRating", ratingValue: summary.average, reviewCount: summary.count, bestRating: 5, worstRating: 1 }
+        : undefined,
+    review: reviews.length ? reviews.slice(0, 10).map((r) => ({
+      "@type": "Review",
+      name: r.title ?? undefined,
+      reviewBody: r.body,
+      datePublished: r.created_at.slice(0, 10),
+      author: { "@type": "Person", name: r.author_name },
+      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+    })) : undefined,
     offers: {
       "@type": "Offer",
       url: absUrl(path),

@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import type { CartDTO, UseCase, VehicleSelection } from "./types";
-import { priceCart } from "./cart.functions";
+import { addToCart, clearCart, getCart, saveSessionVehicle, updateCartItem } from "./cart.functions";
 import { createSessionToken } from "./session-token";
 import { INSTALL_CART_KEY } from "./mobile-prompts";
 
@@ -28,6 +28,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(null);
   const [vehicle, setVehicleState] = useState<VehicleSelection | null>(null);
   const [useCase, setUseCaseState] = useState<UseCase | null>(null);
+  const persist = useServerFn(saveSessionVehicle);
 
   useEffect(() => {
     try {
@@ -56,8 +57,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       } catch {
         /* ignore */
       }
+      if (token) {
+        void persist({ data: { sessionToken: token, makeId: v?.makeId ?? null, modelId: v?.modelId ?? null, year: v?.year ?? null } }).catch(() => {});
+      }
     },
-    [],
+    [token, persist],
   );
 
   const setUseCase = useCallback((u: UseCase | null) => {
@@ -87,51 +91,25 @@ export function useVehicle() {
 
 const EMPTY: CartDTO = { items: [], subtotal: 0, count: 0 };
 
-const CART_KEY = "cang.cart.v1";
-type Line = { productId: string; quantity: number };
-
-function readLines(): Line[] {
-  try {
-    const v = JSON.parse(localStorage.getItem(CART_KEY) ?? "[]") as Line[];
-    return Array.isArray(v) ? v.filter((l) => typeof l.productId === "string" && l.quantity > 0) : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeLines(lines: Line[]) {
-  try { localStorage.setItem(CART_KEY, JSON.stringify(lines)); } catch { /* Cart stays for this page only. */ }
-}
-
 export function useCart() {
   const { token } = useSession();
   const navigate = useNavigate();
   const qc = useQueryClient();
-  const price = useServerFn(priceCart);
+  const fetchCart = useServerFn(getCart);
+  const addFn = useServerFn(addToCart);
+  const updateFn = useServerFn(updateCartItem);
+  const clearFn = useServerFn(clearCart);
   const key = ["cart", token];
 
   const query = useQuery({
     queryKey: key,
-    queryFn: () => price({ data: { items: readLines() } }),
+    queryFn: () => fetchCart({ data: { sessionToken: token! } }),
     enabled: !!token,
     staleTime: 30_000,
   });
 
-  const change = async (fn: (lines: Line[]) => Line[]) => {
-    const next = fn(readLines()).filter((l) => l.quantity > 0).map((l) => ({ ...l, quantity: Math.min(20, l.quantity) }));
-    writeLines(next);
-    return price({ data: { items: next } });
-  };
-
   const add = useMutation({
-    mutationFn: (items: Line[]) => change((lines) => {
-      const out = [...lines];
-      for (const it of items) {
-        const hit = out.find((l) => l.productId === it.productId);
-        if (hit) hit.quantity += it.quantity; else out.push({ ...it });
-      }
-      return out;
-    }),
+    mutationFn: (items: { productId: string; quantity: number }[]) => addFn({ data: { sessionToken: token!, items } }),
     onSuccess: (data, items) => {
       qc.setQueryData(key, data);
       try { sessionStorage.setItem(INSTALL_CART_KEY, "1"); } catch { /* Keep cart available without browser storage. */ }
@@ -146,11 +124,11 @@ export function useCart() {
     onError: () => toast.error("Couldn't add to cart. Please try again."),
   });
   const update = useMutation({
-    mutationFn: (v: { itemId: string; quantity: number }) => change((lines) => lines.map((l) => (l.productId === v.itemId ? { ...l, quantity: v.quantity } : l))),
+    mutationFn: (v: { itemId: string; quantity: number }) => updateFn({ data: { sessionToken: token!, ...v } }),
     onSuccess: (data) => qc.setQueryData(key, data),
   });
   const clear = useMutation({
-    mutationFn: () => change(() => []),
+    mutationFn: () => clearFn({ data: { sessionToken: token! } }),
     onSuccess: (data) => qc.setQueryData(key, data),
   });
 
@@ -158,7 +136,7 @@ export function useCart() {
     cart: query.data ?? EMPTY,
     loading: query.isLoading,
     ready: !!token,
-    addItems: (items: Line[]) => add.mutate(items),
+    addItems: (items: { productId: string; quantity: number }[]) => add.mutate(items),
     addOne: (productId: string) => add.mutate([{ productId, quantity: 1 }]),
     adding: add.isPending,
     setQuantity: (itemId: string, quantity: number) => update.mutate({ itemId, quantity }),

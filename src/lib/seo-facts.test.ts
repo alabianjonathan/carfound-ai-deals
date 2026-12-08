@@ -23,5 +23,7 @@ test("search data preserves recorded brand, current price and stock without fake
   assert.equal(data.brand?.name, "BIG RED");
   assert.equal(data.offers.price, "15000");
   assert.equal(data.offers.availability, "https://schema.org/OutOfStock");
+  assert.equal(data.aggregateRating, undefined);
+  assert.equal(data.review, undefined);
   assert.equal("review" in JSON.parse(JSON.stringify(data)), false);
 });
