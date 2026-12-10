@@ -1,7 +1,5 @@
-# Redirect mycarpadi to https://caraccessories.ng/
-
-- [x] Confirm the redirect target is live (caraccessories.ng returns 200 to African visitors; 403 from here is the own "block outside Africa" rule)
-- [x] Check the connected Cloudflare account for a mycarpadi zone (not found: 8 zones, none named mycarpadi)
-- [ ] Get the mycarpadi zone into reach (create it here, user adds it in Cloudflare, or a token for the other account)
-- [ ] Add a permanent redirect from mycarpadi to https://caraccessories.ng/
-- [ ] Verify the redirect works in a browser
+# Open tasks
+- Redirect mycarpadi.com to caraccessories.ng
+  - mycarpadi.com is connected to this project and set to redirect to caraccessories.ng (done)
+  - Waiting on owner: at Hostinger, nameservers point to Cloudflare but no Cloudflare zone exists, and the Cloudflare token cannot create zones. Either reset nameservers to Hostinger and add A @ 185.41.148.209 + AAAA @ 2a07:8240::209, or give the token Zone Edit + Account read.
+  - Verify redirect once DNS answers
