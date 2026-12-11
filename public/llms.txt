@@ -1,167 +1,502 @@
 # CarAccessories.ng
 
-> CarAccessories.ng is the online shop of Carfanzy Accessories, a car accessories store at 98 Obafemi Awolowo Way, Ikeja, Lagos, Nigeria. We sell seat covers, floor mats, steering covers, Android car stereos, dash cams, FRSC emergency kits, air fresheners and more, priced in Naira, with fitting at our Ikeja shop, same-day Lagos delivery and 1–2 day delivery nationwide. Order by phone or WhatsApp on 0816 738 6753.
+> Last updated: 2026-12-11
 
-CarAccessories.ng helps Nigerian drivers find accessories that fit their car. Shoppers choose their make, model and year; vehicle-specific fitment comes from our recorded compatibility data, and universal-fit items are labelled as such. Carfanzy.com is the official website of the same business and the same Ikeja team.
+> CarAccessories.ng is the online shop of Carfanzy Accessories, a car accessories store at 98 Obafemi Awolowo Way, Ikeja, Lagos, Nigeria. Seat covers, floor mats, steering covers, Android car stereos, dash cams, FRSC emergency kits and more, priced in Naira, with fitting at our Ikeja shop, same-day Lagos delivery and 1–2 day delivery nationwide. Call or WhatsApp 0816 738 6753.
 
-## Key facts
+Fitment comes from our recorded compatibility data; universal-fit items are labelled as such. Prices below come from the live catalogue on the date above — product pages always show the current price.
 
-- Business: Carfanzy Accessories (trading online as CarAccessories.ng)
-- Address: 98 Obafemi Awolowo Way, Ikeja (opposite MAN House, adjacent SLOT HQ), Lagos, Nigeria
-- Phone and WhatsApp: 0816 738 6753 (+234 816 738 6753)
+## Contact
+
+- Phone: 0816 738 6753 (+234 816 738 6753)
+- WhatsApp: https://wa.me/2348167386753
 - Social media: @carfanzy
-- Opening hours: Monday–Saturday 9:00am–6:30pm WAT; closed Sunday
-- Delivery: same day within Lagos for orders confirmed before 2:00pm; 1–2 days to all 36 states; pickup at the Ikeja store
-- Payment: we confirm stock and total first, then payment by bank transfer or another agreed method
-- Returns: request eligible returns within 3 calendar days of delivery
-- Installation: seat-cover fitting costs ₦5,000 at the Ikeja shop; book other fitting on WhatsApp
-- Car makes with vehicle-specific items: Acura, Honda, Hyundai, Kia, Land Rover, Lexus, Mercedes-Benz, Toyota (universal-fit items suit most other cars)
+- Instagram: https://www.instagram.com/caraccessories_ng/
+- Facebook: https://www.facebook.com/car.accessories.nig
+- TikTok: https://www.tiktok.com/@caraccessoriesng1
+- X: https://x.com/caraccessory_ng
+- Email: [email address — to be confirmed]
+- Website: https://caraccessories.ng and https://carfanzy.com
 
-## How to order
+## Location
 
-1. Browse the [shop](/shop) or [shop by vehicle](/vehicles) and add items to the cart.
-2. Check out; the order is sent to our WhatsApp, where we confirm stock, fit and total cost.
-3. Pay by bank transfer, then choose Lagos delivery, nationwide delivery or store pickup.
-You can also call or WhatsApp 0816 738 6753, or visit the Ikeja shop.
+- Address: 98 Obafemi Awolowo Way, Ikeja, Lagos, Nigeria
+- Landmark: opposite MAN House, adjacent SLOT HQ
+- Google Maps: https://www.google.com/maps/place/?q=place_id:ChIJKx4X-V-POxARCcYLWceiiJo
 
-## Price ranges (Naira, December 2026 — product pages show current prices)
+## Opening hours
 
-- [Seat covers](/seat-covers): ₦75,000–₦185,000
-- [Car floor mats](/car-floor-mats): ₦25,000–₦75,000
-- [Steering covers](/steering-covers): ₦12,000–₦25,000
-- [Car electronics](/car-electronics) (Android stereos, dash cams, chargers): ₦15,000–₦290,000
-- [Emergency kits](/emergency-kits): ₦6,000–₦120,000
-- [Safety accessories](/safety-accessories): from ₦3,874 to ₦25,000
-- [Air fresheners](/air-fresheners): ₦5,000–₦40,000
-- [Interior accessories](/interior-accessories): from ₦4,000
-- [Exterior accessories](/exterior-accessories): ₦8,000–₦60,000
-- [Cleaning products](/cleaning-products): ₦4,500–₦55,000
-- [Car organizers](/car-organizers): ₦15,000–₦37,000
-- [Comfort accessories](/comfort-accessories): ₦15,000–₦35,000
-- [Phone holders](/phone-holders) and [car care](/car-care)
-- [Android car stereo](/android-car-stereo), [dashboard covers](/car-dashboard-covers), [leather floor mats](/leather-floor-mats)
+- Monday–Saturday: 9:00am–6:30pm WAT
+- Sunday: closed
 
-## Common questions
+## About the business
 
-- Where can I buy car accessories in Lagos? At Carfanzy Accessories, 98 Obafemi Awolowo Way, Ikeja, or online at CarAccessories.ng with same-day Lagos delivery.
-- Do you deliver outside Lagos? Yes, to all 36 states in 1–2 days. See [delivery](/delivery).
-- Will a seat cover or mat fit my car? Pick your car on the site; vehicle-specific items show confirmed fit from our compatibility data. Otherwise confirm on WhatsApp before ordering.
-- Do you install? Yes, at the Ikeja shop. See [installations](/installations).
-- More answers: [FAQ](/faq).
+- Years in business: [years in business — to be confirmed]
+- Cars fitted: [number of cars fitted — to be confirmed]
+- Review rating: [review rating — no approved reviews published yet]
+- Testimonials: [real customer testimonials — to be added]
+- Real installation videos and photos: https://caraccessories.ng/installations
+
+## Installation
+
+- Seat-cover fitting: ₦5,000, at the Ikeja shop
+- Floor-mat and other fitting: price confirmed on WhatsApp
+- Time taken: [installation duration — to be confirmed]
+- Walk-in or booking: [walk-in or booking policy — to be confirmed]; book at https://wa.me/2348167386753
+- Home fitting fee: [home fitting availability and fee — to be confirmed]
+- Pages: https://caraccessories.ng/seat-cover-installation, https://caraccessories.ng/floor-mat-installation
+
+## Delivery
+
+- Lagos: same day for orders confirmed before 2:00pm
+- Lagos fees by area: [Lagos delivery fees by area — to be confirmed]
+- Interstate: all 36 states in 1–2 days by courier or waybill; fee: [interstate courier fee — to be confirmed]
+- Store pickup: Ikeja shop, free
+- City pages: https://caraccessories.ng/delivery
+
+## Payment
+
+- Stock and total confirmed first, then bank transfer or another agreed method
+
+## Returns and warranty
+
+- Returns: request eligible returns within 3 calendar days of delivery (https://caraccessories.ng/return-policy)
+- Warranty: [warranty terms — to be confirmed]
+
+## Bulk and fleet pricing
+
+- [Bulk and fleet pricing — to be confirmed]. Contact https://wa.me/2348167386753
+
+## Seat cover materials compared
+
+- Leather (PU/synthetic leather): easy to wipe clean, premium look, resists spills; can feel warm in strong sun. Best for family cars and executive cars.
+- Fabric: breathable and cooler in heat; absorbs spills and needs more cleaning. Best for budget and hot-weather daily driving.
+- Quilted (diamond-stitched leather): leather surface with padded stitched pattern for extra comfort and a luxury look; stitching lines need more care when cleaning.
+- See prices for each in the product list below and at https://caraccessories.ng/seat-covers
+
+## Emergency kit contents
+
+FRSC guidance expects Nigerian drivers to carry: a reflective warning triangle, a working fire extinguisher, a first-aid box, a spare tyre with jack and wheel spanner. Contents of each kit we sell are listed on its product page: https://caraccessories.ng/emergency-kits. FRSC: https://frsc.gov.ng
+
+## Car fit list (make, model, years)
+
+- Acura: MDX (2007–2026)
+- Honda: Accord (2003–2026), CR-V (2007–2026), Civic (2006–2026), Pilot (2009–2026)
+- Hyundai: Elantra (2007–2026), Santa Fe (2007–2026), Sonata (2004–2026)
+- Kia: Sportage (2011–2026)
+- Land Rover: Range Rover (2005–2026)
+- Lexus: ES330 (2002–2006), ES350 (2007–2026), GX460 (2010–2026), GX470 (2003–2009), IS250 (2006–2015), LX570 (2008–2026), RX330 (2004–2006), RX350 (2007–2026)
+- Mercedes-Benz: C-Class (2001–2026), E-Class (2003–2026), GLC (2016–2026), GLE (2016–2026), GLK (2009–2015), ML-Class (2005–2011)
+- Toyota: 4Runner (2010–2026), Avalon (2005–2026), Camry (2002–2026), Corolla (2003–2026), Highlander (2001–2026), Land Cruiser (2008–2026), Matrix (2003–2014), Prado (2003–2026), RAV4 (2006–2026), Sienna (2004–2026), Venza (2009–2026)
+
+## Product list (name — price — stock — colours/materials — fits — link)
+
+### Seat Covers
+
+- 7 Seater SUV/Jeep High Quality Leather Seat Cover - CREAM AND BLACK — ₦185,000 — Limited stock — Colours/materials: leather, cream, black — Fits: Toyota Highlander all years; Toyota Sienna all years; Toyota Prado all years; Toyota Land Cruiser all years; Lexus GX460 all years; Lexus LX570 all years; Honda Pilot all years; Hyundai Santa Fe 2007–2026 — https://caraccessories.ng/product/7-seater-suv-jeep-seat-cover-cream-black
+- 7 Seater SUV/Jeep High Quality Leather Seat Cover - GREY AND BLACK — ₦185,000 — Limited stock — Colours/materials: leather, grey, black — Fits: Toyota Highlander all years; Toyota Sienna all years; Toyota Prado all years; Toyota Land Cruiser all years; Lexus GX460 all years; Lexus LX570 all years; Honda Pilot all years; Hyundai Santa Fe 2007–2026 — https://caraccessories.ng/product/7-seater-suv-jeep-seat-cover-grey-black
+- 7 Seater SUV/Jeep High Quality Leather Seat Cover - RED AND BLACK — ₦185,000 — Limited stock — Colours/materials: leather, red, black — Fits: Toyota Highlander all years; Toyota Sienna all years; Toyota Prado all years; Toyota Land Cruiser all years; Lexus GX460 all years; Lexus LX570 all years; Honda Pilot all years; Hyundai Santa Fe 2007–2026 — https://caraccessories.ng/product/7-seater-suv-jeep-seat-cover-red-black
+- All Black Leather Car Seat Cover — ₦120,000 — Limited stock — Colours/materials: black, leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/leather-tmax-red-and-black-seat-cover
+- All Black Nappa Leather Full Cover Seat Cover — ₦120,000 — Limited stock — Colours/materials: black, leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/all-black-nappa-leather-full-cover-seat-cover
+- Beige and Black Nappa Leather Seat Cover with Orange Line — ₦120,000 — Limited stock — Colours/materials: beige, black, leather, orange — Fits: Universal fit (most cars) — https://caraccessories.ng/product/beige-black-nappa-leather-seat-cover-orange-line
+- Black and Beige Nappa Leather Seat Cover - Full Coverage — ₦120,000 — Limited stock — Colours/materials: black, beige, leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/black-beige-nappa-leather-seat-cover-full-coverage
+- Black and Grey Nappa Leather Full Cover Seat Cover — ₦120,000 — Limited stock — Colours/materials: black, grey, leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/black-grey-nappa-leather-full-cover-seat-cover
+- Black Nappa Leather Seat Cover with Red Line - Full Coverage — ₦120,000 — Limited stock — Colours/materials: black, leather, red — Fits: Universal fit (most cars) — https://caraccessories.ng/product/black-nappa-leather-seat-cover-red-line
+- Brown and Black Nappa Leather Full Cover Seat Cover — ₦120,000 — Limited stock — Colours/materials: brown, black, leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/brown-black-nappa-leather-full-cover-seat-cover
+- Crown Leather Car Seat Cover - Face Ash/Grey & Back Black — ₦75,000 (was ₦80,000) — Limited stock — Colours/materials: leather, grey, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/crown-leather-seat-cover-ash-grey-and-black
+- Crown Leather Car Seat Cover - Face Cream & Back Black | Premium Universal Fit — ₦75,000 (was ₦80,000) — Limited stock — Colours/materials: leather, cream, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/crown-leather-seat-cover-cream-and-black
+- Crown Leather Car Seat Cover - Pure Black — ₦75,000 (was ₦80,000) — Limited stock — Colours/materials: leather, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/crown-leather-seat-cover-black
+- Crown Leather Car seat cover in tiny Red and black colour — ₦75,000 (was ₦80,000) — Limited stock — Colours/materials: leather, red, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/crown-leather-seat-cover-in-red-and-black
+- Custom-Fit Diamond Quilted Leather Seat Covers for Toyota Camry 2012–2017 (Full Set) — ₦160,000 — In stock — Colours/materials: diamond, quilted, leather — Fits: Toyota Camry 2012–2017 — https://caraccessories.ng/product/camry-2012-2017-custom-diamond-leather-seat-covers
+- Custom-Fit Nappa Leather Ribbed Seat Covers for Toyota Camry 2012–2017 (Full Set) — ₦160,000 — In stock — Colours/materials: leather — Fits: Toyota Camry 2012–2017 — https://caraccessories.ng/product/camry-2012-2017-custom-nappa-leather-seat-covers
+- Design Pure Leather Red & Black Seat Cover — ₦100,000 (was ₦130,000) — Limited stock — Colours/materials: leather, red, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/design-leather-red-and-black-seat-cover
+- Draft Leather Car seat cover in tiny white and more black colour — ₦100,000 (was ₦130,000) — Limited stock — Colours/materials: leather, white, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/draft-leather-seat-cover-in-white-and-more-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Beige & Black (24008) — ₦120,000 — Limited stock — Colours/materials: leather, beige, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-24008-seat-cover-beige-and-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Beige & Black (25011) — ₦120,000 — Limited stock — Colours/materials: leather, beige, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-25011-seat-cover-beige-and-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Beige & Black (25021) — ₦120,000 — Limited stock — Colours/materials: leather, beige, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-25021-seat-cover-beige-and-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Black (24006) — ₦120,000 — Limited stock — Colours/materials: leather, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-24006-seat-cover-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Black (24008) — ₦120,000 — Limited stock — Colours/materials: leather, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-24008-seat-cover-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Black (25011) — ₦120,000 — Limited stock — Colours/materials: leather, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-25011-seat-cover-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Black (25021) — ₦120,000 — Limited stock — Colours/materials: leather, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-25021-seat-cover-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Black & Beige (24006) — ₦120,000 — Limited stock — Colours/materials: leather, black, beige — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-24006-seat-cover-black-and-beige
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Black & Beige (24008) — ₦120,000 — Limited stock — Colours/materials: leather, black, beige — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-24008-seat-cover-black-and-beige
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Black & Beige (25021) — ₦120,000 — Limited stock — Colours/materials: leather, black, beige — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-25021-seat-cover-black-and-beige
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Black & Grey (24006) — ₦120,000 — Limited stock — Colours/materials: leather, black, grey — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-24006-seat-cover-black-and-grey
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Black & Grey (24008) — ₦120,000 — Limited stock — Colours/materials: leather, black, grey — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-24008-seat-cover-black-and-grey
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Black with Red Line (24006) — ₦120,000 — Limited stock — Colours/materials: leather, black, red — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-24006-seat-cover-black-with-red-line
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Black with Red Line (24008) — ₦120,000 — Limited stock — Colours/materials: leather, black, red — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-24008-seat-cover-black-with-red-line
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Black with Red Line (25011) — ₦120,000 — Limited stock — Colours/materials: leather, black, red — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-25011-seat-cover-black-with-red-line
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Black with Red Line (25021) — ₦120,000 — Limited stock — Colours/materials: leather, black, red — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-25021-seat-cover-black-with-red-line
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Coffee & Black (24006) — ₦120,000 — Limited stock — Colours/materials: leather, coffee, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-24006-seat-cover-coffee-and-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Coffee & Black (25021) — ₦120,000 — Limited stock — Colours/materials: leather, coffee, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-25021-seat-cover-coffee-and-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Grey & Black (24006) — ₦120,000 — Limited stock — Colours/materials: leather, grey, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-24006-seat-cover-grey-and-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Grey & Black (25011) — ₦120,000 — Limited stock — Colours/materials: leather, grey, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-25011-seat-cover-grey-and-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Grey & Black (25021) — ₦120,000 — Limited stock — Colours/materials: leather, grey, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-25021-seat-cover-grey-and-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Orange & Coffee (24006) — ₦120,000 — Limited stock — Colours/materials: leather, orange, coffee — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-24006-seat-cover-orange-and-coffee
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Red & Black (24006) — ₦120,000 — Limited stock — Colours/materials: leather, red, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-24006-seat-cover-red-and-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Red & Black (24008) — ₦120,000 — Limited stock — Colours/materials: leather, red, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-24008-seat-cover-red-and-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Red & Black (25011) — ₦120,000 — Limited stock — Colours/materials: leather, red, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-25011-seat-cover-red-and-black
+- Hongtu 12D Full Coverage Leather Car Seat Cover - Red & Black (25021) — ₦120,000 — Limited stock — Colours/materials: leather, red, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-12d-25021-seat-cover-red-and-black
+- Hongtu 9D Full Coverage Leather Car Seat Cover - All Black (1180) — ₦110,000 — Limited stock — Colours/materials: leather, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-9d-1180-seat-cover-all-black
+- Hongtu 9D Full Coverage Leather Car Seat Cover - Beige & Black (2478) — ₦110,000 — Limited stock — Colours/materials: leather, beige, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-9d-2478-seat-cover-beige-and-black
+- Hongtu 9D Full Coverage Leather Car Seat Cover - Black (2478) — ₦110,000 — Limited stock — Colours/materials: leather, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-9d-2478-seat-cover-black
+- Hongtu 9D Full Coverage Leather Car Seat Cover - Black & Brown (1215) — ₦110,000 — Limited stock — Colours/materials: leather, black, brown — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-9d-1215-seat-cover-black-and-brown
+- Hongtu 9D Full Coverage Leather Car Seat Cover - Black with Red Line (2478) — ₦110,000 — Limited stock — Colours/materials: leather, black, red — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-9d-2478-seat-cover-black-with-red-line
+- Hongtu 9D Full Coverage Leather Car Seat Cover - British Style Beige (1182) — ₦110,000 — Limited stock — Colours/materials: leather, beige — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-9d-1182-seat-cover-british-style-beige
+- Hongtu 9D Full Coverage Leather Car Seat Cover - British Style Black (1182) — ₦110,000 — Limited stock — Colours/materials: leather, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-9d-1182-seat-cover-british-style-black
+- Hongtu 9D Full Coverage Leather Car Seat Cover - British Style Black & Red (1182) — ₦110,000 — Limited stock — Colours/materials: leather, black, red — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hongtu-9d-1182-seat-cover-british-style-black-and-red
+- Leather Car Seat Cover - Dark Grey — ₦120,000 (was ₦130,000) — In stock — Colours/materials: leather, grey — Fits: Universal fit (most cars) — https://caraccessories.ng/product/omn-x01-lambskin-seat-cover-dark-grey
+- Leather Pink and Black car seat cover — ₦120,000 — Limited stock — Colours/materials: leather, pink, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/leather-pink-and-black-seat-cover
+- Luxury All Black Leather Car Seat Cover — ₦130,000 — Limited stock — Colours/materials: black, leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/luxury-black-leather-seat-cover
+- More Cream and Black Seat Cover - Full Coverage — ₦120,000 — Limited stock — Colours/materials: cream, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/more-cream-and-black-seat-cover
+- Premium All Ash Leather Car Seat Cover — ₦130,000 — Limited stock — Colours/materials: leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/ash-leather-seat-cover
+- Premium Blue and Black Leather Car Seat Cover — ₦120,000 — Limited stock — Colours/materials: blue, black, leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/premium-blue-black-leather-seat-cover
+- Premium Cream Smiley Face Universal Leather Seat Cover - Full Coverage — ₦120,000 — Limited stock — Colours/materials: cream, leather, diamond, quilted — Fits: Universal fit (most cars) — https://caraccessories.ng/product/premium-cream-universal-leather-seat-cover-full-coverage
+- Pure Ash/Grey Smiley Face Universal Leather Seat Cover - Full Coverage — ₦120,000 — Limited stock — Colours/materials: grey, leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/ash-grey-leather-seat-cover
+- Pure Black Universal Leather Seat Cover - Full Coverage — ₦120,000 — Limited stock — Colours/materials: black, leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/pure-black-universal-leather-seat-cover-full-coverage
+- Pure Cream Leather Car Seat Cover - Apricot — ₦120,000 (was ₦130,000) — In stock — Colours/materials: cream, leather, apricot, beige — Fits: Universal fit (most cars) — https://caraccessories.ng/product/pure-cream-leather-car-seat-cover
+- Pure Cream Universal Pure Leather Seat Cover - Full Coverage — ₦120,000 — Limited stock — Colours/materials: cream, leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/cream-leather-seat-cover
+- Pure Leather Ash Grey Car Seat Cover — ₦120,000 — Limited stock — Colours/materials: leather, grey — Fits: Universal fit (most cars) — https://caraccessories.ng/product/leather-ash-grey-seat-cover
+- Pure Leather Black and Red Smiley Face Seat Cover — ₦120,000 — Limited stock — Colours/materials: leather, black, red — Fits: Universal fit (most cars) — https://caraccessories.ng/product/leather-black-and-red-smiley-seat-cover
+- Pure Leather Black and White Smiley Face Seat Cover — ₦120,000 — Limited stock — Colours/materials: leather, black, white — Fits: Universal fit (most cars) — https://caraccessories.ng/product/leather-black-and-white-smiley-seat-cover
+- Pure Leather Blue and Black Seat Cover — ₦120,000 — Limited stock — Colours/materials: leather, blue, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/leather-blue-and-black-seat-cover
+- Pure Leather Brown and Black Seat Cover — ₦115,000 — Limited stock — Colours/materials: leather, brown, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/leather-brown-and-black-seat-cover
+- Pure Leather Cream and Black Seat Cover — ₦120,000 — Limited stock — Colours/materials: leather, cream, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/leather-cream-and-black-seat-cover
+- R-Power All Black Leather Car Seat Cover — ₦95,000 — Limited stock — Colours/materials: black, leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/r-power-black-leather-seat-cover
+- R-Power Black and Grey Leather Car Seat Cover — ₦95,000 — Limited stock — Colours/materials: black, grey, leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/r-power-black-and-grey-leather-seat-cover
+- Smiley Face All Black Leather Seat Cover — ₦120,000 — Limited stock — Colours/materials: black, leather, diamond, quilted — Fits: Universal fit (most cars) — https://caraccessories.ng/product/smiley-face-all-black-leather-seat-cover
+- Smiley Face Ash Grey and Black Leather Seat Cover — ₦120,000 — Limited stock — Colours/materials: grey, black, leather, quilted — Fits: Universal fit (most cars) — https://caraccessories.ng/product/smiley-face-ash-grey-black-seat-cover
+- Smiley Face Brown and Black Leather Seat Cover — ₦120,000 — Limited stock — Colours/materials: brown, black, leather, quilted — Fits: Universal fit (most cars) — https://caraccessories.ng/product/smiley-face-brown-black-leather-seat-cover
+- Smiley Face Pink and Black Leather Seat Cover — ₦120,000 — Limited stock — Colours/materials: pink, black, leather, quilted — Fits: Universal fit (most cars) — https://caraccessories.ng/product/smiley-face-pink-black-leather-seat-cover
+- Smiley Face Quilted Linen Car Seat Cover Set - Cream — ₦115,000 (was ₦130,000) — In stock — Colours/materials: quilted, cream, fabric, diamond — Fits: Universal fit (most cars) — https://caraccessories.ng/product/smiley-face-quilted-seat-cover-cream
+- Smiley Face Quilted Linen Car Seat Cover Set - Grey — ₦110,000 — In stock — Colours/materials: quilted, grey, diamond, fabric — Fits: Universal fit (most cars) — https://caraccessories.ng/product/smiley-face-quilted-seat-cover-grey
+- Universal Pure leather Car Seat Cover - pure black — ₦130,000 — Limited stock — Colours/materials: leather, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/leather-seat-cover-black
+- Universal Red and Black Pure Leather Seat Cover - Full Coverage — ₦120,000 — Limited stock — Colours/materials: red, black, leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/red-and-black-leather-seat-cover
+
+### Car Floor Mats
+
+- 3D, 5D & 7D Full Coverage Car Foot Mats - Premium Protection for All Cars — ₦50,000 — Limited stock — Colours/materials: 3d, 5d, 7d, carpet — Fits: Universal fit (most cars) — https://caraccessories.ng/product/3d-5d-and-7d-foot-mats-protection
+- Acura MDX Double-Layer Floor Mats with Carpet Insert — ₦75,000 — In stock — Colours/materials: double-layer, carpet, leather — Fits: Acura MDX all years — https://caraccessories.ng/product/acura-mdx-double-layer-floor-mats-with-carpet-insert
+- Branded Rubber Foot Mat for Honda - Perfect Fit for Five-Seater Models — ₦30,000 — Limited stock — Colours/materials: rubber, carpet — Fits: Honda Accord all years; Honda CR-V all years — https://caraccessories.ng/product/branded-rubber-foot-mat-honda-perfect-five-seater-models
+- Branded Rubber Foot Mat for Hyundai - Perfect Fit for Five-Seater Models — ₦30,000 — Limited stock — Colours/materials: rubber, carpet — Fits: Hyundai Elantra all years; Hyundai Sonata all years — https://caraccessories.ng/product/branded-rubber-foot-mat-hyundai-perfect-five-seater-models
+- Branded Rubber Foot Mat for Lexus - Perfect Fit for Five-Seater Models — ₦30,000 — Limited stock — Colours/materials: rubber, carpet — Fits: Lexus RX350 all years; Lexus ES350 all years; Lexus RX330 all years — https://caraccessories.ng/product/branded-rubber-foot-mat-lexus-perfect-five-seater-models
+- Branded Rubber Foot Mat for Mercedes-Benz - Premium Fit for Five-Seater Models — ₦30,000 — Limited stock — Colours/materials: rubber, carpet — Fits: Mercedes-Benz C-Class all years; Mercedes-Benz E-Class all years; Mercedes-Benz GLC all years; Mercedes-Benz GLE all years — https://caraccessories.ng/product/branded-rubber-foot-mat-mercedes-benz-five-seater-models
+- Branded Rubber Foot Mat for Toyota - Perfect Fit for Five-Seater Models — ₦30,000 — Limited stock — Colours/materials: rubber, carpet — Fits: Toyota Camry all years; Toyota Corolla all years; Toyota RAV4 all years; Toyota Venza all years — https://caraccessories.ng/product/branded-rubber-foot-mat-toyota-perfect-five-seater-models
+- Double Layer Foot Mat for Honda Cars — ₦75,000 — Limited stock — Colours/materials: double layer, carpet — Fits: Honda (all models) all years — https://caraccessories.ng/product/double-layer-foot-mat-honda
+- Double Layer Foot Mat for Lexus Cars — ₦75,000 — Limited stock — Colours/materials: double layer, carpet — Fits: Lexus (all models) all years — https://caraccessories.ng/product/double-layer-foot-mat-lexus
+- Honda Accord 2003–2016 Double-Layer Leather Floor Mats — ₦75,000 — In stock — Colours/materials: double-layer, leather, carpet — Fits: Honda Accord 2003–2016 — https://caraccessories.ng/product/honda-accord-2003-2016-double-layer-leather-floor-mats
+- Honda Accord TPE All-Weather Floor Mats (Full Set) — ₦45,000 — In stock — Colours/materials: tpe — Fits: Honda Accord all years — https://caraccessories.ng/product/honda-accord-tpe-all-weather-floor-mats-full-set
+- Honda Civic TPE All-Weather Floor Mats (Full Set) — ₦45,000 — In stock — Colours/materials: tpe — Fits: Honda Civic all years — https://caraccessories.ng/product/honda-civic-tpe-all-weather-floor-mats-full-set
+- Hyundai Elantra Leather Double Layer Floor Mat — ₦75,000 — Limited stock — Colours/materials: leather, double layer, black, carpet — Fits: Hyundai Elantra all years — https://caraccessories.ng/product/hyundai-elantra-leather-double-layer-mat
+- Hyundai Santa Fe Double Layer Leather Floor Mat — ₦75,000 — In stock — Colours/materials: double layer, leather, double-layer, carpet — Fits: Hyundai Santa Fe 2007–2026 — https://caraccessories.ng/product/hyundai-santa-fe-double-layer-leather-floor-mat
+- Hyundai Santa Fe TPE Double Layer Floor Mat — ₦70,000 — In stock — Colours/materials: tpe, double layer, double-layer, carpet — Fits: Hyundai Santa Fe 2007–2026 — https://caraccessories.ng/product/hyundai-santa-fe-tpe-double-layer-floor-mat
+- Kia Sportage Double-Layer Floor Mats with Carpet Insert — ₦75,000 — In stock — Colours/materials: double-layer, carpet, leather — Fits: Kia Sportage all years — https://caraccessories.ng/product/kia-sportage-double-layer-floor-mats-with-carpet-insert
+- Land Rover / Range Rover Double Layer Full-Coverage Floor Mat — ₦75,000 — Limited stock — Colours/materials: double layer, double-layer, carpet — Fits: Land Rover Range Rover all years — https://caraccessories.ng/product/land-rover-range-rover-double-layer-foot-mat
+- Lexus ES350 2008–2017 TPE All-Weather Floor Mats (Full Set) — ₦45,000 — In stock — Colours/materials: tpe — Fits: Lexus ES350 2008–2017 — https://caraccessories.ng/product/lexus-es350-2008-2017-tpe-all-weather-floor-mats-full-set
+- Lexus ES350 3D Moulded TPE Floor Mats (Full Coverage) — ₦45,000 — In stock — Colours/materials: 3d, tpe — Fits: Lexus ES350 all years — https://caraccessories.ng/product/lexus-es350-3d-moulded-tpe-floor-mats-full-coverage
+- Lexus ES350 Double-Layer Leather Floor Mats with Carpet Insert — ₦75,000 — In stock — Colours/materials: double-layer, leather, carpet — Fits: Lexus ES350 all years — https://caraccessories.ng/product/lexus-es350-double-layer-leather-floor-mats-with-carpet-insert
+- Lexus GX460 / GX470 TPE All-Weather Floor Mats — ₦45,000 — In stock — Colours/materials: tpe — Fits: Lexus GX460 all years — https://caraccessories.ng/product/lexus-gx460-gx470-tpe-all-weather-floor-mats
+- Lexus GX460 7-Seater Double-Layer Floor Mats — ₦75,000 — In stock — Colours/materials: double-layer, leather, carpet — Fits: Lexus GX460 all years — https://caraccessories.ng/product/lexus-gx460-7-seater-double-layer-floor-mats
+- Lexus IS250 / IS200 Double-Layer Floor Mats with Carpet Insert — ₦75,000 — In stock — Colours/materials: double-layer, carpet, leather — Fits: Lexus IS250 all years — https://caraccessories.ng/product/lexus-is250-is200-double-layer-floor-mats-with-carpet-insert
+- Lexus RX300 / RX330 / RX350 (2008–2016) TPE Floor Mats — ₦45,000 — In stock — Colours/materials: tpe — Fits: Lexus RX350 2008–2016; Lexus RX330 all years — https://caraccessories.ng/product/lexus-rx300-rx330-rx350-2008-2016-tpe-floor-mats
+- Lexus RX330 / RX350 Double-Layer Leather Floor Mats — ₦75,000 — In stock — Colours/materials: double-layer, leather, carpet — Fits: Lexus RX350 all years; Lexus RX330 all years — https://caraccessories.ng/product/lexus-rx330-rx350-double-layer-leather-floor-mats
+- Lexus RX350 2015–2022 TPE All-Weather Floor Mats (Full Set) — ₦45,000 — In stock — Colours/materials: tpe — Fits: Lexus RX350 2015–2022 — https://caraccessories.ng/product/lexus-rx350-2015-2022-tpe-all-weather-floor-mats-full-set
+- Mercedes Benz GLE Top-Quality Double Layered TPE Floormat — ₦70,000 — In stock — Colours/materials: tpe, double-layer, carpet — Fits: Mercedes-Benz GLE all years — https://caraccessories.ng/product/mercedes-benz-gle-top-quality-double-layered-tpe-floormat
+- Mercedes-Benz C-Class Double-Layer Floor Mats with Carpet Insert — ₦75,000 — In stock — Colours/materials: double-layer, carpet, leather — Fits: Mercedes-Benz C-Class all years — https://caraccessories.ng/product/mercedes-benz-c-class-double-layer-floor-mats-with-carpet-insert
+- Mercedes-Benz C-Class TPE All-Weather Floor Mats (Full Set) — ₦45,000 — In stock — Colours/materials: tpe — Fits: Mercedes-Benz C-Class all years — https://caraccessories.ng/product/mercedes-benz-c-class-tpe-all-weather-floor-mats-full-set
+- Mercedes-Benz E-Class Single-Layer TPE Floor Mats — ₦45,000 — Pre-order — Colours/materials: tpe — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/mercedes-benz-e-class-single-layer-tpe-floor-mats
+- Mercedes-Benz GLK Double-Layer Leather Floor Mats — ₦75,000 — In stock — Colours/materials: double-layer, leather, carpet — Fits: Mercedes-Benz GLK all years — https://caraccessories.ng/product/mercedes-benz-glk-double-layer-leather-floor-mats
+- Mercedes-Benz GLK TPE All-Weather Floor Mats (Full Set) — ₦45,000 — In stock — Colours/materials: tpe — Fits: Mercedes-Benz GLK all years — https://caraccessories.ng/product/mercedes-benz-glk-tpe-all-weather-floor-mats-full-set
+- Premium Double-Layer Leather Floor Mats for Toyota Camry (Full Set) — ₦75,000 — Limited stock — Colours/materials: double-layer, leather, carpet — Fits: Toyota Camry all years — https://caraccessories.ng/product/double-layer-leather-floor-mats-toyota-camry-set
+- Premium Full Coverage Double Layer Leather Floor Mats for Hyundai Sonata — ₦75,000 — Limited stock — Colours/materials: double layer, leather, carpet — Fits: Hyundai Sonata all years — https://caraccessories.ng/product/double-layer-leather-floor-mats-hyundai-sonata
+- Premium TPE Foot Mat for Toyota Sienna (7 Seater) — ₦45,000 — In stock — Colours/materials: tpe, carpet — Fits: Toyota Sienna 2004–2026 — https://caraccessories.ng/product/premium-tpe-foot-mat-toyota-sienna-7-seater
+- Toyota 4Runner Single-Layer TPE Floor Mats — ₦45,000 — Pre-order — Colours/materials: tpe — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/toyota-4runner-single-layer-tpe-floor-mats
+- Toyota Camry 2007–2017 Double-Layer Floor Mats with Carpet Insert — ₦75,000 — In stock — Colours/materials: double-layer, carpet, leather — Fits: Toyota Camry 2007–2017 — https://caraccessories.ng/product/toyota-camry-2007-2017-double-layer-floor-mats-with-carpet-insert
+- Toyota Camry 2007–2017 TPE All-Weather Floor Mats (Full Set) — ₦45,000 — In stock — Colours/materials: tpe — Fits: Toyota Camry 2007–2017 — https://caraccessories.ng/product/toyota-camry-2007-2017-tpe-all-weather-floor-mats-full-set
+- Toyota Camry Custom-Fit TPE All-Weather 3D Floor Mats (Full Set) — ₦45,000 — Limited stock — Colours/materials: tpe, 3d, carpet — Fits: Toyota Camry all years — https://caraccessories.ng/product/toyota-camry-custom-tpe-weather-3d-floor-mats-set
+- Toyota Corolla 2003–2007 TPE All-Weather Floor Mats (Full Set) — ₦45,000 — In stock — Colours/materials: tpe — Fits: Toyota Corolla 2003–2007 — https://caraccessories.ng/product/toyota-corolla-2003-2007-tpe-all-weather-floor-mats-full-set
+- Toyota Corolla 2007–2012 Single-Layer TPE Floor Mats — ₦45,000 — Pre-order — Colours/materials: tpe — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/toyota-corolla-2007-2012-single-layer-tpe-floor-mats
+- Toyota Corolla 2007–2018 Double-Layer Floor Mats with Carpet Insert — ₦75,000 — In stock — Colours/materials: double-layer, carpet, leather — Fits: Toyota Corolla 2007–2018 — https://caraccessories.ng/product/toyota-corolla-2007-2018-double-layer-floor-mats-with-carpet-insert
+- Toyota Corolla 2013–2018 TPE All-Weather Floor Mats (Full Set) — ₦45,000 — In stock — Colours/materials: tpe — Fits: Toyota Corolla 2013–2018 — https://caraccessories.ng/product/toyota-corolla-2013-2018-tpe-all-weather-floor-mats-full-set
+- Toyota Highlander 2003–2016 5-Seater TPE Floor Mats (Full Set) — ₦45,000 — In stock — Colours/materials: tpe — Fits: Toyota Highlander 2003–2016 — https://caraccessories.ng/product/toyota-highlander-2003-2016-5-seater-tpe-floor-mats-full-set
+- Toyota Highlander 2003–2018 7-Seater TPE Floor Mats — ₦45,000 — In stock — Colours/materials: tpe — Fits: Toyota Highlander 2003–2018 — https://caraccessories.ng/product/toyota-highlander-2003-2018-7-seater-tpe-floor-mats
+- Toyota Highlander 7-Seater Double-Layer Floor Mats — ₦75,000 — In stock — Colours/materials: double-layer, leather, carpet — Fits: Toyota Highlander all years — https://caraccessories.ng/product/toyota-highlander-7-seater-double-layer-floor-mats
+- Toyota Land Cruiser Double Layer VIP Floor Mat — ₦75,000 — Limited stock — Colours/materials: double layer, carpet — Fits: Toyota Land Cruiser all years — https://caraccessories.ng/product/toyota-land-cruiser-double-layer-vip-floor-mat
+- Toyota Prado Single-Layer TPE Floor Mats — ₦45,000 — Pre-order — Colours/materials: tpe — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/toyota-prado-single-layer-tpe-floor-mats
+- Toyota RAV4 2006–2019 Double-Layer Floor Mats with Carpet Insert — ₦75,000 — In stock — Colours/materials: double-layer, carpet, leather — Fits: Toyota RAV4 2006–2019 — https://caraccessories.ng/product/toyota-rav4-2006-2019-double-layer-floor-mats-with-carpet-insert
+- Toyota RAV4 2007–2019 TPE All-Weather Floor Mats (Full Set) — ₦45,000 — In stock — Colours/materials: tpe — Fits: Toyota RAV4 2007–2019 — https://caraccessories.ng/product/toyota-rav4-2007-2019-tpe-all-weather-floor-mats-full-set
+- Toyota RAV4 3D Moulded TPE Floor Mats (Full Coverage) — ₦45,000 — In stock — Colours/materials: 3d, tpe — Fits: Toyota RAV4 all years — https://caraccessories.ng/product/toyota-rav4-3d-moulded-tpe-floor-mats-full-coverage
+- Toyota Sienna Double-Layer Full Floor Mats (Black, Gold Stitching) — ₦75,000 — In stock — Colours/materials: double-layer, black, leather, carpet — Fits: Toyota Sienna all years — https://caraccessories.ng/product/toyota-sienna-double-layer-full-floor-mats-black-gold-stitching
+- Toyota Sienna Leather Double-Layer Floor Mats (7-Seater) — ₦75,000 — In stock — Colours/materials: leather, double-layer, quilted — Fits: Toyota Sienna 2004–2026 — https://caraccessories.ng/product/toyota-sienna-leather-double-layer-floor-mats-7-seater
+- TPE Hyundai Elantra Double Layer Floor Mat — ₦70,000 — Limited stock — Colours/materials: tpe, double layer, grey, carpet, black — Fits: Hyundai Elantra all years — https://caraccessories.ng/product/tpe-hyundai-elantra-double-layer-mat
+- Universal Fashion Rubber Car Foot Mats - Premium Protection for All Cars — ₦25,000 — Limited stock — Colours/materials: rubber, carpet — Fits: Universal fit (most cars) — https://caraccessories.ng/product/fashion-rubber-foot-mats-protection
+
+### Steering Covers
+
+- 3pcs Wool Fur Soft Furry Steering Covers - Black Steering cover — ₦15,000 — Limited stock — Colours/materials: black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/3pcs-wool-fur-soft-furry-steering-covers-black-steering
+- 3pcs Wool Fur Soft Furry Steering Covers - Pink Steering cover — ₦15,000 — Limited stock — Colours/materials: pink — Fits: Universal fit (most cars) — https://caraccessories.ng/product/3pcs-wool-fur-soft-furry-steering-covers-pink-steering
+- 5D Glitter Steering Wheel Cover — ₦25,000 — Limited stock — Colours/materials: 5d — Fits: Universal fit (most cars) — https://caraccessories.ng/product/5d-glitter-steering-wheel-cover
+- 5D Glitter Steering Wheel Cover - Blue — ₦25,000 — Limited stock — Colours/materials: 5d, blue — Fits: Universal fit (most cars) — https://caraccessories.ng/product/5d-glitter-steering-wheel-cover-blue
+- 5D Glitter Steering Wheel Cover - Silver — ₦25,000 — Limited stock — Colours/materials: 5d — Fits: Universal fit (most cars) — https://caraccessories.ng/product/5d-glitter-steering-wheel-cover-silver
+- 5D Steering Wheel Cover - All Black Glitter — ₦25,000 — Limited stock — Colours/materials: 5d, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/5d-steering-wheel-cover-all-black-glitter
+- 5D Steering Wheel Cover - Orange Pattern — ₦25,000 — Limited stock — Colours/materials: 5d, orange — Fits: Universal fit (most cars) — https://caraccessories.ng/product/5d-steering-wheel-cover-orange-pattern
+- 5D Steering Wheel Cover - Plain Black — ₦25,000 — Limited stock — Colours/materials: 5d, black, red — Fits: Universal fit (most cars) — https://caraccessories.ng/product/5d-steering-wheel-cover-plain-black
+- 5D Steering Wheel Cover - Red and Black — ₦25,000 — Limited stock — Colours/materials: 5d, red, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/5d-steering-wheel-cover-red-black
+- Honeycomb Grip Steering Wheel Cover - All Black — ₦12,000 — Limited stock — Colours/materials: black, mesh, leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/honeycomb-grip-steering-wheel-cover-all-black
+- Honeycomb Grip Steering Wheel Cover - Lexus Red Badge — ₦12,000 — Limited stock — Colours/materials: red, mesh — Fits: Universal fit (most cars) — https://caraccessories.ng/product/honeycomb-grip-steering-wheel-cover-lexus
+- Honeycomb Grip Steering Wheel Cover - Mercedes-Benz Red Badge — ₦12,000 — Limited stock — Colours/materials: red, mesh — Fits: Universal fit (most cars) — https://caraccessories.ng/product/honeycomb-grip-steering-wheel-cover-benz
+- Honeycomb Grip Steering Wheel Cover - Toyota Red Badge — ₦12,000 — Limited stock — Colours/materials: red, mesh — Fits: Universal fit (most cars) — https://caraccessories.ng/product/honeycomb-grip-steering-wheel-cover-toyota
+
+### Car Electronics
+
+- 5-in-1 120W Fast Car Charger with Retractable Cable & Aromatherapy — ₦35,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/5-in-1-120w-fast-car-charger-aromatherapy
+- Ambient Interior LED Light Kit with Dashboard & Footwell Lights — ₦30,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/ambient-interior-led-light-kit-dashboard-footwell
+- Black Box Traffic Recorder Dash Cam for Vehicle — ₦55,000 — Limited stock — Colours/materials: black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/black-box-traffic-recorder-dash-cam-for-vehicle
+- Car Fast Charger Cable 3.1A + Dual USB Car Phone Charger Plug — ₦25,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/fast-charger-cable-3-1a-dual-usb-phone-charger
+- G300 Car Dashboard DVR 2MP Camera With Super Night Vision — ₦55,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/g300-car-dashboard-dvr-2mp-camera-night-vision
+- GPS Car Tracker & Vehicle Locator — ₦45,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/gps-car-tracker
+- Honda Accord 2008–2013 Android Navigation Screen — ₦95,000 — In stock — Fits: Honda Accord 2008–2013 — https://caraccessories.ng/product/honda-accord-2008-2013-android-navigation-screen
+- Honda Car Door Light Logo - LED Projection for a Stylish Entry — ₦15,000 — Limited stock — Fits: Honda (all models) all years — https://caraccessories.ng/product/honda-door-light-logo-led-projection-a-stylish-entry
+- Honda CR-V 2007–2011 9" Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Honda CR-V 2007–2011 — https://caraccessories.ng/product/honda-cr-v-2007-2011-9-android-navigation-screen-with-reverse-camera
+- Hyundai Elantra 2011–2016 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Hyundai Elantra 2011–2016 — https://caraccessories.ng/product/hyundai-elantra-2011-2016-android-navigation-screen-with-reverse-camera
+- Hyundai Sonata 2004–2008 Android Navigation Screen with Reverse Camera — ₦110,000 — In stock — Fits: Hyundai Sonata 2004–2008 — https://caraccessories.ng/product/hyundai-sonata-2004-2008-android-navigation-screen-with-reverse-camera
+- Hyundai Sonata 2011–2015 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Hyundai Sonata 2011–2015 — https://caraccessories.ng/product/hyundai-sonata-2011-2015-android-navigation-screen-with-reverse-camera
+- K310 OBD2 Car Diagnostic Scanner Tool — ₦35,000 — In stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/k310-obd2-car-diagnostic-scanner
+- LED Revolving Escort Patrol Light with Mic and Siren — ₦250,000 — Limited stock — Colours/materials: red, blue — Fits: Universal fit (most cars) — https://caraccessories.ng/product/led-revolving-escort-patrol-light-mic-siren
+- Lexus Car Door Light - LED Logo Projection for a Luxurious Touch — ₦15,000 — Limited stock — Fits: Lexus (all models) all years — https://caraccessories.ng/product/lexus-door-light-led-logo-projection-a-luxurious-touch
+- Lexus Crystal Gear Knob with Multi-Color LED Lights — ₦25,000 — Limited stock — Fits: Lexus (all models) all years — https://caraccessories.ng/product/lexus-crystal-gear-knob-with-multi-led-lights
+- Lexus ES300 / ES330 2001–2006 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Lexus ES330 2002–2006 — https://caraccessories.ng/product/lexus-es300-es330-2001-2006-android-navigation-screen-with-reverse-camera
+- Lexus ES350 2007–2012 Vertical Tesla-Style Android Screen with Reverse Camera — ₦275,800 — In stock — Fits: Lexus ES350 2007–2012 — https://caraccessories.ng/product/lexus-es350-2007-2012-vertical-tesla-style-android-screen-with-reverse-camera
+- Lexus GX470 2003–2009 Android Touchscreen Head Unit — ₦95,000 — In stock — Fits: Lexus GX470 2003–2009 — https://caraccessories.ng/product/lexus-gx470-2003-2009-android-touchscreen-head-unit
+- Lexus GX470 2003–2009 Vertical Tesla-Style Android Screen — ₦290,000 — In stock — Fits: Lexus GX470 2003–2009 — https://caraccessories.ng/product/lexus-gx470-2003-2009-vertical-tesla-style-android-screen
+- Lexus RX330 / RX350 2003–2009 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Lexus RX330 2004–2006; Lexus RX350 2007–2009 — https://caraccessories.ng/product/lexus-rx330-rx350-2003-2009-android-navigation-screen-with-reverse-camera
+- Lexus RX330 2004–2006 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Lexus RX330 2004–2006 — https://caraccessories.ng/product/lexus-rx330-2004-2006-android-navigation-screen-with-reverse-camera
+- Mercedes Benz Crystal Gear Knob With LED Lights — ₦25,000 — Limited stock — Fits: Mercedes-Benz (all models) all years — https://caraccessories.ng/product/mercedes-benz-crystal-gear-knob-with-led-lights
+- Mercedes-Benz C-Class W203 2001–2007 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Mercedes-Benz C-Class 2001–2007 — https://caraccessories.ng/product/mercedes-benz-c-class-w203-2001-2007-android-navigation-screen-with-reverse-camera
+- Mercedes-Benz Car Door Light Logo - Premium LED Projection — ₦15,000 — Limited stock — Fits: Mercedes-Benz (all models) all years — https://caraccessories.ng/product/mercedes-benz-door-light-logo-led-projection
+- Mercedes-Benz E-Class W211 2003–2009 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Mercedes-Benz E-Class 2003–2009 — https://caraccessories.ng/product/mercedes-benz-e-class-w211-2003-2009-android-navigation-screen-with-reverse-camera
+- Mercedes-Benz ML350 / ML500 W164 2005–2011 9" Android Navigation Screen — ₦105,000 — In stock — Fits: Mercedes-Benz ML-Class 2005–2011 — https://caraccessories.ng/product/mercedes-benz-ml350-ml500-w164-2005-2011-9-android-navigation-screen
+- OBDPROG MT100 Vehicle Engine Fault Code Reader — ₦70,000 — In stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/obdprog-mt100-engine-fault-code-reader
+- Toyota 4Runner 2010–2019 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Toyota 4Runner 2010–2019 — https://caraccessories.ng/product/toyota-4runner-2010-2019-android-navigation-screen-with-reverse-camera
+- Toyota Avalon 2006–2010 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Toyota Avalon 2005–2012 — https://caraccessories.ng/product/toyota-avalon-2006-2010-android-navigation-screen-with-reverse-camera
+- Toyota Camry 2003–2006 Android Touchscreen Head Unit with Reverse Camera — ₦95,000 — In stock — Fits: Toyota Camry 2002–2006 — https://caraccessories.ng/product/toyota-camry-2003-2006-android-touchscreen-head-unit-with-reverse-camera
+- Toyota Camry 2007–2011 10.1" Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Toyota Camry 2007–2011 — https://caraccessories.ng/product/toyota-camry-2007-2011-10-1-android-navigation-screen-with-reverse-camera
+- Toyota Camry 2012–2014 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Toyota Camry 2012–2014 — https://caraccessories.ng/product/toyota-camry-2012-2014-android-navigation-screen-with-reverse-camera
+- Toyota Camry 2015–2017 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Toyota Camry 2015–2017 — https://caraccessories.ng/product/toyota-camry-2015-2017-android-navigation-screen-with-reverse-camera
+- Toyota Car Door Light - LED Logo Projection for Style & Safety — ₦15,000 — Limited stock — Fits: Toyota (all models) all years — https://caraccessories.ng/product/toyota-door-light-led-logo-projection-style-and-safety
+- Toyota Corolla 2003–2007 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Toyota Corolla 2003–2007 — https://caraccessories.ng/product/toyota-corolla-2003-2007-android-navigation-screen-with-reverse-camera
+- Toyota Corolla 2007–2012 Android Touchscreen Head Unit — ₦95,000 — In stock — Fits: Toyota Corolla 2007–2012 — https://caraccessories.ng/product/toyota-corolla-2007-2012-android-touchscreen-head-unit
+- Toyota Crystal Gear Knob with Multi-Colour LED | Luxury Illuminated Shift Knob — ₦25,000 — Limited stock — Fits: Toyota (all models) all years — https://caraccessories.ng/product/toyota-crystal-gear-knob-with-multi-led-luxury-illuminated
+- Toyota Highlander 2003–2007 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Toyota Highlander 2001–2007 — https://caraccessories.ng/product/toyota-highlander-2003-2007-android-navigation-screen-with-reverse-camera
+- Toyota Highlander 2008–2013 10.2" Android Navigation Screen — ₦95,000 — In stock — Fits: Toyota Highlander 2008–2013 — https://caraccessories.ng/product/toyota-highlander-2008-2013-10-2-android-navigation-screen
+- Toyota Highlander 2014–2018 2K Android Screen with Wireless CarPlay — ₦175,000 — In stock — Fits: Toyota Highlander 2014–2019 — https://caraccessories.ng/product/toyota-highlander-2014-2018-2k-android-screen-with-wireless-carplay
+- Toyota Highlander 2015–2018 10.2" Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Toyota Highlander 2014–2019 — https://caraccessories.ng/product/toyota-highlander-2015-2018-10-2-android-navigation-screen-with-reverse-camera
+- Toyota Matrix 2009–2014 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Toyota Matrix 2009–2014 — https://caraccessories.ng/product/toyota-matrix-2009-2014-android-navigation-screen-with-reverse-camera
+- Toyota Prado 2003–2009 (120 Series) Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Toyota Prado 2003–2009 — https://caraccessories.ng/product/toyota-prado-2003-2009-120-series-android-navigation-screen-with-reverse-camera
+- Toyota Prado 2003–2009 Vertical Tesla-Style Android Screen — ₦290,000 — In stock — Fits: Toyota Prado 2003–2009 — https://caraccessories.ng/product/toyota-prado-2003-2009-vertical-tesla-style-android-screen
+- Toyota RAV4 2008–2010 8" Android Navigation Screen — ₦95,000 — In stock — Fits: Toyota RAV4 2006–2012 — https://caraccessories.ng/product/toyota-rav4-2008-2010-8-android-navigation-screen
+- Toyota RAV4 2013–2017 9" Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Toyota RAV4 2013–2018 — https://caraccessories.ng/product/toyota-rav4-2013-2017-9-android-navigation-screen-with-reverse-camera
+- Toyota Sienna 2004–2010 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Toyota Sienna 2004–2010 — https://caraccessories.ng/product/toyota-sienna-2004-2010-android-navigation-screen-with-reverse-camera
+- Toyota Sienna 2011–2014 Android Navigation Screen with Reverse Camera — ₦110,000 — In stock — Fits: Toyota Sienna 2011–2014 — https://caraccessories.ng/product/toyota-sienna-2011-2014-android-navigation-screen-with-reverse-camera
+- Toyota Venza 2009–2016 Android Navigation Screen with Reverse Camera — ₦95,000 — In stock — Fits: Toyota Venza 2009–2016 — https://caraccessories.ng/product/toyota-venza-2009-2016-android-navigation-screen-with-reverse-camera
+- Universal Waterproof Reverse Camera with Parking Sensor — ₦25,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/universal-reverse-camera-with-parking-sensor
+- X-Willtop 30000W LED Headlight Kit - 9005 (High Beam) — ₦35,000 — Limited stock — Colours/materials: white — Fits: Toyota Camry 2007–2017; Toyota Corolla 2009–2019; Toyota RAV4 2006–2018; Toyota Highlander 2008–2019; Toyota Sienna 2004–2020; Toyota Venza 2009–2016; Toyota Prado 2010–2017; Toyota Land Cruiser 2008–2015; Honda Accord 2008–2017; Honda Civic 2006–2021; Honda CR-V 2007–2022; Honda Pilot 2009–2022; Acura MDX 2007–2013; Hyundai Sonata 2015–2019; Hyundai Elantra 2017–2020; Lexus ES350 2007–2018; Lexus RX330 2004–2006; Lexus RX350 2007–2015; Lexus IS250 2006–2013; Lexus GX460 2010–2019; Lexus LX570 2008–2015 — https://caraccessories.ng/product/x-willtop-30000w-9005-led-headlight-kit
+- X-Willtop 30000W LED Headlight Kit - H11 (Low Beam / Fog) — ₦35,000 — Limited stock — Colours/materials: white — Fits: Toyota Camry 2012–2017; Toyota Corolla 2014–2019; Toyota RAV4 2013–2018; Toyota Highlander 2014–2019; Toyota Sienna 2011–2020; Toyota Venza 2009–2016; Toyota Prado 2010–2017; Honda Accord 2008–2017; Honda Civic 2006–2021; Honda CR-V 2007–2022; Honda Pilot 2009–2015; Lexus ES350 2007–2018; Lexus RX350 2010–2015 — https://caraccessories.ng/product/x-willtop-30000w-h11-led-headlight-kit
+- X-Willtop 30000W LED Headlight Kit - H4 (Hi/Lo) — ₦35,000 — Limited stock — Colours/materials: white — Fits: Universal fit (most cars) — https://caraccessories.ng/product/x-willtop-30000w-h4-led-headlight-kit
+- X-Willtop 30000W LED Headlight Kit - H7 — ₦35,000 — Limited stock — Colours/materials: white — Fits: Hyundai Sonata 2011–2014; Hyundai Elantra 2011–2020; Kia Sportage 2011–2022; Mercedes-Benz C-Class 2008–2014; Mercedes-Benz E-Class 2010–2016; Mercedes-Benz GLK 2010–2015; Mercedes-Benz GLC 2016–2019; Mercedes-Benz GLE 2016–2019 — https://caraccessories.ng/product/x-willtop-30000w-h7-led-headlight-kit
+- X-Willtop 30000W LED Headlight Kit (Choose Socket) — ₦35,000 — Limited stock — Colours/materials: white — Fits: Universal fit (most cars) — https://caraccessories.ng/product/x-willtop-30000w-led-headlight-kit
+- X-Willtop 9005 LED Headlight Kit (High Beam) — ₦15,000 — Limited stock — Colours/materials: white — Fits: Toyota Camry 2007–2017; Toyota Corolla 2009–2019; Toyota RAV4 2006–2018; Toyota Highlander 2008–2019; Toyota Sienna 2004–2020; Toyota Venza 2009–2016; Toyota Prado 2010–2017; Toyota Land Cruiser 2008–2015; Honda Accord 2008–2017; Honda Civic 2006–2021; Honda CR-V 2007–2022; Honda Pilot 2009–2022; Acura MDX 2007–2013; Hyundai Sonata 2015–2019; Hyundai Elantra 2017–2020; Lexus ES350 2007–2018; Lexus RX330 2004–2006; Lexus RX350 2007–2015; Lexus IS250 2006–2013; Lexus GX460 2010–2019; Lexus LX570 2008–2015 — https://caraccessories.ng/product/x-willtop-9005-5000w-led-headlight-kit
+- X-Willtop 9006 LED Headlight Kit (Low Beam) — ₦15,000 — Limited stock — Colours/materials: white — Fits: Toyota Camry 2007–2011; Toyota Corolla 2009–2013; Toyota RAV4 2006–2012; Toyota Highlander 2008–2013; Toyota Sienna 2004–2010; Toyota Land Cruiser 2008–2015; Lexus RX330 2004–2006 — https://caraccessories.ng/product/x-willtop-9006-5000w-led-headlight-kit
+- X-Willtop H11 LED Headlight Kit (Low Beam / Fog) — ₦15,000 — Limited stock — Colours/materials: white — Fits: Toyota Camry 2012–2017; Toyota Corolla 2014–2019; Toyota RAV4 2013–2018; Toyota Highlander 2014–2019; Toyota Sienna 2011–2020; Toyota Venza 2009–2016; Toyota Prado 2010–2017; Honda Accord 2008–2017; Honda Civic 2006–2021; Honda CR-V 2007–2022; Honda Pilot 2009–2015; Lexus ES350 2007–2018; Lexus RX350 2010–2015 — https://caraccessories.ng/product/x-willtop-h11-5000w-led-headlight-kit
+- X-Willtop H4 LED Headlight Kit (Hi/Lo) — ₦15,000 — Limited stock — Colours/materials: white — Fits: Universal fit (most cars) — https://caraccessories.ng/product/x-willtop-h4-5000w-led-headlight-kit
+- X-Willtop H7 LED Headlight Kit — ₦15,000 — Limited stock — Colours/materials: white — Fits: Hyundai Sonata 2011–2014; Hyundai Elantra 2011–2020; Kia Sportage 2011–2022; Mercedes-Benz C-Class 2008–2014; Mercedes-Benz E-Class 2010–2016; Mercedes-Benz GLK 2010–2015; Mercedes-Benz GLC 2016–2019; Mercedes-Benz GLE 2016–2019 — https://caraccessories.ng/product/x-willtop-h7-5000w-led-headlight-kit
+
+### Car Care
+
+- ABRO Radiator Coolant Red - 4 Litres — ₦12,000 — Limited stock — Colours/materials: red — Fits: Universal fit (most cars) — https://caraccessories.ng/product/abro-radiator-coolant-red-4-litres
+
+### Car Safety Accessories
+
+- 1KG Fire Extinguisher usable in Cars — ₦8,500 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/1kg-fire-extinguisher-usable
+- Big Car First Aid Kit — ₦18,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/c-tone-waterproof-car-first-aid-kit
+- Blind Spot Mirrors – 2pcs 2.2" HD Convex Wide-Angle — ₦3,874 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/blind-spot-mirrors-2pcs-convex
+- C-Caution Warning Triangle Sign — ₦5,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/c-caution-warning-triangle-sign
+- Car Security Self-Defence Bat — ₦20,000 — In stock — Colours/materials: blue, red, orange — Fits: Universal fit (most cars) — https://caraccessories.ng/product/car-security-bat
+- HD Vision Night Driving Glasses — ₦5,500 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/hd-vision-night-driving-glasses
+- Steering Wheel Lock Seat Belt Anti-Theft Device — ₦25,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/steering-wheel-seat-belt-lock
+
+### Car Emergency Kits
+
+- 3-Ton 12V Electric Car Jack Kit with Built-In Tire Inflator & LED Light — ₦120,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/3-ton-12v-electric-jack-kit-with-built-in
+- BIG RED 10 Ton Hydraulic Bottle Jack — ₦20,000 — In stock — Colours/materials: red — Fits: Universal fit (most cars) — https://caraccessories.ng/product/big-red-10-ton-hydraulic-jack
+- Car Emergency Kit — ₦35,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/car-emergency-kit
+- High Power Jump Starter Kit Power Bank — ₦65,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/high-power-jump-starter-kit-power-bank
+- Jump Starter Cables (Booster Cables) - 1000amp — ₦15,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/jump-starter-cables-booster-cables-1000amp
+- Towing Belt / Tow Rope with Safety Hooks — ₦15,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/towing-belt-tow-rope-with-safety-hooks
+- Wheel Spanner - 4-Way Universal Cross Wheel Nut Wrench 17/19/21/23mm — ₦6,000 — In stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/4-way-universal-cross-wheel-spanner
+
+### Car Air Fresheners
+
+- Aiteli Monte Carlo 700 Car Air Freshener - Blue — ₦8,000 — In stock — Colours/materials: blue — Fits: Universal fit (most cars) — https://caraccessories.ng/product/aiteli-monte-carlo-700-car-air-freshener-blue
+- Aiteli Monte Carlo 700 Car Air Freshener - Green — ₦8,000 — In stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/aiteli-monte-carlo-700-car-air-freshener-green
+- Aiteli Monte Carlo 700 Car Air Freshener - Yellow — ₦8,000 — In stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/aiteli-monte-carlo-700-car-air-freshener-yellow
+- Aiteli Mr. Poppy Dashboard Air Freshener - Gold — ₦8,000 — In stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/aiteli-mr-poppy-dashboard-air-freshener-gold
+- Aiteli Mr. Poppy Dashboard Air Freshener - Silver — ₦8,000 — In stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/aiteli-mr-poppy-dashboard-air-freshener-silver
+- Car Smart Aromatherapy Spray — ₦40,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/smart-aromatherapy-spray-2024-new-smart-diffuser-with-three
+- Grandy Luxury Car Air Freshener - Cologne — ₦8,000 — In stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/grandy-luxury-car-air-freshener-cologne
+- Grandy Luxury Car Air Freshener - Lemon — ₦8,000 — In stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/grandy-luxury-car-air-freshener-lemon
+- Grandy Luxury Car Air Freshener - Strawberry — ₦8,000 — In stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/grandy-luxury-car-air-freshener-strawberry
+- Grandy Luxury Car Air Freshener - Vanilla — ₦8,000 — In stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/grandy-luxury-car-air-freshener-vanilla
+- Ikeda Liquid Air Freshener - Cherry Scent 120g — ₦9,500 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/ikeda-liquid-air-freshener-cherry-scent-120g-long-lasting
+- Ikeda Liquid Air Freshener - Lavender Scent 120ml — ₦9,500 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/ikeda-liquid-air-freshener-lavender-scent-120ml
+- Ikeda Liquid Air Freshener - New Car Scent 120ml — ₦9,500 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/ikeda-liquid-air-freshener-new-scent-120g
+- Ikeda Liquid Air Freshener - Peach Scent 120ml — ₦9,500 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/ikeda-liquid-air-freshener-peach-scent-120g-long-lasting
+- Ikeda Liquid Air Freshener - Pineapple Scent 120ml — ₦9,500 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/ikeda-liquid-air-freshener-pineapple-scent-120ml
+- Ikeda Liquid Air Freshener - Strawberry Scent (120g) — ₦9,500 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/ikeda-liquid-air-freshener-strawberry-scent-120g
+- Ikeda Liquid Air Freshener - Vanilla Scent 120g — ₦9,500 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/ikeda-liquid-air-freshener-vanilla-scent-120g
+- Stella Car AC Vent Air Freshener - After Smoke — ₦5,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/stella-car-ac-vent-air-freshener-after-smoke
+- Stella Car AC Vent Air Freshener - Aqua Marine Blue — ₦5,000 — Limited stock — Colours/materials: blue — Fits: Universal fit (most cars) — https://caraccessories.ng/product/stella-car-ac-vent-air-freshener-aqua-marine-blue
+- Stella Car AC Vent Air Freshener - Pink Guava — ₦5,000 — Limited stock — Colours/materials: pink — Fits: Universal fit (most cars) — https://caraccessories.ng/product/stella-car-ac-vent-air-freshener-pink-guava
+- Stella Luxury Car Dashboard Air Freshener - Black — ₦8,000 — Limited stock — Colours/materials: black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/stella-luxury-car-dashboard-air-freshener-black
+- Stella Luxury Car Dashboard Air Freshener - Green — ₦8,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/stella-luxury-car-dashboard-air-freshener-green
+- Stella Luxury Car Dashboard Air Freshener - Orange — ₦8,000 — Limited stock — Colours/materials: orange — Fits: Universal fit (most cars) — https://caraccessories.ng/product/stella-luxury-car-dashboard-air-freshener-orange
+- Stella Luxury Car Dashboard Air Freshener - White — ₦8,000 — Limited stock — Colours/materials: white — Fits: Universal fit (most cars) — https://caraccessories.ng/product/stella-luxury-car-dashboard-air-freshener-white
+- Stella Luxury Car Dashboard Air Freshener - Yellow — ₦8,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/stella-luxury-car-dashboard-air-freshener-yellow
+
+### Phone Holders
+
+- Universal Phone Holder for Cars — ₦10,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/phone-holder
+
+### Car Interior Accessories
+
+- 2006-2014 Lexus RX 350 Keyless Remote Cover and Key Holder — ₦10,000 — Limited stock — Fits: Lexus RX350 2006–2014 — https://caraccessories.ng/product/lexus-rx350-2006-2014-keyless-remote-cover-key-holder
+- 2014 Toyota Camry Keyless Remote Cover and Key Holder — ₦10,000 — Limited stock — Colours/materials: black — Fits: Toyota Camry 2014 — https://caraccessories.ng/product/toyota-camry-2014-keyless-remote-cover-key-holder
+- 2016 Lexus RX 350 Keyless Remote Cover and Key Holder — ₦10,000 — Limited stock — Fits: Lexus RX350 2016 — https://caraccessories.ng/product/lexus-rx350-2016-keyless-remote-cover-key-holder
+- Car Formica Interior For Toyota Camry 2007-2011 — ₦85,000 — Limited stock — Fits: Toyota Camry 2007–2011 — https://caraccessories.ng/product/formica-interior-toyota-camry-2007-2011
+- Carbon Fibre Metallic Key Holder with Remote Cover – 3-Button Smart Key (Trunk / Lock / Unlock) — ₦20,000 — Limited stock — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/carbon-fibre-metallic-key-holder-remote-cover-3-button-smart-key
+- Carbon Fibre Metallic Key Holder with Remote Cover – 4-Button Angular Smart Key — ₦20,000 — Limited stock — Colours/materials: white — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/carbon-fibre-metallic-key-holder-remote-cover-4-button-angular-smart-key
+- Carbon Fibre Metallic Key Holder with Remote Cover – 4-Button Smart Key (Panic / Trunk / Lock / Unlock) — ₦20,000 — Limited stock — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/carbon-fibre-metallic-key-holder-remote-cover-4-button-smart-key
+- Carbon Fibre Metallic Key Holder with Remote Cover – 4-Button Smart Key with Power Liftgate Button — ₦20,000 — Limited stock — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/carbon-fibre-metallic-key-holder-remote-cover-4-button-liftgate
+- Carbon Fibre Metallic Key Holder with Remote Cover – 4-Button Smart Key with Silicone Insert — ₦20,000 — Limited stock — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/carbon-fibre-metallic-key-holder-remote-cover-4-button-silicone-insert
+- Honda Accord Leather Dashboard Cover — ₦15,000 — In stock — Colours/materials: leather, quilted — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/honda-accord-leather-dashboard-cover
+- Hyundai Sonata Leather Dashboard Cover — ₦15,000 — In stock — Colours/materials: leather, quilted — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/hyundai-sonata-leather-dashboard-cover
+- Lexus ES 350 Leather Dashboard Cover — ₦15,000 — In stock — Colours/materials: leather, quilted — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/lexus-es350-leather-dashboard-cover
+- Lexus RX 330 Key Remote Cover and Key Holder — ₦10,000 — Limited stock — Fits: Lexus RX330 all years — https://caraccessories.ng/product/lexus-rx330-key-remote-cover-key-holder
+- Lexus RX 330 Leather Dashboard Cover — ₦15,000 — In stock — Colours/materials: leather, quilted — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/lexus-rx330-leather-dashboard-cover
+- Lexus RX 350 Leather Dashboard Cover — ₦15,000 — In stock — Colours/materials: leather, quilted — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/lexus-rx350-leather-dashboard-cover
+- Metallic Key Holder for Lexus - Premium & Durable — ₦15,000 — Limited stock — Fits: Lexus (all models) all years — https://caraccessories.ng/product/metallic-key-holder-lexus-and-durable
+- Premium Carbon Fibre Steering Wheel for Lexus — ₦250,000 — Limited stock — Fits: Lexus (all models) all years — https://caraccessories.ng/product/premium-carbon-fibre-steering-wheel-lexus
+- Premium Carbon Fibre Steering Wheel for Mercedes-Benz — ₦1,020,000 — Limited stock — Colours/materials: red — Fits: Mercedes-Benz (all models) all years — https://caraccessories.ng/product/premium-carbon-fibre-steering-wheel-mercedes-benz
+- Premium Carbon Fibre Steering Wheel for Toyota — ₦250,000 — Limited stock — Fits: Toyota (all models) all years — https://caraccessories.ng/product/toyota-steering-wheel-upgrade
+- Premium Metallic Remote Holder & Luxury Remote Cover (all cars) — ₦15,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/metallic-remote-holder-and-luxury-remote-cover
+- Silicone Key Fob Cover – Hyundai Elantra / Sonata / Tucson (Black) — ₦4,000 — Limited stock — Colours/materials: black — Fits: Hyundai Elantra all years; Hyundai Sonata all years — https://caraccessories.ng/product/silicone-key-fob-cover-hyundai-black
+- Toyota Camry Keyless Remote Cover and Key Holder — ₦10,000 — Limited stock — Colours/materials: black — Fits: Toyota Camry all years — https://caraccessories.ng/product/toyota-camry-keyless-remote-cover-key-holder
+- Toyota Camry Leather Dashboard Cover — ₦15,000 — In stock — Colours/materials: leather, quilted — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/toyota-camry-leather-dashboard-cover
+- Toyota Corolla Leather Dashboard Cover — ₦15,000 — In stock — Colours/materials: leather, quilted — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/toyota-corolla-leather-dashboard-cover
+- Toyota Highlander Leather Dashboard Cover — ₦15,000 — In stock — Colours/materials: leather, quilted — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/toyota-highlander-leather-dashboard-cover
+- Toyota RAV4 Leather Dashboard Cover — ₦15,000 — In stock — Colours/materials: leather, quilted — Fits: Confirm fit on WhatsApp — https://caraccessories.ng/product/toyota-rav4-leather-dashboard-cover
+- Toyota Venza Keyless Remote Cover and Key Holder — ₦10,000 — Limited stock — Fits: Toyota Venza all years — https://caraccessories.ng/product/toyota-venza-keyless-remote-cover-key-holder
+- Windshield Sun Shade Umbrella, Foldable Car Sunshade, 99% UV Block — ₦15,000 — In stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/retractable-windshield-sun-shade-black
+
+### Car Exterior Accessories
+
+- Car Cover for Sedan — ₦60,000 — Limited stock — Colours/materials: double-layer — Fits: Universal fit (most cars) — https://caraccessories.ng/product/car-cover-for-sedan
+- Car Cover for SUV — ₦60,000 — Limited stock — Colours/materials: double-layer — Fits: Universal fit (most cars) — https://caraccessories.ng/product/car-cover-for-suv
+- Car Door Edge Guards – 4pcs Anti-Collision — ₦8,500 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/car-door-edge-guards-4pcs
+- Front & Rear Anti-Collision Bumper Edge Guard — ₦9,500 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/anti-collision-bumper-edge-guard
+- Shiny Bling Rhinestone License Plate Cover Frame - Classic Black Sparkly Crystal — ₦15,000 — Limited stock — Colours/materials: black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/shiny-bling-rhinestone-license-plate-cover-frame-classic
+- Toyota Camry 2007–2011 Mud Flaps / Splash Guards — ₦8,000 — Limited stock — Fits: Toyota Camry 2007–2011 — https://caraccessories.ng/product/toyota-camry-2007-2011-mud-flaps
+- Toyota Corolla 2003–2007 Chrome Boot Trim — ₦11,000 — Limited stock — Fits: Toyota Corolla 2003–2007 — https://caraccessories.ng/product/toyota-corolla-2003-2007-chrome-boot-trim
+- Toyota Corolla 2003–2010 Window Sun/Rain Visors – Black — ₦12,000 — Limited stock — Colours/materials: black — Fits: Toyota Corolla 2003–2010 — https://caraccessories.ng/product/toyota-corolla-2003-2010-rain-visors
+- Waterproof Nigerian-Made Car Cover — ₦35,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/waterproof-covers-sale-in-nigeria
+
+### Cleaning Products
+
+- Adexin 3-in-1 Dashboard, Leather & Tyre Wax — ₦5,000 — Limited stock — Colours/materials: leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/adexin-dashboard-polish
+- Adexin Multipurpose Foaming Cleaner — ₦5,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/adexin-foaming-cleaner
+- Adexin Multipurpose Tyre Polish & Shine — ₦5,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/adexin-tyre-polish
+- Big Microfibre Car Wash Sponge — ₦5,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/car-wash-sponge
+- Car Care Scratch Out Removal & Shine Restorer — ₦5,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/scratch-out-polish
+- Complete Car Cleaning Kit — ₦50,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/complete-cleaning-kit
+- High-Pressure Car Wash Pump - Powerful & Multi-Purpose Cleaning Solution — ₦55,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/high-pressure-wash-pump-powerful-and-multi-purpose-cleaning
+- LB Car Wash 'N' Wax 1Ltr — ₦4,500 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/lb-car-wash-n-wax-1ltr
+- LB Car Wash 'N' Wax 2Ltr — ₦6,500 — Limited stock — Colours/materials: leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/lb-car-wash-n-wax-2ltr
+- LB Car Wash 'N' Wax 4Ltr — ₦12,000 — Limited stock — Colours/materials: leather — Fits: Universal fit (most cars) — https://caraccessories.ng/product/lb-car-wash-n-wax-4ltr
+- Portable Wireless Car Vacuum Cleaner with Accessories — ₦35,000 — In stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/portable-wireless-car-vacuum-cleaner-accessories
+- Thickened Double-Sided Microfiber Car Wash Towel (Large) — ₦8,000 — Limited stock — Colours/materials: grey — Fits: Universal fit (most cars) — https://caraccessories.ng/product/thickened-double-sided-microfiber-car-wash-towel-large
+
+### Car Organizers
+
+- Foldable Leather Trunk / Boot Organizer – Cream with Gold Stitching — ₦37,000 — Limited stock — Colours/materials: leather, cream — Fits: Universal fit (most cars) — https://caraccessories.ng/product/foldable-leather-trunk-organizer-cream
+- Hyundai Branded Car Tissue Box Holder — ₦15,000 — Limited stock — Colours/materials: black — Fits: Hyundai (all models) all years — https://caraccessories.ng/product/hyundai-branded-car-tissue-box-holder
+- Lexus Branded Car Tissue Box Holder — ₦15,000 — Limited stock — Colours/materials: black — Fits: Lexus (all models) all years — https://caraccessories.ng/product/lexus-branded-car-tissue-box-holder
+- Luxury All Black Glitter Stone Car Tissue Box Holder — ₦25,000 — Limited stock — Colours/materials: black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/luxury-all-black-glitter-stone-car-tissue-box-holder
+- Luxury Pink Glitter Stone Car Tissue Box Holder — ₦25,000 — Limited stock — Colours/materials: pink — Fits: Universal fit (most cars) — https://caraccessories.ng/product/luxury-pink-glitter-stone-car-tissue-box-holder
+- Luxury Red Glitter Stone Car Tissue Box Holder — ₦25,000 — Limited stock — Colours/materials: red — Fits: Universal fit (most cars) — https://caraccessories.ng/product/luxury-red-glitter-stone-car-tissue-box-holder
+- Luxury Silver Multi-Colour Glitter Stone Car Tissue Box Holder — ₦25,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/luxury-silver-multicolour-glitter-stone-car-tissue-box-holder
+- Mercedes-Benz Branded Car Tissue Box Holder — ₦15,000 — Limited stock — Colours/materials: black — Fits: Mercedes-Benz (all models) all years — https://caraccessories.ng/product/mercedes-benz-branded-car-tissue-box-holder
+- Toyota Branded Car Tissue Box Holder — ₦15,000 — Limited stock — Colours/materials: black — Fits: Toyota (all models) all years — https://caraccessories.ng/product/toyota-branded-car-tissue-box-holder
+- VIP Branded Car Tissue Box Holder — ₦15,000 — Limited stock — Colours/materials: black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/vip-branded-car-tissue-box-holder
+
+### Comfort Accessories
+
+- Leather Car Armrest with Cup Holder & Tissue Box - Multifunctional black — ₦35,000 — Limited stock — Colours/materials: leather, black — Fits: Universal fit (most cars) — https://caraccessories.ng/product/leather-armrest-with-cup-holder-and-tissue-box-multifunctional
+- Memory Foam Lumbar Support Cushion – Car & Office — ₦28,990 — Limited stock — Colours/materials: 3d, mesh — Fits: Universal fit (most cars) — https://caraccessories.ng/product/memory-foam-lumbar-support-cushion
+- Twin Head 12V Car Cooling Fan – Dual Speed — ₦15,000 — Limited stock — Fits: Universal fit (most cars) — https://caraccessories.ng/product/twin-head-12v-car-cooling-fan
+- Universal 5-in-1 Car Armrest Cover with Tissue Box - All Black — ₦25,000 — Limited stock — Colours/materials: black, quilted — Fits: Universal fit (most cars) — https://caraccessories.ng/product/universal-5-in-1-car-armrest-cover-tissue-box-all-black
+- Universal 5-in-1 Car Armrest Cover with Tissue Box - All Red — ₦25,000 — Limited stock — Colours/materials: red, quilted — Fits: Universal fit (most cars) — https://caraccessories.ng/product/universal-5-in-1-car-armrest-cover-tissue-box-all-red
+- Universal 5-in-1 Car Armrest Cover with Tissue Box - Cream — ₦25,000 — Limited stock — Colours/materials: cream, quilted — Fits: Universal fit (most cars) — https://caraccessories.ng/product/universal-5-in-1-car-armrest-cover-tissue-box-cream
+- Universal 5-in-1 Car Armrest Cover with Tissue Box - Grey — ₦25,000 — Limited stock — Colours/materials: grey, quilted — Fits: Universal fit (most cars) — https://caraccessories.ng/product/universal-5-in-1-car-armrest-cover-tissue-box-grey
+- Universal 5-in-1 Car Armrest Cover with Tissue Box - Pink — ₦25,000 — Limited stock — Colours/materials: pink — Fits: Universal fit (most cars) — https://caraccessories.ng/product/universal-5-in-1-car-armrest-cover-tissue-box-pink
+- Universal 5-in-1 Car Armrest Cover with Tissue Box - Red and Black — ₦25,000 — Limited stock — Colours/materials: red, black, quilted — Fits: Universal fit (most cars) — https://caraccessories.ng/product/universal-5-in-1-car-armrest-cover-tissue-box-red-black
+
+## FAQ
+
+1. Where is your shop?
+   98 Obafemi Awolowo Way, Ikeja, Lagos — opposite MAN House, adjacent SLOT HQ.
+2. What are your opening hours?
+   Monday–Saturday 9:00am–6:30pm WAT. Closed Sunday.
+3. How do I order?
+   Add items to your cart and check out on WhatsApp, or call/WhatsApp 0816 738 6753, or visit the Ikeja shop.
+4. How do I pay?
+   We confirm stock and total first; then you pay by bank transfer or another agreed method.
+5. Do you deliver in Lagos the same day?
+   Yes, for orders confirmed before 2:00pm, where the address is accessible.
+6. How much is Lagos delivery?
+   [Lagos delivery fees by area — to be confirmed]
+7. Do you deliver outside Lagos?
+   Yes, to all 36 states in 1–2 days by courier or waybill. Fee: [interstate courier fee — to be confirmed].
+8. Can I pick up my order?
+   Yes, from the Ikeja shop during opening hours.
+9. Will this fit my car?
+   Vehicle-specific items list the makes, models and years they fit. Universal items suit most cars. If unsure, send your car details on WhatsApp.
+10. Do you install accessories?
+   Yes, at the Ikeja shop. Seat-cover fitting costs ₦5,000.
+11. How long does seat-cover installation take?
+   [Installation duration — to be confirmed]
+12. Do I need to book installation?
+   [Walk-in or booking policy — to be confirmed]. Book on WhatsApp: https://wa.me/2348167386753
+13. Do you fit at home?
+   [Home fitting availability and fee — to be confirmed]
+14. What is your return policy?
+   Request eligible returns within 3 calendar days of delivery. Unused items in original packaging; custom-fit and made-to-order items are non-returnable.
+15. Do products have a warranty?
+   [Warranty terms — to be confirmed]
+16. Do you offer bulk or fleet pricing?
+   [Bulk and fleet pricing — to be confirmed]. Ask on WhatsApp.
+17. Leather, fabric or quilted seat covers — which is best?
+   See the comparison section in this file.
+18. What is in an FRSC emergency kit?
+   See the emergency kit section in this file.
+19. Are prices in Naira?
+   Yes. All prices are in Naira (₦) and are confirmed again before payment.
+20. Is CarAccessories.ng the same as Carfanzy.com?
+   Yes. Both are run by Carfanzy Accessories and the same Ikeja team.
 
 ## Pages
 
-- [Home](/): Shop must-have car accessories in Nigeria.
-- [Shop](/shop): Full catalogue priced in Naira.
-- [Shop by vehicle](/vehicles): Accessories grouped by make and model.
-- [AI assistant](/assistant): Describe your car and needs; get fitment-checked suggestions.
-- [New car essentials](/new-car): What new car owners should buy first.
-- [Shop by budget](/budget): Accessories for a set budget.
-- [Car accessories gifts](/car-accessories-gifts): Gift combos within a budget.
-- [Installations](/installations): Real fitting videos and photos from our Ikeja shop.
-- [Seat cover installation](/seat-cover-installation)
-- [Floor mat installation](/floor-mat-installation)
-- [About us](/about), [Contact](/contact), [FAQ](/faq), [Shipping](/shipping), [Return policy](/return-policy)
-
-## Collections
-
-- [Leather car seat covers](/collections/leather-car-seat-covers)
-- [TPE floor mats](/collections/tpe-floor-mats)
-- [FRSC must-have car accessories](/collections/frsc-must-have-car-accessories)
-- [New car owner essentials](/collections/new-car-owner-essentials)
-- [Under ₦50,000](/collections/car-accessories-under-50000-naira), [under ₦100,000](/collections/car-accessories-under-100000-naira), [under ₦200,000](/collections/car-accessories-under-200000-naira)
-- [Best for Toyota](/collections/best-car-accessories-for-toyota), [Lexus](/collections/best-car-accessories-for-lexus), [SUVs](/collections/best-car-accessories-for-suvs), [sedans](/collections/best-car-accessories-for-sedans)
-- [Uber and Bolt drivers](/collections/best-car-accessories-for-uber-bolt-drivers), [ladies](/collections/ladies-car-accessories), [men](/collections/car-accessories-for-men)
-- [Seat covers by colour](/seat-covers-by-colors)
-
-## Accessories by car model
-
-- [Toyota Camry accessories](/toyota-camry-accessories)
-- [Lexus Rx350 accessories](/lexus-rx350-accessories)
-- [Honda Accord accessories](/honda-accord-accessories)
-- [Hyundai Elantra accessories](/hyundai-elantra-accessories)
-- [Mercedes-Benz C Class accessories](/mercedes-benz-c-class-accessories)
-- [Toyota Corolla accessories](/toyota-corolla-accessories)
-- [Mercedes-Benz E Class accessories](/mercedes-benz-e-class-accessories)
-- [Honda Cr V accessories](/honda-cr-v-accessories)
-- [Lexus Es350 accessories](/lexus-es350-accessories)
-- [Hyundai Sonata accessories](/hyundai-sonata-accessories)
-- [Honda Pilot accessories](/honda-pilot-accessories)
-- [Hyundai Santa Fe accessories](/hyundai-santa-fe-accessories)
-- [Lexus Gx460 accessories](/lexus-gx460-accessories)
-- [Mercedes-Benz Glc accessories](/mercedes-benz-glc-accessories)
-- [Toyota Highlander accessories](/toyota-highlander-accessories)
-- [Lexus Lx570 accessories](/lexus-lx570-accessories)
-- [Toyota Rav4 accessories](/toyota-rav4-accessories)
-- [Mercedes-Benz Gle accessories](/mercedes-benz-gle-accessories)
-- [Toyota Sienna accessories](/toyota-sienna-accessories)
-- [Lexus Rx330 accessories](/lexus-rx330-accessories)
-- [Toyota Venza accessories](/toyota-venza-accessories)
-- [Toyota Prado accessories](/toyota-prado-accessories)
-- [Toyota Land Cruiser accessories](/toyota-land-cruiser-accessories)
-
-## Delivery by city
-
-- [Delivery to Lagos](/delivery/lagos)
-- [Delivery to Abuja](/delivery/abuja)
-- [Delivery to Port Harcourt](/delivery/port-harcourt)
-- [Delivery to Ibadan](/delivery/ibadan)
-- [Delivery to Owerri](/delivery/owerri)
-- [Delivery to Benin City](/delivery/benin-city)
-- [Delivery to Enugu](/delivery/enugu)
-- [Delivery to Kano](/delivery/kano)
-- [Delivery to Abeokuta](/delivery/abeokuta)
-- [Delivery to Uyo](/delivery/uyo)
-- [Delivery to Asaba](/delivery/asaba)
-- [Delivery to Warri](/delivery/warri)
-- [Delivery to Kaduna](/delivery/kaduna)
-
-## Buying guides
-
-- [3d vs 5d vs 7d car mats](/blog/3d-vs-5d-vs-7d-car-mats)
-- [A between trip car cleaning routine for ride hailing drivers](/blog/a-between-trip-car-cleaning-routine-for-ride-hailing-drivers)
-- [Accessories for chinese cars in nigeria byd changan chery gac geely and haval](/blog/accessories-for-chinese-cars-in-nigeria-byd-changan-chery-gac-geely-and-haval)
-- [Accessories for leased financed company cars nigeria](/blog/accessories-for-leased-financed-company-cars-nigeria)
-- [Amazon vs local car accessories nigeria](/blog/amazon-vs-local-car-accessories-nigeria)
-- [Android auto vs apple carplay screens in nigeria 2027 buying guide](/blog/android-auto-vs-apple-carplay-screens-in-nigeria-2027-buying-guide)
-- [Android car screen buying checklist ram storage wiring and compatibility](/blog/android-car-screen-buying-checklist-ram-storage-wiring-and-compatibility)
-- [Apple carplay vs android car stereo which upgrade should you buy in nigeria](/blog/apple-carplay-vs-android-car-stereo-which-upgrade-should-you-buy-in-nigeria)
-- [Are car accessories worth the money nigeria](/blog/are-car-accessories-worth-the-money-nigeria)
-- [Before and after car interior makeover a real build with itemised costs](/blog/before-and-after-car-interior-makeover-a-real-build-with-itemised-costs)
-- [Best car accessories for uber and bolt drivers in nigeria in 2027](/blog/best-car-accessories-for-uber-and-bolt-drivers-in-nigeria-in-2027)
-- [Best car accessories under 100000 naira](/blog/best-car-accessories-under-100000-naira)
-- [Best car air fresheners in nigeria](/blog/best-car-air-fresheners-in-nigeria)
-- [Best car covers for harmattan in nigeria local vs imported options](/blog/best-car-covers-for-harmattan-in-nigeria-local-vs-imported-options)
-- [Best car seat covers in nigeria for 2027 prices materials and fit](/blog/best-car-seat-covers-in-nigeria-for-2027-prices-materials-and-fit)
-- [Best dash cams in nigeria](/blog/best-dash-cams-in-nigeria)
-- [Best jump starters in nigeria](/blog/best-jump-starters-in-nigeria)
-- [Best seat covers for toyota camry in nigeria fitment and price guide](/blog/best-seat-covers-for-toyota-camry-in-nigeria-fitment-and-price-guide)
-- [Best steering wheel covers in nigeria](/blog/best-steering-wheel-covers-in-nigeria)
-- [Best steering wheel covers in nigeria sizes materials and prices](/blog/best-steering-wheel-covers-in-nigeria-sizes-materials-and-prices)
-- [Boot liners vs ordinary mats protecting your car from spills and mud](/blog/boot-liners-vs-ordinary-mats-protecting-your-car-from-spills-and-mud)
-- [Bought your first electric car in nigeria an everyday accessories checklist](/blog/bought-your-first-electric-car-in-nigeria-an-everyday-accessories-checklist)
-- [Buying accessories for an imported car why model year alone is not enough](/blog/buying-accessories-for-an-imported-car-why-model-year-alone-is-not-enough)
-- [Buying car accessories online in nigeria how to check fit seller details and returns](/blog/buying-car-accessories-online-in-nigeria-how-to-check-fit-seller-details-and-returns)
-- [Byd atto 3 accessories what to check before buying mats covers and organisers](/blog/byd-atto-3-accessories-what-to-check-before-buying-mats-covers-and-organisers)
-- [Can you add apple carplay to an older toyota or lexus](/blog/can-you-add-apple-carplay-to-an-older-toyota-or-lexus)
-- [Car accessories business expenses nigeria](/blog/car-accessories-business-expenses-nigeria)
-- [Car accessories for bolt uber and indrive drivers in nigeria](/blog/car-accessories-for-bolt-uber-and-indrive-drivers-in-nigeria)
-- [Car accessories for delivery drivers charging storage and interior protection](/blog/car-accessories-for-delivery-drivers-charging-storage-and-interior-protection)
-- [Car accessories for dog owners seat protection cleaning and storage](/blog/car-accessories-for-dog-owners-seat-protection-cleaning-and-storage)
-- [Car accessories fuel efficiency myths nigeria](/blog/car-accessories-fuel-efficiency-myths-nigeria)
-- [Car accessories improve safety nigeria](/blog/car-accessories-improve-safety-nigeria)
-- [Car accessories insurance nigeria](/blog/car-accessories-insurance-nigeria)
-- [Car accessories resale value nigeria](/blog/car-accessories-resale-value-nigeria)
-- [Car accessories warranty nigeria](/blog/car-accessories-warranty-nigeria)
-- [Car battery signs lifespan nigeria](/blog/car-battery-signs-lifespan-nigeria)
-- [Car cleaning kit guide for nigeria what you actually need in 2027](/blog/car-cleaning-kit-guide-for-nigeria-what-you-actually-need-in-2027)
-- [Car covers for outdoor parking in nigeria what materials should you choose](/blog/car-covers-for-outdoor-parking-in-nigeria-what-materials-should-you-choose)
-- [Car emergency kit maintenance checklist](/blog/car-emergency-kit-maintenance-checklist)
-- [Car floor mat prices in nigeria tpe leather and full coverage options](/blog/car-floor-mat-prices-in-nigeria-tpe-leather-and-full-coverage-options)
-- [All guides](/blog)
+- [Shop](/shop), [Shop by vehicle](/vehicles), [AI assistant](/assistant), [New car essentials](/new-car), [Shop by budget](/budget), [Gifts](/car-accessories-gifts), [Installations](/installations), [Collections](/collections), [Blog](/blog), [About](/about), [Contact](/contact), [FAQ](/faq), [Shipping](/shipping), [Return policy](/return-policy)
 
 ## Optional
 
 - [Sitemap](/sitemap.xml)
-- [Terms](/terms)
-- [Privacy](/privacy)
