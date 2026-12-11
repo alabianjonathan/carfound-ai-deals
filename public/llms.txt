@@ -1,33 +1,167 @@
 # CarAccessories.ng
 
-> Nigeria's AI-powered car accessories shop by Carfanzy Accessories (Ikeja, Lagos). Tell us your car's make, model and year and we recommend seat covers, floor mats, steering covers, FRSC road-safety kits, jacks, dash cams, Android head units and more that actually fit — priced in Naira, with same-day delivery in Lagos and 1–2 days nationwide. Orders are completed via WhatsApp on 0816 738 6753.
+> CarAccessories.ng is the online shop of Carfanzy Accessories, a car accessories store at 98 Obafemi Awolowo Way, Ikeja, Lagos, Nigeria. We sell seat covers, floor mats, steering covers, Android car stereos, dash cams, FRSC emergency kits, air fresheners and more, priced in Naira, with fitting at our Ikeja shop, same-day Lagos delivery and 1–2 day delivery nationwide. Order by phone or WhatsApp on 0816 738 6753.
+
+CarAccessories.ng helps Nigerian drivers find accessories that fit their car. Shoppers choose their make, model and year; vehicle-specific fitment comes from our recorded compatibility data, and universal-fit items are labelled as such. Carfanzy.com is the official website of the same business and the same Ikeja team.
+
+## Key facts
+
+- Business: Carfanzy Accessories (trading online as CarAccessories.ng)
+- Address: 98 Obafemi Awolowo Way, Ikeja (opposite MAN House, adjacent SLOT HQ), Lagos, Nigeria
+- Phone and WhatsApp: 0816 738 6753 (+234 816 738 6753)
+- Social media: @carfanzy
+- Opening hours: Monday–Saturday 9:00am–6:30pm WAT; closed Sunday
+- Delivery: same day within Lagos for orders confirmed before 2:00pm; 1–2 days to all 36 states; pickup at the Ikeja store
+- Payment: we confirm stock and total first, then payment by bank transfer or another agreed method
+- Returns: request eligible returns within 3 calendar days of delivery
+- Installation: seat-cover fitting costs ₦5,000 at the Ikeja shop; book other fitting on WhatsApp
+- Car makes with vehicle-specific items: Acura, Honda, Hyundai, Kia, Land Rover, Lexus, Mercedes-Benz, Toyota (universal-fit items suit most other cars)
+
+## How to order
+
+1. Browse the [shop](/shop) or [shop by vehicle](/vehicles) and add items to the cart.
+2. Check out; the order is sent to our WhatsApp, where we confirm stock, fit and total cost.
+3. Pay by bank transfer, then choose Lagos delivery, nationwide delivery or store pickup.
+You can also call or WhatsApp 0816 738 6753, or visit the Ikeja shop.
+
+## Price ranges (Naira, December 2026 — product pages show current prices)
+
+- [Seat covers](/seat-covers): ₦75,000–₦185,000
+- [Car floor mats](/car-floor-mats): ₦25,000–₦75,000
+- [Steering covers](/steering-covers): ₦12,000–₦25,000
+- [Car electronics](/car-electronics) (Android stereos, dash cams, chargers): ₦15,000–₦290,000
+- [Emergency kits](/emergency-kits): ₦6,000–₦120,000
+- [Safety accessories](/safety-accessories): from ₦3,874 to ₦25,000
+- [Air fresheners](/air-fresheners): ₦5,000–₦40,000
+- [Interior accessories](/interior-accessories): from ₦4,000
+- [Exterior accessories](/exterior-accessories): ₦8,000–₦60,000
+- [Cleaning products](/cleaning-products): ₦4,500–₦55,000
+- [Car organizers](/car-organizers): ₦15,000–₦37,000
+- [Comfort accessories](/comfort-accessories): ₦15,000–₦35,000
+- [Phone holders](/phone-holders) and [car care](/car-care)
+- [Android car stereo](/android-car-stereo), [dashboard covers](/car-dashboard-covers), [leather floor mats](/leather-floor-mats)
+
+## Common questions
+
+- Where can I buy car accessories in Lagos? At Carfanzy Accessories, 98 Obafemi Awolowo Way, Ikeja, or online at CarAccessories.ng with same-day Lagos delivery.
+- Do you deliver outside Lagos? Yes, to all 36 states in 1–2 days. See [delivery](/delivery).
+- Will a seat cover or mat fit my car? Pick your car on the site; vehicle-specific items show confirmed fit from our compatibility data. Otherwise confirm on WhatsApp before ordering.
+- Do you install? Yes, at the Ikeja shop. See [installations](/installations).
+- More answers: [FAQ](/faq).
 
 ## Pages
 
-- [Store information](/info): Plain-text summary of products, prices, car makes, installation, location (98 Obafemi Awolowo Way, Ikeja), hours (Mon–Sat 9am–6:30pm), delivery, payment and how to order (0816 738 6753, WhatsApp, @carfanzy).
-- [Home](/): AI shopping assistant and every car owner's must-haves.
-- [Shop](/shop): Full catalogue of car accessories priced in Naira.
-- [AI Assistant](/assistant): Describe your car and needs; get fitment-checked recommendations.
-- [Shop by vehicle](/vehicles): Accessories grouped by make, model and year.
-- [Collections](/collections): Curated lists such as best accessories for Toyota, new-car starter packs and FRSC safety essentials.
-- [Blog](/blog): Fitment guides, seat-cover and mat buying guides, road-safety and car-care articles for Nigerian drivers.
-- [About Us](/about): Who Carfanzy Accessories are and where the Ikeja store is.
-- [Contact](/contact): Phone, WhatsApp and store address.
-- [FAQ](/faq): Delivery, fitment, payment and returns questions.
-- [Shipping](/shipping): Delivery times and costs across Nigeria.
-- [Return Policy](/return-policy): Request eligible returns within 3 calendar days of delivery.
+- [Home](/): Shop must-have car accessories in Nigeria.
+- [Shop](/shop): Full catalogue priced in Naira.
+- [Shop by vehicle](/vehicles): Accessories grouped by make and model.
+- [AI assistant](/assistant): Describe your car and needs; get fitment-checked suggestions.
+- [New car essentials](/new-car): What new car owners should buy first.
+- [Shop by budget](/budget): Accessories for a set budget.
+- [Car accessories gifts](/car-accessories-gifts): Gift combos within a budget.
+- [Installations](/installations): Real fitting videos and photos from our Ikeja shop.
+- [Seat cover installation](/seat-cover-installation)
+- [Floor mat installation](/floor-mat-installation)
+- [About us](/about), [Contact](/contact), [FAQ](/faq), [Shipping](/shipping), [Return policy](/return-policy)
 
-## Categories
+## Collections
 
-- [Seat covers](/seat-covers): Universal and custom-fit leather and fabric seat covers.
-- [Car floor mats](/car-floor-mats): TPE, double-layer and leather floor mats.
-- [Steering covers](/steering-covers): Leather and fabric steering wheel covers.
-- [Emergency kits](/emergency-kits): FRSC-required warning triangles, extinguishers, jacks and jump starters.
-- [Car electronics](/car-electronics): Dash cams, Android head units, chargers and phone holders.
-- [Air fresheners](/air-fresheners): Grandy, Mr. Poppy, Aiteli Monte Carlo and more.
+- [Leather car seat covers](/collections/leather-car-seat-covers)
+- [TPE floor mats](/collections/tpe-floor-mats)
+- [FRSC must-have car accessories](/collections/frsc-must-have-car-accessories)
+- [New car owner essentials](/collections/new-car-owner-essentials)
+- [Under ₦50,000](/collections/car-accessories-under-50000-naira), [under ₦100,000](/collections/car-accessories-under-100000-naira), [under ₦200,000](/collections/car-accessories-under-200000-naira)
+- [Best for Toyota](/collections/best-car-accessories-for-toyota), [Lexus](/collections/best-car-accessories-for-lexus), [SUVs](/collections/best-car-accessories-for-suvs), [sedans](/collections/best-car-accessories-for-sedans)
+- [Uber and Bolt drivers](/collections/best-car-accessories-for-uber-bolt-drivers), [ladies](/collections/ladies-car-accessories), [men](/collections/car-accessories-for-men)
+- [Seat covers by colour](/seat-covers-by-colors)
+
+## Accessories by car model
+
+- [Toyota Camry accessories](/toyota-camry-accessories)
+- [Lexus Rx350 accessories](/lexus-rx350-accessories)
+- [Honda Accord accessories](/honda-accord-accessories)
+- [Hyundai Elantra accessories](/hyundai-elantra-accessories)
+- [Mercedes-Benz C Class accessories](/mercedes-benz-c-class-accessories)
+- [Toyota Corolla accessories](/toyota-corolla-accessories)
+- [Mercedes-Benz E Class accessories](/mercedes-benz-e-class-accessories)
+- [Honda Cr V accessories](/honda-cr-v-accessories)
+- [Lexus Es350 accessories](/lexus-es350-accessories)
+- [Hyundai Sonata accessories](/hyundai-sonata-accessories)
+- [Honda Pilot accessories](/honda-pilot-accessories)
+- [Hyundai Santa Fe accessories](/hyundai-santa-fe-accessories)
+- [Lexus Gx460 accessories](/lexus-gx460-accessories)
+- [Mercedes-Benz Glc accessories](/mercedes-benz-glc-accessories)
+- [Toyota Highlander accessories](/toyota-highlander-accessories)
+- [Lexus Lx570 accessories](/lexus-lx570-accessories)
+- [Toyota Rav4 accessories](/toyota-rav4-accessories)
+- [Mercedes-Benz Gle accessories](/mercedes-benz-gle-accessories)
+- [Toyota Sienna accessories](/toyota-sienna-accessories)
+- [Lexus Rx330 accessories](/lexus-rx330-accessories)
+- [Toyota Venza accessories](/toyota-venza-accessories)
+- [Toyota Prado accessories](/toyota-prado-accessories)
+- [Toyota Land Cruiser accessories](/toyota-land-cruiser-accessories)
+
+## Delivery by city
+
+- [Delivery to Lagos](/delivery/lagos)
+- [Delivery to Abuja](/delivery/abuja)
+- [Delivery to Port Harcourt](/delivery/port-harcourt)
+- [Delivery to Ibadan](/delivery/ibadan)
+- [Delivery to Owerri](/delivery/owerri)
+- [Delivery to Benin City](/delivery/benin-city)
+- [Delivery to Enugu](/delivery/enugu)
+- [Delivery to Kano](/delivery/kano)
+- [Delivery to Abeokuta](/delivery/abeokuta)
+- [Delivery to Uyo](/delivery/uyo)
+- [Delivery to Asaba](/delivery/asaba)
+- [Delivery to Warri](/delivery/warri)
+- [Delivery to Kaduna](/delivery/kaduna)
+
+## Buying guides
+
+- [3d vs 5d vs 7d car mats](/blog/3d-vs-5d-vs-7d-car-mats)
+- [A between trip car cleaning routine for ride hailing drivers](/blog/a-between-trip-car-cleaning-routine-for-ride-hailing-drivers)
+- [Accessories for chinese cars in nigeria byd changan chery gac geely and haval](/blog/accessories-for-chinese-cars-in-nigeria-byd-changan-chery-gac-geely-and-haval)
+- [Accessories for leased financed company cars nigeria](/blog/accessories-for-leased-financed-company-cars-nigeria)
+- [Amazon vs local car accessories nigeria](/blog/amazon-vs-local-car-accessories-nigeria)
+- [Android auto vs apple carplay screens in nigeria 2027 buying guide](/blog/android-auto-vs-apple-carplay-screens-in-nigeria-2027-buying-guide)
+- [Android car screen buying checklist ram storage wiring and compatibility](/blog/android-car-screen-buying-checklist-ram-storage-wiring-and-compatibility)
+- [Apple carplay vs android car stereo which upgrade should you buy in nigeria](/blog/apple-carplay-vs-android-car-stereo-which-upgrade-should-you-buy-in-nigeria)
+- [Are car accessories worth the money nigeria](/blog/are-car-accessories-worth-the-money-nigeria)
+- [Before and after car interior makeover a real build with itemised costs](/blog/before-and-after-car-interior-makeover-a-real-build-with-itemised-costs)
+- [Best car accessories for uber and bolt drivers in nigeria in 2027](/blog/best-car-accessories-for-uber-and-bolt-drivers-in-nigeria-in-2027)
+- [Best car accessories under 100000 naira](/blog/best-car-accessories-under-100000-naira)
+- [Best car air fresheners in nigeria](/blog/best-car-air-fresheners-in-nigeria)
+- [Best car covers for harmattan in nigeria local vs imported options](/blog/best-car-covers-for-harmattan-in-nigeria-local-vs-imported-options)
+- [Best car seat covers in nigeria for 2027 prices materials and fit](/blog/best-car-seat-covers-in-nigeria-for-2027-prices-materials-and-fit)
+- [Best dash cams in nigeria](/blog/best-dash-cams-in-nigeria)
+- [Best jump starters in nigeria](/blog/best-jump-starters-in-nigeria)
+- [Best seat covers for toyota camry in nigeria fitment and price guide](/blog/best-seat-covers-for-toyota-camry-in-nigeria-fitment-and-price-guide)
+- [Best steering wheel covers in nigeria](/blog/best-steering-wheel-covers-in-nigeria)
+- [Best steering wheel covers in nigeria sizes materials and prices](/blog/best-steering-wheel-covers-in-nigeria-sizes-materials-and-prices)
+- [Boot liners vs ordinary mats protecting your car from spills and mud](/blog/boot-liners-vs-ordinary-mats-protecting-your-car-from-spills-and-mud)
+- [Bought your first electric car in nigeria an everyday accessories checklist](/blog/bought-your-first-electric-car-in-nigeria-an-everyday-accessories-checklist)
+- [Buying accessories for an imported car why model year alone is not enough](/blog/buying-accessories-for-an-imported-car-why-model-year-alone-is-not-enough)
+- [Buying car accessories online in nigeria how to check fit seller details and returns](/blog/buying-car-accessories-online-in-nigeria-how-to-check-fit-seller-details-and-returns)
+- [Byd atto 3 accessories what to check before buying mats covers and organisers](/blog/byd-atto-3-accessories-what-to-check-before-buying-mats-covers-and-organisers)
+- [Can you add apple carplay to an older toyota or lexus](/blog/can-you-add-apple-carplay-to-an-older-toyota-or-lexus)
+- [Car accessories business expenses nigeria](/blog/car-accessories-business-expenses-nigeria)
+- [Car accessories for bolt uber and indrive drivers in nigeria](/blog/car-accessories-for-bolt-uber-and-indrive-drivers-in-nigeria)
+- [Car accessories for delivery drivers charging storage and interior protection](/blog/car-accessories-for-delivery-drivers-charging-storage-and-interior-protection)
+- [Car accessories for dog owners seat protection cleaning and storage](/blog/car-accessories-for-dog-owners-seat-protection-cleaning-and-storage)
+- [Car accessories fuel efficiency myths nigeria](/blog/car-accessories-fuel-efficiency-myths-nigeria)
+- [Car accessories improve safety nigeria](/blog/car-accessories-improve-safety-nigeria)
+- [Car accessories insurance nigeria](/blog/car-accessories-insurance-nigeria)
+- [Car accessories resale value nigeria](/blog/car-accessories-resale-value-nigeria)
+- [Car accessories warranty nigeria](/blog/car-accessories-warranty-nigeria)
+- [Car battery signs lifespan nigeria](/blog/car-battery-signs-lifespan-nigeria)
+- [Car cleaning kit guide for nigeria what you actually need in 2027](/blog/car-cleaning-kit-guide-for-nigeria-what-you-actually-need-in-2027)
+- [Car covers for outdoor parking in nigeria what materials should you choose](/blog/car-covers-for-outdoor-parking-in-nigeria-what-materials-should-you-choose)
+- [Car emergency kit maintenance checklist](/blog/car-emergency-kit-maintenance-checklist)
+- [Car floor mat prices in nigeria tpe leather and full coverage options](/blog/car-floor-mat-prices-in-nigeria-tpe-leather-and-full-coverage-options)
+- [All guides](/blog)
 
 ## Optional
 
-- [Sitemap](/sitemap.xml): Index of all product, category, vehicle and blog URLs.
-- [Terms](/terms): Terms of service.
-- [Privacy](/privacy): Privacy policy.
+- [Sitemap](/sitemap.xml)
+- [Terms](/terms)
+- [Privacy](/privacy)

@@ -23,7 +23,6 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FloorMatInstallationRouteImport } from './routes/floor-mat-installation'
-import { Route as InfoRouteImport } from './routes/info'
 import { Route as InstallationsRouteImport } from './routes/installations'
 import { Route as NewCarRouteImport } from './routes/new-car'
 import { Route as OrderConfirmationRouteImport } from './routes/order-confirmation'
@@ -147,11 +146,6 @@ const FaqRoute = FaqRouteImport.update({
 const FloorMatInstallationRoute = FloorMatInstallationRouteImport.update({
   id: '/floor-mat-installation',
   path: '/floor-mat-installation',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InfoRoute = InfoRouteImport.update({
-  id: '/info',
-  path: '/info',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InstallationsRoute = InstallationsRouteImport.update({
@@ -462,7 +456,6 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/floor-mat-installation': typeof FloorMatInstallationRoute
-  '/info': typeof InfoRoute
   '/installations': typeof InstallationsRoute
   '/new-car': typeof NewCarRoute
   '/order-confirmation': typeof OrderConfirmationRoute
@@ -533,7 +526,6 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/floor-mat-installation': typeof FloorMatInstallationRoute
-  '/info': typeof InfoRoute
   '/installations': typeof InstallationsRoute
   '/new-car': typeof NewCarRoute
   '/order-confirmation': typeof OrderConfirmationRoute
@@ -605,7 +597,6 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/floor-mat-installation': typeof FloorMatInstallationRoute
-  '/info': typeof InfoRoute
   '/installations': typeof InstallationsRoute
   '/new-car': typeof NewCarRoute
   '/order-confirmation': typeof OrderConfirmationRoute
@@ -678,7 +669,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/floor-mat-installation'
-    | '/info'
     | '/installations'
     | '/new-car'
     | '/order-confirmation'
@@ -749,7 +739,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/floor-mat-installation'
-    | '/info'
     | '/installations'
     | '/new-car'
     | '/order-confirmation'
@@ -820,7 +809,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/floor-mat-installation'
-    | '/info'
     | '/installations'
     | '/new-car'
     | '/order-confirmation'
@@ -893,7 +881,6 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   FloorMatInstallationRoute: typeof FloorMatInstallationRoute
-  InfoRoute: typeof InfoRoute
   InstallationsRoute: typeof InstallationsRoute
   NewCarRoute: typeof NewCarRoute
   OrderConfirmationRoute: typeof OrderConfirmationRoute
@@ -1027,13 +1014,6 @@ declare module '@tanstack/react-router' {
       path: '/floor-mat-installation'
       fullPath: '/floor-mat-installation'
       preLoaderRoute: typeof FloorMatInstallationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/info': {
-      id: '/info'
-      path: '/info'
-      fullPath: '/info'
-      preLoaderRoute: typeof InfoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/installations': {
@@ -1514,7 +1494,6 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   FloorMatInstallationRoute: FloorMatInstallationRoute,
-  InfoRoute: InfoRoute,
   InstallationsRoute: InstallationsRoute,
   NewCarRoute: NewCarRoute,
   OrderConfirmationRoute: OrderConfirmationRoute,
