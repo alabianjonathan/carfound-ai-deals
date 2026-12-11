@@ -49,6 +49,7 @@ export function staticPageUrls(): SitemapUrl[] {
     { loc: "/new-car", priority: "0.7", changefreq: "monthly" },
     { loc: GIFT_PAGE_PATH, priority: "0.8", changefreq: "weekly" },
     { loc: "/about", priority: "0.6", changefreq: "monthly" },
+    { loc: "/info", priority: "0.6", changefreq: "weekly" },
     { loc: "/contact", priority: "0.6", changefreq: "monthly" },
     { loc: "/faq", priority: "0.6", changefreq: "monthly" },
     { loc: "/shipping", priority: "0.5", changefreq: "monthly" },

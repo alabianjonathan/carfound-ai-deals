@@ -4,6 +4,7 @@
 
 ## Pages
 
+- [Store information](/info): Plain-text summary of products, prices, car makes, installation, location (98 Obafemi Awolowo Way, Ikeja), hours (Mon–Sat 9am–6:30pm), delivery, payment and how to order (0816 738 6753, WhatsApp, @carfanzy).
 - [Home](/): AI shopping assistant and every car owner's must-haves.
 - [Shop](/shop): Full catalogue of car accessories priced in Naira.
 - [AI Assistant](/assistant): Describe your car and needs; get fitment-checked recommendations.

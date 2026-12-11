@@ -300,3 +300,27 @@ export const getAllVehicles = createServerFn({ method: "GET" }).handler(async ()
     models: cat.models.filter((m) => m.make_id === make.id).map((m) => ({ ...m, productCount: modelSpecificProducts(cat.products, make.id, m.id).length })),
   }));
 });
+
+export interface InfoCategory { name: string; slug: string; count: number; minPrice: number; maxPrice: number }
+export interface InfoProduct { name: string; slug: string; price: number; image: string | null; category: string; inStock: boolean }
+
+/** Plain-text /info page: live category price ranges, fitted makes and one cheapest product per category. */
+export const getInfoData = createServerFn({ method: "GET" }).handler(async () => {
+  const { getCatalog } = await import("./catalog.server");
+  const { effectivePrice } = await import("./format");
+  const cat = await getCatalog();
+  const live = cat.products.filter((p) => p.stock_status !== "out_of_stock");
+  const categories: InfoCategory[] = [];
+  const products: InfoProduct[] = [];
+  for (const c of [...cat.categories].sort((a, b) => a.sort_order - b.sort_order)) {
+    const items = live.filter((p) => p.category_id === c.id);
+    if (!items.length) continue;
+    const prices = items.map((p) => effectivePrice(p));
+    categories.push({ name: c.name, slug: c.slug, count: items.length, minPrice: Math.min(...prices), maxPrice: Math.max(...prices) });
+    const cheapest = items.reduce((a, b) => (effectivePrice(b) < effectivePrice(a) ? b : a));
+    products.push({ name: cheapest.name, slug: cheapest.slug, price: effectivePrice(cheapest), image: cheapest.image, category: c.name, inStock: true });
+  }
+  const fittedMakeIds = new Set(cat.products.flatMap((p) => p.compatibility.map((x) => x.make_id)));
+  const makes = cat.makes.filter((m) => fittedMakeIds.has(m.id)).map((m) => m.name).sort();
+  return { categories, products, makes };
+});
