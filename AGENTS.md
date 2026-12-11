@@ -52,4 +52,3 @@ TPE mats use a curated collection at `/collections/tpe-floor-mats`; `/tpe-floor-
 - pageMeta caps titles 60/descriptions 155 via seo-limits.ts; product titles "[short base], [variant] — ₦price": shorten the base, never drop the variant (bracketed numeric codes kept); why: unique, consistent snippets.
 - /new-car and /budget SSR intro, public catalogue picks and FAQs; only AI picks need sign-in; why: crawlable without anonymous paid calls.
 - Model page header photo is admin-chosen (vehicle_models.hero_installation_id), never auto-picked; why: avoid screenshots with price or text overlays.
-- Store info at /info is plain text built from live catalogue data (category price ranges, fitted makes, one Product schema per category); why: AI/search summary without hand-copied prices.
