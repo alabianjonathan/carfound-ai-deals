@@ -1,6 +1,6 @@
 # CarAccessories.ng
 
-> Nigeria's AI-powered car accessories shop by Carfanzy Accessories (Ikeja, Lagos). Tell us your car's make, model and year and we recommend seat covers, floor mats, steering covers, FRSC road-safety kits, jacks, dash cams, Android head units and more that actually fit — priced in Naira, with same-day delivery in Lagos and 2–3 days nationwide. Orders are completed via WhatsApp on 0816 738 6753.
+> Nigeria's AI-powered car accessories shop by Carfanzy Accessories (Ikeja, Lagos). Tell us your car's make, model and year and we recommend seat covers, floor mats, steering covers, FRSC road-safety kits, jacks, dash cams, Android head units and more that actually fit — priced in Naira, with same-day delivery in Lagos and 1–2 days nationwide. Orders are completed via WhatsApp on 0816 738 6753.
 
 ## Pages
 
@@ -14,7 +14,7 @@
 - [Contact](/contact): Phone, WhatsApp and store address.
 - [FAQ](/faq): Delivery, fitment, payment and returns questions.
 - [Shipping](/shipping): Delivery times and costs across Nigeria.
-- [Return Policy](/return-policy): 7-day return window.
+- [Return Policy](/return-policy): Request eligible returns within 3 calendar days of delivery.
 
 ## Categories
 
